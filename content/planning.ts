@@ -15,6 +15,7 @@ export type TextesPlanning = {
   inscriptionObligatoire: string; inscriptionAvant: (d: string) => string; places: (n: number) => string;
   prochaine: (d: string) => string; pasDeSeance: (d: string) => string; changementLe: (d: string) => string;
   derniere: (d: string) => string; agendaVide: string; voirSuite: string;
+  animePar: string; avec: (x: string) => string; restantes: (n: number, total: number | null) => string; complet: string;
 };
 
 export const textesPlanning: Record<Locale, TextesPlanning> = {
@@ -37,6 +38,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     neManquer: "À ne pas manquer", chaqueSemaine: "Chaque semaine", agenda: "Agenda", tempsFort: "Temps fort", inscription: "Inscription",
     inscriptionObligatoire: "Inscription obligatoire", inscriptionAvant: (d) => `Inscription avant le ${d}`, places: (n) => `${n} places`,
     prochaine: (d) => `Prochaine : ${d}`, pasDeSeance: (d) => `Pas de séance le ${d}`, changementLe: (d) => `Changement le ${d}`,
+    animePar: "Animé par", avec: (x) => `Avec ${x}`, complet: "Complet",
+    restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}${total ? ` sur ${total}` : ""}`,
     derniere: (d) => `Dernière séance : ${d}`, agendaVide: "Pas d'autre activité prévue pour ces semaines.", voirSuite: "Voir les semaines suivantes",
     infoPratique: "Infos pratiques", chargement: "Chargement du planning…",
   },
@@ -59,6 +62,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     neManquer: "Niet te missen", chaqueSemaine: "Elke week", agenda: "Agenda", tempsFort: "Hoogtepunt", inscription: "Inschrijving",
     inscriptionObligatoire: "Inschrijving verplicht", inscriptionAvant: (d) => `Inschrijven vóór ${d}`, places: (n) => `${n} plaatsen`,
     prochaine: (d) => `Volgende: ${d}`, pasDeSeance: (d) => `Geen sessie op ${d}`, changementLe: (d) => `Wijziging op ${d}`,
+    animePar: "Begeleid door", avec: (x) => `Met ${x}`, complet: "Volzet",
+    restantes: (n, total) => `Nog ${n} ${n > 1 ? "plaatsen" : "plaats"} vrij${total ? ` van de ${total}` : ""}`,
     derniere: (d) => `Laatste sessie: ${d}`, agendaVide: "Geen andere activiteiten gepland voor deze weken.", voirSuite: "Volgende weken bekijken",
     infoPratique: "Praktische info", chargement: "Planning wordt geladen…",
   },
@@ -81,6 +86,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     neManquer: "Don't miss", chaqueSemaine: "Every week", agenda: "Diary", tempsFort: "Highlight", inscription: "Registration",
     inscriptionObligatoire: "Registration required", inscriptionAvant: (d) => `Register by ${d}`, places: (n) => `${n} places`,
     prochaine: (d) => `Next: ${d}`, pasDeSeance: (d) => `No session on ${d}`, changementLe: (d) => `Change on ${d}`,
+    animePar: "Led by", avec: (x) => `With ${x}`, complet: "Full",
+    restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} left${total ? ` out of ${total}` : ""}`,
     derniere: (d) => `Last session: ${d}`, agendaVide: "No other activities planned for these weeks.", voirSuite: "See the following weeks",
     infoPratique: "Practical information", chargement: "Loading the schedule…",
   },

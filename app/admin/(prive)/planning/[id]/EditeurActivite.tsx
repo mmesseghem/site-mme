@@ -38,7 +38,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
 
   const changer = (p: Partial<Activite>) => { setA((x) => ({ ...x, ...p })); setModifie(true); setMessage({}); };
   const regle = (p: Partial<Repetition>) => changer({ repetition: { ...a.repetition, ...p } });
-  const texte = (champ: "titre" | "description" | "public_vise", v: string) => changer({ [champ]: { ...a[champ], [langue]: v } as Textes });
+  const texte = (champ: "titre" | "description" | "public_vise" | "anime_par", v: string) => changer({ [champ]: { ...a[champ], [langue]: v } as Textes });
   const majBloc = (i: number, b: Partial<Bloc>) => changer({ blocs: a.blocs.map((x, j) => (j === i ? { ...x, ...b } : x)) });
   const deplacerBloc = (i: number, d: number) => {
     const ys = [...a.blocs]; const j = i + d; if (j < 0 || j >= ys.length) return; [ys[i], ys[j]] = [ys[j], ys[i]]; changer({ blocs: ys });
@@ -53,13 +53,13 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
     const r = await publierActivite(a.id, publier); setMessage(r); if (r.ok) setPubliee(publier);
   });
   const traduire = (vers: "nl" | "en") => demarrer(async () => {
-    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, ...a.blocs.map((b) => b.textes.fr)];
+    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, a.anime_par.fr, ...a.blocs.map((b) => b.textes.fr)];
     const r = await proposerTraductionPlanning(sources, vers);
     if (r.erreur || !r.textes) { setMessage({ erreur: r.erreur }); return; }
-    const [titre, description, publicVise, infosInscription, ...blocs] = r.textes;
+    const [titre, description, publicVise, infosInscription, animePar, ...blocs] = r.textes;
     setA((x) => ({
       ...x,
-      titre: { ...x.titre, [vers]: titre }, description: { ...x.description, [vers]: description }, public_vise: { ...x.public_vise, [vers]: publicVise }, infos_inscription: { ...x.infos_inscription, [vers]: infosInscription },
+      titre: { ...x.titre, [vers]: titre }, description: { ...x.description, [vers]: description }, public_vise: { ...x.public_vise, [vers]: publicVise }, infos_inscription: { ...x.infos_inscription, [vers]: infosInscription }, anime_par: { ...x.anime_par, [vers]: animePar },
       blocs: x.blocs.map((b, i) => ({ ...b, textes: { ...b.textes, [vers]: blocs[i] ?? "" } })),
     }));
     setARelire((l) => [...new Set([...l, vers])]); setModifie(true);
@@ -150,6 +150,9 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
               </label>
               <label style={{ flex: "2 1 260px" }}>Pour qui ? ({langue.toUpperCase()}, facultatif)
                 <input value={a.public_vise[langue]} maxLength={120} placeholder="Parents et bébés (0–3 ans)" disabled={fermer} onChange={(e) => texte("public_vise", e.target.value)} />
+              </label>
+              <label style={{ flex: "2 1 260px" }}>Animé par ({langue.toUpperCase()}, facultatif)
+                <input value={a.anime_par[langue]} maxLength={150} placeholder="Marie, kinésithérapeute" disabled={fermer} onChange={(e) => texte("anime_par", e.target.value)} />
               </label>
             </div>
             <fieldset style={{ border: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
@@ -361,8 +364,16 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                     <input type="number" min={1} max={10000} step={1} style={{ width: 110 }} value={a.places ?? ""} disabled={fermer}
                       onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
                   </label>
+                  <label>Places restantes (à mettre à jour)
+                    <input type="number" min={0} max={a.places ?? 10000} step={1} style={{ width: 110 }} value={a.places_restantes ?? ""} disabled={fermer}
+                      onChange={(e) => changer({ places_restantes: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) })} />
+                  </label>
+                  <button type="button" className="admin-bouton-contour" disabled={fermer} style={{ marginBottom: 6, ...(a.places_restantes === 0 ? actif : {}) }}
+                    onClick={() => changer({ places_restantes: a.places_restantes === 0 ? null : 0 })}>
+                    {a.places_restantes === 0 ? "Complet ✓" : "Marquer complet"}
+                  </button>
                 </div>
-                <span className="admin-petit">L&apos;inscription en ligne viendra plus tard. Pour l&apos;instant, le site affiche ces informations.</span>
+                <span className="admin-petit">Places restantes : à mettre à jour à la main pour l&apos;instant (laisser vide pour n&apos;afficher que le total). L&apos;inscription en ligne les calculera elle-même plus tard.</span>
               </>
             )}
           </section>

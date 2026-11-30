@@ -13,7 +13,7 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
     { id: "00000000-0000-4000-8000-000000000003", nom: t("Parents-enfants", "Ouders en kinderen", "Parents and children"), couleur: "gris", icone: "enfants", ordre: 3, masquee: false },
   ];
   const base = { blocs: [], public_vise: vide, gratuit: true, prix: null, pauses: [], exceptions: [], premiere_date: null, derniere_date: null, vitrine: true, publiee: true,
-    temps_fort: false, annonce_des: null, inscription_requise: false, infos_inscription: vide, inscription_avant: null, places: null };
+    temps_fort: false, annonce_des: null, inscription_requise: false, infos_inscription: vide, inscription_avant: null, places: null, places_restantes: null, anime_par: vide };
   const texte = (fr: string, nl: string, en: string) => [{ id: "b1", type: "texte" as const, textes: t(fr, nl, en) }];
   const activites: Activite[] = [
     {
@@ -22,6 +22,7 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
       description: t("Un moment d'éveil et d'échange pour les tout-petits et leurs parents.", "Een moment van ontdekken en uitwisselen voor de kleintjes en hun ouders.", "A time to play and share for little ones and their parents."),
       blocs: texte("Texte d'exemple : ici, Séverine décrit l'activité.", "Voorbeeldtekst: hier beschrijft Séverine de activiteit.", "Example text: Séverine describes the activity here."),
       public_vise: t("Parents et bébés", "Ouders en baby's", "Parents and babies"),
+      anime_par: t("Prénom, psychomotricienne (exemple)", "Voornaam, psychomotoricienne (voorbeeld)", "First name, psychomotor therapist (example)"),
       lieu_type: "mme", lieu: "Salle commune", heure_debut: "10:30", heure_fin: "11:30",
       repetition: { premier: "2026-11-02", frequence: "semaine", intervalle: 1, jours: [0], mensuel: "rang", fin: { type: "date", date: "2027-06-28" } },
       pauses: [{ du: "2026-12-21", au: "2027-01-03" }], exceptions: [{ date: "2026-12-14", annulee: true }],
@@ -49,7 +50,8 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
       blocs: texte("Texte d'exemple.", "Voorbeeldtekst.", "Example text."),
       lieu_type: "mme", lieu: null, heure_debut: "19:00", heure_fin: "20:30",
       repetition: { premier: "2027-01-14", frequence: "une", intervalle: 1, jours: [3], mensuel: "rang", fin: { type: "nombre", n: 1 } },
-      temps_fort: true, annonce_des: "2026-11-15", inscription_requise: true, places: 30, inscription_avant: "2027-01-08",
+      temps_fort: true, annonce_des: "2026-11-15", inscription_requise: true, places: 30, places_restantes: 4, inscription_avant: "2027-01-08",
+      anime_par: t("Dr Exemple, médecin généraliste (exemple)", "Dr Voorbeeld, huisarts (voorbeeld)", "Dr Example, GP (example)"),
       infos_inscription: t("À l'accueil (exemple).", "Aan het onthaal (voorbeeld).", "At reception (example)."),
     },
     {
