@@ -17,10 +17,12 @@ export function PastilleCategorie({ c, lang }: { c: Pick<Categorie, "nom" | "cou
 
 export function Inscription({ a, lang }: { a: Activite; lang: Locale }) {
   const t = textesPlanning[lang];
-  const morceaux = [
+  const complet = a.places_restantes === 0;
+  const morceaux = complet ? [] : [
     a.inscription_avant ? t.inscriptionAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionObligatoire,
-    a.places ? t.places(a.places) : null,
+    a.places_restantes !== null ? t.restantes(a.places_restantes, a.places) : a.places ? t.places(a.places) : null,
   ].filter(Boolean);
+  if (complet) return <span className="pl-inscription pl-complet"><strong>{t.complet}</strong></span>;
   return (
     <span className="pl-inscription">
       <IconePlanning nom="creatif" taille={16} /> <strong>{morceaux.join(" · ")}</strong>
@@ -66,6 +68,7 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
             <div><dt><IconePlanning nom="repete" /> {t.quand}</dt><dd>{resumeRegle(a.repetition, lang)}<br />{formatPlage(a.heure_debut, a.heure_fin, lang)}</dd></div>
             <div><dt><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} /> {t.ou}</dt>
               <dd>{a.lieu_type === "mme" ? <>{t.aLaMme}<br />Rue Esseghem 24, 1090 Jette{a.lieu ? <><br />{a.lieu}</> : null}</> : a.lieu}</dd></div>
+            {a.anime_par[lang] && <div><dt><IconePlanning nom="discussion" /> {t.animePar}</dt><dd>{a.anime_par[lang]}</dd></div>}
             {a.public_vise[lang] && <div><dt><IconePlanning nom="public" /> {t.pourQui}</dt><dd>{a.public_vise[lang]}</dd></div>}
             <div><dt><IconePlanning nom="info" /> {t.prix}</dt><dd>{a.gratuit ? t.gratuit : a.prix}</dd></div>
             {a.inscription_requise && <div><dt><IconePlanning nom="creatif" /> {t.inscription}</dt><dd><Inscription a={a} lang={lang} /></dd></div>}

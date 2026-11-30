@@ -53,6 +53,8 @@ export type Activite = {
   infos_inscription: Textes;      // comment s'inscrire
   inscription_avant: string | null;
   places: number | null;
+  places_restantes: number | null; // tenu à la main en attendant l'inscription en ligne ; 0 = complet
+  anime_par: Textes;               // « Marie, kinésithérapeute » (facultatif)
   publiee: boolean;
   modifiee_le?: string;
 };
@@ -241,10 +243,12 @@ export function resumeRegle(r: Repetition, lang: Locale): string {
 }
 
 /** Langues encore incomplètes (titre, résumé, un bloc vide, ou les infos d'inscription si elle est obligatoire). */
-export function languesManquantesActivite(a: Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "infos_inscription">>): Locale[] {
+export function languesManquantesActivite(a: Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "infos_inscription" | "anime_par">>): Locale[] {
+  const animateurs = a.anime_par && Object.values(a.anime_par).some((x) => x?.trim());
   return (["fr", "nl", "en"] as Locale[]).filter(
     (l) => !a.titre[l]?.trim() || !a.description[l]?.trim() || a.blocs.some((b) => !b.textes[l]?.trim())
-      || Boolean(a.inscription_requise && !a.infos_inscription?.[l]?.trim()),
+      || Boolean(a.inscription_requise && !a.infos_inscription?.[l]?.trim())
+      || Boolean(animateurs && !a.anime_par?.[l]?.trim()),
   );
 }
 
@@ -302,5 +306,7 @@ export function lireActivite(x: Activite): Activite {
     infos_inscription: { ...vide, ...x.infos_inscription },
     inscription_avant: x.inscription_avant ?? null,
     places: x.places ?? null,
+    places_restantes: x.places_restantes ?? null,
+    anime_par: { ...vide, ...x.anime_par },
   };
 }

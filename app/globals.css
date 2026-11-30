@@ -1592,3 +1592,4 @@ img {
 .acc-pl-fort .acc-pl-icone { color: var(--bordeaux); }
 .activite .acc-pl-fort .acc-pl-corps a { font-weight: 700; color: var(--bordeaux); }
 @media (max-width: 760px) { .pl-forts { grid-template-columns: minmax(0, 1fr); } .pl-fort { padding: 14px; gap: 12px; } }
+.pl-complet { background: #fcebeb; color: #a32d2d; }

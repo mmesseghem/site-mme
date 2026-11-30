@@ -102,11 +102,18 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
           <span><IconePlanning nom={o.a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {lieu}</span>
           {o.a.gratuit && <span>{t.gratuit}</span>}
           {o.a.repetition.frequence === "mois" && <span><IconePlanning nom="repete" taille={16} /> {resumeRegle({ ...o.a.repetition, fin: { type: "nombre", n: 0 } }, lang).replace(/, 0 (fois|keer|times)$/, "")}</span>}
-          {o.a.inscription_requise && <span className="pl-etiquette">{t.inscriptionObligatoire}</span>}
+          {o.a.anime_par[lang] && <span>{t.avec(o.a.anime_par[lang])}</span>}
+          {o.a.inscription_requise && <span className={`pl-etiquette${o.a.places_restantes === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(o.a, t)}</span>}
         </span>
       </span>
     </li>
   );
+}
+
+/** « Inscription obligatoire », « 4 places restantes sur 30 » ou « Complet ». */
+function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale]) {
+  if (a.places_restantes === 0) return t.complet;
+  return a.places_restantes !== null ? t.restantes(a.places_restantes, a.places) : t.inscriptionObligatoire;
 }
 
 const estHebdo = (a: Activite) => a.repetition.frequence === "semaine" && !a.temps_fort;
@@ -156,6 +163,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                     <span><IconePlanning nom="horloge" taille={16} /> {formatPlage(s.heureDebut, s.heureFin, lang)}</span>
                     <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : s.lieu ?? a.lieu}</span>
                   </span>
+                  {a.anime_par[lang] && <span className="pl-petit">{t.avec(a.anime_par[lang])}</span>}
                   {a.inscription_requise && <Inscription a={a} lang={lang} />}
                 </span>
               </li>
@@ -187,6 +195,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                     <span className="pl-meta">
                       <span><IconePlanning nom="horloge" taille={16} /> {resumeHebdo(a.repetition, lang)}, {formatPlage(a.heure_debut, a.heure_fin, lang)}</span>
                       <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : a.lieu}</span>
+                      {a.anime_par[lang] && <span>{t.avec(a.anime_par[lang])}</span>}
                     </span>
                     <span className="pl-meta">
                       {prochaine.date !== auj && <span>{t.prochaine(formatDate(prochaine.date, lang, { weekday: "short", day: "numeric", month: "short" }))}</span>}
@@ -196,7 +205,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                         </span>
                       ))}
                       {derniere && derniere < fenetre && <span>{t.derniere(court(derniere))}</span>}
-                      {a.inscription_requise && <span className="pl-etiquette">{t.inscriptionObligatoire}</span>}
+                      {a.inscription_requise && <span className={`pl-etiquette${a.places_restantes === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(a, t)}</span>}
                     </span>
                   </span>
                 </li>
