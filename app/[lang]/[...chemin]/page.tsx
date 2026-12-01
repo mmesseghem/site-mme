@@ -82,7 +82,7 @@ export default async function PageProvisoire({ params }: PageProps<"/[lang]/[...
         <section className="wrap section">
           <Contenu blocs={contenu.blocs} lang={page.lang} />
           {chemin.join("/") === "pratique/demande-medicaments" && (
-            <FormulaireMedicaments t={getTextesFormulaire(page.lang)} />
+            <FormulaireMedicaments t={getTextesFormulaire(page.lang)} lang={page.lang} />
           )}
           {chemin.join("/") === "pratique/newsletter" && <ArchiveNewsletter lang={page.lang} />}
         </section>
