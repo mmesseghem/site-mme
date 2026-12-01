@@ -1447,6 +1447,15 @@ img {
   border-color: var(--vert);
   background: var(--fond-vert);
 }
+.form-newsletter {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bordure);
+}
+.form-newsletter a {
+  color: var(--bordeaux);
+  font-weight: 600;
+}
 .form-message-demo {
   border: 1px dashed var(--gris);
   background: #fffbe6;

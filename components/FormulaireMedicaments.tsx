@@ -1,13 +1,15 @@
 "use client";
 // Formulaire de demande de médicaments (voir app/actions/medicaments.ts pour l'envoi).
+import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { envoyerDemandeMedicaments, type ChampMedic, type EtatMedic } from "@/app/actions/medicaments";
 import type { TextesFormulaire } from "@/content/formulaires";
 import { medecins } from "@/lib/site";
+import { href, type Locale } from "@/lib/i18n";
 
 const initial: EtatMedic = { statut: "initial" };
 
-export default function FormulaireMedicaments({ t }: { t: TextesFormulaire }) {
+export default function FormulaireMedicaments({ t, lang }: { t: TextesFormulaire; lang: Locale }) {
   const [etat, action, enCours] = useActionState(envoyerDemandeMedicaments, initial);
   const debut = useRef<HTMLInputElement>(null);
 
@@ -22,6 +24,12 @@ export default function FormulaireMedicaments({ t }: { t: TextesFormulaire }) {
       <div className={`form-message ${demo ? "form-message-demo" : "form-message-ok"}`} role="status">
         <h2>{demo ? t.demoTitre : t.merciTitre}</h2>
         <p>{demo ? t.demo : t.merci}</p>
+        {etat.statut === "envoye" && etat.accuse && <p>{t.merciAccuse}</p>}
+        {!demo && (
+          <p className="form-newsletter">
+            {t.newsletterInvite} <Link href={href(lang, "/pratique/newsletter")}>{t.newsletterLien}</Link>
+          </p>
+        )}
         <button type="button" className="bouton bouton-contour" onClick={() => window.location.reload()}>
           {t.nouvelle}
         </button>
@@ -67,6 +75,7 @@ export default function FormulaireMedicaments({ t }: { t: TextesFormulaire }) {
         </label>
       </div>
       <input type="hidden" name="debut" ref={debut} defaultValue="" />
+      <input type="hidden" name="lang" value={lang} />
 
       <div className="form-grille">
         <label className="form-champ">

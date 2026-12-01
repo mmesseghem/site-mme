@@ -5,13 +5,15 @@
 import { headers } from "next/headers";
 import { medecins } from "@/lib/site";
 import { clientService, serviceConfigure } from "@/lib/supabase/service";
+import { defaultLocale, hasLocale } from "@/lib/i18n";
+import { getTextesFormulaire } from "@/content/formulaires";
 
 export type ChampMedic = "nom" | "prenom" | "naissance" | "telephone" | "email" | "medecin" | "medicaments" | "consentement";
 export type CodeErreur = "requis" | "email" | "telephone" | "naissance" | "long" | "consentement";
 
 export type EtatMedic =
   | { statut: "initial" }
-  | { statut: "envoye" }
+  | { statut: "envoye"; accuse: boolean }
   | { statut: "demo" }
   | { statut: "invalide"; erreurs: Partial<Record<ChampMedic, CodeErreur>>; valeurs: Record<string, string> }
   | { statut: "trop" }
@@ -151,5 +153,46 @@ export async function envoyerDemandeMedicaments(_precedent: EtatMedic, form: For
     return { statut: "erreur" };
   }
   if (idCopie) await clientService().from("demandes_medicaments").update({ email_envoye: true }).eq("id", idCopie);
-  return { statut: "envoye" };
+
+  // Accusé de réception au patient, seulement s'il a donné son e-mail.
+  // Il ne reprend NI le nom NI les médicaments : n'importe qui peut taper l'adresse d'un autre,
+  // donc cet e-mail ne doit rien révéler. S'il échoue, la demande est quand même partie : on ne bloque pas.
+  let accuse = false;
+  if (valeurs.email) {
+    const langue = texte(form, "lang");
+    const t = getTextesFormulaire(hasLocale(langue) ? langue : defaultLocale);
+    const date = new Intl.DateTimeFormat(t.accuseLocale, {
+      timeZone: "Europe/Brussels",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date());
+    try {
+      const r = await fetch("https://api.mailjet.com/v3.1/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Basic " + Buffer.from(`${cle}:${secret}`).toString("base64"),
+        },
+        body: JSON.stringify({
+          Messages: [
+            {
+              From: { Email: expediteur, Name: "Maison Médicale Esseghem" },
+              To: [{ Email: valeurs.email }],
+              Subject: t.accuseSujet,
+              TextPart: t.accuseCorps.replace("{date}", date),
+            },
+          ],
+        }),
+        cache: "no-store",
+      });
+      accuse = r.ok;
+      if (!r.ok) console.error("Mailjet : accusé de réception refusé, code", r.status);
+    } catch {
+      console.error("Mailjet : accusé de réception non envoyé (service injoignable)");
+    }
+  }
+  return { statut: "envoye", accuse };
 }
