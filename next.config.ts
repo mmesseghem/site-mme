@@ -6,7 +6,16 @@ const nextConfig: NextConfig = {
 
   // L'adresse racine mène vers la version française.
   async redirects() {
-    return [{ source: "/", destination: "/fr", permanent: false }];
+    return [
+      { source: "/", destination: "/fr", permanent: false },
+      // Anciennes pages regroupées dans « Petite enfance » (2/12/2026).
+      { source: "/:lang(fr|nl|en)/actions/la-recre", destination: "/:lang/actions/petite-enfance/la-recre", permanent: true },
+      {
+        source: "/:lang(fr|nl|en)/actions/psychomotricite-relationnelle",
+        destination: "/:lang/actions/petite-enfance/psychomotricite",
+        permanent: true,
+      },
+    ];
   },
 
   // En-têtes de sécurité envoyés avec chaque page.
