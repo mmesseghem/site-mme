@@ -127,8 +127,8 @@ export const pagesActions: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Un atelier pour les enfants de 1 à 3 ans et leur parent",
       blocs: [
-        { t: "p", texte: "La maison médicale propose un atelier de psychomotricité relationnelle pour les enfants de 1 à 3 ans, accompagnés d'un parent. Les enfants y découvrent le jeu comme lieu de relation, de découverte et de stimulation, à travers le mouvement et les expériences sensorielles." },
         { t: "photo", alt: "La salle de psychomotricité, avec ses tapis et espaliers", ...photoPsychomot },
+        { t: "p", texte: "La maison médicale propose un atelier de psychomotricité relationnelle pour les enfants de 1 à 3 ans, accompagnés d'un parent. Les enfants y découvrent le jeu comme lieu de relation, de découverte et de stimulation, à travers le mouvement et les expériences sensorielles." },
         { t: "p", texte: "L'espace de psychomotricité est un terrain de jeu où l'enfant peut découvrir, explorer et jouer en toute sécurité. Accompagné par la psychomotricienne, et nourri des rencontres avec les autres enfants, l'espace et les objets, il apprend dans le plaisir du jeu à construire, anticiper, oser, partager l'espace avec les autres et prendre soin de lui, des autres et de son environnement." },
         { t: "p", texte: "Dans ce cadre ludique et rassurant, il s'affirme et prend sa place, tout en apprenant à composer avec les autres enfants." },
         { t: "h2", texte: "Infos pratiques" },
@@ -147,8 +147,8 @@ export const pagesActions: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Een workshop voor kinderen van 1 tot 3 jaar en hun ouder",
       blocs: [
-        { t: "p", texte: "Het wijkgezondheidscentrum biedt een workshop relationele psychomotoriek aan voor kinderen van 1 tot 3 jaar, samen met een ouder. De kinderen ontdekken er spel als een plek van contact, ontdekking en stimulatie, door beweging en zintuiglijke ervaringen." },
         { t: "photo", alt: "De psychomotoriekzaal, met matten en wandrekken", ...photoPsychomot },
+        { t: "p", texte: "Het wijkgezondheidscentrum biedt een workshop relationele psychomotoriek aan voor kinderen van 1 tot 3 jaar, samen met een ouder. De kinderen ontdekken er spel als een plek van contact, ontdekking en stimulatie, door beweging en zintuiglijke ervaringen." },
         { t: "p", texte: "De psychomotoriekruimte is een speelplaats waar het kind veilig kan ontdekken, verkennen en spelen. Begeleid door de psychomotricienne, en gevoed door de ontmoetingen met andere kinderen, de ruimte en de voorwerpen, leert het al spelend bouwen, vooruitzien, durven, de ruimte delen met anderen en zorg dragen voor zichzelf, de anderen en zijn omgeving." },
         { t: "p", texte: "In dit speelse en geruststellende kader komt het voor zichzelf op en neemt het zijn plaats in, terwijl het leert rekening te houden met de andere kinderen." },
         { t: "h2", texte: "Praktische info" },
@@ -167,8 +167,8 @@ export const pagesActions: Record<string, PageTraduite> = {
     en: {
       soustitre: "A workshop for children aged 1 to 3 and their parent",
       blocs: [
-        { t: "p", texte: "The health centre offers a relational psychomotor workshop for children aged 1 to 3, with a parent. Children discover play as a way to connect, explore and be stimulated, through movement and sensory experiences." },
         { t: "photo", alt: "The psychomotor room, with its mats and wall bars", ...photoPsychomot },
+        { t: "p", texte: "The health centre offers a relational psychomotor workshop for children aged 1 to 3, with a parent. Children discover play as a way to connect, explore and be stimulated, through movement and sensory experiences." },
         { t: "p", texte: "The psychomotor space is a playground where children can discover, explore and play safely. Guided by the psychomotor therapist, and learning from other children, the space and the objects, they learn through play to build, anticipate, be brave, share the space with others and take care of themselves, others and their surroundings." },
         { t: "p", texte: "In this playful and reassuring setting, children gain confidence and find their place, while learning to get along with others." },
         { t: "h2", texte: "Practical information" },
