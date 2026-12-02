@@ -862,6 +862,22 @@ img {
   margin: 28px 0;
   border-radius: 20px;
 }
+.contenu-photo-petite {
+  display: block;
+  width: 220px;
+  max-width: 60%;
+  margin: 8px auto 24px;
+}
+@media (min-width: 700px) {
+  .contenu-photo-petite {
+    float: right;
+    width: 260px;
+    margin: 4px 0 20px 32px;
+  }
+  .contenu h2 {
+    clear: both;
+  }
+}
 .contenu-lien a {
   font-weight: 600;
 }
