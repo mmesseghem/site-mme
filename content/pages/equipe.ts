@@ -7,6 +7,8 @@ const photoComptoir = { src: "/images/photos/accueil-comptoir.jpg", largeur: 102
 const photoCabinet = { src: "/images/photos/cabinet-consultation.jpg", largeur: 1024, hauteur: 683 };
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
+const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
+
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
     fr: {
@@ -401,87 +403,54 @@ export const pagesEquipe: Record<string, PageTraduite> = {
 
   "equipe/logopedie": {
     fr: {
-      soustitre: "Les troubles de la communication orale et écrite",
+      soustitre: "Langage oral, langage écrit, parole, voix, déglutition et communication",
       blocs: [
-        { t: "p", texte: "La logopédie est une discipline paramédicale reconnue par l'INAMI. Elle traite les troubles de la communication orale et écrite et les troubles associés, chez les enfants, les adolescents, les adultes et les personnes âgées." },
-        { t: "h2", texte: "Troubles pris en charge" },
+        { t: "photo", alt: "La logopède de la maison médicale, souriante, en chemisier blanc", ...photoLogopedie },
+        { t: "p", texte: "La logopédie est une discipline paramédicale qui vise à prévenir, évaluer et rééduquer les troubles du langage, de la parole, de la voix, de la déglutition et de la communication à tout âge." },
+        { t: "p", texte: "Une logopède peut prendre en charge les suivis enfants et adultes." },
+        { t: "h2", texte: "Comment demander un suivi ?" },
         {
-          t: "liste",
+          t: "etapes",
           items: [
-            "articulation ;",
-            "langage oral et écrit, troubles du développement ou acquis ;",
-            "apprentissages (dyslexie, dysorthographie, dysgraphie…) ;",
-            "raisonnement logico-mathématique ;",
-            "voix et phonation ;",
-            "fluence et rythme de la parole (bégaiement, dysarthrie, maladie de Parkinson) ;",
-            "fonctions oro-faciales et déglutition ;",
-            "troubles du spectre de l'autisme ;",
-            "communication d'origine neurologique (aphasie…) ;",
-            "fonctions cognitives (mémoire, attention…) et troubles attentionnels ;",
-            "sphère ORL (chirurgies bucco-linguo-faciales, fentes palatines).",
+            "Demandez d'abord une prescription de bilan logopédique à votre médecin traitant.",
+            "Demandez un formulaire à l'accueil et complétez-le.",
+            "La logopède vous recontactera ensuite.",
           ],
         },
-        { t: "h2", texte: "Comment se passe une prise en charge ?" },
-        { t: "p", texte: "La logopède commence par un bilan pour évaluer les troubles, en chercher la cause et décider si une rééducation est nécessaire. Elle travaille en séances individuelles ou en groupe, en collaboration avec le médecin traitant, la famille et le milieu scolaire, professionnel et social du patient." },
-        { t: "p", texte: "Elle intervient aussi dans la prévention et le dépistage précoce des troubles du langage chez l'enfant, ainsi que dans les troubles liés au vieillissement." },
-        { t: "encadre", titre: "Prescription et remboursement", texte: "Les séances ne sont pas comprises dans le forfait, mais sont généralement remboursées. Le bilan peut être prescrit par le médecin traitant ; les séances de traitement doivent être prescrites par un médecin spécialiste (ORL, pédiatre…)." },
-        { t: "p", texte: "Une question sur une rééducation ? Parlez-en à votre médecin, à un thérapeute ou à l'accueil : ils nous transmettront votre message et nous vous recontacterons." },
       ],
     },
     nl: {
-      soustitre: "Stoornissen in mondelinge en schriftelijke communicatie",
+      soustitre: "Mondelinge en schriftelijke taal, spraak, stem, slikken en communicatie",
       blocs: [
-        { t: "p", texte: "Logopedie is een paramedisch beroep dat door het RIZIV is erkend. Het behandelt stoornissen in de mondelinge en schriftelijke communicatie en bijbehorende stoornissen, bij kinderen, jongeren, volwassenen en ouderen." },
-        { t: "h2", texte: "Behandelde stoornissen" },
+        { t: "photo", alt: "De logopediste van het wijkgezondheidscentrum, glimlachend, in een witte blouse", ...photoLogopedie },
+        { t: "p", texte: "Logopedie is een paramedische discipline die stoornissen in taal, spraak, stem, slikken en communicatie op elke leeftijd wil voorkomen, onderzoeken en behandelen." },
+        { t: "p", texte: "Een logopediste kan zowel kinderen als volwassenen begeleiden." },
+        { t: "h2", texte: "Hoe vraagt u een begeleiding aan?" },
         {
-          t: "liste",
+          t: "etapes",
           items: [
-            "articulatie;",
-            "mondelinge en schriftelijke taal, ontwikkelingsstoornissen of verworven stoornissen;",
-            "leerstoornissen (dyslexie, dysorthografie, dysgrafie…);",
-            "logisch-wiskundig redeneren;",
-            "stem en stemgeving;",
-            "vloeiendheid en ritme van de spraak (stotteren, dysartrie, ziekte van Parkinson);",
-            "mondfuncties en slikken;",
-            "autismespectrumstoornissen;",
-            "communicatiestoornissen van neurologische oorsprong (afasie…);",
-            "cognitieve functies (geheugen, aandacht…) en aandachtsstoornissen;",
-            "neus-keel-oorgebied (ingrepen aan mond, tong en gezicht, gespleten gehemelte).",
+            "Vraag eerst aan uw huisarts een voorschrift voor een logopedisch bilan.",
+            "Vraag een formulier aan het onthaal en vul het in.",
+            "De logopediste neemt daarna contact met u op.",
           ],
         },
-        { t: "h2", texte: "Hoe verloopt een behandeling?" },
-        { t: "p", texte: "De logopedist begint met een bilan om de stoornissen te beoordelen, de oorzaak te zoeken en te beslissen of revalidatie nodig is. Ze werkt individueel of in groep, in samenwerking met de huisarts, het gezin en de school-, werk- en sociale omgeving van de patiënt." },
-        { t: "p", texte: "Ze werkt ook aan preventie en vroege opsporing van taalstoornissen bij kinderen, en aan stoornissen die met het ouder worden samenhangen." },
-        { t: "encadre", titre: "Voorschrift en terugbetaling", texte: "De sessies vallen niet onder het forfait, maar worden meestal terugbetaald. Het bilan kan door de huisarts worden voorgeschreven; de behandelingssessies moeten door een specialist (NKO-arts, kinderarts…) worden voorgeschreven." },
-        { t: "p", texte: "Een vraag over een behandeling? Spreek erover met uw arts, een zorgverlener of het onthaal: zij geven uw bericht aan ons door en we nemen contact met u op." },
       ],
     },
     en: {
-      soustitre: "Spoken and written communication difficulties",
+      soustitre: "Spoken and written language, speech, voice, swallowing and communication",
       blocs: [
-        { t: "p", texte: "Speech therapy is a paramedical profession recognised by INAMI (the national health insurance institute). It treats difficulties with spoken and written communication and related disorders, in children, teenagers, adults and older people." },
-        { t: "h2", texte: "Conditions treated" },
+        { t: "photo", alt: "The health centre's speech therapist, smiling, in a white blouse", ...photoLogopedie },
+        { t: "p", texte: "Speech therapy is a paramedical discipline that aims to prevent, assess and treat disorders of language, speech, voice, swallowing and communication at any age." },
+        { t: "p", texte: "A speech therapist can follow both children and adults." },
+        { t: "h2", texte: "How to ask for a follow-up?" },
         {
-          t: "liste",
+          t: "etapes",
           items: [
-            "articulation;",
-            "spoken and written language, developmental or acquired;",
-            "learning difficulties (dyslexia, dysorthographia, dysgraphia…);",
-            "logical and mathematical reasoning;",
-            "voice;",
-            "speech fluency and rhythm (stammering, dysarthria, Parkinson's disease);",
-            "oral and facial functions, and swallowing;",
-            "autism spectrum disorders;",
-            "communication disorders of neurological origin (aphasia…);",
-            "cognitive functions (memory, attention…) and attention disorders;",
-            "ear, nose and throat (mouth, tongue and face surgery, cleft palate).",
+            "First ask your GP for a prescription for a speech therapy assessment.",
+            "Ask reception for a form and fill it in.",
+            "The speech therapist will then contact you.",
           ],
         },
-        { t: "h2", texte: "How does treatment work?" },
-        { t: "p", texte: "The speech therapist starts with an assessment to evaluate the difficulties, look for the cause and decide whether therapy is needed. She works in individual or group sessions, together with the GP, the family and the patient's school, work and social environment." },
-        { t: "p", texte: "She is also involved in prevention and early screening of language difficulties in children, and in difficulties linked to ageing." },
-        { t: "encadre", titre: "Prescription and reimbursement", texte: "Sessions are not covered by the flat fee, but are usually reimbursed. The assessment can be prescribed by your GP; treatment sessions must be prescribed by a specialist (ENT doctor, paediatrician…)." },
-        { t: "p", texte: "A question about therapy? Talk to your doctor, a practitioner or reception: they will pass your message on and we will get back to you." },
       ],
     },
   },
