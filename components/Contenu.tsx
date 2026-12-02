@@ -81,12 +81,12 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
             return (
               <Image
                 key={i}
-                className="contenu-photo"
+                className={b.petite ? "contenu-photo contenu-photo-petite" : "contenu-photo"}
                 src={b.src}
                 alt={b.alt}
                 width={b.largeur}
                 height={b.hauteur}
-                sizes="(max-width: 960px) 100vw, 760px"
+                sizes={b.petite ? "260px" : "(max-width: 960px) 100vw, 760px"}
               />
             );
           case "dates":

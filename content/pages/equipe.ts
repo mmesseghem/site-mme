@@ -7,7 +7,7 @@ const photoComptoir = { src: "/images/photos/accueil-comptoir.jpg", largeur: 102
 const photoCabinet = { src: "/images/photos/cabinet-consultation.jpg", largeur: 1024, hauteur: 683 };
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
-const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 1024, hauteur: 768 };
+const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
 
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
@@ -397,11 +397,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
 
   "equipe/logopedie": {
     fr: {
-      soustitre: "Langage, parole, voix, déglutition et communication",
+      soustitre: "Langage oral, langage écrit, parole, voix, déglutition et communication",
       blocs: [
+        { t: "photo", alt: "La logopède de la maison médicale, souriante, en chemisier blanc", ...photoLogopedie },
         { t: "p", texte: "La logopédie est une discipline paramédicale qui vise à prévenir, évaluer et rééduquer les troubles du langage, de la parole, de la voix, de la déglutition et de la communication à tout âge." },
         { t: "p", texte: "Une logopède peut prendre en charge les suivis enfants et adultes." },
-        { t: "photo", alt: "La logopède de la maison médicale, souriante, en chemisier blanc", ...photoLogopedie },
         { t: "h2", texte: "Comment demander un suivi ?" },
         {
           t: "etapes",
@@ -414,11 +414,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       ],
     },
     nl: {
-      soustitre: "Taal, spraak, stem, slikken en communicatie",
+      soustitre: "Mondelinge en schriftelijke taal, spraak, stem, slikken en communicatie",
       blocs: [
+        { t: "photo", alt: "De logopediste van het wijkgezondheidscentrum, glimlachend, in een witte blouse", ...photoLogopedie },
         { t: "p", texte: "Logopedie is een paramedische discipline die stoornissen in taal, spraak, stem, slikken en communicatie op elke leeftijd wil voorkomen, onderzoeken en behandelen." },
         { t: "p", texte: "Een logopediste kan zowel kinderen als volwassenen begeleiden." },
-        { t: "photo", alt: "De logopediste van het wijkgezondheidscentrum, glimlachend, in een witte blouse", ...photoLogopedie },
         { t: "h2", texte: "Hoe vraagt u een begeleiding aan?" },
         {
           t: "etapes",
@@ -431,11 +431,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       ],
     },
     en: {
-      soustitre: "Language, speech, voice, swallowing and communication",
+      soustitre: "Spoken and written language, speech, voice, swallowing and communication",
       blocs: [
+        { t: "photo", alt: "The health centre's speech therapist, smiling, in a white blouse", ...photoLogopedie },
         { t: "p", texte: "Speech therapy is a paramedical discipline that aims to prevent, assess and treat disorders of language, speech, voice, swallowing and communication at any age." },
         { t: "p", texte: "A speech therapist can follow both children and adults." },
-        { t: "photo", alt: "The health centre's speech therapist, smiling, in a white blouse", ...photoLogopedie },
         { t: "h2", texte: "How to ask for a follow-up?" },
         {
           t: "etapes",

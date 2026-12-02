@@ -12,7 +12,7 @@ export type Bloc =
   | { t: "encadre"; titre?: string; texte: string; verifier?: true }
   | { t: "aCompleter"; texte: string }
   | { t: "lien"; texte: string; href: string }
-  | { t: "photo"; src: string; alt: string; largeur: number; hauteur: number }
+  | { t: "photo"; src: string; alt: string; largeur: number; hauteur: number; petite?: true } // petite : photo réduite, à droite du texte sur grand écran
   | { t: "dates"; items: { date: string; titre?: string; texte: string }[] }
   | { t: "citation"; texte: string }
   | { t: "questions"; items: { q: string; r: string[] }[] };
