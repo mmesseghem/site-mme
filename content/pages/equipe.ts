@@ -1,6 +1,6 @@
 // Pages des pôles de l'équipe. Contenu repris de l'ancien site (export WordPress du 4/11/2026),
 // nettoyé (liens piratés retirés), mis à jour et traduit.
-// Les noms du personnel ne sont pas repris : l'équipe a changé, chaque pôle les vérifiera.
+// Les noms du personnel ne sont pas repris de l'ancien site : ceux affichés ont été donnés par l'équipe (2/12/2026).
 import type { PageTraduite } from "./types";
 
 const photoComptoir = { src: "/images/photos/accueil-comptoir.jpg", largeur: 1024, hauteur: 683 };
@@ -8,6 +8,7 @@ const photoCabinet = { src: "/images/photos/cabinet-consultation.jpg", largeur: 
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
+const photoPsychologue = { src: "/images/photos/psychologue.jpg", largeur: 600, hauteur: 600, petite: true as const };
 
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
@@ -58,11 +59,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "photo", alt: "Un cabinet de consultation de la maison médicale", ...photoCabinet },
         { t: "p", texte: "Le pôle médical réunit des médecins généralistes et des médecins en spécialisation de médecine générale, en stage pour un à deux ans." },
-        { t: "aCompleter", texte: "Équipe médicale : noms à vérifier et compléter par le pôle." },
+        { t: "p", texte: "L'équipe : les docteurs Magali Noki, Joseph Legros, Doris Kabore et Victoria Daudre-Vignier, médecins généralistes, et le docteur Élodie Nkiemene, médecin assistante en médecine générale." },
         { t: "h2", texte: "Rendez-vous et visites à domicile" },
         { t: "p", texte: "Les médecins consultent sur rendez-vous et se rendent à domicile pour les patients qui ne peuvent pas se déplacer. Les rendez-vous se prennent à l'accueil, sur place ou par téléphone." },
         { t: "p", texte: "Chaque médecin dispose aussi d'un moment dans la journée pour répondre aux appels téléphoniques." },
-        { t: "encadre", titre: "Annuler un rendez-vous", texte: "Si vous devez annuler, prévenez-nous au moins 24 heures à l'avance, ou le plus tôt possible, pour que nous puissions donner le rendez-vous à quelqu'un d'autre. Tout rendez-vous manqué sans avoir prévenu est facturé 5 euros.", verifier: true },
+        { t: "encadre", titre: "Annuler un rendez-vous", texte: "Si vous ne pouvez pas venir, prévenez-nous le plus tôt possible : au moins 3 heures avant le rendez-vous chez le médecin ou l'infirmière, et au moins 24 heures avant chez le kinésithérapeute, la logopède, la psychologue ou l'assistante sociale. Un rendez-vous manqué prive une autre personne d'une consultation : merci pour votre collaboration." },
         { t: "h2", texte: "Traitements chroniques" },
         { t: "p", texte: "Pour renouveler un traitement chronique, faites votre demande à l'accueil ou en ligne : le médecin prépare l'ordonnance dans les 72 heures." },
         { t: "lien", texte: "Demander un médicament", href: "/pratique/demande-medicaments" },
@@ -75,11 +76,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "photo", alt: "Een consultatieruimte van het wijkgezondheidscentrum", ...photoCabinet },
         { t: "p", texte: "Het artsenteam bestaat uit huisartsen en artsen in opleiding tot huisarts, die hier één tot twee jaar stage lopen." },
-        { t: "aCompleter", texte: "Artsenteam: namen te controleren en aan te vullen." },
+        { t: "p", texte: "Het team: dokter Magali Noki, dokter Joseph Legros, dokter Doris Kabore en dokter Victoria Daudre-Vignier, huisartsen, en dokter Élodie Nkiemene, arts in opleiding tot huisarts." },
         { t: "h2", texte: "Afspraken en huisbezoeken" },
         { t: "p", texte: "De artsen werken op afspraak en gaan op huisbezoek bij patiënten die zich niet kunnen verplaatsen. U maakt een afspraak aan het onthaal, ter plaatse of telefonisch." },
         { t: "p", texte: "Elke arts heeft ook een moment per dag om telefonische oproepen te beantwoorden." },
-        { t: "encadre", titre: "Een afspraak annuleren", texte: "Moet u annuleren, verwittig ons dan minstens 24 uur op voorhand, of zo snel mogelijk, zodat we de afspraak aan iemand anders kunnen geven. Een gemiste afspraak zonder verwittiging wordt aangerekend aan 5 euro.", verifier: true },
+        { t: "encadre", titre: "Een afspraak annuleren", texte: "Kunt u niet komen, verwittig ons dan zo snel mogelijk: minstens 3 uur voor de afspraak bij de arts of de verpleegkundige, en minstens 24 uur voor de afspraak bij de kinesitherapeut, de logopediste, de psycholoog of de maatschappelijk assistent. Een gemiste afspraak ontneemt iemand anders een consultatie: bedankt voor uw medewerking." },
         { t: "h2", texte: "Chronische behandelingen" },
         { t: "p", texte: "Voor de hernieuwing van een chronische behandeling vraagt u het voorschrift aan bij het onthaal of online: de arts maakt het binnen 72 uur klaar." },
         { t: "lien", texte: "Geneesmiddel aanvragen", href: "/pratique/demande-medicaments" },
@@ -92,11 +93,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "photo", alt: "A consultation room at the health centre", ...photoCabinet },
         { t: "p", texte: "The medical team brings together general practitioners and doctors training to become GPs, who spend one to two years with us." },
-        { t: "aCompleter", texte: "Medical team: names to be checked and completed." },
+        { t: "p", texte: "The team: Dr Magali Noki, Dr Joseph Legros, Dr Doris Kabore and Dr Victoria Daudre-Vignier, general practitioners, and Dr Élodie Nkiemene, GP trainee." },
         { t: "h2", texte: "Appointments and home visits" },
         { t: "p", texte: "The doctors see patients by appointment and visit patients at home if they cannot travel. Appointments can be made at reception, in person or by phone." },
         { t: "p", texte: "Each doctor also has time set aside every day to answer phone calls." },
-        { t: "encadre", titre: "Cancelling an appointment", texte: "If you need to cancel, please let us know at least 24 hours in advance, or as soon as possible, so that we can give the appointment to someone else. Any appointment missed without notice is charged 5 euros.", verifier: true },
+        { t: "encadre", titre: "Cancelling an appointment", texte: "If you cannot come, please let us know as early as possible: at least 3 hours before an appointment with a doctor or nurse, and at least 24 hours before an appointment with the physiotherapist, speech therapist, psychologist or social worker. A missed appointment means someone else misses out on a consultation: thank you for your cooperation." },
         { t: "h2", texte: "Ongoing treatments" },
         { t: "p", texte: "To renew an ongoing treatment, ask at reception or online: the doctor will prepare the prescription within 72 hours." },
         { t: "lien", texte: "Request medication", href: "/pratique/demande-medicaments" },
@@ -115,6 +116,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "La kinésithérapie accompagne les personnes dans la récupération de leurs capacités physiques et fonctionnelles." },
         { t: "p", texte: "À la Maison Médicale Esseghem, notre équipe de cinq kinésithérapeutes prend en charge différentes pathologies à l'aide de techniques manuelles, d'exercices spécifiques et de mouvements thérapeutiques. Outre les pathologies musculosquelettiques courantes, l'équipe prend également en charge les vertiges positionnels paroxystiques bénins (VPPB) et les troubles de l'articulation temporo-mandibulaire (ATM)." },
         { t: "p", texte: "La prise en charge peut comprendre des exercices à réaliser à domicile. Votre participation est essentielle : la régularité et l'implication dans le traitement contribuent à son efficacité." },
+        { t: "p", texte: "L'équipe : Harry, Laure, Ambre, Martin et Michaël." },
         { t: "h2", texte: "Une prescription pour commencer" },
         { t: "p", texte: "Les soins de kinésithérapie se font sur prescription médicale. Toute prescription doit obligatoirement être remise à l'accueil de la maison médicale, y compris lorsque les soins doivent être réalisés à l'extérieur." },
         { t: "p", texte: "L'accueil enregistre chaque demande et l'inscrit sur la liste d'attente, dans l'ordre de son arrivée. Les kinésithérapeutes prennent ensuite les prescriptions dans cet ordre : lorsqu'une place se libère dans leur agenda, ils contactent le patient pour lui proposer un rendez-vous. Ils peuvent aussi contacter un patient lorsqu'une demande particulière nécessite une réponse spécifique." },
@@ -135,7 +137,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "h2", texte: "Une question concernant votre prise en charge ?" },
         { t: "p", texte: "Pour toute question sur une prescription, une prise de rendez-vous, une modification ou une annulation, contactez l'accueil au 02 424 25 40. L'accueil gère les demandes de kinésithérapie et les externalisations." },
         { t: "encadre", titre: "À retenir", texte: "Toutes les prescriptions de kinésithérapie passent par l'accueil de la maison médicale. Aucune séance réalisée à l'extérieur ne sera remboursée sans autorisation écrite préalable de la maison médicale." },
-        { t: "aCompleter", texte: "Équipe de kinésithérapie : noms à compléter par le pôle (si souhaité)." },
       ],
     },
     nl: {
@@ -145,6 +146,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "Kinesitherapie begeleidt mensen bij het herstel van hun lichamelijke en functionele mogelijkheden." },
         { t: "p", texte: "In Maison Médicale Esseghem behandelt ons team van vijf kinesitherapeuten diverse aandoeningen met manuele technieken, gerichte oefeningen en therapeutische bewegingen. Naast de gewone aandoeningen van spieren en gewrichten behandelt het team ook goedaardige paroxismale positieduizeligheid (BPPV) en kaakgewrichtsproblemen (temporomandibulair gewricht)." },
         { t: "p", texte: "De behandeling kan oefeningen thuis omvatten. Uw inzet is essentieel: regelmaat en betrokkenheid maken de behandeling doeltreffender." },
+        { t: "p", texte: "Het team: Harry, Laure, Ambre, Martin en Michaël." },
         { t: "h2", texte: "Starten met een voorschrift" },
         { t: "p", texte: "Kinesitherapie gebeurt op medisch voorschrift. Elk voorschrift moet verplicht worden afgegeven aan het onthaal van het wijkgezondheidscentrum, ook als de behandeling elders moet gebeuren." },
         { t: "p", texte: "Het onthaal registreert elke aanvraag en zet ze op de wachtlijst, in volgorde van aankomst. De kinesitherapeuten nemen de voorschriften in die volgorde: zodra er een plaats vrijkomt in hun agenda, nemen ze contact op met de patiënt voor een afspraak. Ze kunnen ook contact opnemen als een specifieke aanvraag een apart antwoord vraagt." },
@@ -165,7 +167,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "h2", texte: "Een vraag over uw behandeling?" },
         { t: "p", texte: "Voor elke vraag over een voorschrift, een afspraak, een wijziging of een annulering neemt u contact op met het onthaal op 02 424 25 40. Het onthaal beheert de aanvragen voor kinesitherapie en de externe behandelingen." },
         { t: "encadre", titre: "Om te onthouden", texte: "Alle voorschriften voor kinesitherapie gaan via het onthaal van het wijkgezondheidscentrum. Geen enkele sessie elders wordt terugbetaald zonder voorafgaande schriftelijke toestemming van het wijkgezondheidscentrum." },
-        { t: "aCompleter", texte: "Team kinesitherapie: namen aan te vullen (indien gewenst)." },
       ],
     },
     en: {
@@ -175,6 +176,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "Physiotherapy helps people recover their physical and functional abilities." },
         { t: "p", texte: "At Maison Médicale Esseghem, our team of five physiotherapists treats a range of conditions using manual techniques, specific exercises and therapeutic movement. As well as common musculoskeletal problems, the team also treats benign paroxysmal positional vertigo (BPPV) and temporomandibular joint (jaw) disorders." },
         { t: "p", texte: "Treatment may include exercises to do at home. Your involvement is essential: doing them regularly and engaging with the treatment helps it work." },
+        { t: "p", texte: "The team: Harry, Laure, Ambre, Martin and Michaël." },
         { t: "h2", texte: "Starting with a prescription" },
         { t: "p", texte: "Physiotherapy is provided on medical prescription. Every prescription must be handed in at the health centre's reception, even when the treatment is to take place elsewhere." },
         { t: "p", texte: "Reception records each request and adds it to the waiting list, in order of arrival. The physiotherapists then take prescriptions in that order: when a slot becomes available, they contact the patient to offer an appointment. They may also contact a patient when a particular request needs a specific answer." },
@@ -195,7 +197,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "h2", texte: "A question about your treatment?" },
         { t: "p", texte: "For any question about a prescription, an appointment, a change or a cancellation, contact reception on 02 424 25 40. Reception manages physiotherapy requests and outside treatments." },
         { t: "encadre", titre: "Key points", texte: "All physiotherapy prescriptions go through the health centre's reception. No session carried out elsewhere will be reimbursed without the health centre's prior written authorisation." },
-        { t: "aCompleter", texte: "Physiotherapy team: names to be added (if wanted)." },
       ],
     },
   },
@@ -206,7 +207,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Notre mission est de prendre en charge le patient dans sa globalité. Son bien-être est notre priorité : nous travaillons avec empathie, dans un but thérapeutique positif." },
         { t: "p", texte: "Nous sommes à l'écoute des patients et de leur entourage pour mettre en place les aides techniques et matérielles qui facilitent le maintien et le confort à domicile." },
-        { t: "aCompleter", texte: "Équipe infirmière : noms à vérifier et compléter par le pôle." },
         { t: "h2", texte: "Au dispensaire, sur rendez-vous" },
         { t: "p", texte: "Vous pouvez prendre rendez-vous pour une prise de sang, un vaccin, une injection, des soins de plaies simples ou complexes, ou simplement pour un avis." },
         {
@@ -218,7 +218,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Jeudi : 8 h – 12 h et 14 h – 17 h 45",
             "Vendredi : 14 h – 15 h 30",
           ],
-          verifier: true,
         },
         { t: "encadre", titre: "À apporter", texte: "Pour une prise de sang : la demande du médecin et une vignette de mutuelle. Pour des soins de plaie : votre propre matériel de soins (crèmes…) et de fixation (sparadrap, bandes…)." },
         { t: "h2", texte: "Soins à domicile" },
@@ -231,7 +230,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Onze opdracht is de patiënt in zijn geheel te verzorgen. Zijn welzijn staat voorop: we werken met empathie en met een positief therapeutisch doel." },
         { t: "p", texte: "We luisteren naar de patiënten en hun omgeving om de technische en materiële hulp te regelen die het verblijf en het comfort thuis vergemakkelijken." },
-        { t: "aCompleter", texte: "Verpleegkundig team: namen te controleren en aan te vullen." },
         { t: "h2", texte: "In de verpleegpost, op afspraak" },
         { t: "p", texte: "U kunt een afspraak maken voor een bloedafname, een vaccin, een inspuiting, eenvoudige of complexe wondzorg, of gewoon voor advies." },
         {
@@ -243,7 +241,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Donderdag: 8 – 12 uur en 14 – 17.45 uur",
             "Vrijdag: 14 – 15.30 uur",
           ],
-          verifier: true,
         },
         { t: "encadre", titre: "Mee te brengen", texte: "Voor een bloedafname: het aanvraagformulier van de arts en een klever van het ziekenfonds. Voor wondzorg: uw eigen verzorgingsmateriaal (zalven…) en bevestigingsmateriaal (pleister, verband…)." },
         { t: "h2", texte: "Thuiszorg" },
@@ -256,7 +253,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Our mission is to care for the patient as a whole. Their well-being is our priority: we work with empathy, with a positive therapeutic aim." },
         { t: "p", texte: "We listen to patients and their families to arrange the technical and practical support that makes life at home easier and more comfortable." },
-        { t: "aCompleter", texte: "Nursing team: names to be checked and completed." },
         { t: "h2", texte: "At the nursing clinic, by appointment" },
         { t: "p", texte: "You can book an appointment for a blood test, a vaccination, an injection, simple or complex wound care, or simply for advice." },
         {
@@ -268,7 +264,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Thursday: 8 am – 12 pm and 2 – 5.45 pm",
             "Friday: 2 – 3.30 pm",
           ],
-          verifier: true,
         },
         { t: "encadre", titre: "What to bring", texte: "For a blood test: the doctor's request form and a health insurance sticker. For wound care: your own care products (creams…) and dressings (tape, bandages…)." },
         { t: "h2", texte: "Home care" },
@@ -282,34 +277,34 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Vous écouter, vous soutenir et vous aider à trouver des pistes",
       blocs: [
+        { t: "photo", alt: "La psychologue de la maison médicale, souriante, en gilet clair et chemisier fleuri", ...photoPsychologue },
         { t: "p", texte: "Vous avez besoin d'être écouté ? Vous voulez prendre le temps de faire le point sur une situation difficile, ou parler de la souffrance que vous ressentez ?" },
-        { t: "p", texte: "Notre psychologue peut vous aider à voir plus clair dans les difficultés que vous traversez, vous écouter, vous soutenir et vous aider à trouver des pistes de solution." },
-        { t: "aCompleter", texte: "Nom de la psychologue : à vérifier par l'équipe." },
+        { t: "p", texte: "Notre psychologue, Bénédicte, peut vous aider à voir plus clair dans les difficultés que vous traversez, vous écouter, vous soutenir et vous aider à trouver des pistes de solution." },
         { t: "h2", texte: "Prendre rendez-vous" },
-        { t: "p", texte: "Pour prendre rendez-vous, contactez la psychologue le lundi et le jeudi, entre 10 h 30 et 11 h.", verifier: true },
-        { t: "encadre", titre: "Tarif", texte: "Les consultations s'adressent aux patients inscrits à la maison médicale et ne sont pas comprises dans le forfait. La première consultation est offerte. Les suivantes coûtent 20 euros. Certaines mutuelles en remboursent une partie.", verifier: true },
+        { t: "p", texte: "Pour prendre rendez-vous, contactez la psychologue le lundi et le jeudi, entre 10 h 30 et 11 h." },
+        { t: "encadre", titre: "Tarif", texte: "Les consultations s'adressent aux patients inscrits à la maison médicale et ne sont pas comprises dans le forfait. La première consultation est offerte. Les suivantes coûtent 20 euros. Certaines mutuelles en remboursent une partie." },
       ],
     },
     nl: {
       soustitre: "Naar u luisteren, u steunen en samen oplossingen zoeken",
       blocs: [
+        { t: "photo", alt: "De psycholoog van het wijkgezondheidscentrum, glimlachend, in een lichte cardigan en een bloemenblouse", ...photoPsychologue },
         { t: "p", texte: "Hebt u nood aan een luisterend oor? Wilt u de tijd nemen om een moeilijke situatie op een rij te zetten, of praten over het verdriet dat u voelt?" },
-        { t: "p", texte: "Onze psycholoog helpt u om meer klaarheid te krijgen in de moeilijkheden die u doormaakt, luistert naar u, steunt u en zoekt samen met u naar oplossingen." },
-        { t: "aCompleter", texte: "Naam van de psycholoog: te controleren." },
+        { t: "p", texte: "Onze psycholoog, Bénédicte, helpt u om meer klaarheid te krijgen in de moeilijkheden die u doormaakt, luistert naar u, steunt u en zoekt samen met u naar oplossingen." },
         { t: "h2", texte: "Een afspraak maken" },
-        { t: "p", texte: "Voor een afspraak neemt u contact op met de psycholoog op maandag en donderdag, tussen 10.30 en 11 uur.", verifier: true },
-        { t: "encadre", titre: "Tarief", texte: "De consultaties zijn bedoeld voor patiënten die in het wijkgezondheidscentrum zijn ingeschreven en vallen niet onder het forfait. De eerste consultatie is gratis. De volgende kosten 20 euro. Sommige ziekenfondsen betalen een deel terug.", verifier: true },
+        { t: "p", texte: "Voor een afspraak neemt u contact op met de psycholoog op maandag en donderdag, tussen 10.30 en 11 uur." },
+        { t: "encadre", titre: "Tarief", texte: "De consultaties zijn bedoeld voor patiënten die in het wijkgezondheidscentrum zijn ingeschreven en vallen niet onder het forfait. De eerste consultatie is gratis. De volgende kosten 20 euro. Sommige ziekenfondsen betalen een deel terug." },
       ],
     },
     en: {
       soustitre: "Listening, supporting you and helping you find a way forward",
       blocs: [
+        { t: "photo", alt: "The health centre's psychologist, smiling, in a light cardigan and a floral blouse", ...photoPsychologue },
         { t: "p", texte: "Do you need someone to listen? Would you like to take time to think through a difficult situation, or talk about the pain you are feeling?" },
-        { t: "p", texte: "Our psychologist can help you see your difficulties more clearly, listen to you, support you and help you find solutions." },
-        { t: "aCompleter", texte: "Psychologist's name: to be checked." },
+        { t: "p", texte: "Our psychologist, Bénédicte, can help you see your difficulties more clearly, listen to you, support you and help you find solutions." },
         { t: "h2", texte: "Making an appointment" },
-        { t: "p", texte: "To make an appointment, contact the psychologist on Mondays and Thursdays between 10.30 and 11 am.", verifier: true },
-        { t: "encadre", titre: "Fees", texte: "Consultations are for patients registered with the health centre and are not covered by the flat fee. The first consultation is free. Further consultations cost 20 euros. Some health insurance funds reimburse part of the cost.", verifier: true },
+        { t: "p", texte: "To make an appointment, contact the psychologist on Mondays and Thursdays between 10.30 and 11 am." },
+        { t: "encadre", titre: "Fees", texte: "Consultations are for patients registered with the health centre and are not covered by the flat fee. The first consultation is free. Further consultations cost 20 euros. Some health insurance funds reimburse part of the cost." },
       ],
     },
   },
@@ -338,7 +333,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Sans rendez-vous, à la permanence sociale : le lundi et le mercredi, de 9 h 30 à 11 h 30 et de 13 h 30 à 16 h 30.",
             "Par téléphone, tous les jours de 12 h à 12 h 30, au 02 424 25 40.",
           ],
-          verifier: true,
         },
         { t: "p", texte: "Les consultations sociales sont réservées aux usagers de la maison médicale et de La Récré." },
       ],
@@ -366,7 +360,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Zonder afspraak, tijdens de sociale permanentie: op maandag en woensdag, van 9.30 tot 11.30 uur en van 13.30 tot 16.30 uur.",
             "Telefonisch, elke dag van 12 tot 12.30 uur, op 02 424 25 40.",
           ],
-          verifier: true,
         },
         { t: "p", texte: "De sociale consultaties zijn voorbehouden aan de gebruikers van het wijkgezondheidscentrum en van La Récré." },
       ],
@@ -394,7 +387,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Without an appointment, at the drop-in session: Mondays and Wednesdays, 9.30 – 11.30 am and 1.30 – 4.30 pm.",
             "By phone, every day from 12 to 12.30 pm, on 02 424 25 40.",
           ],
-          verifier: true,
         },
         { t: "p", texte: "Social work consultations are reserved for users of the health centre and of La Récré." },
       ],
@@ -455,6 +447,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     },
   },
 
+  // Page en brouillon (2/12/2026) : retirée du menu, adresse inactive, en attendant la décision de Séverine.
   "equipe/ergotherapie": {
     fr: {
       soustitre: "Garder ou retrouver son autonomie au quotidien",
