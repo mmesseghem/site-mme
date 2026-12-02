@@ -12,12 +12,12 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Votre premier contact avec la maison médicale",
       blocs: [
+        { t: "photo", alt: "Le comptoir d'accueil de la maison médicale", ...photoComptoir, petite: true },
         { t: "p", texte: "Notre équipe est composée de Sabine, Valérie, Estelle, Astrid, Nancy, Rachel et Baptiste." },
         { t: "p", texte: "L'accueillant(e) est souvent la première personne que vous rencontrez en poussant la porte de notre maison médicale." },
         { t: "p", texte: "Nous assurons la gestion des rendez-vous, et nous facilitons la communication avec les différents membres de l'équipe." },
         { t: "p", texte: "À votre écoute, nous vous accueillons avec bienveillance, répondons à vos questions et vous orientons dans vos démarches afin de faciliter votre parcours de soins." },
-        { t: "photo", alt: "Le comptoir d'accueil de la maison médicale", ...photoComptoir },
-        { t: "p", texte: "L'accueil et la centrale téléphonique sont joignables du lundi au vendredi, de 8 h à 19 h, au 02 424 25 40." },
+        { t: "p", texte: "L'accueil et la centrale téléphonique sont joignables du lundi au vendredi, de 8 h à 19 h, au 02 424 25 40." },
         { t: "p", texte: "Pour toute demande de renseignement ou d'accompagnement, n'hésitez pas à nous contacter. Nous sommes là pour vous aider." },
         { t: "lien", texte: "Nous contacter", href: "/contact" },
       ],
@@ -25,12 +25,12 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Uw eerste contact met het wijkgezondheidscentrum",
       blocs: [
+        { t: "photo", alt: "De onthaalbalie van het wijkgezondheidscentrum", ...photoComptoir, petite: true },
         { t: "p", texte: "Ons team bestaat uit Sabine, Valérie, Estelle, Astrid, Nancy, Rachel en Baptiste." },
         { t: "p", texte: "De onthaalmedewerker is vaak de eerste persoon die u ontmoet wanneer u de deur van ons wijkgezondheidscentrum binnenstapt." },
         { t: "p", texte: "Wij beheren de afspraken en vergemakkelijken de communicatie met de verschillende teamleden." },
         { t: "p", texte: "Wij luisteren naar u, ontvangen u met zorg, beantwoorden uw vragen en wijzen u de weg in uw stappen, om uw zorgtraject te vergemakkelijken." },
-        { t: "photo", alt: "De onthaalbalie van het wijkgezondheidscentrum", ...photoComptoir },
-        { t: "p", texte: "Het onthaal en de telefooncentrale zijn bereikbaar van maandag tot vrijdag, van 8 tot 19 uur, op 02 424 25 40." },
+        { t: "p", texte: "Het onthaal en de telefooncentrale zijn bereikbaar van maandag tot vrijdag, van 8 tot 19 uur, op 02 424 25 40." },
         { t: "p", texte: "Voor elke vraag om informatie of begeleiding kunt u gerust contact met ons opnemen. Wij zijn er om u te helpen." },
         { t: "lien", texte: "Contacteer ons", href: "/contact" },
       ],
@@ -38,12 +38,12 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Your first point of contact with the health centre",
       blocs: [
+        { t: "photo", alt: "The reception desk of the health centre", ...photoComptoir, petite: true },
         { t: "p", texte: "Our team is made up of Sabine, Valérie, Estelle, Astrid, Nancy, Rachel and Baptiste." },
         { t: "p", texte: "The receptionist is often the first person you meet when you walk through the door of our health centre." },
         { t: "p", texte: "We manage appointments and make communication with the different members of the team easier." },
         { t: "p", texte: "We listen to you, welcome you with kindness, answer your questions and guide you through your formalities to make your care pathway easier." },
-        { t: "photo", alt: "The reception desk of the health centre", ...photoComptoir },
-        { t: "p", texte: "Reception and the switchboard are open Monday to Friday, from 8 am to 7 pm, on 02 424 25 40." },
+        { t: "p", texte: "Reception and the switchboard are open Monday to Friday, from 8 am to 7 pm, on 02 424 25 40." },
         { t: "p", texte: "For any request for information or support, do not hesitate to contact us. We are here to help." },
         { t: "lien", texte: "Contact us", href: "/contact" },
       ],
@@ -54,6 +54,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Nos médecins généralistes à votre disposition",
       blocs: [
+        { t: "photo", alt: "Un cabinet de consultation de la maison médicale", ...photoCabinet },
         { t: "p", texte: "Le pôle médical réunit des médecins généralistes et des médecins en spécialisation de médecine générale, en stage pour un à deux ans." },
         { t: "aCompleter", texte: "Équipe médicale : noms à vérifier et compléter par le pôle." },
         { t: "h2", texte: "Rendez-vous et visites à domicile" },
@@ -65,12 +66,12 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "lien", texte: "Demander un médicament", href: "/pratique/demande-medicaments" },
         { t: "h2", texte: "Un travail d'équipe" },
         { t: "p", texte: "Les médecins partagent un dossier informatisé commun pour chaque patient et travaillent en étroite collaboration avec toute l'équipe. Des consultations conjointes peuvent être organisées (par exemple médecin et kiné, ou médecin et psychologue) et, pour les situations complexes, des réunions avec tous les intervenants concernés." },
-        { t: "photo", alt: "Un cabinet de consultation de la maison médicale", ...photoCabinet },
       ],
     },
     nl: {
       soustitre: "Onze huisartsen staan voor u klaar",
       blocs: [
+        { t: "photo", alt: "Een consultatieruimte van het wijkgezondheidscentrum", ...photoCabinet },
         { t: "p", texte: "Het artsenteam bestaat uit huisartsen en artsen in opleiding tot huisarts, die hier één tot twee jaar stage lopen." },
         { t: "aCompleter", texte: "Artsenteam: namen te controleren en aan te vullen." },
         { t: "h2", texte: "Afspraken en huisbezoeken" },
@@ -82,12 +83,12 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "lien", texte: "Geneesmiddel aanvragen", href: "/pratique/demande-medicaments" },
         { t: "h2", texte: "Teamwerk" },
         { t: "p", texte: "De artsen delen voor elke patiënt een gemeenschappelijk elektronisch dossier en werken nauw samen met het hele team. Gezamenlijke consultaties zijn mogelijk (bijvoorbeeld arts en kinesitherapeut, of arts en psycholoog) en voor complexe situaties kan een overleg met alle betrokken zorgverleners worden georganiseerd." },
-        { t: "photo", alt: "Een consultatieruimte van het wijkgezondheidscentrum", ...photoCabinet },
       ],
     },
     en: {
       soustitre: "Our general practitioners are here for you",
       blocs: [
+        { t: "photo", alt: "A consultation room at the health centre", ...photoCabinet },
         { t: "p", texte: "The medical team brings together general practitioners and doctors training to become GPs, who spend one to two years with us." },
         { t: "aCompleter", texte: "Medical team: names to be checked and completed." },
         { t: "h2", texte: "Appointments and home visits" },
@@ -99,7 +100,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "lien", texte: "Request medication", href: "/pratique/demande-medicaments" },
         { t: "h2", texte: "Teamwork" },
         { t: "p", texte: "The doctors share a common electronic record for each patient and work closely with the whole team. Joint consultations can be arranged (for example doctor and physiotherapist, or doctor and psychologist) and, for complex situations, meetings with everyone involved." },
-        { t: "photo", alt: "A consultation room at the health centre", ...photoCabinet },
       ],
     },
   },
@@ -109,10 +109,10 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "La thérapie par le mouvement",
       blocs: [
+        { t: "photo", alt: "Le plateau de kinésithérapie", ...photoKine },
         { t: "p", texte: "La kinésithérapie accompagne les personnes dans la récupération de leurs capacités physiques et fonctionnelles." },
         { t: "p", texte: "À la Maison Médicale Esseghem, notre équipe de cinq kinésithérapeutes prend en charge différentes pathologies à l'aide de techniques manuelles, d'exercices spécifiques et de mouvements thérapeutiques. Outre les pathologies musculosquelettiques courantes, l'équipe prend également en charge les vertiges positionnels paroxystiques bénins (VPPB) et les troubles de l'articulation temporo-mandibulaire (ATM)." },
         { t: "p", texte: "La prise en charge peut comprendre des exercices à réaliser à domicile. Votre participation est essentielle : la régularité et l'implication dans le traitement contribuent à son efficacité." },
-        { t: "photo", alt: "Le plateau de kinésithérapie", ...photoKine },
         { t: "h2", texte: "Une prescription pour commencer" },
         { t: "p", texte: "Les soins de kinésithérapie se font sur prescription médicale. Toute prescription doit obligatoirement être remise à l'accueil de la maison médicale, y compris lorsque les soins doivent être réalisés à l'extérieur." },
         { t: "p", texte: "L'accueil enregistre chaque demande et l'inscrit sur la liste d'attente, dans l'ordre de son arrivée. Les kinésithérapeutes prennent ensuite les prescriptions dans cet ordre : lorsqu'une place se libère dans leur agenda, ils contactent le patient pour lui proposer un rendez-vous. Ils peuvent aussi contacter un patient lorsqu'une demande particulière nécessite une réponse spécifique." },
@@ -139,10 +139,10 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Therapie door beweging",
       blocs: [
+        { t: "photo", alt: "De kinesitherapieruimte", ...photoKine },
         { t: "p", texte: "Kinesitherapie begeleidt mensen bij het herstel van hun lichamelijke en functionele mogelijkheden." },
         { t: "p", texte: "In Maison Médicale Esseghem behandelt ons team van vijf kinesitherapeuten diverse aandoeningen met manuele technieken, gerichte oefeningen en therapeutische bewegingen. Naast de gewone aandoeningen van spieren en gewrichten behandelt het team ook goedaardige paroxismale positieduizeligheid (BPPV) en kaakgewrichtsproblemen (temporomandibulair gewricht)." },
         { t: "p", texte: "De behandeling kan oefeningen thuis omvatten. Uw inzet is essentieel: regelmaat en betrokkenheid maken de behandeling doeltreffender." },
-        { t: "photo", alt: "De kinesitherapieruimte", ...photoKine },
         { t: "h2", texte: "Starten met een voorschrift" },
         { t: "p", texte: "Kinesitherapie gebeurt op medisch voorschrift. Elk voorschrift moet verplicht worden afgegeven aan het onthaal van het wijkgezondheidscentrum, ook als de behandeling elders moet gebeuren." },
         { t: "p", texte: "Het onthaal registreert elke aanvraag en zet ze op de wachtlijst, in volgorde van aankomst. De kinesitherapeuten nemen de voorschriften in die volgorde: zodra er een plaats vrijkomt in hun agenda, nemen ze contact op met de patiënt voor een afspraak. Ze kunnen ook contact opnemen als een specifieke aanvraag een apart antwoord vraagt." },
@@ -169,10 +169,10 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Therapy through movement",
       blocs: [
+        { t: "photo", alt: "The physiotherapy room", ...photoKine },
         { t: "p", texte: "Physiotherapy helps people recover their physical and functional abilities." },
         { t: "p", texte: "At Maison Médicale Esseghem, our team of five physiotherapists treats a range of conditions using manual techniques, specific exercises and therapeutic movement. As well as common musculoskeletal problems, the team also treats benign paroxysmal positional vertigo (BPPV) and temporomandibular joint (jaw) disorders." },
         { t: "p", texte: "Treatment may include exercises to do at home. Your involvement is essential: doing them regularly and engaging with the treatment helps it work." },
-        { t: "photo", alt: "The physiotherapy room", ...photoKine },
         { t: "h2", texte: "Starting with a prescription" },
         { t: "p", texte: "Physiotherapy is provided on medical prescription. Every prescription must be handed in at the health centre's reception, even when the treatment is to take place elsewhere." },
         { t: "p", texte: "Reception records each request and adds it to the waiting list, in order of arrival. The physiotherapists then take prescriptions in that order: when a slot becomes available, they contact the patient to offer an appointment. They may also contact a patient when a particular request needs a specific answer." },
