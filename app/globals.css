@@ -848,6 +848,7 @@ img {
 }
 .contenu .encadre {
   margin: 24px 0;
+  display: flow-root; /* reste à côté d'une photo au lieu de passer dessous */
 }
 .contenu .encadre strong {
   display: block;
@@ -856,23 +857,33 @@ img {
 .contenu .encadre p {
   margin: 0;
 }
+/* Photos des pages : par défaut moyennes, à droite du texte sur grand écran.
+   « petite » pour les portraits, « grande » pour toute la largeur. */
 .contenu-photo {
+  display: block;
   width: 100%;
   height: auto;
-  margin: 28px 0;
+  margin: 8px 0 24px;
   border-radius: 20px;
 }
 .contenu-photo-petite {
-  display: block;
   width: 220px;
   max-width: 60%;
   margin: 8px auto 24px;
 }
 @media (min-width: 700px) {
-  .contenu-photo-petite {
+  .contenu-photo {
     float: right;
-    width: 260px;
+    width: 340px;
     margin: 4px 0 20px 32px;
+  }
+  .contenu-photo-petite {
+    width: 260px;
+  }
+  .contenu-photo-grande {
+    float: none;
+    width: 100%;
+    margin: 28px 0;
   }
   .contenu h2 {
     clear: both;
