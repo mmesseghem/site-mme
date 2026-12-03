@@ -314,12 +314,12 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     },
   },
 
-  // Texte de l'assistante sociale (Emily), 3/12/2026.
+  // Texte de l'assistante sociale (Emily), 3/12/2026. Photo : une nouvelle photo viendra (même présentation que Logopédie et Psychologue).
   "equipe/assistante-sociale": {
     fr: {
       soustitre: "Vous écouter, vous conseiller et vous orienter",
       blocs: [
-        { t: "personne", texte: "Besoin d'un coup de main pour une démarche ou un courrier ? Notre assistante sociale est là pour vous écouter, vous conseiller et vous orienter, quelle que soit votre situation.", src: "/images/photos/assistante-sociale.jpg", alt: "L'assistante sociale de la maison médicale, souriante, en veste en jean noire", nom: "Emily", role: "Assistante sociale" },
+        { t: "p", texte: "Besoin d'un coup de main pour une démarche ou un courrier ? Notre assistante sociale est là pour vous écouter, vous conseiller et vous orienter, quelle que soit votre situation." },
         { t: "p", texte: "Elle peut notamment vous aider à :" },
         {
           t: "liste",
@@ -344,7 +344,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Luisteren, adviseren en doorverwijzen",
       blocs: [
-        { t: "personne", texte: "Hulp nodig bij een administratieve stap of een brief? Onze maatschappelijk assistent luistert naar u, geeft advies en verwijst u door, wat uw situatie ook is.", src: "/images/photos/assistante-sociale.jpg", alt: "De maatschappelijk assistent van het wijkgezondheidscentrum, glimlachend, in een zwart jeansjasje", nom: "Emily", role: "Maatschappelijk assistent" },
+        { t: "p", texte: "Hulp nodig bij een administratieve stap of een brief? Onze maatschappelijk assistent luistert naar u, geeft advies en verwijst u door, wat uw situatie ook is." },
         { t: "p", texte: "Ze kan u onder meer helpen om:" },
         {
           t: "liste",
@@ -369,7 +369,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Listening, advice and guidance",
       blocs: [
-        { t: "personne", texte: "Need a hand with paperwork or a letter? Our social worker is here to listen, advise and guide you, whatever your situation.", src: "/images/photos/assistante-sociale.jpg", alt: "The health centre's social worker, smiling, in a black denim jacket", nom: "Emily", role: "Social worker" },
+        { t: "p", texte: "Need a hand with paperwork or a letter? Our social worker is here to listen, advise and guide you, whatever your situation." },
         { t: "p", texte: "She can help you in particular to:" },
         {
           t: "liste",
