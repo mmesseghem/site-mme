@@ -1641,3 +1641,70 @@ img {
 .portraits img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
 .portrait-nom { font-family: var(--titres); font-weight: 600; color: var(--bordeaux); }
 .portrait-role { font-size: 14px; color: var(--gris); }
+/* ---------- Petite enfance (page et diaporama, 2/12/2026) ---------- */
+.pe-intro { max-width: 46rem; font-size: 18px; margin: 0 0 32px; }
+.pe-activites { display: grid; gap: 28px; }
+.pe-activite {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 28px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+}
+.pe-activite:nth-child(even) .pe-texte { order: 2; }
+.pe-texte h2 { margin: 0 0 10px; font-size: 26px; }
+.pe-texte h2 a { color: var(--bordeaux); text-decoration: none; }
+.pe-texte h2 a:hover { text-decoration: underline; }
+.pe-logo { display: block; width: 110px; height: auto; margin-bottom: 8px; }
+.pe-etiquettes { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; padding: 0; list-style: none; }
+.pe-etiquettes li { padding: 5px 12px; border-radius: 999px; font-size: 14px; background: var(--fond-rose); color: var(--bordeaux); }
+.pe-etiquettes li.pe-quand { background: var(--fond-vert); color: #137a39; font-weight: 600; }
+.pe-plus { display: inline-block; padding: 10px 18px; }
+.pe-entete { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.pe-logo-grand { width: 170px; height: auto; flex: none; }
+.pe-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.pe-bas-detail { padding-top: 0; }
+.pe-bas { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--bordure); }
+.pe-bas h2 { margin: 0 0 10px; font-size: 22px; }
+.pe-flyer-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 18px; }
+.pe-flyer-images img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--bordure); }
+.pe-flyer .bouton { display: inline-block; padding: 10px 18px; }
+.pe-contact p { margin: 0 0 10px; }
+.pe-contact h2 { margin-top: 22px; }
+.pe-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 12px; }
+.pe-logos img { height: 52px; width: auto; }
+
+.diapo { position: relative; }
+.diapo-cadre { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: var(--fond-rose); }
+.diapo-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
+.diapo-photo.visible { opacity: 1; }
+.diapo-grand .diapo-cadre { aspect-ratio: 4 / 5; }
+.diapo-grand .diapo-photo { object-fit: contain; }
+.diapo-fleche, .diapo-pause {
+  position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88); color: var(--bordeaux); font-size: 22px; line-height: 1; cursor: pointer;
+}
+.diapo-fleche { top: 50%; transform: translateY(-50%); }
+.diapo-fleche.precedente { left: 10px; }
+.diapo-fleche.suivante { right: 10px; }
+.diapo-pause { right: 10px; bottom: 10px; width: 32px; height: 32px; font-size: 11px; }
+.diapo-fleche:focus-visible, .diapo-pause:focus-visible, .diapo-points button:focus-visible, .diapo-vignettes button:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+.diapo-points { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.diapo-points button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--bordure); cursor: pointer; }
+.diapo-points button.actif { background: var(--bordeaux); }
+.diapo-vignettes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.diapo-vignettes button { width: 64px; height: 64px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: none; }
+.diapo-vignettes button.actif { border-color: var(--bordeaux); }
+.diapo-vignettes img { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .diapo-photo { transition: none; } }
+@media (max-width: 860px) {
+  .pe-activite, .pe-detail, .pe-bas { grid-template-columns: minmax(0, 1fr); }
+  .pe-activite:nth-child(even) .pe-texte { order: 0; }
+  .pe-activite { padding: 20px; gap: 20px; }
+  .pe-entete { flex-direction: column; align-items: flex-start; }
+  .pe-logo-grand { width: 130px; }
+}

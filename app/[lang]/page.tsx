@@ -196,8 +196,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         <div className="activite">
           <h2>{a.recreTitre}</h2>
           <p>{a.recreTexte}</p>
-          <p className="activite-date">{a.prochaineDate}</p>
-          <Link href={href(lang, "/actions/la-recre")}>{a.recreLien}</Link>
+          <Link href={href(lang, "/actions/petite-enfance")}>{a.recreLien}</Link>
         </div>
       </section>
 

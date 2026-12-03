@@ -53,8 +53,7 @@ const fr = {
   } satisfies Record<PratiqueSlug, string>,
   actions: {
     planning: "Planning des activités",
-    "la-recre": "La récré",
-    "psychomotricite-relationnelle": "Psychomotricité relationnelle",
+    "petite-enfance": "Petite enfance",
   } satisfies Record<ActionSlug, string>,
   maison: {
     philosophie: "Notre philosophie",
@@ -108,9 +107,9 @@ const fr = {
     activitesTexte: "Ateliers, conférences et actions de prévention pour tous.",
     activitesLien: "Voir le planning",
     prochaineDate: "Prochaine date : bientôt dans le planning",
-    recreTitre: "La Récré",
-    recreTexte: "Un espace de rencontre convivial pour les parents et leurs jeunes enfants.",
-    recreLien: "Découvrir La Récré",
+    recreTitre: "Petite enfance",
+    recreTexte: "La Récré, l'éveil musical et l'atelier de psychomotricité, pour les 0-3 ans et leurs parents.",
+    recreLien: "Découvrir les activités",
     philoSurtitre: "Notre philosophie",
     philoDebut:
       "Une maison médicale, c'est une équipe qui soigne, qui prévient et qui s'appuie sur les ressources des",
@@ -196,8 +195,7 @@ const nl: Dictionnaire = {
   },
   actions: {
     planning: "Activiteitenplanning",
-    "la-recre": "La récré",
-    "psychomotricite-relationnelle": "Relationele psychomotoriek",
+    "petite-enfance": "Jonge kinderen",
   },
   maison: {
     philosophie: "Onze visie",
@@ -251,9 +249,9 @@ const nl: Dictionnaire = {
     activitesTexte: "Workshops, lezingen en preventieacties voor iedereen.",
     activitesLien: "Bekijk de planning",
     prochaineDate: "Volgende datum: binnenkort in de planning",
-    recreTitre: "La Récré",
-    recreTexte: "Een gezellige ontmoetingsplek voor ouders en hun jonge kinderen.",
-    recreLien: "Ontdek La Récré",
+    recreTitre: "Jonge kinderen",
+    recreTexte: "La Récré, muzikale ontdekking en psychomotoriek, voor 0- tot 3-jarigen en hun ouders.",
+    recreLien: "Ontdek de activiteiten",
     philoSurtitre: "Onze visie",
     philoDebut:
       "Een wijkgezondheidscentrum is een team dat zorgt, voorkomt en steunt op de krachten van de",
@@ -337,8 +335,7 @@ const en: Dictionnaire = {
   },
   actions: {
     planning: "Activity schedule",
-    "la-recre": "La récré",
-    "psychomotricite-relationnelle": "Relational psychomotor therapy",
+    "petite-enfance": "Early childhood",
   },
   maison: {
     philosophie: "Our philosophy",
@@ -392,9 +389,9 @@ const en: Dictionnaire = {
     activitesTexte: "Workshops, talks and prevention activities for everyone.",
     activitesLien: "See the schedule",
     prochaineDate: "Next date: coming soon in the schedule",
-    recreTitre: "La Récré",
-    recreTexte: "A friendly meeting place for parents and their young children.",
-    recreLien: "Discover La Récré",
+    recreTitre: "Early childhood",
+    recreTexte: "La Récré, music discovery and the psychomotor workshop, for 0 to 3-year-olds and their parents.",
+    recreLien: "Discover the activities",
     philoSurtitre: "Our philosophy",
     philoDebut:
       "A neighbourhood health centre is a team that provides care, prevents illness and draws on the strengths of",
