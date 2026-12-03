@@ -1727,3 +1727,36 @@ img {
 @media (max-width: 560px) {
   .personne, .personne-alt { flex-direction: column; text-align: center; padding: 20px; }
 }
+
+/* Numéros utiles : un numéro cliquable par ligne, en carte */
+.contenu .numeros {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 28px;
+  display: grid;
+  gap: 10px;
+}
+.contenu .numeros li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  align-items: center;
+  background: var(--fond-rose);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 0;
+}
+.numeros-tel {
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--bordeaux);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.numeros-tel:hover,
+.numeros-tel:focus-visible { color: var(--vert-texte); text-decoration: underline; }
+.numeros-texte { line-height: 1.45; }
+@media (max-width: 560px) {
+  .contenu .numeros li { grid-template-columns: 1fr; gap: 4px; }
+}

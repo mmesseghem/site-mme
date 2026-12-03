@@ -77,6 +77,22 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
                 )}
               </p>
             );
+          case "numeros":
+            return (
+              <ul key={i} className="numeros">
+                {b.items.map((n) => (
+                  <li key={n.numero + n.nom}>
+                    <a className="numeros-tel" href={"tel:" + n.numero.replace(/[^0-9+]/g, "")}>
+                      {n.numero}
+                    </a>
+                    <span className="numeros-texte">
+                      <strong>{n.nom}</strong> {n.texte}
+                      {n.verifier && <AVerifier lang={lang} />}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            );
           case "photo":
             return (
               <Image

@@ -22,6 +22,8 @@ export type Bloc =
   // Carte « personne » (option A, 3/12/2026) : titre de la mission, texte, grand portrait rond et étiquette nom · fonction ;
   // les cartes alternent gauche / droite et rose / vert.
   | { t: "personne"; titre?: string; texte: string; src: string; alt: string; nom: string; role: string }
+  // Numéros de téléphone utiles : chaque numéro est cliquable (appel direct sur téléphone).
+  | { t: "numeros"; items: { numero: string; nom: string; texte: string; verifier?: true }[] }
   | { t: "citation"; texte: string }
   | { t: "questions"; items: { q: string; r: string[] }[] };
 
