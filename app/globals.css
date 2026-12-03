@@ -1708,3 +1708,13 @@ img {
   .pe-entete { flex-direction: column; align-items: flex-start; }
   .pe-logo-grand { width: 130px; }
 }
+
+/* Paragraphe + portrait rond à côté (bloc « personne », 3/12/2026) */
+.personne { display: flex; align-items: center; gap: 28px; margin: 0 0 8px; clear: both; }
+.personne p { flex: 1; margin: 0; }
+.personne figure { flex: none; width: 140px; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.personne img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; }
+.personne figcaption { display: flex; flex-direction: column; }
+@media (max-width: 560px) {
+  .personne { flex-direction: column-reverse; align-items: center; gap: 12px; }
+}

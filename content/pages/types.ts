@@ -18,6 +18,8 @@ export type Bloc =
   | { t: "dates"; items: { date: string; titre?: string; texte: string }[] }
   // Portraits : petite grille de photos avec nom et fonction (accord de chaque personne requis).
   | { t: "portraits"; items: { src: string; alt: string; nom: string; role: string }[] }
+  // Paragraphe accompagné d'un portrait rond (nom et fonction) à côté du texte.
+  | { t: "personne"; texte: string; src: string; alt: string; nom: string; role: string }
   | { t: "citation"; texte: string }
   | { t: "questions"; items: { q: string; r: string[] }[] };
 

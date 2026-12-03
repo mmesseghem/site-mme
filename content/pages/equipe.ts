@@ -561,19 +561,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Le pôle administratif fait tourner la maison médicale au quotidien." },
         { t: "h2", texte: "Coordination" },
-        { t: "p", texte: "La coordination veille à ce que chaque pôle dispose des ressources nécessaires (personnel, informatique, matériel, locaux et moyens financiers) pour offrir des soins de qualité. Le coordinateur est aussi à la disposition des patients qui souhaitent signaler un problème rencontré à la maison médicale." },
+        { t: "personne", texte: "La coordination veille à ce que chaque pôle dispose des ressources nécessaires (personnel, informatique, matériel, locaux et moyens financiers) pour offrir des soins de qualité. Le coordinateur est aussi à la disposition des patients qui souhaitent signaler un problème rencontré à la maison médicale.", src: "/images/photos/equipe-bruno.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Bruno Sarrand", role: "Coordinateur" },
         { t: "h2", texte: "Service administratif" },
-        { t: "p", texte: "Le service administratif gère le forfait : inscriptions des patients, échanges avec les mutuelles et facturation, mais aussi les remboursements de soins extérieurs et les commandes de matériel. Vous le rencontrez lors de votre rendez-vous d'inscription. En cas de souci avec votre mutuelle, ou si vous n'êtes pas en ordre d'assurabilité, il vous aide à régler la situation." },
+        { t: "personne", texte: "Le service administratif gère le forfait : inscriptions des patients, échanges avec les mutuelles et facturation, mais aussi les remboursements de soins extérieurs et les commandes de matériel. Vous le rencontrez lors de votre rendez-vous d'inscription. En cas de souci avec votre mutuelle, ou si vous n'êtes pas en ordre d'assurabilité, il vous aide à régler la situation.", src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Emmanuel Ghesquiere", role: "Employé administratif" },
         { t: "h2", texte: "Comptabilité" },
-        { t: "p", texte: "La comptabilité de l'ASBL : enregistrement des opérations, factures et paiements, opérations bancaires." },
-        {
-          t: "portraits",
-          items: [
-            { src: "/images/photos/equipe-bruno.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Bruno Sarrand", role: "Coordinateur" },
-            { src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Emmanuel Ghesquiere", role: "Employé administratif" },
-            { src: "/images/photos/equipe-ariane.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Ariane Mugisha", role: "Comptable" },
-          ],
-        },
+        { t: "personne", texte: "La comptabilité de l'ASBL : enregistrement des opérations, factures et paiements, opérations bancaires.", src: "/images/photos/equipe-ariane.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Ariane Mugisha", role: "Comptable" },
       ],
     },
     nl: {
@@ -581,19 +573,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Het administratief team zorgt ervoor dat het wijkgezondheidscentrum dag na dag draait." },
         { t: "h2", texte: "Coördinatie" },
-        { t: "p", texte: "De coördinatie zorgt ervoor dat elk team de nodige middelen heeft (personeel, informatica, materiaal, gebouwen en financiële middelen) om kwaliteitsvolle zorg te bieden. De coördinator staat ook ter beschikking van patiënten die een probleem willen melden." },
+        { t: "personne", texte: "De coördinatie zorgt ervoor dat elk team de nodige middelen heeft (personeel, informatica, materiaal, gebouwen en financiële middelen) om kwaliteitsvolle zorg te bieden. De coördinator staat ook ter beschikking van patiënten die een probleem willen melden.", src: "/images/photos/equipe-bruno.jpg", alt: "Portret van een lid van het administratief team", nom: "Bruno Sarrand", role: "Coördinator" },
         { t: "h2", texte: "Administratieve dienst" },
-        { t: "p", texte: "De administratieve dienst beheert het forfait: inschrijvingen van patiënten, contacten met de ziekenfondsen en facturatie, maar ook terugbetalingen van externe zorg en bestellingen van materiaal. U ontmoet de dienst bij uw inschrijvingsafspraak. Hebt u een probleem met uw ziekenfonds, of bent u niet in orde met uw verzekerbaarheid, dan helpt de dienst u om dat te regelen." },
+        { t: "personne", texte: "De administratieve dienst beheert het forfait: inschrijvingen van patiënten, contacten met de ziekenfondsen en facturatie, maar ook terugbetalingen van externe zorg en bestellingen van materiaal. U ontmoet de dienst bij uw inschrijvingsafspraak. Hebt u een probleem met uw ziekenfonds, of bent u niet in orde met uw verzekerbaarheid, dan helpt de dienst u om dat te regelen.", src: "/images/photos/equipe-emmanuel.jpg", alt: "Portret van een lid van het administratief team", nom: "Emmanuel Ghesquiere", role: "Administratief medewerker" },
         { t: "h2", texte: "Boekhouding" },
-        { t: "p", texte: "De boekhouding van de vzw: registratie van verrichtingen, facturen en betalingen, bankverrichtingen." },
-        {
-          t: "portraits",
-          items: [
-            { src: "/images/photos/equipe-bruno.jpg", alt: "Portret van een lid van het administratief team", nom: "Bruno Sarrand", role: "Coördinator" },
-            { src: "/images/photos/equipe-emmanuel.jpg", alt: "Portret van een lid van het administratief team", nom: "Emmanuel Ghesquiere", role: "Administratief medewerker" },
-            { src: "/images/photos/equipe-ariane.jpg", alt: "Portret van een lid van het administratief team", nom: "Ariane Mugisha", role: "Boekhouder" },
-          ],
-        },
+        { t: "personne", texte: "De boekhouding van de vzw: registratie van verrichtingen, facturen en betalingen, bankverrichtingen.", src: "/images/photos/equipe-ariane.jpg", alt: "Portret van een lid van het administratief team", nom: "Ariane Mugisha", role: "Boekhouder" },
       ],
     },
     en: {
@@ -601,19 +585,11 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "The administrative team keeps the health centre running day to day." },
         { t: "h2", texte: "Coordination" },
-        { t: "p", texte: "Coordination makes sure each team has what it needs (staff, IT, equipment, premises and funding) to provide quality care. The coordinator is also available to patients who want to report a problem they have had at the health centre." },
+        { t: "personne", texte: "Coordination makes sure each team has what it needs (staff, IT, equipment, premises and funding) to provide quality care. The coordinator is also available to patients who want to report a problem they have had at the health centre.", src: "/images/photos/equipe-bruno.jpg", alt: "Portrait of a member of the administrative team", nom: "Bruno Sarrand", role: "Coordinator" },
         { t: "h2", texte: "Administration" },
-        { t: "p", texte: "The administration team manages the flat-fee system: patient registrations, contact with health insurance funds and invoicing, as well as reimbursements for outside care and equipment orders. You will meet them at your registration appointment. If you have a problem with your health insurance fund, or your insurance is not up to date, they will help you sort it out." },
+        { t: "personne", texte: "The administration team manages the flat-fee system: patient registrations, contact with health insurance funds and invoicing, as well as reimbursements for outside care and equipment orders. You will meet them at your registration appointment. If you have a problem with your health insurance fund, or your insurance is not up to date, they will help you sort it out.", src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait of a member of the administrative team", nom: "Emmanuel Ghesquiere", role: "Administrative officer" },
         { t: "h2", texte: "Accounts" },
-        { t: "p", texte: "The non-profit's accounts: recording transactions, invoices and payments, and banking." },
-        {
-          t: "portraits",
-          items: [
-            { src: "/images/photos/equipe-bruno.jpg", alt: "Portrait of a member of the administrative team", nom: "Bruno Sarrand", role: "Coordinator" },
-            { src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait of a member of the administrative team", nom: "Emmanuel Ghesquiere", role: "Administrative officer" },
-            { src: "/images/photos/equipe-ariane.jpg", alt: "Portrait of a member of the administrative team", nom: "Ariane Mugisha", role: "Accountant" },
-          ],
-        },
+        { t: "personne", texte: "The non-profit's accounts: recording transactions, invoices and payments, and banking.", src: "/images/photos/equipe-ariane.jpg", alt: "Portrait of a member of the administrative team", nom: "Ariane Mugisha", role: "Accountant" },
       ],
     },
   },
