@@ -334,6 +334,9 @@ img {
   align-items: center;
 }
 .hero .grille-2 {
+  /* Colonne du texte un peu plus large : la carte « Ouvert maintenant » garde de la place à côté des boutons. */
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
   padding-top: 72px;
   padding-bottom: 80px;
 }
@@ -427,6 +430,7 @@ img {
 .hero-actions .carte-horaires {
   position: static;
   min-width: 0;
+  padding: 16px 18px;
   box-shadow: none;
   border: 1.5px solid var(--bordure);
 }
@@ -1089,7 +1093,8 @@ img {
     padding-left: 20px;
     padding-right: 20px;
   }
-  .grille-2 {
+  .grille-2,
+  .hero .grille-2 {
     grid-template-columns: minmax(0, 1fr);
     gap: 48px;
   }
