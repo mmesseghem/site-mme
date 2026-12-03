@@ -1,5 +1,5 @@
 // Page « Petite enfance et parentalité » (Nos actions en santé) : trois activités pour les 0-3 ans et leurs parents.
-// Textes : document « Site internet : la récré » (décembre 2026) ; la petite enfance est suivie par Bernadette, complétés par les anciennes pages
+// Petite enfance suivie par Bernadette. Textes : document « Site internet : la récré » (décembre 2026), complétés par les anciennes pages
 // La Récré et Psychomotricité relationnelle. Photos : dossier « Photo Récré » (accord écrit de tous les parents).
 import type { Bloc } from "@/content/pages/types";
 import type { Locale } from "@/lib/i18n";
