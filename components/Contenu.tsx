@@ -91,6 +91,31 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
                 sizes={b.petite ? "260px" : b.grande ? "(max-width: 960px) 100vw, 760px" : "(max-width: 700px) 100vw, 340px"}
               />
             );
+          case "personne":
+            return (
+              <div key={i} className="personne">
+                <p>{b.texte}</p>
+                <figure>
+                  <Image src={b.src} alt={b.alt} width={600} height={600} sizes="120px" />
+                  <figcaption>
+                    <span className="portrait-nom">{b.nom}</span>
+                    <span className="portrait-role">{b.role}</span>
+                  </figcaption>
+                </figure>
+              </div>
+            );
+          case "portraits":
+            return (
+              <ul key={i} className="portraits">
+                {b.items.map((p) => (
+                  <li key={p.src}>
+                    <Image src={p.src} alt={p.alt} width={600} height={600} sizes="160px" />
+                    <span className="portrait-nom">{p.nom}</span>
+                    <span className="portrait-role">{p.role}</span>
+                  </li>
+                ))}
+              </ul>
+            );
           case "dates":
             return (
               <ol key={i} className="frise">
