@@ -26,11 +26,11 @@ const pages: Record<string, string> = {
   logopedie: "/equipe/logopedie",
   "actrice-en-sante": "/equipe/actrices-en-sante",
   "pole-administratif": "/equipe/pole-administratif",
-  "la-recre-lieu-de-rencontre-enfants-parents": "/actions/la-recre",
-  "la-recre": "/actions/la-recre",
-  "reouverture-de-la-recre-le-9-juin": "/actions/la-recre",
-  "pas-de-recre-ce-vendredi-2-novembre": "/actions/la-recre",
-  "psychomotricite-relationnelle": "/actions/psychomotricite-relationnelle",
+  "la-recre-lieu-de-rencontre-enfants-parents": "/actions/petite-enfance/la-recre",
+  "la-recre": "/actions/petite-enfance/la-recre",
+  "reouverture-de-la-recre-le-9-juin": "/actions/petite-enfance/la-recre",
+  "pas-de-recre-ce-vendredi-2-novembre": "/actions/petite-enfance/la-recre",
+  "psychomotricite-relationnelle": "/actions/petite-enfance/psychomotricite",
   "actions-en-sante": "/actions/planning",
 };
 

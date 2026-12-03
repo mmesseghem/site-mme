@@ -62,8 +62,7 @@ export const pratique = [
 
 export const actions = [
   "planning",
-  "la-recre",
-  "psychomotricite-relationnelle",
+  "petite-enfance", // La Récré, éveil musical et psychomotricité (page unique depuis le 2/12/2026)
 ] as const;
 
 // Pages de la maison médicale accessibles depuis l'accueil et le pied de page.
@@ -95,7 +94,7 @@ export type SoinSlug = (typeof soins)[number];
 export const pagesProvisoires: { segments: string[] }[] = [
   ...equipe.map((s) => ({ segments: ["equipe", s] })),
   ...pratique.map((s) => ({ segments: ["pratique", s] })),
-  // « planning » a sa propre page (app/[lang]/actions/planning), alimentée par l'espace d'administration.
-  ...actions.filter((s) => s !== "planning").map((s) => ({ segments: ["actions", s] })),
+  // « planning » et « petite-enfance » ont leur propre page (app/[lang]/actions/planning), alimentée par l'espace d'administration.
+  ...actions.filter((s) => s !== "planning" && s !== "petite-enfance").map((s) => ({ segments: ["actions", s] })),
   ...maison.map((s) => ({ segments: [s] })),
 ];
