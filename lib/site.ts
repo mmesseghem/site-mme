@@ -48,7 +48,7 @@ export const equipe = [
   "psychologue",
   "assistante-sociale",
   "logopedie",
-  // "ergotherapie" : page en brouillon (retirée du menu le 2/12/2026), en attendant la décision de Séverine.
+  "ergotherapie",
   "actrices-en-sante",
   "pole-administratif",
 ] as const;
@@ -85,6 +85,7 @@ export const soins = [
   "kinesitherapie",
   "psychologue",
   "logopedie",
+  "ergotherapie",
   "assistante-sociale",
 ] as const satisfies readonly PoleSlug[];
 export type SoinSlug = (typeof soins)[number];

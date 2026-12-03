@@ -18,7 +18,7 @@ const traces: Record<SoinSlug, React.ReactNode> = {
   ),
   psychologue: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
   logopedie: <path d="M4 5h16v11H10l-5 4v-4H4z" />,
-  // ergotherapie (page en brouillon) : <path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5" />,
+  ergotherapie: <path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5" />,
   "assistante-sociale": (
     <>
       <circle cx="8.5" cy="7" r="2.5" />

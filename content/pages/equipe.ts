@@ -442,7 +442,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     },
   },
 
-  // Page en brouillon (2/12/2026) : retirée du menu, adresse inactive, en attendant la décision de Séverine.
+  // Ergothérapie (Séverine) : texte de présentation à recevoir.
   "equipe/ergotherapie": {
     fr: {
       soustitre: "Garder ou retrouver son autonomie au quotidien",
