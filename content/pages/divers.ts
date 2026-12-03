@@ -33,7 +33,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "La maison médicale réunit une équipe pluridisciplinaire de première ligne : médecins, kinésithérapeutes, infirmières, accueil, assistante sociale, psychologue, logopède, ergothérapie et promotion de la santé." },
         { t: "p", texte: "Elle fonctionne en autogestion, sans hiérarchie : chacun participe aux réunions, à la cohésion de l'équipe et à la vie de la maison. Nous sommes attentifs au travail en situation de diversité socioculturelle et de précarité." },
-        { t: "aCompleter", texte: "Offres en cours : aucune annonce n'est reprise de l'ancien site. À compléter quand un poste s'ouvre (et comment postuler)." },
+        { t: "p", texte: "Quand un poste s'ouvre, l'offre est publiée sur cette page." },
         { t: "lien", texte: "Notre philosophie", href: "/philosophie" },
       ],
     },
@@ -42,7 +42,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Het wijkgezondheidscentrum brengt een multidisciplinair eerstelijnsteam samen: artsen, kinesitherapeuten, verpleegkundigen, onthaal, maatschappelijk assistent, psycholoog, logopedist, ergotherapie en gezondheidspromotie." },
         { t: "p", texte: "Het werkt zelfgestuurd, zonder hiërarchie: iedereen neemt deel aan de vergaderingen, de teamwerking en het leven van het centrum. We hebben oog voor werken in een context van socio-culturele diversiteit en kwetsbaarheid." },
-        { t: "aCompleter", texte: "Openstaande vacatures: aan te vullen wanneer er een functie vrijkomt (en hoe te solliciteren)." },
+        { t: "p", texte: "Wanneer er een functie vrijkomt, wordt de vacature op deze pagina gepubliceerd." },
         { t: "lien", texte: "Onze visie", href: "/philosophie" },
       ],
     },
@@ -51,7 +51,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "The health centre brings together a multidisciplinary primary care team: doctors, physiotherapists, nurses, reception, social worker, psychologist, speech therapist, occupational therapy and health promotion." },
         { t: "p", texte: "It is self-managed, without hierarchy: everyone takes part in meetings, team life and the running of the centre. We value working in a context of socio-cultural diversity and hardship." },
-        { t: "aCompleter", texte: "Current vacancies: to be completed when a position opens (and how to apply)." },
+        { t: "p", texte: "When a position opens, the vacancy is published on this page." },
         { t: "lien", texte: "Our philosophy", href: "/philosophie" },
       ],
     },
@@ -62,7 +62,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       soustitre: "Les nouvelles de la maison médicale et du quartier",
       blocs: [
         { t: "p", texte: "La newsletter présente les activités, les campagnes de prévention et les nouvelles de l'équipe. Elle est aussi disponible en salle d'attente." },
-        { t: "aCompleter", texte: "Inscription à la newsletter et archive des anciens numéros : à venir avec l'espace d'administration (outil d'envoi à choisir)." },
+        { t: "p", texte: "Les numéros publiés sont à lire ci-dessous. L'inscription en ligne, pour recevoir la newsletter par e-mail, arrivera bientôt sur cette page." },
         { t: "lien", texte: "Voir le planning des activités", href: "/actions/planning" },
       ],
     },
@@ -70,7 +70,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       soustitre: "Nieuws van het wijkgezondheidscentrum en de wijk",
       blocs: [
         { t: "p", texte: "De nieuwsbrief stelt de activiteiten, preventiecampagnes en het nieuws van het team voor. U vindt hem ook in de wachtzaal." },
-        { t: "aCompleter", texte: "Inschrijving op de nieuwsbrief en archief: volgt met de beheerruimte." },
+        { t: "p", texte: "De verschenen nummers kunt u hieronder lezen. De online inschrijving, om de nieuwsbrief per e-mail te ontvangen, komt binnenkort op deze pagina." },
         { t: "lien", texte: "Bekijk de activiteitenplanning", href: "/actions/planning" },
       ],
     },
@@ -78,38 +78,30 @@ export const pagesDivers: Record<string, PageTraduite> = {
       soustitre: "News from the health centre and the neighbourhood",
       blocs: [
         { t: "p", texte: "The newsletter presents our activities, prevention campaigns and team news. It is also available in the waiting room." },
-        { t: "aCompleter", texte: "Newsletter sign-up and archive: coming with the administration area." },
+        { t: "p", texte: "Published issues can be read below. Online sign-up, to receive the newsletter by email, will soon be available on this page." },
         { t: "lien", texte: "See the activity schedule", href: "/actions/planning" },
       ],
     },
   },
 
+  // Page Planning : seuls le sous-titre et le premier paragraphe sont affichés, au-dessus du planning.
   "actions/planning": {
     fr: {
       soustitre: "Ateliers, balades santé et actions de prévention",
       blocs: [
         { t: "p", texte: "La maison médicale propose tout au long de l'année des activités ouvertes à tous : balades santé, yoga, ateliers créatifs ou cuisine, animations en salle d'attente et campagnes de prévention." },
-        { t: "aCompleter", texte: "Planning des activités : il sera géré directement par l'équipe depuis l'espace d'administration (affichage par mois ou en liste, inscriptions)." },
-        { t: "p", texte: "En attendant, renseignez-vous à l'accueil ou consultez les affiches en salle d'attente." },
-        { t: "lien", texte: "Les actrices en santé", href: "/equipe/actrices-en-sante" },
       ],
     },
     nl: {
       soustitre: "Workshops, gezondheidswandelingen en preventieacties",
       blocs: [
         { t: "p", texte: "Het wijkgezondheidscentrum organiseert het hele jaar door activiteiten voor iedereen: gezondheidswandelingen, yoga, creatieve of kookworkshops, animaties in de wachtzaal en preventiecampagnes." },
-        { t: "aCompleter", texte: "Activiteitenplanning: wordt rechtstreeks door het team beheerd via de beheerruimte." },
-        { t: "p", texte: "Ondertussen kunt u informatie vragen aan het onthaal of de affiches in de wachtzaal bekijken." },
-        { t: "lien", texte: "De gezondheidswerkers", href: "/equipe/actrices-en-sante" },
       ],
     },
     en: {
       soustitre: "Workshops, health walks and prevention activities",
       blocs: [
         { t: "p", texte: "Throughout the year, the health centre offers activities open to everyone: health walks, yoga, craft or cooking workshops, waiting-room activities and prevention campaigns." },
-        { t: "aCompleter", texte: "Activity schedule: will be managed directly by the team from the administration area." },
-        { t: "p", texte: "In the meantime, ask at reception or look at the posters in the waiting room." },
-        { t: "lien", texte: "Our community health workers", href: "/equipe/actrices-en-sante" },
       ],
     },
   },
