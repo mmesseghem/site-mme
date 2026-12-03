@@ -303,4 +303,171 @@ export const pagesPratique: Record<string, PageTraduite> = {
       ],
     },
   },
+
+  // Numéros utiles (repris de la liste de l'ancien site, 2020). Chaque numéro a été revérifié
+  // sur une source officielle ou publique le 3/12/2026. À relire une fois par an.
+  "pratique/numeros-utiles": {
+    fr: {
+      soustitre: "Urgences, gardes et lignes d'écoute, à Bruxelles et en Belgique",
+      blocs: [
+        {
+          t: "encadre",
+          titre: "Une vie est en danger ?",
+          texte: "Appelez immédiatement le 112. Pour un souci de santé qui peut attendre, contactez la maison médicale au 02 424 25 40, du lundi au vendredi de 8h à 19h.",
+        },
+        { t: "h2", texte: "Urgences et gardes" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "112", nom: "Ambulance et pompiers.", texte: "24 h/24, gratuit." },
+            { numero: "101", nom: "Police.", texte: "Pour une urgence qui demande une protection. 24 h/24, gratuit." },
+            { numero: "1733", nom: "Médecin de garde.", texte: "Quand la maison médicale est fermée (soirs, week-ends et jours fériés), pour un problème qui ne peut pas attendre." },
+            { numero: "070 245 245", nom: "Centre Antipoisons.", texte: "En cas de contact avec un produit qui peut être toxique (médicament, produit ménager, plante…). 24 h/24, gratuit." },
+            { numero: "0903 99 000", nom: "Pharmacie de garde.", texte: "Appel payant (1,50 € par minute). Gratuit sur le site pharmacie.be." },
+            { numero: "02 426 10 26", nom: "Dentiste de garde à Bruxelles.", texte: "Le soir et le week-end." },
+          ],
+        },
+        { t: "h2", texte: "Besoin de parler" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "107", nom: "Télé-Accueil.", texte: "Quelqu'un à qui parler, en français. 24 h/24, gratuit et anonyme." },
+            { numero: "106", nom: "Tele-Onthaal.", texte: "Le même service, en néerlandais. 24 h/24, gratuit et anonyme." },
+            { numero: "0800 32 123", nom: "Centre de prévention du suicide.", texte: "Pour vous ou pour un proche, en français. 24 h/24, gratuit et anonyme." },
+            { numero: "1813", nom: "Zelfmoordlijn.", texte: "Le même service, en néerlandais. 24 h/24, gratuit et anonyme." },
+            { numero: "103", nom: "Écoute-Enfants.", texte: "Pour les enfants, les adolescents et les parents, en français. Tous les jours de 10h à minuit, gratuit." },
+            { numero: "102", nom: "Awel.", texte: "Pour les enfants et les jeunes, en néerlandais. Gratuit." },
+          ],
+        },
+        { t: "h2", texte: "Violences" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "0800 30 030", nom: "Écoute violences conjugales.", texte: "Pour les victimes, les auteurs et leurs proches. 24 h/24, gratuit et anonyme, aussi par chat sur ecouteviolencesconjugales.be." },
+            { numero: "1712", nom: "Hulplijn 1712.", texte: "Violences, abus et maltraitance d'enfants, en néerlandais. Les jours ouvrables, gratuit et anonyme." },
+            { numero: "0800 98 100", nom: "SOS Viol.", texte: "Pour les victimes de violences sexuelles et leurs proches. En semaine, gratuit." },
+            { numero: "02 535 45 42", nom: "Centre de prise en charge des violences sexuelles (CPVS).", texte: "CHU Saint-Pierre, rue Haute 320, 1000 Bruxelles. 24 h/24, gratuit. Venez le plus vite possible, idéalement dans les 7 jours." },
+            { numero: "116 000", nom: "Child Focus.", texte: "Disparition ou exploitation sexuelle d'un enfant. Gratuit." },
+            { numero: "0471 414 333", nom: "SOS Parents.", texte: "Pour les parents à bout (épuisement parental). 7 jours sur 7, de 8h à 20h." },
+          ],
+        },
+        { t: "h2", texte: "Alcool et drogues" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "02 227 52 52", nom: "Infor-Drogues.", texte: "Pour les personnes qui consomment et pour leur entourage. Du lundi au vendredi de 8h à 22h, le samedi de 10h à 14h." },
+          ],
+        },
+        { t: "p", texte: "Notre assistante sociale et notre psychologue peuvent aussi vous écouter et vous orienter : parlez-en à l'accueil." },
+      ],
+    },
+    nl: {
+      soustitre: "Noodnummers, wachtdiensten en hulplijnen, in Brussel en in België",
+      blocs: [
+        {
+          t: "encadre",
+          titre: "Is een leven in gevaar?",
+          texte: "Bel meteen 112. Voor een gezondheidsprobleem dat kan wachten, contacteer het wijkgezondheidscentrum op 02 424 25 40, van maandag tot vrijdag van 8 tot 19 uur.",
+        },
+        { t: "h2", texte: "Noodnummers en wachtdiensten" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "112", nom: "Ziekenwagen en brandweer.", texte: "24/7, gratis." },
+            { numero: "101", nom: "Politie.", texte: "Voor een noodgeval waarbij bescherming nodig is. 24/7, gratis." },
+            { numero: "1733", nom: "Huisarts van wacht.", texte: "Wanneer het wijkgezondheidscentrum gesloten is ('s avonds, in het weekend en op feestdagen), voor een probleem dat niet kan wachten." },
+            { numero: "070 245 245", nom: "Antigifcentrum.", texte: "Bij contact met een mogelijk giftig product (geneesmiddel, huishoudproduct, plant…). 24/7, gratis." },
+            { numero: "0903 99 000", nom: "Apotheek van wacht.", texte: "Betalend nummer (1,50 € per minuut). Gratis op de website apotheek.be." },
+            { numero: "02 426 10 26", nom: "Tandarts van wacht in Brussel.", texte: "'s Avonds en in het weekend." },
+          ],
+        },
+        { t: "h2", texte: "Nood aan een gesprek" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "106", nom: "Tele-Onthaal.", texte: "Iemand om mee te praten, in het Nederlands. 24/7, gratis en anoniem." },
+            { numero: "107", nom: "Télé-Accueil.", texte: "Dezelfde dienst, in het Frans. 24/7, gratis en anoniem." },
+            { numero: "1813", nom: "Zelfmoordlijn.", texte: "Voor jezelf of voor een naaste, in het Nederlands. 24/7, gratis en anoniem." },
+            { numero: "0800 32 123", nom: "Centre de prévention du suicide.", texte: "Dezelfde dienst, in het Frans. 24/7, gratis en anoniem." },
+            { numero: "102", nom: "Awel.", texte: "Voor kinderen en jongeren, in het Nederlands. Gratis." },
+            { numero: "103", nom: "Écoute-Enfants.", texte: "Voor kinderen, jongeren en ouders, in het Frans. Elke dag van 10 uur tot middernacht, gratis." },
+          ],
+        },
+        { t: "h2", texte: "Geweld" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "1712", nom: "Hulplijn 1712.", texte: "Voor vragen over geweld, misbruik en kindermishandeling, in het Nederlands. Op werkdagen, gratis en anoniem." },
+            { numero: "0800 30 030", nom: "Écoute violences conjugales.", texte: "Partnergeweld, voor slachtoffers, plegers en naasten, in het Frans. 24/7, gratis en anoniem, ook via chat op ecouteviolencesconjugales.be." },
+            { numero: "0800 98 100", nom: "SOS Viol.", texte: "Voor slachtoffers van seksueel geweld en hun naasten, in het Frans. Op weekdagen, gratis." },
+            { numero: "02 535 45 42", nom: "Zorgcentrum na Seksueel Geweld (ZSG).", texte: "UMC Sint-Pieter, Hoogstraat 320, 1000 Brussel. 24/7, gratis. Kom zo snel mogelijk, liefst binnen de 7 dagen." },
+            { numero: "116 000", nom: "Child Focus.", texte: "Verdwijning of seksuele uitbuiting van een kind. Gratis." },
+            { numero: "0471 414 333", nom: "SOS Parents.", texte: "Voor ouders die het niet meer aankunnen (ouderlijke burn-out), in het Frans. 7 dagen op 7, van 8 tot 20 uur." },
+          ],
+        },
+        { t: "h2", texte: "Alcohol en drugs" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "02 227 52 52", nom: "Infor-Drogues.", texte: "Voor gebruikers en hun omgeving, in het Frans. Van maandag tot vrijdag van 8 tot 22 uur, op zaterdag van 10 tot 14 uur." },
+          ],
+        },
+        { t: "p", texte: "Onze maatschappelijk werkster en onze psychologe kunnen ook naar u luisteren en u doorverwijzen: vraag ernaar aan het onthaal." },
+      ],
+    },
+    en: {
+      soustitre: "Emergencies, out-of-hours services and helplines, in Brussels and Belgium",
+      blocs: [
+        {
+          t: "encadre",
+          titre: "Is a life in danger?",
+          texte: "Call 112 immediately. For a health problem that can wait, contact the health centre on 02 424 25 40, Monday to Friday from 8 am to 7 pm.",
+        },
+        { t: "h2", texte: "Emergencies and out-of-hours services" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "112", nom: "Ambulance and fire brigade.", texte: "24/7, free." },
+            { numero: "101", nom: "Police.", texte: "For an emergency that requires protection. 24/7, free." },
+            { numero: "1733", nom: "Out-of-hours doctor.", texte: "When the health centre is closed (evenings, weekends and public holidays), for a problem that cannot wait." },
+            { numero: "070 245 245", nom: "Poison Centre.", texte: "After contact with a possibly toxic product (medicine, household product, plant…). 24/7, free." },
+            { numero: "0903 99 000", nom: "Pharmacy on duty.", texte: "Paid call (€1.50 per minute). Free on the website pharmacie.be." },
+            { numero: "02 426 10 26", nom: "Dentist on duty in Brussels.", texte: "Evenings and weekends." },
+          ],
+        },
+        { t: "h2", texte: "Someone to talk to" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "107", nom: "Télé-Accueil.", texte: "Someone to talk to, in French. 24/7, free and anonymous." },
+            { numero: "106", nom: "Tele-Onthaal.", texte: "The same service, in Dutch. 24/7, free and anonymous." },
+            { numero: "0800 32 123", nom: "Suicide prevention line.", texte: "For yourself or someone close to you, in French. 24/7, free and anonymous." },
+            { numero: "1813", nom: "Zelfmoordlijn.", texte: "The same service, in Dutch. 24/7, free and anonymous." },
+            { numero: "103", nom: "Écoute-Enfants.", texte: "For children, teenagers and parents, in French. Every day from 10 am to midnight, free." },
+            { numero: "102", nom: "Awel.", texte: "For children and young people, in Dutch. Free." },
+          ],
+        },
+        { t: "h2", texte: "Violence" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "0800 30 030", nom: "Domestic violence helpline.", texte: "For victims, perpetrators and those close to them, in French. 24/7, free and anonymous, also by chat on ecouteviolencesconjugales.be." },
+            { numero: "1712", nom: "Hulplijn 1712.", texte: "Violence, abuse and child abuse, in Dutch. Working days, free and anonymous." },
+            { numero: "0800 98 100", nom: "SOS Viol.", texte: "For victims of sexual violence and those close to them, in French. Weekdays, free." },
+            { numero: "02 535 45 42", nom: "Sexual Assault Care Centre (CPVS).", texte: "CHU Saint-Pierre, rue Haute 320, 1000 Brussels. 24/7, free. Come as soon as possible, ideally within 7 days." },
+            { numero: "116 000", nom: "Child Focus.", texte: "Missing or sexually exploited children. Free." },
+            { numero: "0471 414 333", nom: "SOS Parents.", texte: "For exhausted parents (parental burnout), in French. 7 days a week, 8 am to 8 pm." },
+          ],
+        },
+        { t: "h2", texte: "Alcohol and drugs" },
+        {
+          t: "numeros",
+          items: [
+            { numero: "02 227 52 52", nom: "Infor-Drogues.", texte: "For people who use drugs and those around them, in French. Monday to Friday 8 am to 10 pm, Saturday 10 am to 2 pm." },
+          ],
+        },
+        { t: "p", texte: "Our social worker and our psychologist can also listen to you and guide you: ask at reception." },
+      ],
+    },
+  },
 };

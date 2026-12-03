@@ -20,6 +20,8 @@ export type Bloc =
   | { t: "portraits"; items: { src: string; alt: string; nom: string; role: string }[] }
   // Paragraphe accompagné d'un portrait rond (nom et fonction) à côté du texte.
   | { t: "personne"; texte: string; src: string; alt: string; nom: string; role: string }
+  // Numéros de téléphone utiles : chaque numéro est cliquable (appel direct sur téléphone).
+  | { t: "numeros"; items: { numero: string; nom: string; texte: string; verifier?: true }[] }
   | { t: "citation"; texte: string }
   | { t: "questions"; items: { q: string; r: string[] }[] };
 

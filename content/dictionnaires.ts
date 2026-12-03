@@ -49,6 +49,7 @@ const fr = {
     "demande-medicaments": "Demande de médicament(s)",
     inscription: "S'inscrire à la maison médicale",
     faq: "FAQ",
+    "numeros-utiles": "Numéros utiles",
     newsletter: "Newsletter",
   } satisfies Record<PratiqueSlug, string>,
   actions: {
@@ -191,6 +192,7 @@ const nl: Dictionnaire = {
     "demande-medicaments": "Aanvraag geneesmiddel(en)",
     inscription: "Inschrijven in het wijkgezondheidscentrum",
     faq: "Veelgestelde vragen",
+    "numeros-utiles": "Nuttige nummers",
     newsletter: "Nieuwsbrief",
   },
   actions: {
@@ -331,6 +333,7 @@ const en: Dictionnaire = {
     "demande-medicaments": "Medication request",
     inscription: "Register as a patient",
     faq: "FAQ",
+    "numeros-utiles": "Useful numbers",
     newsletter: "Newsletter",
   },
   actions: {
