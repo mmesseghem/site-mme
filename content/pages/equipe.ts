@@ -445,24 +445,90 @@ export const pagesEquipe: Record<string, PageTraduite> = {
   // Ergothérapie (Séverine) : texte de présentation à recevoir.
   "equipe/ergotherapie": {
     fr: {
-      soustitre: "Garder ou retrouver son autonomie au quotidien",
+      soustitre: "Garder, retrouver ou développer son autonomie au quotidien",
       blocs: [
-        { t: "p", texte: "L'ergothérapie aide les personnes à garder ou retrouver leur autonomie dans les activités de la vie quotidienne." },
-        { t: "aCompleter", texte: "Présentation de l'ergothérapie à la maison médicale (pour qui, comment prendre rendez-vous, remboursement) : à rédiger par l'équipe." },
+        { t: "p", texte: "L'ergothérapie aide les personnes à garder, retrouver ou développer leur autonomie dans les activités de tous les jours. L'objectif : que vous puissiez continuer à faire ce qui compte pour vous, chez vous, en toute sécurité." },
+        { t: "p", texte: "Séverine, ergothérapeute de la maison médicale, part toujours de vos besoins, de vos habitudes et de vos envies. Elle cherche avec vous la solution la plus adaptée à votre situation." },
+        { t: "h2", texte: "Pour qui ?" },
+        {
+          t: "liste",
+          items: [
+            "les personnes âgées qui souhaitent rester à domicile le plus longtemps possible ;",
+            "les personnes qui rencontrent des difficultés au quotidien à cause d'une maladie, d'un handicap ou de douleurs ;",
+            "les personnes qui rentrent d'une hospitalisation ou se remettent d'une chute ;",
+            "les proches et aidants qui se posent des questions sur la manière d'aider au mieux.",
+          ],
+        },
+        { t: "h2", texte: "Comment peut-elle vous aider ?" },
+        {
+          t: "liste",
+          items: [
+            "Adapter votre domicile : elle vient chez vous pour repérer les risques de chute et les obstacles, puis vous propose des aménagements simples (barres d'appui, éclairage, rangement, tapis à retirer, accès à la salle de bain…).",
+            "Trouver les aides techniques utiles : siège de douche, rehausseur de toilette, déambulateur, couverts adaptés, pince de préhension… Elle vous conseille sur le matériel adapté et sur l'endroit où vous le procurer.",
+            "Gagner en autonomie au quotidien : elle vous aide à trouver des gestes et des astuces pour vous laver, vous habiller, cuisiner, faire vos courses ou vos activités de loisirs plus facilement et avec moins de fatigue.",
+          ],
+        },
+        { t: "h2", texte: "Comment ça se passe ?" },
+        { t: "p", texte: "Lors d'une première rencontre, à la maison médicale ou à votre domicile, Séverine fait le point avec vous sur vos difficultés et vos besoins. Ensemble, vous définissez ce qui est le plus important pour vous. Elle vous propose ensuite des solutions concrètes, et assure un suivi si nécessaire." },
+        { t: "encadre", titre: "Un service offert par la maison médicale", texte: "L'ergothérapie est gratuite pour les patients de la maison médicale. Pour prendre rendez-vous, parlez-en à votre médecin, à un membre de l'équipe ou à l'accueil." },
       ],
     },
     nl: {
-      soustitre: "Zelfstandig blijven of opnieuw worden in het dagelijks leven",
+      soustitre: "Zelfstandig blijven, opnieuw worden of meer worden in het dagelijks leven",
       blocs: [
-        { t: "p", texte: "Ergotherapie helpt mensen om zelfstandig te blijven of opnieuw te worden in hun dagelijkse activiteiten." },
-        { t: "aCompleter", texte: "Voorstelling van ergotherapie in het wijkgezondheidscentrum (voor wie, hoe een afspraak maken, terugbetaling): op te stellen door het team." },
+        { t: "p", texte: "Ergotherapie helpt mensen om zelfstandig te blijven, het opnieuw te worden of meer zelfstandigheid te ontwikkelen in hun dagelijkse activiteiten. Het doel: dat u kunt blijven doen wat voor u belangrijk is, thuis en in alle veiligheid." },
+        { t: "p", texte: "Séverine, ergotherapeute van het wijkgezondheidscentrum, vertrekt altijd van uw noden, uw gewoonten en uw wensen. Ze zoekt samen met u naar de oplossing die het best bij uw situatie past." },
+        { t: "h2", texte: "Voor wie?" },
+        {
+          t: "liste",
+          items: [
+            "ouderen die zo lang mogelijk thuis willen blijven wonen;",
+            "mensen die in het dagelijks leven moeilijkheden ondervinden door een ziekte, een handicap of pijn;",
+            "mensen die terugkomen na een ziekenhuisopname of herstellen van een val;",
+            "naasten en mantelzorgers die zich afvragen hoe ze het best kunnen helpen.",
+          ],
+        },
+        { t: "h2", texte: "Hoe kan ze u helpen?" },
+        {
+          t: "liste",
+          items: [
+            "Uw woning aanpassen: ze komt bij u thuis om valrisico's en obstakels op te sporen en stelt daarna eenvoudige aanpassingen voor (steunbeugels, verlichting, opbergruimte, tapijten weghalen, toegang tot de badkamer…).",
+            "Nuttige hulpmiddelen vinden: douchestoel, toiletverhoger, rollator, aangepast bestek, grijptang… Ze adviseert u over het juiste materiaal en waar u het kunt krijgen.",
+            "Zelfstandiger worden in het dagelijks leven: ze helpt u bewegingen en tips te vinden om u gemakkelijker en met minder vermoeidheid te wassen, aan te kleden, te koken, boodschappen te doen of uw vrijetijdsactiviteiten uit te voeren.",
+          ],
+        },
+        { t: "h2", texte: "Hoe verloopt het?" },
+        { t: "p", texte: "Tijdens een eerste ontmoeting, in het wijkgezondheidscentrum of bij u thuis, overloopt Séverine met u uw moeilijkheden en noden. Samen bepaalt u wat voor u het belangrijkst is. Daarna stelt ze concrete oplossingen voor en zorgt ze indien nodig voor een opvolging." },
+        { t: "encadre", titre: "Een dienst aangeboden door het wijkgezondheidscentrum", texte: "Ergotherapie is gratis voor de patiënten van het wijkgezondheidscentrum. Om een afspraak te maken, spreekt u erover met uw arts, met een teamlid of aan het onthaal." },
       ],
     },
     en: {
-      soustitre: "Staying independent in everyday life",
+      soustitre: "Keeping, regaining or building independence in everyday life",
       blocs: [
-        { t: "p", texte: "Occupational therapy helps people stay or become independent again in their everyday activities." },
-        { t: "aCompleter", texte: "Description of occupational therapy at the health centre (who it is for, how to book, reimbursement): to be written by the team." },
+        { t: "p", texte: "Occupational therapy helps people keep, regain or build their independence in everyday activities. The aim: that you can keep doing what matters to you, at home, safely." },
+        { t: "p", texte: "Séverine, the health centre's occupational therapist, always starts from your needs, your habits and your wishes. Together with you, she looks for the solution that best suits your situation." },
+        { t: "h2", texte: "Who is it for?" },
+        {
+          t: "liste",
+          items: [
+            "older people who want to stay at home for as long as possible;",
+            "people who have difficulties in daily life because of an illness, a disability or pain;",
+            "people returning home after a hospital stay or recovering from a fall;",
+            "relatives and carers who wonder how best to help.",
+          ],
+        },
+        { t: "h2", texte: "How can she help you?" },
+        {
+          t: "liste",
+          items: [
+            "Adapting your home: she visits you to spot fall risks and obstacles, then suggests simple changes (grab bars, lighting, storage, rugs to remove, access to the bathroom…).",
+            "Finding useful aids: shower seat, raised toilet seat, walker, adapted cutlery, reaching aid… She advises you on suitable equipment and where to get it.",
+            "Becoming more independent day to day: she helps you find movements and tips to wash, dress, cook, shop or enjoy your leisure activities more easily and with less fatigue.",
+          ],
+        },
+        { t: "h2", texte: "How does it work?" },
+        { t: "p", texte: "At a first meeting, at the health centre or at your home, Séverine reviews your difficulties and needs with you. Together, you decide what matters most to you. She then suggests practical solutions and follows up if needed." },
+        { t: "encadre", titre: "A service offered by the health centre", texte: "Occupational therapy is free for patients of the health centre. To make an appointment, talk to your doctor, a member of the team or reception." },
       ],
     },
   },
