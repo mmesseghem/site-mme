@@ -57,6 +57,7 @@ export const pratique = [
   "demande-medicaments",
   "inscription",
   "faq",
+  "numeros-utiles",
   "newsletter",
 ] as const;
 

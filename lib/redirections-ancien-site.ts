@@ -11,6 +11,9 @@ const pages: Record<string, string> = {
   contacts: "/contact",
   "demande-dordonnance": "/pratique/demande-medicaments",
   faq: "/pratique/faq",
+  // Anciennes listes de lignes d'écoute (2020) : remplacées par la page « Numéros utiles ».
+  "voici-une-liste-de-services-a-votre-ecoute-pendant-cette-periode-de-confinenement": "/pratique/numeros-utiles",
+  "numero-vert-destine-aux-urgences-sociales-en-cette-periode-de-confinement": "/pratique/numeros-utiles",
   "sinscrire-a-la-maison-medicale": "/pratique/inscription",
   news: "/pratique/newsletter",
   newsletter: "/pratique/newsletter",
@@ -63,11 +66,11 @@ const annoncesDepassees = [
   "fermeture-exceptionnelle-ce-2-novembre-2018", "fermeture-exceptionnelle-le-15-novembre",
   "le-port-du-masque-en-tissu-lavable", "le-port-du-masque", "mesures-actuelles-covid-19", "mesures-pour-bruxelles",
   "modification-des-heures-douverture-de-laccueil-de-la-maison-medicale", "nous-sommes-toujours-la-pour-vous",
-  "nouvelles-mesures", "numero-vert-destine-aux-urgences-sociales-en-cette-periode-de-confinement",
+  "nouvelles-mesures",
   "par-ce-que-le-confinement-peut-etre-generateur-de-tensions-dans-nos-foyers",
   "plan-ete-a-partir-du-9-juin-suite-au-codeco-du-11-mai", "rencontre-autour-du-confinement",
   "rencontre-autour-du-confinement-2", "seance-dinformation-sur-la-vaccination-covid-19-en-ligne", "testing-covid",
-  "telechargements", "voici-une-liste-de-services-a-votre-ecoute-pendant-cette-periode-de-confinenement",
+  "telechargements",
   "votre-vaccination-contre-la-covid-a-la-maison-medicale-par-nos-medecins",
 ];
 
