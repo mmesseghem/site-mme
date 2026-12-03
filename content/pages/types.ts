@@ -16,6 +16,8 @@ export type Bloc =
   // petite : plus réduite (portraits) ; grande : toute la largeur du texte.
   | { t: "photo"; src: string; alt: string; largeur: number; hauteur: number; petite?: true; grande?: true }
   | { t: "dates"; items: { date: string; titre?: string; texte: string }[] }
+  // Portraits : petite grille de photos avec nom et fonction (accord de chaque personne requis).
+  | { t: "portraits"; items: { src: string; alt: string; nom: string; role: string }[] }
   | { t: "citation"; texte: string }
   | { t: "questions"; items: { q: string; r: string[] }[] };
 

@@ -478,7 +478,13 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Les actrices en santé sont les référentes en promotion de la santé de la maison médicale. Elles mènent des actions qui favorisent l'accès à l'information, le dialogue, l'apprentissage collectif et la création de liens sociaux, avec une approche inclusive, participative et bienveillante." },
         { t: "p", texte: "Leur objectif : faire de la santé un projet commun, vivant et accessible à toutes et tous, à l'écoute de vos besoins en santé et en bien-être." },
-        { t: "aCompleter", texte: "Présentation de l'équipe : à vérifier et compléter." },
+        {
+          t: "portraits",
+          items: [
+            { src: "/images/photos/equipe-marta.jpg", alt: "Portrait d'une actrice en santé de la maison médicale", nom: "Marta", role: "Actrice en santé" },
+            { src: "/images/photos/equipe-severine.jpg", alt: "Portrait d'une actrice en santé de la maison médicale", nom: "Séverine", role: "Actrice en santé" },
+          ],
+        },
         { t: "h2", texte: "Au quotidien" },
         {
           t: "liste",
@@ -499,7 +505,13 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "De gezondheidswerkers zijn de referentiepersonen voor gezondheidspromotie in het wijkgezondheidscentrum. Ze organiseren acties die de toegang tot informatie, de dialoog, het samen leren en sociale contacten bevorderen, op een inclusieve, participatieve en zorgzame manier." },
         { t: "p", texte: "Hun doel: van gezondheid een gemeenschappelijk, levendig project maken dat voor iedereen toegankelijk is, met aandacht voor uw noden op het vlak van gezondheid en welzijn." },
-        { t: "aCompleter", texte: "Voorstelling van het team: te controleren en aan te vullen." },
+        {
+          t: "portraits",
+          items: [
+            { src: "/images/photos/equipe-marta.jpg", alt: "Portret van een gezondheidswerker van het wijkgezondheidscentrum", nom: "Marta", role: "Gezondheidswerker" },
+            { src: "/images/photos/equipe-severine.jpg", alt: "Portret van een gezondheidswerker van het wijkgezondheidscentrum", nom: "Séverine", role: "Gezondheidswerker" },
+          ],
+        },
         { t: "h2", texte: "Dagelijks werk" },
         {
           t: "liste",
@@ -520,7 +532,13 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "p", texte: "Our community health workers lead health promotion at the health centre. They run activities that improve access to information, encourage dialogue and shared learning, and build social connections, with an inclusive, participatory and caring approach." },
         { t: "p", texte: "Their aim: to make health a shared, lively project that is accessible to everyone, listening to your needs for health and well-being." },
-        { t: "aCompleter", texte: "Team introduction: to be checked and completed." },
+        {
+          t: "portraits",
+          items: [
+            { src: "/images/photos/equipe-marta.jpg", alt: "Portrait of one of the health centre's community health workers", nom: "Marta", role: "Community health worker" },
+            { src: "/images/photos/equipe-severine.jpg", alt: "Portrait of one of the health centre's community health workers", nom: "Séverine", role: "Community health worker" },
+          ],
+        },
         { t: "h2", texte: "Day to day" },
         {
           t: "liste",
@@ -549,7 +567,14 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "Le service administratif gère le forfait : inscriptions des patients, échanges avec les mutuelles et facturation, mais aussi les remboursements de soins extérieurs et les commandes de matériel. Vous le rencontrez lors de votre rendez-vous d'inscription. En cas de souci avec votre mutuelle, ou si vous n'êtes pas en ordre d'assurabilité, il vous aide à régler la situation." },
         { t: "h2", texte: "Comptabilité" },
         { t: "p", texte: "La comptabilité de l'ASBL : enregistrement des opérations, factures et paiements, opérations bancaires." },
-        { t: "aCompleter", texte: "Noms et fonctions : à vérifier et compléter." },
+        {
+          t: "portraits",
+          items: [
+            { src: "/images/photos/equipe-bruno.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Bruno Sarrand", role: "Coordinateur" },
+            { src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Emmanuel Ghesquiere", role: "Employé administratif" },
+            { src: "/images/photos/equipe-ariane.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Ariane Mugisha", role: "Comptable" },
+          ],
+        },
       ],
     },
     nl: {
@@ -562,7 +587,14 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "De administratieve dienst beheert het forfait: inschrijvingen van patiënten, contacten met de ziekenfondsen en facturatie, maar ook terugbetalingen van externe zorg en bestellingen van materiaal. U ontmoet de dienst bij uw inschrijvingsafspraak. Hebt u een probleem met uw ziekenfonds, of bent u niet in orde met uw verzekerbaarheid, dan helpt de dienst u om dat te regelen." },
         { t: "h2", texte: "Boekhouding" },
         { t: "p", texte: "De boekhouding van de vzw: registratie van verrichtingen, facturen en betalingen, bankverrichtingen." },
-        { t: "aCompleter", texte: "Namen en functies: te controleren en aan te vullen." },
+        {
+          t: "portraits",
+          items: [
+            { src: "/images/photos/equipe-bruno.jpg", alt: "Portret van een lid van het administratief team", nom: "Bruno Sarrand", role: "Coördinator" },
+            { src: "/images/photos/equipe-emmanuel.jpg", alt: "Portret van een lid van het administratief team", nom: "Emmanuel Ghesquiere", role: "Administratief medewerker" },
+            { src: "/images/photos/equipe-ariane.jpg", alt: "Portret van een lid van het administratief team", nom: "Ariane Mugisha", role: "Boekhouder" },
+          ],
+        },
       ],
     },
     en: {
@@ -575,7 +607,14 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "The administration team manages the flat-fee system: patient registrations, contact with health insurance funds and invoicing, as well as reimbursements for outside care and equipment orders. You will meet them at your registration appointment. If you have a problem with your health insurance fund, or your insurance is not up to date, they will help you sort it out." },
         { t: "h2", texte: "Accounts" },
         { t: "p", texte: "The non-profit's accounts: recording transactions, invoices and payments, and banking." },
-        { t: "aCompleter", texte: "Names and roles: to be checked and completed." },
+        {
+          t: "portraits",
+          items: [
+            { src: "/images/photos/equipe-bruno.jpg", alt: "Portrait of a member of the administrative team", nom: "Bruno Sarrand", role: "Coordinator" },
+            { src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait of a member of the administrative team", nom: "Emmanuel Ghesquiere", role: "Administrative officer" },
+            { src: "/images/photos/equipe-ariane.jpg", alt: "Portrait of a member of the administrative team", nom: "Ariane Mugisha", role: "Accountant" },
+          ],
+        },
       ],
     },
   },

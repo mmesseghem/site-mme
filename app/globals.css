@@ -1634,3 +1634,10 @@ img {
 .activite .acc-pl-fort .acc-pl-corps a { font-weight: 700; color: var(--bordeaux); }
 @media (max-width: 760px) { .pl-forts { grid-template-columns: minmax(0, 1fr); } .pl-fort { padding: 14px; gap: 12px; } }
 .pl-complet { background: #fcebeb; color: #a32d2d; }
+
+/* Portraits de l'équipe (bloc « portraits », 3/12/2026) */
+.portraits { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px; margin: 24px 0; padding: 0; list-style: none; clear: both; }
+.portraits li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.portraits img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+.portrait-nom { font-family: var(--titres); font-weight: 600; color: var(--bordeaux); }
+.portrait-role { font-size: 14px; color: var(--gris); }
