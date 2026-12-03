@@ -93,15 +93,20 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
             );
           case "personne":
             return (
-              <div key={i} className="personne">
-                <p>{b.texte}</p>
-                <figure>
-                  <Image src={b.src} alt={b.alt} width={600} height={600} sizes="120px" />
-                  <figcaption>
-                    <span className="portrait-nom">{b.nom}</span>
-                    <span className="portrait-role">{b.role}</span>
-                  </figcaption>
-                </figure>
+              <div
+                key={i}
+                className={
+                  "personne" + (blocs.slice(0, i).filter((x) => x.t === "personne").length % 2 ? " personne-alt" : "")
+                }
+              >
+                <Image className="personne-photo" src={b.src} alt={b.alt} width={600} height={600} sizes="120px" />
+                <div className="personne-texte">
+                  {b.titre && <h2>{b.titre}</h2>}
+                  <p>{b.texte}</p>
+                  <span className="personne-etiquette">
+                    {b.nom} · {b.role}
+                  </span>
+                </div>
               </div>
             );
           case "portraits":
