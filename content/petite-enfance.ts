@@ -1,5 +1,5 @@
 // Page « Petite enfance et parentalité » (Nos actions en santé) : trois activités pour les 0-3 ans et leurs parents.
-// Textes : document de Séverine (« Site internet : la récré », décembre 2026), complétés par les anciennes pages
+// Textes : document « Site internet : la récré » (décembre 2026) ; la petite enfance est suivie par Bernadette, complétés par les anciennes pages
 // La Récré et Psychomotricité relationnelle. Photos : dossier « Photo Récré » (accord écrit de tous les parents).
 import type { Bloc } from "@/content/pages/types";
 import type { Locale } from "@/lib/i18n";
@@ -135,7 +135,7 @@ export const textesPE: Record<
 };
 
 export const logosPartenaires = [
-  { src: D + "logo-one.png", largeur: 104, hauteur: 72, nom: "ONE, Office de la Naissance et de l'Enfance" },
+  { src: D + "logo-one.png", largeur: 400, hauteur: 225, nom: "ONE, Office de la Naissance et de l'Enfance" },
   { src: D + "logo-viva-for-life.png", largeur: 136, hauteur: 72, nom: "Viva for Life" },
   { src: D + "logo-francophones-bruxelles.png", largeur: 128, hauteur: 64, nom: "Francophones Bruxelles (COCOF)" },
 ];
