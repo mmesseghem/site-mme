@@ -1,12 +1,13 @@
 import type { NextConfig } from "next";
+import { redirectionsAncienSite } from "./lib/redirections-ancien-site";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
-  // L'adresse racine mène vers la version française.
+  // L'adresse racine mène vers la version française ; les adresses de l'ancien site mènent aux nouvelles pages.
   async redirects() {
-    return [{ source: "/", destination: "/fr", permanent: false }];
+    return [{ source: "/", destination: "/fr", permanent: false }, ...redirectionsAncienSite];
   },
 
   // En-têtes de sécurité envoyés avec chaque page.
