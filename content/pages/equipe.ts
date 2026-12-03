@@ -8,7 +8,6 @@ const photoCabinet = { src: "/images/photos/cabinet-consultation.jpg", largeur: 
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
-const photoAssistanteSociale = { src: "/images/photos/assistante-sociale.jpg", largeur: 600, hauteur: 600, petite: true as const };
 const photoPsychologue = { src: "/images/photos/psychologue.jpg", largeur: 600, hauteur: 600, petite: true as const };
 
 export const pagesEquipe: Record<string, PageTraduite> = {
@@ -315,8 +314,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Vous écouter, vous conseiller et vous orienter",
       blocs: [
-        { t: "photo", alt: "L'assistante sociale de la maison médicale, souriante, en veste en jean noire", ...photoAssistanteSociale },
-        { t: "p", texte: "Besoin d'un coup de main pour une démarche ou un courrier ? Notre assistante sociale est là pour vous écouter, vous conseiller et vous orienter, quelle que soit votre situation." },
+        { t: "personne", texte: "Besoin d'un coup de main pour une démarche ou un courrier ? Notre assistante sociale est là pour vous écouter, vous conseiller et vous orienter, quelle que soit votre situation.", src: "/images/photos/assistante-sociale.jpg", alt: "L'assistante sociale de la maison médicale, souriante, en veste en jean noire", nom: "Emily", role: "Assistante sociale" },
         { t: "p", texte: "Elle peut notamment vous aider à :" },
         {
           t: "liste",
@@ -341,8 +339,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Luisteren, adviseren en doorverwijzen",
       blocs: [
-        { t: "photo", alt: "De maatschappelijk assistent van het wijkgezondheidscentrum, glimlachend, in een zwart jeansjasje", ...photoAssistanteSociale },
-        { t: "p", texte: "Hulp nodig bij een administratieve stap of een brief? Onze maatschappelijk assistent luistert naar u, geeft advies en verwijst u door, wat uw situatie ook is." },
+        { t: "personne", texte: "Hulp nodig bij een administratieve stap of een brief? Onze maatschappelijk assistent luistert naar u, geeft advies en verwijst u door, wat uw situatie ook is.", src: "/images/photos/assistante-sociale.jpg", alt: "De maatschappelijk assistent van het wijkgezondheidscentrum, glimlachend, in een zwart jeansjasje", nom: "Emily", role: "Maatschappelijk assistent" },
         { t: "p", texte: "Ze kan u onder meer helpen om:" },
         {
           t: "liste",
@@ -367,8 +364,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Listening, advice and guidance",
       blocs: [
-        { t: "photo", alt: "The health centre's social worker, smiling, in a black denim jacket", ...photoAssistanteSociale },
-        { t: "p", texte: "Need a hand with paperwork or a letter? Our social worker is here to listen, advise and guide you, whatever your situation." },
+        { t: "personne", texte: "Need a hand with paperwork or a letter? Our social worker is here to listen, advise and guide you, whatever your situation.", src: "/images/photos/assistante-sociale.jpg", alt: "The health centre's social worker, smiling, in a black denim jacket", nom: "Emily", role: "Social worker" },
         { t: "p", texte: "She can help you in particular to:" },
         {
           t: "liste",
