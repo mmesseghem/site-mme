@@ -541,14 +541,15 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Promotion de la santé et action communautaire",
       blocs: [
-        { t: "p", texte: "Marta et Séverine sont les actrices en santé de la maison médicale. Leur rôle : vous aider à prendre soin de votre santé autrement qu'en consultation, en partageant des infos, en apprenant ensemble et en créant du lien dans le quartier." },
         {
           t: "portraits",
+          cote: true,
           items: [
             { src: "/images/photos/equipe-marta.jpg", alt: "Portrait d'une actrice en santé de la maison médicale", nom: "Marta", role: "Actrice en santé" },
             { src: "/images/photos/equipe-severine.jpg", alt: "Portrait d'une actrice en santé de la maison médicale", nom: "Séverine", role: "Actrice en santé" },
           ],
         },
+        { t: "p", texte: "Marta et Séverine sont les actrices en santé de la maison médicale. Leur rôle : vous aider à prendre soin de votre santé autrement qu'en consultation, en partageant des infos, en apprenant ensemble et en créant du lien dans le quartier." },
         { t: "p", texte: "Parce que se sentir entouré·e fait aussi partie de la santé, leurs activités sont pensées comme des moments de rencontre. On y rompt l'isolement, on fait connaissance avec d'autres et on partage un moment convivial." },
         { t: "p", texte: "Elles construisent ces activités avec vous, à partir de vos besoins et de vos envies. Pour elles, la santé est un projet commun, accessible à toutes et tous." },
         { t: "h2", texte: "Au quotidien, elles :" },
@@ -574,14 +575,15 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Gezondheidspromotie en gemeenschapswerking",
       blocs: [
-        { t: "p", texte: "Marta en Séverine zijn de gezondheidswerkers van het wijkgezondheidscentrum. Hun rol: u helpen om op een andere manier dan tijdens een consultatie voor uw gezondheid te zorgen, door informatie te delen, samen te leren en verbinding te maken in de wijk." },
         {
           t: "portraits",
+          cote: true,
           items: [
             { src: "/images/photos/equipe-marta.jpg", alt: "Portret van een gezondheidswerker van het wijkgezondheidscentrum", nom: "Marta", role: "Gezondheidswerker" },
             { src: "/images/photos/equipe-severine.jpg", alt: "Portret van een gezondheidswerker van het wijkgezondheidscentrum", nom: "Séverine", role: "Gezondheidswerker" },
           ],
         },
+        { t: "p", texte: "Marta en Séverine zijn de gezondheidswerkers van het wijkgezondheidscentrum. Hun rol: u helpen om op een andere manier dan tijdens een consultatie voor uw gezondheid te zorgen, door informatie te delen, samen te leren en verbinding te maken in de wijk." },
         { t: "p", texte: "Omdat je omringd voelen ook bij gezondheid hoort, zijn hun activiteiten bedoeld als ontmoetingsmomenten. Je doorbreekt er de eenzaamheid, leert er anderen kennen en beleeft samen een gezellig moment." },
         { t: "p", texte: "Ze bouwen die activiteiten samen met u op, vanuit uw noden en wensen. Voor hen is gezondheid een gemeenschappelijk project, toegankelijk voor iedereen." },
         { t: "h2", texte: "Dagelijks:" },
@@ -607,14 +609,15 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Health promotion and community action",
       blocs: [
-        { t: "p", texte: "Marta and Séverine are the health centre's community health workers. Their role: to help you look after your health in ways other than a consultation, by sharing information, learning together and building connections in the neighbourhood." },
         {
           t: "portraits",
+          cote: true,
           items: [
             { src: "/images/photos/equipe-marta.jpg", alt: "Portrait of one of the health centre's community health workers", nom: "Marta", role: "Community health worker" },
             { src: "/images/photos/equipe-severine.jpg", alt: "Portrait of one of the health centre's community health workers", nom: "Séverine", role: "Community health worker" },
           ],
         },
+        { t: "p", texte: "Marta and Séverine are the health centre's community health workers. Their role: to help you look after your health in ways other than a consultation, by sharing information, learning together and building connections in the neighbourhood." },
         { t: "p", texte: "Because feeling supported is also part of health, their activities are designed as moments to meet others. They help break isolation, get to know other people and share a friendly moment." },
         { t: "p", texte: "They build these activities with you, based on your needs and wishes. For them, health is a shared project, open to everyone." },
         { t: "h2", texte: "Day to day, they:" },

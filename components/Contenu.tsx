@@ -127,7 +127,7 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
             );
           case "portraits":
             return (
-              <ul key={i} className="portraits">
+              <ul key={i} className={"portraits" + (b.cote ? " portraits-cote" : "")}>
                 {b.items.map((p) => (
                   <li key={p.src}>
                     <Image src={p.src} alt={p.alt} width={600} height={600} sizes="160px" />

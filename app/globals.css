@@ -1760,3 +1760,10 @@ img {
 @media (max-width: 560px) {
   .contenu .numeros li { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Portraits sur le côté (Actrices en santé, 4/12/2026) : à droite du texte, qui les entoure */
+.portraits.portraits-cote { float: right; clear: right; width: auto; grid-template-columns: repeat(2, 130px); gap: 16px; margin: 4px 0 20px 32px; }
+.portraits.portraits-cote img { width: 112px; height: 112px; }
+@media (max-width: 640px) {
+  .portraits.portraits-cote { float: none; margin: 8px auto 24px; justify-content: center; }
+}
