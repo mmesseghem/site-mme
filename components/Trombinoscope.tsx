@@ -122,6 +122,8 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
     let anim = 0;
 
     const bas = (ev: PointerEvent) => {
+      // Un clic sur un lien (« Voir la page ») doit rester un clic : on ne lance pas la rotation.
+      if ((ev.target as Element | null)?.closest("a")) return;
       e.glisse = true;
       e.lx = ev.clientX;
       e.ly = ev.clientY;
