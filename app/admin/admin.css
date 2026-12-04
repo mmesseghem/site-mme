@@ -76,3 +76,4 @@
   .admin-fiche-apercu { position: static; order: -1; }
   .admin-trois, .admin-deux { grid-template-columns: 1fr; }
 }
+.admin-avertissement { margin: 0; padding: 10px 12px; border-radius: 10px; background: #FAEEDA; color: #633806; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

@@ -1,6 +1,6 @@
 "use client";
 // Fiche d'une personne de l'équipe : ce qui s'affiche sur le site, ce qui reste interne, la photo et l'accord, l'arrivée et le départ.
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Textes } from "@/lib/newsletter";
 import { estPresente, initiales, pagesPossibles, urlPhoto, type Pole } from "@/lib/equipe";
@@ -31,11 +31,16 @@ export default function EditeurFiche({ id, initiale, modifieeLe, poles, intitule
   const [f, setF] = useState<DonneesFiche>(initiale);
   const [recadrer, setRecadrer] = useState(false);
   const [photoEnvoyee, setPhotoEnvoyee] = useState<string | null>(null); // photo envoyée, pas encore enregistrée sur la fiche
+  const [apercuLocal, setApercuLocal] = useState<{ chemin: string; url: string } | null>(null); // la photo recadrée, affichée sans attendre Supabase
   const [message, setMessage] = useState<{ ok?: string; erreur?: string }>({});
   const [enCours, demarrer] = useTransition();
   const router = useRouter();
   const aujourdhui = maintenantBruxelles().date;
   const maj = (x: Partial<DonneesFiche>) => { setF((v) => ({ ...v, ...x })); setMessage({}); };
+  // Libère la copie locale de la photo quand elle ne sert plus.
+  useEffect(() => () => { if (apercuLocal) URL.revokeObjectURL(apercuLocal.url); }, [apercuLocal]);
+  /** Adresse à afficher : la copie locale pour une photo qu'on vient de recadrer, sinon celle de Supabase. */
+  const src = (chemin: string | null) => (!chemin ? null : apercuLocal?.chemin === chemin ? apercuLocal.url : urlPhoto(chemin));
 
   // ----- Fonction -----
   const majFonction = (l: keyof Textes, v: string) => {
@@ -68,13 +73,15 @@ export default function EditeurFiche({ id, initiale, modifieeLe, poles, intitule
     if (!r.chemin) { setMessage({ erreur: r.erreur }); return; }
     if (photoEnvoyee) void abandonnerPhoto(photoEnvoyee);
     setPhotoEnvoyee(r.chemin);
+    setApercuLocal({ chemin: r.chemin, url: URL.createObjectURL(blob) });
     setRecadrer(false);
     // Nouvelle photo : l'accord donné pour l'ancienne ne vaut plus (il faut le confirmer à nouveau).
     maj({ photo_chemin: r.chemin, accord_photo_le: null });
-    setMessage({ ok: "Photo prête. Confirmez l'accord si la personne l'a donné pour CETTE photo, puis enregistrez." });
+    setMessage({ ok: "Photo prête (voir l'aperçu). Cochez l'accord si la personne l'a donné pour CETTE photo, puis enregistrez." });
   });
   const retirerPhoto = () => {
     if (photoEnvoyee) { void abandonnerPhoto(photoEnvoyee); setPhotoEnvoyee(null); }
+    setApercuLocal(null);
     maj({ photo_chemin: null, accord_photo_le: null });
   };
 
@@ -171,7 +178,7 @@ export default function EditeurFiche({ id, initiale, modifieeLe, poles, intitule
             <h2 className="admin-surtitre">PHOTO ET ACCORD</h2>
             {!recadrer && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-                <Vignette nom={f.nom_affiche} chemin={f.photo_chemin} taille={72} forme="carre" />
+                <Vignette nom={f.nom_affiche} src={src(f.photo_chemin)} taille={72} forme="carre" />
                 <button type="button" className="admin-bouton-contour" onClick={() => setRecadrer(true)}>{f.photo_chemin ? "Changer la photo" : "Ajouter une photo"}</button>
                 {f.photo_chemin && <button type="button" className="admin-bouton-contour" onClick={retirerPhoto}>Retirer la photo</button>}
               </div>
@@ -228,28 +235,36 @@ export default function EditeurFiche({ id, initiale, modifieeLe, poles, intitule
         <aside className="admin-fiche-apercu" aria-label="Aperçu sur le site">
           <p className="admin-surtitre">APERÇU SUR LE SITE</p>
           <div className="admin-apercu-carte">
-            <Vignette nom={f.nom_affiche} chemin={montrerPhoto ? f.photo_chemin : null} taille={96} />
+            <Vignette nom={f.nom_affiche} src={src(f.photo_chemin)} taille={96} />
             <strong>{f.nom_affiche || "Nom affiché"}</strong>
             <span>{f.fonction.fr || "Fonction"}</span>
           </div>
+          {f.photo_chemin && !montrerPhoto && (
+            <p className="admin-avertissement">
+              Accord non coché : le site montrera les initiales
+              <Vignette nom={f.nom_affiche} src={null} taille={28} />
+              et pas la photo.
+            </p>
+          )}
           <p className="admin-petit">{statutSite}</p>
-          {montrerPhoto && (
+          {f.photo_chemin && (
             <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-              <Vignette nom={f.nom_affiche} chemin={f.photo_chemin} taille={64} forme="carre" />
+              <Vignette nom={f.nom_affiche} src={src(f.photo_chemin)} taille={64} forme="carre" />
               <span className="admin-petit">Sur une page propre (logopédie, psychologue…)</span>
             </div>
           )}
+          <p className="admin-petit">L&apos;aperçu suit vos changements tout de suite ; le site, seulement après « Enregistrer ».</p>
         </aside>
       </div>
     </>
   );
 }
 
-function Vignette({ nom, chemin, taille, forme = "rond" }: { nom: string; chemin: string | null; taille: number; forme?: "rond" | "carre" }) {
+function Vignette({ nom, src, taille, forme = "rond" }: { nom: string; src: string | null; taille: number; forme?: "rond" | "carre" }) {
   const style = { width: taille, height: taille, borderRadius: forme === "rond" ? "50%" : Math.round(taille / 13) };
-  if (chemin) {
-    // eslint-disable-next-line @next/next/no-img-element -- aperçu dans l'administration
-    return <img src={urlPhoto(chemin)} alt="" width={taille} height={taille} className="admin-avatar" style={style} />;
+  if (src) {
+    // eslint-disable-next-line @next/next/no-img-element -- aperçu dans l'administration (adresse Supabase ou copie locale)
+    return <img src={src} alt="" width={taille} height={taille} className="admin-avatar" style={style} />;
   }
   return <span className="admin-avatar admin-avatar-initiales" style={{ ...style, fontSize: Math.round(taille * 0.36) }} aria-hidden="true">{initiales(nom || "?")}</span>;
 }
