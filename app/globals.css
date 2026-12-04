@@ -1640,6 +1640,8 @@ img {
 .portraits li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .portraits img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; box-shadow: 0 0 0 6px var(--fond-rose); transition: transform 0.35s ease; }
 .portraits li:nth-child(even) img { box-shadow: 0 0 0 6px var(--fond-vert); }
+.portrait-initiales { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; margin-bottom: 12px; background: var(--blanc); color: var(--bordeaux); border: 2px solid currentColor; font-family: var(--titres); font-weight: 600; font-size: 38px; box-shadow: 0 0 0 6px var(--fond-rose); }
+.portraits li:nth-child(even) .portrait-initiales { color: var(--vert); box-shadow: 0 0 0 6px var(--fond-vert); }
 @media (prefers-reduced-motion: no-preference) { .portraits li:hover img { transform: scale(1.06) rotate(-3deg); } }
 .portrait-nom { font-family: var(--titres); font-weight: 600; color: var(--bordeaux); }
 .portrait-role { font-size: 14px; color: var(--gris); }

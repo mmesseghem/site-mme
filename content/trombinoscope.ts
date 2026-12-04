@@ -120,7 +120,13 @@ export const membresTrombi: MembreTrombi[] = [
     groupes: [0],
   },
   { nom: "Dr Magali Noki", initiales: "MN", role: medecin, groupes: [1] },
-  { nom: "Dr Joseph Legros", initiales: "JL", role: medecin, groupes: [1] },
+  {
+    nom: "Dr Joseph Legros",
+    initiales: "JL",
+    role: medecin,
+    groupes: [1],
+    photo: P + "equipe-joseph.jpg",
+  },
   { nom: "Dr Doris Kabore", initiales: "DK", role: medecin, groupes: [1] },
   {
     nom: "Dr Victoria Daudre-Vignier",
