@@ -1638,7 +1638,9 @@ img {
 /* Portraits de l'équipe (bloc « portraits », 3/12/2026) */
 .portraits { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px; margin: 24px 0; padding: 0; list-style: none; clear: both; }
 .portraits li { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.portraits img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+.portraits img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; box-shadow: 0 0 0 6px var(--fond-rose); transition: transform 0.35s ease; }
+.portraits li:nth-child(even) img { box-shadow: 0 0 0 6px var(--fond-vert); }
+@media (prefers-reduced-motion: no-preference) { .portraits li:hover img { transform: scale(1.06) rotate(-3deg); } }
 .portrait-nom { font-family: var(--titres); font-weight: 600; color: var(--bordeaux); }
 .portrait-role { font-size: 14px; color: var(--gris); }
 /* ---------- Petite enfance (page et diaporama, 2/12/2026) ---------- */
@@ -1709,14 +1711,21 @@ img {
   .pe-logo-grand { width: 130px; }
 }
 
-/* Paragraphe + portrait rond à côté (bloc « personne », 3/12/2026) */
-.personne { display: flex; align-items: center; gap: 28px; margin: 0 0 8px; clear: both; }
-.personne p { flex: 1; margin: 0; }
-.personne figure { flex: none; width: 140px; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.personne img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; }
-.personne figcaption { display: flex; flex-direction: column; }
+/* Cartes « personne » en zigzag (option A, 3/12/2026) */
+.personne { display: flex; align-items: center; gap: 24px; margin: 18px 0; padding: 22px 24px; border-radius: 22px; background: var(--fond-rose); clear: both; }
+.personne-alt { flex-direction: row-reverse; background: var(--fond-vert); }
+.personne-photo { flex: none; width: 116px; height: 116px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--blanc, #fff); transition: transform 0.35s ease; }
+.personne-texte { flex: 1; min-width: 0; }
+.personne-texte h2 { margin: 0 0 6px; }
+.personne-texte p { margin: 0; }
+.personne-etiquette { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 999px; background: var(--blanc, #fff); color: var(--bordeaux); font-size: 14px; font-weight: 600; }
+.personne-alt .personne-etiquette { color: #137a39; }
+@media (prefers-reduced-motion: no-preference) {
+  .personne:hover .personne-photo { transform: scale(1.06) rotate(-3deg); }
+  .personne-alt:hover .personne-photo { transform: scale(1.06) rotate(3deg); }
+}
 @media (max-width: 560px) {
-  .personne { flex-direction: column-reverse; align-items: center; gap: 12px; }
+  .personne, .personne-alt { flex-direction: column; text-align: center; padding: 20px; }
 }
 
 /* Numéros utiles : un numéro cliquable par ligne, en carte */
@@ -1750,4 +1759,11 @@ img {
 .numeros-texte { line-height: 1.45; }
 @media (max-width: 560px) {
   .contenu .numeros li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Portraits sur le côté (Actrices en santé, 4/12/2026) : à droite du texte, qui les entoure */
+.portraits.portraits-cote { float: right; clear: right; width: auto; grid-template-columns: repeat(2, 130px); gap: 16px; margin: 4px 0 20px 32px; }
+.portraits.portraits-cote img { width: 112px; height: 112px; }
+@media (max-width: 640px) {
+  .portraits.portraits-cote { float: none; margin: 8px auto 24px; justify-content: center; }
 }
