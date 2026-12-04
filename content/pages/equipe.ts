@@ -4,7 +4,6 @@
 import type { PageTraduite } from "./types";
 
 const photoComptoir = { src: "/images/photos/accueil-comptoir.jpg", largeur: 1024, hauteur: 683 };
-const photoCabinet = { src: "/images/photos/cabinet-consultation.jpg", largeur: 1024, hauteur: 683 };
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
@@ -78,7 +77,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "h2", texte: "Traitements chroniques" },
         { t: "p", texte: "Pour renouveler un traitement chronique, faites votre demande à l'accueil ou en ligne : le médecin prépare l'ordonnance dans les 72 heures." },
         { t: "lien", texte: "Demander un médicament", href: "/pratique/demande-medicaments" },
-        { t: "photo", alt: "Un cabinet de consultation de la maison médicale", ...photoCabinet },
         { t: "h2", texte: "Un travail d'équipe" },
         { t: "p", texte: "Les médecins partagent un dossier informatisé commun pour chaque patient et travaillent en étroite collaboration avec toute l'équipe. Des consultations conjointes peuvent être organisées (par exemple médecin et kiné, ou médecin et psychologue) et, pour les situations complexes, des réunions avec tous les intervenants concernés." },
       ],
@@ -106,7 +104,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "h2", texte: "Chronische behandelingen" },
         { t: "p", texte: "Voor de hernieuwing van een chronische behandeling vraagt u het voorschrift aan bij het onthaal of online: de arts maakt het binnen 72 uur klaar." },
         { t: "lien", texte: "Geneesmiddel aanvragen", href: "/pratique/demande-medicaments" },
-        { t: "photo", alt: "Een consultatieruimte van het wijkgezondheidscentrum", ...photoCabinet },
         { t: "h2", texte: "Teamwerk" },
         { t: "p", texte: "De artsen delen voor elke patiënt een gemeenschappelijk elektronisch dossier en werken nauw samen met het hele team. Gezamenlijke consultaties zijn mogelijk (bijvoorbeeld arts en kinesitherapeut, of arts en psycholoog) en voor complexe situaties kan een overleg met alle betrokken zorgverleners worden georganiseerd." },
       ],
@@ -134,7 +131,6 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "h2", texte: "Ongoing treatments" },
         { t: "p", texte: "To renew an ongoing treatment, ask at reception or online: the doctor will prepare the prescription within 72 hours." },
         { t: "lien", texte: "Request medication", href: "/pratique/demande-medicaments" },
-        { t: "photo", alt: "A consultation room at the health centre", ...photoCabinet },
         { t: "h2", texte: "Teamwork" },
         { t: "p", texte: "The doctors share a common electronic record for each patient and work closely with the whole team. Joint consultations can be arranged (for example doctor and physiotherapist, or doctor and psychologist) and, for complex situations, meetings with everyone involved." },
       ],
