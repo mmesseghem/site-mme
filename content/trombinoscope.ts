@@ -119,7 +119,13 @@ export const membresTrombi: MembreTrombi[] = [
     role: { fr: "Accueillant", nl: "Onthaalmedewerker", en: "Receptionist" },
     groupes: [0],
   },
-  { nom: "Dr Magali Noki", initiales: "MN", role: medecin, groupes: [1] },
+  {
+    nom: "Dr Magali Noki",
+    initiales: "MN",
+    role: medecin,
+    groupes: [1],
+    photo: P + "equipe-magali.jpg",
+  },
   {
     nom: "Dr Joseph Legros",
     initiales: "JL",

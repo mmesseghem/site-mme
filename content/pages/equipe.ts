@@ -64,7 +64,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         {
           t: "portraits",
           items: [
-            { initiales: "MN", nom: "Dr Magali Noki", role: "Médecin généraliste" },
+            { src: "/images/photos/equipe-magali.jpg", alt: "Portrait d'un médecin de la maison médicale", nom: "Dr Magali Noki", role: "Médecin généraliste" },
             { src: "/images/photos/equipe-joseph.jpg", alt: "Portrait d'un médecin de la maison médicale", nom: "Dr Joseph Legros", role: "Médecin généraliste" },
             { initiales: "DK", nom: "Dr Doris Kabore", role: "Médecin généraliste" },
             { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Médecin généraliste" },
@@ -91,7 +91,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         {
           t: "portraits",
           items: [
-            { initiales: "MN", nom: "Dr Magali Noki", role: "Huisarts" },
+            { src: "/images/photos/equipe-magali.jpg", alt: "Portret van een arts van het wijkgezondheidscentrum", nom: "Dr Magali Noki", role: "Huisarts" },
             { src: "/images/photos/equipe-joseph.jpg", alt: "Portret van een arts van het wijkgezondheidscentrum", nom: "Dr Joseph Legros", role: "Huisarts" },
             { initiales: "DK", nom: "Dr Doris Kabore", role: "Huisarts" },
             { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Huisarts" },
@@ -118,7 +118,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         {
           t: "portraits",
           items: [
-            { initiales: "MN", nom: "Dr Magali Noki", role: "General practitioner" },
+            { src: "/images/photos/equipe-magali.jpg", alt: "Portrait of a doctor at the health centre", nom: "Dr Magali Noki", role: "General practitioner" },
             { src: "/images/photos/equipe-joseph.jpg", alt: "Portrait of a doctor at the health centre", nom: "Dr Joseph Legros", role: "General practitioner" },
             { initiales: "DK", nom: "Dr Doris Kabore", role: "General practitioner" },
             { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "General practitioner" },
