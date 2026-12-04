@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { exigerSession } from "@/lib/admin/session";
+import { exigerSession, gereEquipe } from "@/lib/admin/session";
 import { seDeconnecter } from "../actions";
 
 // Cadre commun des pages protégées : barre du haut et menu selon le rôle.
@@ -42,6 +42,7 @@ async function Menu() {
       <Link href="/admin">Accueil</Link>
       <Link href="/admin/newsletter">Newsletter</Link>
       <Link href="/admin/planning">Planning</Link>
+      {gereEquipe(profil) && <Link href="/admin/equipe">Équipe</Link>}
       {admin && <Link href="/admin/medicaments">Demandes de médicaments</Link>}
       {admin && <Link href="/admin/comptes">Comptes</Link>}
       {admin && <Link href="/admin/journal">Journal</Link>}
