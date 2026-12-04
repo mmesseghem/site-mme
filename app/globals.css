@@ -1829,3 +1829,8 @@ img {
   .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { width: 96px; height: 96px; }
   .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { font-size: 26px; }
 }
+
+/* Portraits en une ligne au-dessus du texte, en plus petit (variante B de Médecine générale, 4/12/2026). */
+.portraits.portraits-ligne { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 16px; margin: 0 0 32px; }
+.portraits.portraits-ligne img, .portraits.portraits-ligne .portrait-initiales { width: 104px; height: 104px; }
+.portraits.portraits-ligne .portrait-initiales { font-size: 28px; }

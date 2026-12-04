@@ -127,7 +127,7 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
             );
           case "portraits":
             return (
-              <ul key={i} className={"portraits" + (b.cote ? " portraits-cote" : "")}>
+              <ul key={i} className={"portraits" + (b.cote ? " portraits-cote" : "") + (b.ligne ? " portraits-ligne" : "")}>
                 {b.items.map((p) => (
                   <li key={p.nom}>
                     {p.src ? (
