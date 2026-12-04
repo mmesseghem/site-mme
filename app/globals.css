@@ -892,6 +892,10 @@ img {
   .contenu h2 {
     clear: both;
   }
+  /* Après une colonne de portraits à droite, les titres continuent à côté (pas de grand vide). */
+  .contenu .portraits-cote ~ h2 {
+    clear: none;
+  }
 }
 .contenu-lien a {
   font-weight: 600;
@@ -1765,7 +1769,8 @@ img {
 
 /* Portraits sur le côté (Actrices en santé, 4/12/2026) : à droite du texte, qui les entoure */
 .portraits.portraits-cote { float: right; clear: right; width: auto; grid-template-columns: repeat(2, 130px); gap: 16px; margin: 4px 0 20px 32px; }
-.portraits.portraits-cote img { width: 112px; height: 112px; }
+.portraits.portraits-cote img, .portraits.portraits-cote .portrait-initiales { width: 112px; height: 112px; }
+.portraits.portraits-cote .portrait-initiales { font-size: 30px; }
 @media (max-width: 640px) {
   .portraits.portraits-cote { float: none; margin: 8px auto 24px; justify-content: center; }
 }
