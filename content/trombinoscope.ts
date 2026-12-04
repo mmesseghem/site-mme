@@ -141,8 +141,8 @@ export const membresTrombi: MembreTrombi[] = [
     groupes: [1],
   },
   {
-    nom: "Dr Élodie Nkiemene",
-    initiales: "ÉN",
+    nom: "Dr Elodie Nkiemene",
+    initiales: "EN",
     role: {
       fr: "Médecin assistante",
       nl: "Huisarts in opleiding",
