@@ -1817,3 +1817,15 @@ img {
   .trombi-groupe ul { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .trombi-groupe .trombi-photo { width: 80px; height: 80px; }
 }
+
+/* Grand écran : une page avec des portraits sur le côté utilise toute la largeur.
+   Le texte garde une largeur confortable à lire ; les portraits (et la photo) vont dans l'espace à droite,
+   sur une seule ligne quand il y a 4 personnes ou plus (Médecine générale, 4/12/2026). */
+@media (min-width: 1100px) {
+  .contenu:has(> .portraits-cote) { max-width: none; }
+  .contenu:has(> .portraits-cote) > :not(.portraits-cote):not(.contenu-photo) { max-width: 46rem; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 116px; gap: 12px; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) img,
+  .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { width: 96px; height: 96px; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { font-size: 26px; }
+}
