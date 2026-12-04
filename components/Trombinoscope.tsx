@@ -14,6 +14,11 @@ import { href, type Locale } from "@/lib/i18n";
 
 type Vec = [number, number, number];
 
+// Les visages de la sphère sont dessinés à leur plus grande taille (80 px) puis réduits,
+// jamais agrandis : un agrandissement rend la photo floue.
+const TAILLE = 80;
+const E = 56 / TAILLE;
+
 const norm = (v: Vec): Vec => {
   const l = Math.hypot(v[0], v[1], v[2]);
   return [v[0] / l, v[1] / l, v[2] / l];
@@ -55,6 +60,7 @@ function positions(): Vec[] {
 
 function Visage({ m, taille }: { m: MembreTrombi; taille: number }) {
   const couleur = groupesTrombi[m.groupes[0]].couleur;
+  const anneau = taille === TAILLE ? 4 : 3;
   return m.photo ? (
     <Image
       src={m.photo}
@@ -62,13 +68,14 @@ function Visage({ m, taille }: { m: MembreTrombi; taille: number }) {
       width={taille * 2}
       height={taille * 2}
       sizes={`${taille}px`}
+      quality={90}
       className="trombi-photo"
-      style={{ boxShadow: `0 0 0 3px ${couleur}` }}
+      style={{ boxShadow: `0 0 0 ${anneau}px ${couleur}` }}
     />
   ) : (
     <span
       className="trombi-photo trombi-initiales"
-      style={{ boxShadow: `0 0 0 3px ${couleur}`, color: couleur }}
+      style={{ boxShadow: `0 0 0 ${anneau}px ${couleur}`, color: couleur }}
       aria-hidden="true"
     >
       {m.initiales}
@@ -111,7 +118,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
     const e = etat.current;
     e.calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const base = positions();
-    const cur = membresTrombi.map(() => ({ x: 0, y: 0, s: 0.1, o: 0 }));
+    const cur = membresTrombi.map(() => ({ x: 0, y: 0, s: 0.1 * E, o: 0 }));
     let anim = 0;
 
     const bas = (ev: PointerEvent) => {
@@ -188,14 +195,17 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
         [y, z] = [y * cX - z * sX, y * sX + z * cX];
         const k = choisis.indexOf(i);
         const p = (z + 1) / 2;
+        // Légère perspective : ce qui est devant s'écarte un peu du centre, ce qui est derrière s'en rapproche.
+        const f = 5 / (5 - z);
         let cible: { x: number; y: number; s: number; o: number; z: number };
         if (e.filtre === null)
           cible = {
-            x: cx + x * R,
-            y: cy + y * R,
-            s: 0.62 + 0.5 * p,
+            x: cx + x * R * f,
+            y: cy + y * R * f,
+            s: (0.62 + 0.5 * p) * E,
             o: 0.4 + 0.6 * p,
-            z: Math.round(p * 40),
+            // Le « Vous » est au plan 50 : la moitié avant de la sphère passe devant lui, la moitié arrière derrière.
+            z: z > 0 ? 51 + Math.round(p * 40) : Math.round(p * 40),
           };
         else if (k >= 0) {
           const n = choisis.length;
@@ -204,7 +214,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
           cible = {
             x: cx + Math.cos(a) * rr * 1.2,
             y: cy + Math.sin(a) * rr,
-            s: 1.35,
+            s: 1.35 * E,
             o: 1,
             z: 55,
           };
@@ -212,7 +222,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
           cible = {
             x: cx + x * R * 1.15,
             y: cy + y * R * 1.15,
-            s: 0.3,
+            s: 0.3 * E,
             o: 0.15 + 0.15 * p,
             z: 1,
           };
@@ -294,7 +304,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
                 onPointerEnter={() => setSurvol(`${m.nom} · ${m.role[lang]}`)}
                 onClick={() => setSurvol(`${m.nom} · ${m.role[lang]}`)}
               >
-                <Visage m={m} taille={56} />
+                <Visage m={m} taille={TAILLE} />
               </div>
             ))}
             <p className="trombi-bulle">{survol ?? t.survol}</p>

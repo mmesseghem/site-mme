@@ -1776,14 +1776,15 @@ img {
 .trombi-aide { margin: 0; font-size: 14px; color: var(--gris); }
 .trombi-scene { position: relative; height: 560px; background: var(--fond-rose); border-radius: 24px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
 .trombi-scene:active { cursor: grabbing; }
-.trombi-visage { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; will-change: transform; opacity: 0; }
-.trombi-visage .trombi-photo { width: 56px; height: 56px; }
+.trombi-visage { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; will-change: transform; opacity: 0; }
+.trombi-visage .trombi-photo { width: 80px; height: 80px; }
+.trombi-visage .trombi-initiales { font-size: 24px; }
 .trombi-photo { display: block; border-radius: 50%; object-fit: cover; background: var(--blanc); }
 .trombi-initiales { display: grid; place-items: center; font-family: var(--titres); font-weight: 600; font-size: 17px; }
 .trombi-centre { position: absolute; left: 50%; top: 50%; z-index: 50; width: 104px; height: 104px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--bordeaux); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; font-family: var(--titres); font-weight: 600; font-size: 16px; line-height: 1.2; transition: width 0.5s, height 0.5s; }
 .trombi-centre-pole { width: 170px; height: 170px; font-size: 17px; }
 .trombi-centre a { color: #fff; font-family: var(--texte, inherit); font-weight: 400; font-size: 13px; margin-top: 8px; }
-.trombi-bulle { position: absolute; left: 16px; bottom: 16px; z-index: 60; margin: 0; background: var(--blanc); border-radius: 10px; padding: 6px 12px; font-size: 14px; border: 1px solid var(--bordure); }
+.trombi-bulle { position: absolute; left: 16px; bottom: 16px; z-index: 100; margin: 0; background: var(--blanc); border-radius: 10px; padding: 6px 12px; font-size: 14px; border: 1px solid var(--bordure); }
 .trombi-filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
 .trombi-filtres button { border: 1px solid var(--bordure); background: var(--blanc); display: inline-flex; align-items: center; }
 .trombi-filtres button[aria-pressed="true"] { border-color: var(--bordeaux); background: var(--fond-rose); color: var(--bordeaux); font-weight: 600; }
