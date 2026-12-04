@@ -9,6 +9,7 @@ const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, haute
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
 const photoPsychologue = { src: "/images/photos/psychologue.jpg", largeur: 600, hauteur: 600, petite: true as const };
+const photoErgotherapie = { src: "/images/photos/equipe-severine.jpg", largeur: 600, hauteur: 600, petite: true as const };
 
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
@@ -447,6 +448,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Garder, retrouver ou développer son autonomie au quotidien",
       blocs: [
+        { t: "photo", alt: "L'ergothérapeute de la maison médicale, souriante, en blouse verte à petites fleurs", ...photoErgotherapie },
         { t: "p", texte: "L'ergothérapie aide les personnes à garder, retrouver ou développer leur autonomie dans les activités de tous les jours. L'objectif : que vous puissiez continuer à faire ce qui compte pour vous, chez vous, en toute sécurité." },
         { t: "p", texte: "Séverine, ergothérapeute de la maison médicale, part toujours de vos besoins, de vos habitudes et de vos envies. Elle cherche avec vous la solution la plus adaptée à votre situation." },
         { t: "h2", texte: "Pour qui ?" },
@@ -476,6 +478,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Zelfstandig blijven, opnieuw worden of meer worden in het dagelijks leven",
       blocs: [
+        { t: "photo", alt: "De ergotherapeute van het wijkgezondheidscentrum, glimlachend, in een groene bloemetjesblouse", ...photoErgotherapie },
         { t: "p", texte: "Ergotherapie helpt mensen om zelfstandig te blijven, het opnieuw te worden of meer zelfstandigheid te ontwikkelen in hun dagelijkse activiteiten. Het doel: dat u kunt blijven doen wat voor u belangrijk is, thuis en in alle veiligheid." },
         { t: "p", texte: "Séverine, ergotherapeute van het wijkgezondheidscentrum, vertrekt altijd van uw noden, uw gewoonten en uw wensen. Ze zoekt samen met u naar de oplossing die het best bij uw situatie past." },
         { t: "h2", texte: "Voor wie?" },
@@ -505,6 +508,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Keeping, regaining or building independence in everyday life",
       blocs: [
+        { t: "photo", alt: "The health centre's occupational therapist, smiling, in a green floral blouse", ...photoErgotherapie },
         { t: "p", texte: "Occupational therapy helps people keep, regain or build their independence in everyday activities. The aim: that you can keep doing what matters to you, at home, safely." },
         { t: "p", texte: "Séverine, the health centre's occupational therapist, always starts from your needs, your habits and your wishes. Together with you, she looks for the solution that best suits your situation." },
         { t: "h2", texte: "Who is it for?" },
