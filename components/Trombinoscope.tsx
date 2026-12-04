@@ -199,7 +199,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
           };
         else if (k >= 0) {
           const n = choisis.length;
-          const rr = Math.max(135, n * 20);
+          const rr = Math.max(165, n * 22);
           const a = (k / n) * 2 * Math.PI - Math.PI / 2 + e.ronde;
           cible = {
             x: cx + Math.cos(a) * rr * 1.2,
