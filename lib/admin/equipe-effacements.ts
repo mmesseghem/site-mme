@@ -1,0 +1,29 @@
+// Effacements automatiques des photos de l'équipe (côté serveur uniquement).
+// Appelé à l'ouverture de la liste de l'équipe, en attendant une tâche quotidienne du site :
+//   1. photos des personnes parties depuis plus de 30 jours (décision du 4/12/2026) ;
+//   2. photos envoyées mais jamais rattachées à une fiche (depuis plus d'un jour).
+// Utilise la session de la personne connectée : la base n'autorise ces effacements qu'à la gestion de l'équipe.
+import type { clientSupabase } from "@/lib/supabase/serveur";
+import { estCheminPhoto, JOURS_AVANT_EFFACEMENT, RANGEMENT_PHOTOS } from "@/lib/equipe";
+
+type Client = Awaited<ReturnType<typeof clientSupabase>>;
+
+export async function effacerPhotosEchues(supabase: Client): Promise<void> {
+  const limite = new Date(Date.now() - JOURS_AVANT_EFFACEMENT * 86400000).toISOString().slice(0, 10);
+  const { data: parties } = await supabase.from("fiches_equipe").select("id, photo_chemin").lt("depart_le", limite).not("photo_chemin", "is", null)
+    .returns<{ id: string; photo_chemin: string }[]>();
+  for (const f of parties ?? []) {
+    const { error } = await supabase.storage.from(RANGEMENT_PHOTOS).remove([f.photo_chemin]);
+    if (!error) await supabase.from("fiches_equipe").update({ photo_chemin: null }).eq("id", f.id);
+  }
+  const [{ data: fichiers }, { data: utilises }] = await Promise.all([
+    supabase.storage.from(RANGEMENT_PHOTOS).list("", { limit: 1000 }),
+    supabase.from("fiches_equipe").select("photo_chemin").not("photo_chemin", "is", null).returns<{ photo_chemin: string }[]>(),
+  ]);
+  const gardes = new Set((utilises ?? []).map((u) => u.photo_chemin));
+  const hier = Date.now() - 86400000;
+  const orphelins = (fichiers ?? [])
+    .filter((f) => estCheminPhoto(f.name) && !gardes.has(f.name) && f.created_at && Date.parse(f.created_at) < hier)
+    .map((f) => f.name);
+  if (orphelins.length) await supabase.storage.from(RANGEMENT_PHOTOS).remove(orphelins);
+}
