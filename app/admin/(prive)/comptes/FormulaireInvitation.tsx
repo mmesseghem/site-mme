@@ -24,6 +24,10 @@ export default function FormulaireInvitation() {
           <option value="administrateur">Administrateur (tous les droits)</option>
         </select>
       </label>
+      <label style={{ flexDirection: "row", alignItems: "center", gap: 10, fontWeight: 400 }}>
+        <input type="checkbox" name="gere_equipe" />
+        Gère l&apos;équipe (fiches et photos de l&apos;équipe ; sans effet pour un administrateur)
+      </label>
       <button type="submit" className="admin-bouton" disabled={enCours}>
         {enCours ? "Création…" : "Créer le compte"}
       </button>

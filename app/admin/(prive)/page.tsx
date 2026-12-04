@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { exigerSession } from "@/lib/admin/session";
+import { exigerSession, gereEquipe } from "@/lib/admin/session";
 
 export const metadata = { title: "Accueil" };
 
@@ -29,6 +29,13 @@ async function Tableau() {
           <strong>Activités</strong>
           <span className="admin-petit">Ajouter une activité, gérer les places.</span>
         </Link>
+        {gereEquipe(profil) && (
+          <Link className="admin-tuile" href="/admin/equipe">
+            <span className="admin-surtitre">ÉQUIPE</span>
+            <strong>Fiches et photos</strong>
+            <span className="admin-petit">Arrivées, départs, fonctions, portraits.</span>
+          </Link>
+        )}
         {admin && (
           <Link className="admin-tuile" href="/admin/medicaments">
             <span className="admin-surtitre">MÉDICAMENTS</span>

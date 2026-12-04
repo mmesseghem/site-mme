@@ -129,8 +129,14 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
             return (
               <ul key={i} className={"portraits" + (b.cote ? " portraits-cote" : "")}>
                 {b.items.map((p) => (
-                  <li key={p.src}>
-                    <Image src={p.src} alt={p.alt} width={600} height={600} sizes="160px" />
+                  <li key={p.nom}>
+                    {p.src ? (
+                      <Image src={p.src} alt={p.alt ?? ""} width={600} height={600} sizes="160px" />
+                    ) : (
+                      <span className="portrait-initiales" aria-hidden="true">
+                        {p.initiales}
+                      </span>
+                    )}
                     <span className="portrait-nom">{p.nom}</span>
                     <span className="portrait-role">{p.role}</span>
                   </li>

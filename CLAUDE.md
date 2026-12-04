@@ -20,7 +20,7 @@ Organisation du code :
 - `content/formulaires.ts` et `app/actions/medicaments.ts` : le formulaire de demande de médicaments (textes, puis envoi par e-mail via Mailjet).
 - `lib/site.ts` : coordonnées, horaires, structure du menu, et les réglages simples : `alerte` (bandeau en haut du site), `inscriptionsOuvertes` (page « S'inscrire »), `medecins` (liste du formulaire ; vide = champ masqué).
 - `lib/horaires.ts` : le statut d'ouverture en temps réel (heure de Bruxelles, jours fériés belges).
-- `supabase/migrations/` : la structure de la base de données de l'espace d'administration et ses règles de sécurité. Fichiers déjà appliqués dans Supabase : `0001_fondations.sql`, `0002_planning.sql`, `0003_animateurs_places.sql`.
+- `supabase/migrations/` : la structure de la base de données de l'espace d'administration et ses règles de sécurité. Fichiers déjà appliqués dans Supabase : `0001_fondations.sql`, `0002_planning.sql`, `0003_animateurs_places.sql`, `0004_equipe.sql` (fiches de l'équipe, appliqué le 4/12/2026).
 - `lib/planning.ts` : le planning (règle de répétition, calcul des séances, temps forts) ; `lib/planning-public.ts` : lecture des activités publiées ; `components/planning/` : page publique, fiche d'activité, bloc de l'accueil ; `app/admin/planning-actions.ts` et `app/admin/(prive)/planning/` : l'éditeur de l'espace d'administration ; `content/planning.ts` : les textes fixes du planning (FR/NL/EN).
 - `.env.example` : la liste des réglages secrets à saisir dans Vercel (sans aucune valeur).
 - `components/` : en-tête, pied de page et éléments réutilisés.

@@ -892,6 +892,10 @@ img {
   .contenu h2 {
     clear: both;
   }
+  /* Après une colonne de portraits à droite, les titres continuent à côté (pas de grand vide). */
+  .contenu .portraits-cote ~ h2 {
+    clear: none;
+  }
 }
 .contenu-lien a {
   font-weight: 600;
@@ -1640,6 +1644,8 @@ img {
 .portraits li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .portraits img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; box-shadow: 0 0 0 6px var(--fond-rose); transition: transform 0.35s ease; }
 .portraits li:nth-child(even) img { box-shadow: 0 0 0 6px var(--fond-vert); }
+.portrait-initiales { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; margin-bottom: 12px; background: var(--blanc); color: var(--bordeaux); border: 2px solid currentColor; font-family: var(--titres); font-weight: 600; font-size: 38px; box-shadow: 0 0 0 6px var(--fond-rose); }
+.portraits li:nth-child(even) .portrait-initiales { color: var(--vert); box-shadow: 0 0 0 6px var(--fond-vert); }
 @media (prefers-reduced-motion: no-preference) { .portraits li:hover img { transform: scale(1.06) rotate(-3deg); } }
 .portrait-nom { font-family: var(--titres); font-weight: 600; color: var(--bordeaux); }
 .portrait-role { font-size: 14px; color: var(--gris); }
@@ -1763,7 +1769,63 @@ img {
 
 /* Portraits sur le côté (Actrices en santé, 4/12/2026) : à droite du texte, qui les entoure */
 .portraits.portraits-cote { float: right; clear: right; width: auto; grid-template-columns: repeat(2, 130px); gap: 16px; margin: 4px 0 20px 32px; }
-.portraits.portraits-cote img { width: 112px; height: 112px; }
+.portraits.portraits-cote img, .portraits.portraits-cote .portrait-initiales { width: 112px; height: 112px; }
+.portraits.portraits-cote .portrait-initiales { font-size: 30px; }
 @media (max-width: 640px) {
   .portraits.portraits-cote { float: none; margin: 8px auto 24px; justify-content: center; }
+}
+
+/* ---------- Trombinoscope : sphère (ordinateur) et liste par pôle (4/12/2026) ---------- */
+.trombi-outils { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.trombi-vues { display: inline-flex; border: 1px solid var(--bordure); border-radius: 999px; padding: 3px; background: var(--blanc); }
+.trombi-vues button, .trombi-filtres button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--encre, #2a1a1b); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.trombi-vues button[aria-pressed="true"] { background: var(--bordeaux); color: #fff; }
+.trombi-aide { margin: 0; font-size: 14px; color: var(--gris); }
+.trombi-scene { position: relative; height: 560px; background: var(--fond-rose); border-radius: 24px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+.trombi-scene:active { cursor: grabbing; }
+.trombi-visage { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; will-change: transform; opacity: 0; }
+.trombi-visage .trombi-photo { width: 80px; height: 80px; }
+.trombi-visage .trombi-initiales { font-size: 24px; }
+.trombi-photo { display: block; border-radius: 50%; object-fit: cover; background: var(--blanc); }
+.trombi-initiales { display: grid; place-items: center; font-family: var(--titres); font-weight: 600; font-size: 17px; }
+.trombi-centre { position: absolute; left: 50%; top: 50%; z-index: 50; width: 104px; height: 104px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--bordeaux); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; font-family: var(--titres); font-weight: 600; font-size: 16px; line-height: 1.2; transition: width 0.5s, height 0.5s; }
+.trombi-centre-pole { width: 170px; height: 170px; font-size: 17px; }
+.trombi-centre a { color: #fff; font-family: var(--texte, inherit); font-weight: 400; font-size: 13px; margin-top: 8px; }
+.trombi-bulle { position: absolute; left: 16px; bottom: 16px; z-index: 100; margin: 0; background: var(--blanc); border-radius: 10px; padding: 6px 12px; font-size: 14px; border: 1px solid var(--bordure); }
+.trombi-filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.trombi-filtres button { border: 1px solid var(--bordure); background: var(--blanc); display: inline-flex; align-items: center; }
+.trombi-filtres button[aria-pressed="true"] { border-color: var(--bordeaux); background: var(--fond-rose); color: var(--bordeaux); font-weight: 600; }
+.trombi-pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; flex: none; }
+.trombi-liste-bloc { display: grid; gap: 20px; }
+.trombi-groupe { background: var(--blanc); border: 1px solid var(--bordure); border-radius: 20px; padding: 22px 26px; }
+.trombi-groupe h2 { display: flex; align-items: center; margin: 0 0 16px; font-size: 21px; color: var(--bordeaux); }
+.trombi-groupe h2 a { color: inherit; }
+.trombi-groupe ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 20px 14px; margin: 0; padding: 0; list-style: none; }
+.trombi-groupe li { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0; }
+.trombi-groupe li::before { content: none; }
+.trombi-groupe .trombi-photo { width: 96px; height: 96px; margin-bottom: 10px; }
+.trombi-groupe .trombi-initiales { font-size: 26px; }
+.portrait-nom a { color: inherit; }
+/* Sur ordinateur, vue « Sphère » : la liste reste lisible par les lecteurs d'écran, mais n'est pas affichée. */
+@media (min-width: 900px) {
+  .trombi-vue-sphere .trombi-liste-bloc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Sur téléphone et tablette : la liste seule. */
+@media (max-width: 899px) {
+  .trombi-outils, .trombi-sphere-bloc { display: none; }
+  .trombi-groupe { padding: 18px 16px; }
+  .trombi-groupe ul { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .trombi-groupe .trombi-photo { width: 80px; height: 80px; }
+}
+
+/* Grand écran : une page avec des portraits sur le côté utilise toute la largeur.
+   Le texte garde une largeur confortable à lire ; les portraits (et la photo) vont dans l'espace à droite,
+   en une seule colonne verticale quand il y a 4 personnes ou plus (Médecine générale, 4/12/2026). */
+@media (min-width: 1100px) {
+  .contenu:has(> .portraits-cote) { max-width: none; }
+  .contenu:has(> .portraits-cote) > :not(.portraits-cote):not(.contenu-photo) { max-width: 46rem; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) { grid-template-columns: 180px; gap: 18px; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) img,
+  .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { width: 96px; height: 96px; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { font-size: 26px; }
 }
