@@ -24,6 +24,17 @@ export type MembreTrombi = {
 
 const P = "/images/photos/";
 
+// Portraits de la séance photo 2025 (accord donné à l'époque).
+const photos: Record<string, string> = {
+  Estelle: P + "equipe-estelle.jpg",
+  Nancy: P + "equipe-nancy.jpg",
+  Rachel: P + "equipe-rachel.jpg",
+  Harry: P + "equipe-harry.jpg",
+  Martin: P + "equipe-martin.jpg",
+  "Marie-Hélène": P + "equipe-marie-helene.jpg",
+  Élise: P + "equipe-elise.jpg",
+};
+
 export const groupesTrombi: GroupeTrombi[] = [
   {
     nom: { fr: "Accueil", nl: "Onthaal", en: "Reception" },
@@ -100,6 +111,7 @@ export const membresTrombi: MembreTrombi[] = [
     initiales: n[0],
     role: accueillante,
     groupes: [0],
+    photo: photos[n],
   })),
   {
     nom: "Baptiste",
@@ -131,12 +143,14 @@ export const membresTrombi: MembreTrombi[] = [
     initiales: n[0],
     role: kine,
     groupes: [2],
+    photo: photos[n],
   })),
   ...["Marie-Hélène", "Élise", "Joséphine"].map((n) => ({
     nom: n,
     initiales: n[0],
     role: infirmiere,
     groupes: [3],
+    photo: photos[n],
   })),
   {
     nom: "Emily",
@@ -147,6 +161,7 @@ export const membresTrombi: MembreTrombi[] = [
       en: "Social worker",
     },
     groupes: [4],
+    photo: P + "equipe-emily.jpg",
     page: "assistante-sociale",
   },
   {
