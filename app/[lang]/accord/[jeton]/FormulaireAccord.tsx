@@ -118,6 +118,8 @@ export default function FormulaireAccord({ lang, jeton, demande }: { lang: Local
         </>
       )}
 
+      <p className="accord-donnees">{t.donnees}</p>
+
       {(accepte || !peutRepondre) && !retire && (
         <p className="accord-retrait">
           <button type="button" className="bouton bouton-contour" disabled={envoi} onClick={retirer}>{t.retirer}</button>

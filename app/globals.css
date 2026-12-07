@@ -1850,3 +1850,4 @@ img {
 .accord-retrait { margin-top: 32px; }
 .accord .encadre { margin-top: 20px; }
 .accord-nom { margin-top: 14px; }
+.accord-donnees { margin-top: 40px; font-size: 14px; color: var(--gris); }

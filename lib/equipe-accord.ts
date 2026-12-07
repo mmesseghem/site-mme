@@ -1,7 +1,7 @@
 // Accord par e-mail (fiches de l'équipe, partie 2) : textes de l'e-mail et de la page du lien, en FR/NL/EN.
 // Le texte de l'accord est versionné : chaque réponse garde la version acceptée (VERSION_ACCORD).
 // Si le texte de l'accord change, augmenter la version.
-// À FAIRE RELIRE par la personne de contact RGPD avant la première utilisation.
+// Texte validé par Michaël le 7/12/2026 (contact : son adresse ; tout est effacé un an après le départ).
 import type { Locale } from "@/lib/i18n";
 
 export const VERSION_ACCORD = "2026-12-v1";
@@ -19,6 +19,7 @@ type TextesAccord = {
   apercu: string;
   questionPhoto: string;
   texteAccord: string;
+  donnees: string;
   caseLue: string;
   accepter: string;
   refuser: string;
@@ -59,7 +60,9 @@ L'équipe de la Maison Médicale Esseghem`,
     apercu: "Aperçu",
     questionPhoto: "2. Acceptez-vous que cette photo soit publiée ?",
     texteAccord:
-      "J'accepte que la Maison Médicale Esseghem publie cette photo, avec le nom choisi ci-dessus, sur son site internet (page de l'équipe et pages des pôles), dans le planning des activités, dans sa newsletter et dans ses autres publications. Je peux retirer cet accord à tout moment avec ce lien : la photo est alors retirée du site et n'est plus utilisée dans de nouvelles publications. Après mon départ de la maison médicale, la photo est retirée du site, puis effacée 30 jours plus tard.",
+      "J'accepte que la Maison Médicale Esseghem publie cette photo, avec le nom choisi ci-dessus, sur son site internet (page de l'équipe et pages des pôles), dans le planning des activités et dans sa newsletter. Je peux retirer cet accord à tout moment avec ce lien : la photo est alors retirée du site et n'est plus utilisée dans de nouvelles publications. Après mon départ de la maison médicale, la photo est retirée du site, puis effacée 30 jours plus tard.",
+    donnees:
+      "Vos données : le responsable est l'ASBL Maison Médicale Esseghem (rue Esseghem 24, 1090 Jette). La publication repose sur votre consentement, que vous pouvez retirer à tout moment. Nous gardons la trace de votre réponse (date, heure, texte accepté), ainsi que votre nom complet et votre adresse e-mail professionnelle, qui ne sont jamais affichés sur le site. Tout est effacé un an après votre départ de la maison médicale. Vous pouvez demander l'accès à vos données, leur correction ou leur effacement, et introduire une plainte auprès de l'Autorité de protection des données. Contact : michael.wincq@mmesseghem.be.",
     caseLue: "J'ai lu ce texte.",
     accepter: "J'accepte",
     refuser: "Je refuse",
@@ -99,7 +102,9 @@ Het team van Maison Médicale Esseghem`,
     apercu: "Voorbeeld",
     questionPhoto: "2. Gaat u akkoord met de publicatie van deze foto?",
     texteAccord:
-      "Ik ga ermee akkoord dat Maison Médicale Esseghem deze foto, met de hierboven gekozen naam, publiceert op zijn website (teampagina en pagina's van de teams), in de activiteitenplanning, in zijn nieuwsbrief en in zijn andere publicaties. Ik kan deze toestemming op elk moment intrekken via deze link: de foto wordt dan van de website gehaald en niet meer gebruikt in nieuwe publicaties. Na mijn vertrek uit het wijkgezondheidscentrum wordt de foto van de website gehaald en 30 dagen later gewist.",
+      "Ik ga ermee akkoord dat Maison Médicale Esseghem deze foto, met de hierboven gekozen naam, publiceert op zijn website (teampagina en pagina's van de teams), in de activiteitenplanning en in zijn nieuwsbrief. Ik kan deze toestemming op elk moment intrekken via deze link: de foto wordt dan van de website gehaald en niet meer gebruikt in nieuwe publicaties. Na mijn vertrek uit het wijkgezondheidscentrum wordt de foto van de website gehaald en 30 dagen later gewist.",
+    donnees:
+      "Uw gegevens: de verantwoordelijke is de vzw Maison Médicale Esseghem (rue Esseghem 24, 1090 Jette). De publicatie berust op uw toestemming, die u op elk moment kunt intrekken. We bewaren een spoor van uw antwoord (datum, uur, aanvaarde tekst), en ook uw volledige naam en uw professioneel e-mailadres, die nooit op de website verschijnen. Alles wordt gewist een jaar na uw vertrek uit het wijkgezondheidscentrum. U kunt inzage, verbetering of wissing van uw gegevens vragen, en klacht indienen bij de Gegevensbeschermingsautoriteit. Contact: michael.wincq@mmesseghem.be.",
     caseLue: "Ik heb deze tekst gelezen.",
     accepter: "Ik ga akkoord",
     refuser: "Ik weiger",
@@ -139,7 +144,9 @@ The Maison Médicale Esseghem team`,
     apercu: "Preview",
     questionPhoto: "2. Do you agree to this photo being published?",
     texteAccord:
-      "I agree that the Maison Médicale Esseghem may publish this photo, with the name chosen above, on its website (team page and team-specific pages), in the activities calendar, in its newsletter and in its other publications. I can withdraw this consent at any time with this link: the photo is then removed from the website and no longer used in new publications. After I leave the health centre, the photo is removed from the website and deleted 30 days later.",
+      "I agree that the Maison Médicale Esseghem may publish this photo, with the name chosen above, on its website (team page and team-specific pages), in the activities calendar and in its newsletter. I can withdraw this consent at any time with this link: the photo is then removed from the website and no longer used in new publications. After I leave the health centre, the photo is removed from the website and deleted 30 days later.",
+    donnees:
+      "Your data: the controller is the non-profit Maison Médicale Esseghem (rue Esseghem 24, 1090 Jette). Publication is based on your consent, which you can withdraw at any time. We keep a record of your answer (date, time, text accepted), as well as your full name and your work email address, which are never shown on the website. Everything is deleted one year after you leave the health centre. You can ask to access, correct or delete your data, and lodge a complaint with the Data Protection Authority. Contact: michael.wincq@mmesseghem.be.",
     caseLue: "I have read this text.",
     accepter: "I agree",
     refuser: "I refuse",
