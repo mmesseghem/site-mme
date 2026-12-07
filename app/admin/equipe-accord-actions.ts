@@ -76,3 +76,22 @@ export async function demanderAccord(ficheId: string, langue: string): Promise<R
   updateTag("equipe");
   return { ok: `Demande envoyée à ${email}.` };
 }
+
+// ---------- Adresses e-mail et noms complets (partie interne des fiches), en une fois ----------
+export async function enregistrerAdresses(lignes: { id: string; nom_complet: string; email: string }[]): Promise<ResultatAccord> {
+  const { supabase, profil } = await exigerSession();
+  if (!gereEquipe(profil)) return { erreur: "Votre compte n'a pas la case « Gère l'équipe »." };
+  if (!Array.isArray(lignes) || lignes.length > 200) return { erreur: "Liste invalide." };
+  const propres: { id: string; nom_complet: string | null; email: string | null }[] = [];
+  for (const l of lignes) {
+    if (typeof l?.id !== "string" || !/^[0-9a-f-]{36}$/.test(l.id)) continue;
+    const nom = typeof l.nom_complet === "string" ? l.nom_complet.trim().slice(0, 120) : "";
+    const email = typeof l.email === "string" ? l.email.trim().toLowerCase().slice(0, 200) : "";
+    if (email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) return { erreur: `Adresse invalide : ${email}` };
+    propres.push({ id: l.id, nom_complet: nom || null, email: email || null });
+  }
+  if (!propres.length) return { erreur: "Rien à enregistrer." };
+  const { error } = await supabase.from("fiches_equipe_interne").upsert(propres);
+  if (error) return { erreur: "L'enregistrement a échoué. Réessayez." };
+  return { ok: `${propres.length} fiche(s) enregistrée(s).` };
+}
