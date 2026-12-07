@@ -214,7 +214,7 @@ export const membresTrombi: MembreTrombi[] = [
       nl: "Gezondheidswerker",
       en: "Community health worker",
     },
-    groupes: [5],
+    groupes: [5, 4], // actrice en santé, et aussi dans « Psychosocial et paramédical » (demande de Michaël, 7/12)
     photo: P + "equipe-marta.jpg",
   },
   {
