@@ -97,7 +97,7 @@ const altPortrait: Record<Locale, (f: string) => string> = {
  * Remplit les blocs qui renvoient aux fiches de l'équipe :
  * - « portraits » avec `pole` : les personnes du pôle (photo si accord, sinon initiales) ;
  * - « photo » avec `fiche` (nom de page, ex. « logopedie ») : la photo de la personne de cette page, sinon rien ;
- * - « personne » avec `fiche` (nom affiché) : la photo de cette personne, sinon ses initiales.
+ * - « personne » avec `fiche` (fonction en français) : nom, fonction et photo de cette personne, sinon ses initiales.
  */
 export async function remplirBlocsEquipe(blocs: Bloc[], lang: Locale): Promise<Bloc[]> {
   if (!blocs.some((b) => (b.t === "portraits" && b.pole) || (b.t === "photo" && b.fiche) || (b.t === "personne" && b.fiche))) return blocs;
@@ -117,8 +117,10 @@ export async function remplirBlocsEquipe(blocs: Bloc[], lang: Locale): Promise<B
       const m = e.membres.find((x) => x.page === b.fiche && x.photo);
       if (m) res.push({ ...b, src: m.photo! });
     } else if (b.t === "personne" && b.fiche) {
-      const m = e.membres.find((x) => x.nom === b.fiche);
-      res.push({ ...b, src: m?.photo ?? undefined, initiales: initiales(b.nom) });
+      const m = e.membres.find((x) => x.fonction.fr === b.fiche);
+      res.push(m
+        ? { ...b, nom: m.nom, role: m.fonction[lang] ?? b.role, src: m.photo ?? undefined, initiales: initiales(m.nom) }
+        : { ...b, src: undefined, initiales: initiales(b.nom) });
     } else res.push(b);
   }
   return res;
