@@ -27,3 +27,21 @@ export async function effacerPhotosEchues(supabase: SupabaseClient): Promise<voi
     .map((f) => f.name);
   if (orphelins.length) await supabase.storage.from(RANGEMENT_PHOTOS).remove(orphelins);
 }
+
+/**
+ * Fiches des personnes parties depuis plus d'un an : effacées en entier (nom, fonction, partie interne,
+ * trace des accords), décision de Michaël du 7/12/2026. Photo d'abord, au cas où elle serait encore là.
+ * Uniquement depuis la tâche quotidienne (connexion de service) : la base réserve la suppression d'une fiche à l'administrateur.
+ */
+export async function effacerFichesAnciennes(supabase: SupabaseClient): Promise<void> {
+  const limite = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
+  const { data: anciennes } = await supabase.from("fiches_equipe").select("id, photo_chemin").lt("depart_le", limite)
+    .returns<{ id: string; photo_chemin: string | null }[]>();
+  for (const f of anciennes ?? []) {
+    if (f.photo_chemin) {
+      const { error } = await supabase.storage.from(RANGEMENT_PHOTOS).remove([f.photo_chemin]);
+      if (error) continue;
+    }
+    await supabase.from("fiches_equipe").delete().eq("id", f.id);
+  }
+}
