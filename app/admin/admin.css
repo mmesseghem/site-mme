@@ -77,6 +77,3 @@
   .admin-trois, .admin-deux { grid-template-columns: 1fr; }
 }
 .admin-avertissement { margin: 0; padding: 10px 12px; border-radius: 10px; background: #FAEEDA; color: #633806; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-/* Reprise des fiches (transitoire) */
-.admin-tableau { width: 100%; border-collapse: collapse; font-size: 15px; }
-.admin-tableau th, .admin-tableau td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bordure); }
