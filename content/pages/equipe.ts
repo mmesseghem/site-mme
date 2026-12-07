@@ -9,7 +9,7 @@ const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, haute
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
 const photoPsychologue = { src: "/images/photos/psychologue.jpg", largeur: 600, hauteur: 600, petite: true as const };
-const photoErgotherapie = { src: "/images/photos/equipe-severine.jpg", largeur: 600, hauteur: 600, petite: true as const };
+const photoErgotherapie = { src: "/images/photos/equipe-severine.jpg", largeur: 600, hauteur: 600, petite: true as const, mini: true as const }; // un peu plus petite (demande de Séverine, 7/12)
 
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
