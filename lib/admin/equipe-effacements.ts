@@ -1,14 +1,14 @@
 // Effacements automatiques des photos de l'équipe (côté serveur uniquement).
-// Appelé à l'ouverture de la liste de l'équipe, en attendant une tâche quotidienne du site :
+// Appelé chaque nuit par la tâche quotidienne du site (app/api/taches/effacements-equipe), et aussi
+// à l'ouverture de la liste de l'équipe :
 //   1. photos des personnes parties depuis plus de 30 jours (décision du 4/12/2026) ;
 //   2. photos envoyées mais jamais rattachées à une fiche (depuis plus d'un jour).
-// Utilise la session de la personne connectée : la base n'autorise ces effacements qu'à la gestion de l'équipe.
-import type { clientSupabase } from "@/lib/supabase/serveur";
+// Depuis la liste : session de la personne connectée (la base n'autorise ces effacements qu'à la gestion de l'équipe).
+// Depuis la tâche quotidienne : connexion de service, uniquement pour ces deux effacements.
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { estCheminPhoto, JOURS_AVANT_EFFACEMENT, RANGEMENT_PHOTOS } from "@/lib/equipe";
 
-type Client = Awaited<ReturnType<typeof clientSupabase>>;
-
-export async function effacerPhotosEchues(supabase: Client): Promise<void> {
+export async function effacerPhotosEchues(supabase: SupabaseClient): Promise<void> {
   const limite = new Date(Date.now() - JOURS_AVANT_EFFACEMENT * 86400000).toISOString().slice(0, 10);
   const { data: parties } = await supabase.from("fiches_equipe").select("id, photo_chemin").lt("depart_le", limite).not("photo_chemin", "is", null)
     .returns<{ id: string; photo_chemin: string }[]>();
