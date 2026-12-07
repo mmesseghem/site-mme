@@ -15,8 +15,6 @@ on:
   schedule:
     - cron: "17 6 */3 * *" # tous les 3 jours vers 7 h 17 (heure de Bruxelles en hiver)
   workflow_dispatch:
-  pull_request: # TEMPORAIRE : test avant fusion, à retirer
-    paths: [.github/workflows/supabase-reveil.yml]
 
 permissions: {}
 
