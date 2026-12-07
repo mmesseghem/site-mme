@@ -875,6 +875,9 @@ img {
   max-width: 60%;
   margin: 8px auto 24px;
 }
+.contenu-photo-mini {
+  width: 160px;
+}
 @media (min-width: 700px) {
   .contenu-photo {
     float: right;
@@ -883,6 +886,9 @@ img {
   }
   .contenu-photo-petite {
     width: 260px;
+  }
+  .contenu-photo-mini {
+    width: 190px;
   }
   .contenu-photo-grande {
     float: none;

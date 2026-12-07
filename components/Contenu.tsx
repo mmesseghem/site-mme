@@ -98,13 +98,13 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
               <Image
                 key={i}
                 className={
-                  "contenu-photo" + (b.petite ? " contenu-photo-petite" : b.grande ? " contenu-photo-grande" : "")
+                  "contenu-photo" + (b.petite ? " contenu-photo-petite" : "") + (b.mini ? " contenu-photo-mini" : "") + (b.grande && !b.petite ? " contenu-photo-grande" : "")
                 }
                 src={b.src}
                 alt={b.alt}
                 width={b.largeur}
                 height={b.hauteur}
-                sizes={b.petite ? "260px" : b.grande ? "(max-width: 960px) 100vw, 760px" : "(max-width: 700px) 100vw, 340px"}
+                sizes={b.mini ? "190px" : b.petite ? "260px" : b.grande ? "(max-width: 960px) 100vw, 760px" : "(max-width: 700px) 100vw, 340px"}
               />
             );
           case "personne":
