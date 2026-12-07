@@ -6,7 +6,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   // Qualités d'image autorisées : 75 par défaut, 90 pour les portraits du trombinoscope (plus nets).
-  images: { qualities: [75, 90] },
+  // Photos de l'équipe : seulement depuis le rangement « photos-equipe » de notre projet Supabase.
+  images: {
+    qualities: [75, 90],
+    remotePatterns: process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? [new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/photos-equipe/**`)]
+      : [],
+  },
 
   // L'adresse racine mène vers la version française ; les adresses de l'ancien site mènent aux nouvelles pages.
   async redirects() {

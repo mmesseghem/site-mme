@@ -1721,6 +1721,8 @@ img {
 .personne { display: flex; align-items: center; gap: 24px; margin: 18px 0; padding: 22px 24px; border-radius: 22px; background: var(--fond-rose); clear: both; }
 .personne-alt { flex-direction: row-reverse; background: var(--fond-vert); }
 .personne-photo { flex: none; width: 116px; height: 116px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--blanc, #fff); transition: transform 0.35s ease; }
+.personne-initiales { display: grid; place-items: center; background: var(--blanc, #fff); color: var(--bordeaux); font-family: var(--titres); font-weight: 600; font-size: 34px; }
+.personne-alt .personne-initiales { color: #137a39; }
 .personne-texte { flex: 1; min-width: 0; }
 .personne-texte h2 { margin: 0 0 6px; }
 .personne-texte p { margin: 0; }

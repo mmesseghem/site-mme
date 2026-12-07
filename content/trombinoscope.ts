@@ -14,12 +14,14 @@ export type GroupeTrombi = {
 };
 
 export type MembreTrombi = {
+  id?: string;
   nom: string; // nom affiché, au choix de la personne (prénom, « Dr Legros »…)
   initiales: string;
   role: T;
   groupes: number[]; // indices dans `groupesTrombi` ; le premier fixe sa place sur la sphère
   photo?: string;
   page?: PoleSlug;
+  ordres?: number[]; // rang dans chaque pôle de `groupes` (même ordre)
 };
 
 const P = "/images/photos/";
