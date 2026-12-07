@@ -22,7 +22,7 @@ Organisation du code :
 - `lib/horaires.ts` : le statut d'ouverture en temps réel (heure de Bruxelles, jours fériés belges).
 - `supabase/migrations/` : la structure de la base de données de l'espace d'administration et ses règles de sécurité. Fichiers déjà appliqués dans Supabase : `0001_fondations.sql`, `0002_planning.sql`, `0003_animateurs_places.sql`, `0004_equipe.sql` (fiches de l'équipe, appliqué le 4/12/2026).
 - `lib/planning.ts` : le planning (règle de répétition, calcul des séances, temps forts) ; `lib/planning-public.ts` : lecture des activités publiées ; `components/planning/` : page publique, fiche d'activité, bloc de l'accueil ; `app/admin/planning-actions.ts` et `app/admin/(prive)/planning/` : l'éditeur de l'espace d'administration ; `content/planning.ts` : les textes fixes du planning (FR/NL/EN).
-- Accord par e-mail des fiches de l'équipe (partie 2) : `app/admin/equipe-accord-actions.ts`, page du lien `app/[lang]/accord/[jeton]`, textes versionnés dans `lib/equipe-accord.ts`, base `0005_accord_equipe.sql`.
+- Accord par e-mail des fiches de l'équipe (partie 2) : `app/admin/equipe-accord-actions.ts`, page du lien `app/[lang]/accord/[jeton]`, textes versionnés dans `lib/equipe-accord.ts`, base `0005_accord_equipe.sql` (appliqué le 7/12/2026, testé par Michaël).
 - `.env.example` : la liste des réglages secrets à saisir dans Vercel (sans aucune valeur).
 - `components/` : en-tête, pied de page et éléments réutilisés.
 - `app/globals.css` : la charte graphique (couleurs, polices, mise en page).
