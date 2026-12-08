@@ -136,6 +136,9 @@ export default function FormulaireMedicaments({ t, lang }: { t: TextesFormulaire
       <div className="form-rgpd">
         <strong>{t.rgpdTitre}</strong>
         <p>{t.rgpd}</p>
+        <p>
+          <Link href={href(lang, "/confidentialite")}>{t.rgpdLien}</Link>
+        </p>
       </div>
 
       <label className="form-case">
