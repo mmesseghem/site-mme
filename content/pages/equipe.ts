@@ -9,7 +9,7 @@ const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, haute
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
 const photoPsychologue = { src: "/images/photos/psychologue.jpg", largeur: 600, hauteur: 600, petite: true as const };
-const photoErgotherapie = { src: "/images/photos/equipe-severine.jpg", largeur: 600, hauteur: 600, petite: true as const };
+const photoErgotherapie = { src: "/images/photos/equipe-severine.jpg", largeur: 600, hauteur: 600, petite: true as const, mini: true as const }; // un peu plus petite (demande de Séverine, 7/12)
 
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
@@ -21,7 +21,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "L'accueillant(e) est souvent la première personne que vous rencontrez en poussant la porte de notre maison médicale." },
         { t: "p", texte: "Nous assurons la gestion des rendez-vous, et nous facilitons la communication avec les différents membres de l'équipe." },
         { t: "p", texte: "À votre écoute, nous vous accueillons avec bienveillance, répondons à vos questions et vous orientons dans vos démarches afin de faciliter votre parcours de soins." },
-        { t: "p", texte: "L'accueil et la centrale téléphonique sont joignables du lundi au vendredi, de 8 h à 19 h, au 02 424 25 40." },
+        { t: "p", texte: "L'accueil est joignable du lundi au vendredi, de 8 h à 19 h, au 02 424 25 40." },
         { t: "p", texte: "Pour toute demande de renseignement ou d'accompagnement, n'hésitez pas à nous contacter. Nous sommes là pour vous aider." },
         { t: "lien", texte: "Nous contacter", href: "/contact" },
       ],
@@ -34,7 +34,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "De onthaalmedewerker is vaak de eerste persoon die u ontmoet wanneer u de deur van ons wijkgezondheidscentrum binnenstapt." },
         { t: "p", texte: "Wij beheren de afspraken en vergemakkelijken de communicatie met de verschillende teamleden." },
         { t: "p", texte: "Wij luisteren naar u, ontvangen u met zorg, beantwoorden uw vragen en wijzen u de weg in uw stappen, om uw zorgtraject te vergemakkelijken." },
-        { t: "p", texte: "Het onthaal en de telefooncentrale zijn bereikbaar van maandag tot vrijdag, van 8 tot 19 uur, op 02 424 25 40." },
+        { t: "p", texte: "Het onthaal is bereikbaar van maandag tot vrijdag, van 8 tot 19 uur, op 02 424 25 40." },
         { t: "p", texte: "Voor elke vraag om informatie of begeleiding kunt u gerust contact met ons opnemen. Wij zijn er om u te helpen." },
         { t: "lien", texte: "Contacteer ons", href: "/contact" },
       ],
@@ -47,7 +47,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "The receptionist is often the first person you meet when you walk through the door of our health centre." },
         { t: "p", texte: "We manage appointments and make communication with the different members of the team easier." },
         { t: "p", texte: "We listen to you, welcome you with kindness, answer your questions and guide you through your formalities to make your care pathway easier." },
-        { t: "p", texte: "Reception and the switchboard are open Monday to Friday, from 8 am to 7 pm, on 02 424 25 40." },
+        { t: "p", texte: "Reception is open Monday to Friday, from 8 am to 7 pm, on 02 424 25 40." },
         { t: "p", texte: "For any request for information or support, do not hesitate to contact us. We are here to help." },
         { t: "lien", texte: "Contact us", href: "/contact" },
       ],

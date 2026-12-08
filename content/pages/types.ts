@@ -13,8 +13,8 @@ export type Bloc =
   | { t: "aCompleter"; texte: string }
   | { t: "lien"; texte: string; href: string }
   // Photo : par défaut moyenne, à droite du texte sur grand écran (le texte l'entoure).
-  // petite : plus réduite (portraits) ; grande : toute la largeur du texte.
-  | { t: "photo"; src: string; alt: string; largeur: number; hauteur: number; petite?: true; grande?: true }
+  // petite : plus réduite (portraits) ; mini : encore plus petite (portrait discret) ; grande : toute la largeur du texte.
+  | { t: "photo"; src: string; alt: string; largeur: number; hauteur: number; petite?: true; mini?: true; grande?: true }
   | { t: "dates"; items: { date: string; titre?: string; texte: string }[] }
   // Portraits : petite grille de photos avec nom et fonction (accord de chaque personne requis).
   | { t: "portraits"; cote?: true; items: { src: string; alt: string; nom: string; role: string }[] }
