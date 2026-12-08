@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { redirectionsAncienSite } from "./lib/redirections-ancien-site";
+import { domainesIndexables } from "./lib/referencement";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -32,6 +33,15 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      // Référencement : Google n'indexe le site que sur son adresse officielle (voir lib/referencement.ts).
+      // Sur site-mme.vercel.app et les liens d'aperçu, chaque page lui dit « ne pas indexer ».
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: domainesIndexables }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      // L'espace d'administration n'est jamais indexé, quelle que soit l'adresse.
+      { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
 };

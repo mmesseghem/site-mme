@@ -14,6 +14,7 @@ import PiedDePage from "@/components/PiedDePage";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, locales } from "@/lib/i18n";
 import { alerte } from "@/lib/site";
+import { adresseOfficielle } from "@/lib/referencement";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -27,9 +28,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: dict.meta.titre, template: `%s — ${dict.commun.nomComplet}` },
     description: dict.meta.description,
     icons: { icon: "/images/icone.png", apple: "/images/icone-apple.png" },
-    // Site en construction : il ne doit pas apparaître dans Google tant que l'ancien site est en ligne.
-    // À retirer au moment de la mise en ligne officielle.
-    robots: { index: false, follow: false },
+    // Adresse officielle : sert à écrire les adresses complètes (liens entre langues, plan du site).
+    // L'indexation par Google n'est permise que sur cette adresse : voir lib/referencement.ts et next.config.ts.
+    metadataBase: new URL(adresseOfficielle),
   };
 }
 
