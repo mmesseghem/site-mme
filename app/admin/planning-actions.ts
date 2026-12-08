@@ -5,9 +5,9 @@ import { updateTag } from "next/cache";
 import { exigerSession } from "@/lib/admin/session";
 import { nettoyerBlocs, nettoyerTextes } from "@/lib/admin/nettoyage";
 import { traduire as traduireDeepL } from "@/lib/traduction";
-import { langues, type Textes } from "@/lib/newsletter";
+import { langues, photosManquantes, type Textes } from "@/lib/newsletter";
 import {
-  bornes, estDate, estHeure, languesManquantesActivite, maintenantBruxelles, regleParDefaut, seances, MAX_SEANCES,
+  bornes, detailManquants, estDate, estHeure, languesManquantesActivite, maintenantBruxelles, regleParDefaut, seances, MAX_SEANCES,
   type Activite, type Categorie, type Couleur, type Exception, type Pause, type Repetition,
 } from "@/lib/planning";
 import { iconesCategories } from "@/components/IconesPlanning";
@@ -122,7 +122,8 @@ export async function enregistrerActivite(id: string, donnees: Partial<DonneesAc
   const { propre, erreur } = nettoyerActivite(donnees);
   if (!propre) return { erreur };
   if (actuel.publiee) {
-    if (languesManquantesActivite(propre).length) return { erreur: "Cette activité est publiée : les trois langues doivent rester complètes." };
+    if (languesManquantesActivite(propre).length) return { erreur: `Cette activité est publiée : les trois langues doivent rester complètes (${detailManquants(propre)}).` };
+    if (photosManquantes(propre)) return { erreur: "Cette activité est publiée : chaque bloc photo doit garder sa photo." };
     if (!seances(propre).length) return { erreur: "Cette activité est publiée : elle doit garder au moins une séance." };
   }
   const { error } = await supabase.from("activites").update({ ...propre, modifiee_le: new Date().toISOString() }).eq("id", id);
@@ -137,8 +138,8 @@ export async function publierActivite(id: string, publier: boolean): Promise<Res
   const { data: a } = await supabase.from("activites").select(COLONNES).eq("id", id).maybeSingle<Activite>();
   if (!a) return { erreur: "Activité introuvable." };
   if (publier) {
-    const manquantes = languesManquantesActivite(a);
-    if (manquantes.length) return { erreur: `Publication bloquée : à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")}.` };
+    if (languesManquantesActivite(a).length) return { erreur: `Publication bloquée, à compléter : ${detailManquants(a)}.` };
+    if (photosManquantes(a)) return { erreur: "Publication bloquée : un bloc photo n'a pas encore de photo." };
     if (!seances(a).length) return { erreur: "Publication bloquée : aucune séance (vérifiez la répétition et les pauses)." };
   }
   const { error } = await supabase.from("activites").update({ publiee: publier }).eq("id", id);
@@ -157,9 +158,10 @@ export async function supprimerActivite(id: string) {
 
 /** Propose une traduction du français vers `vers` pour une liste de textes (à relire avant publication). */
 export async function proposerTraductionPlanning(sources: string[], vers: "nl" | "en"): Promise<{ textes?: string[]; erreur?: string }> {
+  // L'éditeur envoie à la suite : champs de l'activité, texte de chaque bloc, puis descriptions des photos.
   const { refuse } = await exigerSession([...rolesEdition]);
   if (refuse) return { erreur: "Votre rôle ne permet pas de modifier le planning." };
-  const propres = sources.slice(0, 60).map((t) => (typeof t === "string" ? t.slice(0, 4000) : ""));
+  const propres = sources.slice(0, 200).map((t) => (typeof t === "string" ? t.slice(0, 4000) : ""));
   if (!propres.some((t) => t.trim())) return { erreur: "Écrivez d'abord la version française." };
   try {
     const r = await traduireDeepL(propres.map((t) => t || " "), vers);
