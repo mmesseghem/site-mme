@@ -2,8 +2,9 @@
 // Éditeur de newsletter : des blocs simples, toujours mis en page aux couleurs de la MME.
 import { useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
-import { langues, languesManquantes, libellesBlocs, textesVides, type Bloc, type Numero, type Textes, type TypeBloc } from "@/lib/newsletter";
+import { langues, languesManquantes, libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Numero, type Textes, type TypeBloc } from "@/lib/newsletter";
 import { enregistrer, proposerTraduction, publier, supprimerBrouillon } from "../../../newsletter-actions";
+import BlocPhotos from "./BlocPhotos";
 import ApercuNumero from "@/components/ApercuNumero";
 
 const nomsLangues: Record<Locale, string> = { fr: "Français", nl: "Nederlands", en: "English" };
@@ -19,19 +20,30 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
   const [enCours, demarrer] = useTransition();
 
   const manquantes = languesManquantes({ titre, blocs });
+  const sansPhoto = photosManquantes({ blocs });
   const changer = (f: () => void) => { f(); setModifie(true); setMessage({}); };
   const majBloc = (i: number, b: Partial<Bloc>) => changer(() => setBlocs((xs) => xs.map((x, j) => (j === i ? { ...x, ...b } : x))));
   const deplacer = (i: number, d: number) => changer(() => setBlocs((xs) => {
     const ys = [...xs]; const j = i + d; if (j < 0 || j >= ys.length) return xs; [ys[i], ys[j]] = [ys[j], ys[i]]; return ys;
   }));
-  const ajouter = (type: TypeBloc) => changer(() => setBlocs((xs) => [...xs, { id: crypto.randomUUID(), type, textes: textesVides(), ...(type === "bouton" ? { lien: "/fr" } : {}) }]));
+  const ajouter = (type: TypeBloc) => changer(() => setBlocs((xs) => [...xs, {
+    id: crypto.randomUUID(), type, textes: textesVides(),
+    ...(type === "bouton" ? { lien: "/fr" } : {}),
+    ...(type === "photo" ? { photos: [], taille: 100, position: "centre" as const } : {}),
+    ...(type === "photo-texte" ? { photos: [], taille: 40, position: "gauche" as const } : {}),
+    ...(type === "galerie" ? { photos: [] } : {}),
+  }]));
 
   const sauver = () => demarrer(async () => { const r = await enregistrer(numero.id, titre, blocs); setMessage(r); if (r.ok) setModifie(false); });
   const traduire = (vers: "nl" | "en") => demarrer(async () => {
     const r = await proposerTraduction(titre, blocs, vers);
     if (r.erreur || !r.blocs) { setMessage({ erreur: r.erreur }); return; }
     setTitre((t) => ({ ...t, [vers]: r.titre ?? "" }));
-    setBlocs((xs) => xs.map((b, i) => ({ ...b, textes: { ...b.textes, [vers]: r.blocs![i] ?? "" } })));
+    setBlocs((xs) => xs.map((b, i) => ({
+      ...b,
+      textes: { ...b.textes, [vers]: r.blocs![i] ?? "" },
+      ...(b.photos ? { photos: b.photos.map((p, k) => ({ ...p, alt: { ...p.alt, [vers]: r.alts?.[i]?.[k] ?? p.alt[vers] } })) } : {}),
+    })));
     setARelire((l) => [...new Set([...l, vers])]); setModifie(true);
     setMessage({ ok: "Traduction proposée : relisez-la, corrigez si besoin, puis enregistrez." });
   });
@@ -84,8 +96,12 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
                   </span>
                 )}
               </div>
-              <textarea rows={b.type === "texte" ? 5 : 2} value={b.textes[langue]} disabled={lectureSeule} maxLength={4000}
-                aria-label={`${libellesBlocs[b.type]} (${langue.toUpperCase()})`}
+              {b.photos && (
+                <BlocPhotos bloc={b} langue={langue} lectureSeule={lectureSeule} onChange={(m) => majBloc(i, m)} />
+              )}
+              {texteFacultatif(b.type) && <span className="admin-petit">Légende ({langue.toUpperCase()}, facultative)</span>}
+              <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 5 : 2} value={b.textes[langue]} disabled={lectureSeule} maxLength={4000}
+                aria-label={`${texteFacultatif(b.type) ? "Légende" : libellesBlocs[b.type]} (${langue.toUpperCase()})`}
                 onChange={(e) => majBloc(i, { textes: { ...b.textes, [langue]: e.target.value } })} />
               {b.type === "bouton" && (
                 <label className="admin-petit">
@@ -114,12 +130,13 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
               </button>
               {statut !== "publiee" && (
                 <>
-                  <button type="button" className="admin-bouton" disabled={enCours || manquantes.length > 0 || aRelire.length > 0} onClick={lancerPublication}
-                    style={manquantes.length || aRelire.length ? { background: "#b9aeac" } : undefined}>
+                  <button type="button" className="admin-bouton" disabled={enCours || manquantes.length > 0 || aRelire.length > 0 || sansPhoto > 0} onClick={lancerPublication}
+                    style={manquantes.length || aRelire.length || sansPhoto ? { background: "#b9aeac" } : undefined}>
                     Publier sur le site
                   </button>
                   <span className="admin-petit">
-                    {manquantes.length ? `Bloqué : à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")}.`
+                    {sansPhoto ? "Bloqué : un bloc photo n'a pas encore sa photo."
+                      : manquantes.length ? `Bloqué : à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")} (textes ou descriptions des photos).`
                       : aRelire.length ? "Bloqué : une traduction automatique reste à relire." : "Tout est prêt."}
                   </span>
                   <form action={supprimerBrouillon.bind(null, numero.id)}>
