@@ -1530,6 +1530,28 @@ img {
 .numero-encadre { padding: 16px 18px; border-radius: 14px; background: var(--bordeaux); color: var(--blanc); }
 .numero-encadre span { font-size: 12px; letter-spacing: .14em; font-weight: 600; }
 .numero-encadre p { margin: 6px 0 0; white-space: pre-line; }
+/* Photos de la newsletter : taille réglée par un curseur (--taille), jamais sous la moitié de l'écran sur téléphone. */
+.numero img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.numero-photo { margin: 4px 0; width: var(--taille, 100%); }
+.numero-pos-gauche.numero-photo { margin-right: auto; }
+.numero-pos-centre.numero-photo { margin-left: auto; margin-right: auto; }
+.numero-pos-droite.numero-photo { margin-left: auto; }
+.numero figcaption { margin-top: 6px; font-size: 14px; color: var(--gris); white-space: pre-line; }
+.numero-photo-texte { display: flex; gap: 18px; align-items: flex-start; }
+.numero-photo-texte > img, .numero-photo-texte > .numero-photo-vide { flex: 0 0 var(--taille, 40%); width: var(--taille, 40%); }
+.numero-photo-texte > p { flex: 1; min-width: 0; }
+.numero-pos-droite.numero-photo-texte { flex-direction: row-reverse; }
+.numero-galerie { margin: 4px 0; }
+.numero-galerie > div { display: grid; gap: 10px; }
+.numero-galerie img { aspect-ratio: 4 / 3; object-fit: cover; }
+.numero-photo-vide { display: grid; place-items: center; min-height: 120px; margin: 0; border: 2px dashed var(--bordure); border-radius: 14px; color: var(--gris); font-size: 14px; }
+@media (max-width: 600px) {
+  .numero { padding: 20px; }
+  .numero-photo { width: max(var(--taille, 100%), 50%); }
+  .numero-photo-texte, .numero-pos-droite.numero-photo-texte { flex-direction: column; }
+  .numero-photo-texte > img, .numero-photo-texte > .numero-photo-vide { width: 100%; flex-basis: auto; }
+  .numero-galerie > div { grid-template-columns: 1fr 1fr !important; }
+}
 .archive-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; }
 .archive-numero { padding: 18px; border-radius: 16px; background: var(--fond-rose); color: var(--encre); text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
 .archive-numero strong { font-family: var(--titres); font-size: 19px; color: var(--bordeaux); }
