@@ -205,6 +205,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Soins au dispensaire et à domicile",
       blocs: [
+        { t: "portraits", cote: true, pole: "pole-infirmier", items: [] },
         { t: "p", texte: "Notre mission est de prendre en charge le patient dans sa globalité. Son bien-être est notre priorité : nous travaillons avec empathie, dans un but thérapeutique positif." },
         { t: "p", texte: "Nous sommes à l'écoute des patients et de leur entourage pour mettre en place les aides techniques et matérielles qui facilitent le maintien et le confort à domicile." },
         { t: "h2", texte: "Au dispensaire, sur rendez-vous" },
@@ -228,6 +229,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Zorg in de verpleegpost en aan huis",
       blocs: [
+        { t: "portraits", cote: true, pole: "pole-infirmier", items: [] },
         { t: "p", texte: "Onze opdracht is de patiënt in zijn geheel te verzorgen. Zijn welzijn staat voorop: we werken met empathie en met een positief therapeutisch doel." },
         { t: "p", texte: "We luisteren naar de patiënten en hun omgeving om de technische en materiële hulp te regelen die het verblijf en het comfort thuis vergemakkelijken." },
         { t: "h2", texte: "In de verpleegpost, op afspraak" },
@@ -251,6 +253,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Care at the nursing clinic and at home",
       blocs: [
+        { t: "portraits", cote: true, pole: "pole-infirmier", items: [] },
         { t: "p", texte: "Our mission is to care for the patient as a whole. Their well-being is our priority: we work with empathy, with a positive therapeutic aim." },
         { t: "p", texte: "We listen to patients and their families to arrange the technical and practical support that makes life at home easier and more comfortable." },
         { t: "h2", texte: "At the nursing clinic, by appointment" },
