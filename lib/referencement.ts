@@ -9,7 +9,7 @@
 // Si l'adresse officielle change (avec ou sans « www »), il suffit de modifier les deux lignes ci-dessous.
 import { locales, type Locale } from "./i18n";
 
-/** Adresse officielle du site, sans « / » final. */
+/** Adresse officielle du site, sans « / » final. Choix du 9/12/2026 : avec « www » (l'adresse sans « www » y renvoie, réglage Vercel). */
 export const adresseOfficielle = "https://www.maisonmedicaleesseghem.be";
 
 /** Noms de domaine sur lesquels le site peut être indexé (avec et sans « www »), pour next.config.ts. */
