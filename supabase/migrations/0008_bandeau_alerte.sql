@@ -5,7 +5,7 @@
 --
 -- Chaque bandeau : un message en FR/NL/EN, une couleur, un lien facultatif, une date de début et de fin.
 -- Plusieurs bandeaux peuvent être programmés à l'avance ; le site affiche ceux dont la période est en cours.
--- Option « attirer l'œil » : animation courte à la première visite (voir components/BandeauAlerte.tsx).
+-- Option « attirer l'œil » : animation courte à l'arrivée sur le site (voir components/BandeauAlerte.tsx).
 -- Gestion : rôles « administrateur » et « contenu ». Le public ne voit que les bandeaux publiés et pas encore terminés.
 
 create table public.bandeaux (
