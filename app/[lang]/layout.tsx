@@ -14,7 +14,7 @@ import EnTete from "@/components/EnTete";
 import VisiteGuidee from "@/components/VisiteGuidee";
 import PopupAnnonce from "@/components/PopupAnnonce";
 import { popupsPublies } from "@/lib/popup-public";
-import type { PopupPublic } from "@/lib/popup";
+import { versPublic, type PopupPublic } from "@/lib/popup";
 import PiedDePage from "@/components/PiedDePage";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, locales, type Locale } from "@/lib/i18n";
@@ -110,10 +110,5 @@ function lienDansLaLangue(lien: string | null, lang: Locale): string | null {
 }
 
 async function listePopups(lang: Locale): Promise<PopupPublic[]> {
-  return (await popupsPublies())
-    .filter((p) => p.titre?.[lang]?.trim())
-    .map((p) => ({
-      id: p.id, titre: p.titre[lang], texte: p.texte?.[lang] ?? "", bouton: p.bouton, boutonTexte: p.bouton_texte?.[lang] ?? "",
-      lien: lienDansLaLangue(p.lien, lang), festif: p.festif, pages: p.pages, debut: p.debut, fin: p.fin,
-    }));
+  return (await popupsPublies()).filter((p) => p.titre?.[lang]?.trim()).map((p) => versPublic(p, lang));
 }

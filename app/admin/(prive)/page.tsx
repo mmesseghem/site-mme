@@ -39,8 +39,8 @@ async function Tableau() {
         {(admin || profil.role === "contenu") && (
           <Link className="admin-tuile" href="/admin/popup">
             <span className="admin-surtitre">ANNONCE</span>
-            <strong>Fenêtre d&apos;annonce</strong>
-            <span className="admin-petit">Lancement, campagne : une fenêtre vue une fois par visiteur.</span>
+            <strong>Annonces</strong>
+            <span className="admin-petit">Lancement, campagne, événement : un petit article qui s&apos;ouvre une fois par visiteur.</span>
           </Link>
         )}
         {admin && (

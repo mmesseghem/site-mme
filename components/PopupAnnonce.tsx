@@ -1,30 +1,32 @@
 "use client";
-// Fenêtre d'annonce (« pop-up ») : lancement du site, campagne… Gérée dans l'espace d'administration (/admin/popup).
-// - S'affiche pendant sa période, une seule fois par visiteur : le navigateur retient « déjà vu »
-//   (une simple préférence, aucune donnée personnelle ; voir la politique de confidentialité).
-// - Jamais pendant la visite guidée, jamais sur le formulaire de médicaments.
-// - Option « festif » : confettis et serpentins. Bouton « visite » : enchaîne sur la visite guidée.
+// Annonce (fenêtre « pop-up ») : un petit article qui s'ouvre au-dessus du site. Géré dans /admin/popup.
+// - S'affiche pendant sa période, sur les pages choisies, une seule fois par visiteur : le navigateur retient
+//   « déjà vu » (une simple préférence, aucune donnée personnelle ; voir la politique de confidentialité).
+//   Après une modification importante, l'équipe peut la « remontrer à tout le monde » (nouvelle version).
+// - Jamais pendant la visite guidée, jamais sur le formulaire de médicaments, une seule annonce à la fois.
+// - Option « festif » : confettis et serpentins. Bouton principal : visite guidée, activité, lien, ou aucun.
 // - Se ferme avec la croix, « Fermer », la touche Échap ou un clic à côté.
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import BlocsContenu from "@/components/BlocsContenu";
 import Confettis from "@/components/Confettis";
 import { boutonsVisite } from "@/content/visite";
 import type { Locale } from "@/lib/i18n";
-import type { PopupPublic } from "@/lib/popup";
+import { pageConcernee, type PopupPublic } from "@/lib/popup";
 
-const cleVu = (id: string) => `mme-popup-vu-${id}`;
-function dejaVu(id: string): boolean {
+const cleVu = (p: Pick<PopupPublic, "id" | "version">) => `mme-popup-vu-${p.id}-v${p.version}`;
+function dejaVu(p: PopupPublic): boolean {
   try {
-    return window.localStorage.getItem(cleVu(id)) === "1";
+    return window.localStorage.getItem(cleVu(p)) === "1";
   } catch {
     return true; // stockage indisponible : on ne risque pas de l'afficher à chaque page
   }
 }
-function noterVu(id: string) {
+function noterVu(p: PopupPublic) {
   try {
-    window.localStorage.setItem(cleVu(id), "1");
+    window.localStorage.setItem(cleVu(p), "1");
   } catch {
     /* rien à faire */
   }
@@ -33,47 +35,46 @@ function noterVu(id: string) {
 const abonner = () => () => {};
 const DELAI = 900; // ms : laisser la page apparaître avant la fenêtre
 
-type Textes = { fermer: string; fermerCroix: string };
+export type TextesAnnonce = { fermer: string; fermerCroix: string };
 
-export default function PopupAnnonce({ popups, lang, t }: { popups: PopupPublic[]; lang: Locale; t: Textes }) {
+export default function PopupAnnonce({ popups, lang, t }: { popups: PopupPublic[]; lang: Locale; t: TextesAnnonce }) {
   const navigateur = useSyncExternalStore(abonner, () => true, () => false);
   const chemin = usePathname();
   const enVisite = useSearchParams().has("visite");
   if (!navigateur || enVisite || !popups.length) return null;
-  if (chemin.includes("/pratique/demande-medicaments")) return null;
   return <Choix key={chemin} popups={popups} lang={lang} t={t} chemin={chemin} />;
 }
 
-/** Choisit, une fois par page, la fenêtre à montrer : en cours, adaptée à la page, pas encore vue. */
-function Choix({ popups, lang, t, chemin }: { popups: PopupPublic[]; lang: Locale; t: Textes; chemin: string }) {
+/** Choisit, une fois par page, l'annonce à montrer : en cours, prévue pour cette page, pas encore vue. */
+function Choix({ popups, lang, t, chemin }: { popups: PopupPublic[]; lang: Locale; t: TextesAnnonce; chemin: string }) {
   const [choisie] = useState(() => {
     const maintenant = Date.now();
-    return popups.find(
-      (p) =>
-        Date.parse(p.debut) <= maintenant && Date.parse(p.fin) > maintenant &&
-        (p.pages === "toutes" || chemin === `/${lang}`) && !dejaVu(p.id),
+    return popups.find((p) =>
+      Date.parse(p.debut) <= maintenant && Date.parse(p.fin) > maintenant && pageConcernee(p.pages, chemin, lang) && !dejaVu(p),
     ) ?? null;
   });
   const [ferme, setFerme] = useState(false);
-  if (!choisie || ferme) return null;
-  return <Fenetre p={choisie} lang={lang} t={t} onFermer={() => setFerme(true)} />;
-}
-
-function Fenetre({ p, lang, t, onFermer }: { p: PopupPublic; lang: Locale; t: Textes; onFermer: () => void }) {
   const [visible, setVisible] = useState(false);
-  const boite = useRef<HTMLDivElement>(null);
-  const router = useRouter();
-
   useEffect(() => {
+    if (!choisie) return;
     const id = window.setTimeout(() => {
-      noterVu(p.id); // vue une fois affichée, même si la personne quitte la page sans fermer
+      noterVu(choisie); // vue une fois affichée, même si la personne quitte la page sans fermer
       setVisible(true);
     }, DELAI);
     return () => window.clearTimeout(id);
-  }, [p.id]);
+  }, [choisie]);
+  if (!choisie || ferme || !visible) return null;
+  return <FenetreAnnonce p={choisie} lang={lang} t={t} onFermer={() => setFerme(true)} />;
+}
+
+/** La fenêtre elle-même (aussi utilisée pour l'aperçu dans l'espace d'administration). */
+export function FenetreAnnonce({ p, lang, t, onFermer, apercu = false }: {
+  p: PopupPublic; lang: Locale; t: TextesAnnonce; onFermer: () => void; apercu?: boolean;
+}) {
+  const boite = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!visible) return;
+    if (apercu) return;
     const avant = document.activeElement as HTMLElement | null;
     boite.current?.focus();
     const touche = (e: KeyboardEvent) => {
@@ -87,36 +88,38 @@ function Fenetre({ p, lang, t, onFermer }: { p: PopupPublic; lang: Locale; t: Te
       }
     };
     window.addEventListener("keydown", touche);
+    // Empêche la page de défiler derrière la fenêtre.
+    const ancien = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", touche);
+      document.body.style.overflow = ancien;
       avant?.focus?.();
     };
-  }, [visible, onFermer]);
+  }, [onFermer, apercu]);
 
-  if (!visible) return null;
-  const externe = p.lien?.startsWith("https://");
+  const adresse = p.bouton !== "aucun" ? p.adresse : null;
+  const externe = Boolean(adresse && (adresse.startsWith("https://") || adresse.startsWith("mailto:")));
+  const secondaire = p.bouton === "visite" ? boutonsVisite[lang].nonMerci : t.fermer;
   return (
-    <div className="annonce" role="presentation" onClick={(e) => e.target === e.currentTarget && onFermer()}>
-      {p.festif && <Confettis />}
-      <div ref={boite} className={`annonce-boite${p.festif ? " annonce-boite--fete" : ""}`} role="dialog" aria-modal="true"
-        aria-labelledby="annonce-titre" aria-describedby="annonce-texte" tabIndex={-1}>
+    <div className={`annonce${apercu ? " annonce--apercu" : ""}`} role="presentation" onClick={(e) => e.target === e.currentTarget && onFermer()}>
+      {p.festif && !apercu && <Confettis />}
+      <div ref={boite} className={`annonce-boite${p.festif ? " annonce-boite--fete" : ""}`} role={apercu ? undefined : "dialog"}
+        aria-modal={apercu ? undefined : true} aria-labelledby={`annonce-titre-${p.id}`} tabIndex={-1} lang={lang}>
         <button type="button" className="visite-fermer" aria-label={t.fermerCroix} onClick={onFermer}>×</button>
         {p.festif && <Image className="visite-logo" src="/images/logo-mme-symbole.png" alt="" width={570} height={350} sizes="96px" />}
-        <h2 id="annonce-titre">{p.titre}</h2>
-        {p.texte && <p id="annonce-texte">{p.texte}</p>}
-        <div className="visite-boutons">
-          <button type="button" className="visite-secondaire" onClick={onFermer}>
-            {p.bouton === "visite" ? boutonsVisite[lang].nonMerci : t.fermer}
-          </button>
-          {p.bouton === "visite" && (
-            <button type="button" className="visite-principal" onClick={() => { onFermer(); router.push(`/${lang}?visite=1`); }}>
-              {boutonsVisite[lang].commencer}
-            </button>
-          )}
-          {p.bouton === "lien" && p.lien && (
+        <h2 id={`annonce-titre-${p.id}`}>{p.titre || "…"}</h2>
+        {p.blocs.length > 0 && (
+          <div className="annonce-contenu">
+            <BlocsContenu blocs={p.blocs} lang={lang} />
+          </div>
+        )}
+        <div className="visite-boutons annonce-boutons">
+          <button type="button" className="visite-secondaire" onClick={onFermer}>{secondaire}</button>
+          {adresse && (
             externe
-              ? <a className="visite-principal annonce-lien" href={p.lien} rel="noopener noreferrer" onClick={onFermer}>{p.boutonTexte}</a>
-              : <Link className="visite-principal annonce-lien" href={p.lien} onClick={onFermer}>{p.boutonTexte}</Link>
+              ? <a className="visite-principal annonce-lien" href={adresse} {...(adresse.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})} onClick={onFermer}>{p.boutonTexte}</a>
+              : <Link className="visite-principal annonce-lien" href={adresse} onClick={onFermer}>{p.boutonTexte}</Link>
           )}
         </div>
       </div>
