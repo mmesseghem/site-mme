@@ -19,6 +19,7 @@ const fr = {
     filAriane: "Fil d'Ariane",
     accueil: "Accueil",
     alerte: "Information importante",
+    alerteLien: "En savoir plus",
     alerteExemple:
       "Exemple de message : la maison médicale sera exceptionnellement fermée le … (visible uniquement sur les liens de test).",
   },
@@ -162,6 +163,7 @@ const nl: Dictionnaire = {
     filAriane: "Kruimelpad",
     accueil: "Home",
     alerte: "Belangrijke informatie",
+    alerteLien: "Meer weten",
     alerteExemple:
       "Voorbeeldbericht: het wijkgezondheidscentrum is uitzonderlijk gesloten op … (alleen zichtbaar op de testlinks).",
   },
@@ -303,6 +305,7 @@ const en: Dictionnaire = {
     filAriane: "Breadcrumb",
     accueil: "Home",
     alerte: "Important information",
+    alerteLien: "Find out more",
     alerteExemple:
       "Example message: the health centre will be exceptionally closed on … (only visible on test links).",
   },

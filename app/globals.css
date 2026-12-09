@@ -1152,10 +1152,74 @@ img {
   background: var(--vert-texte);
   color: var(--blanc);
   font-size: 15px;
+  position: relative;
+  overflow: hidden;
 }
 .alerte .wrap {
   padding-top: 10px;
   padding-bottom: 10px;
+}
+/* Bandeau géré depuis l'administration (components/BandeauAlerte.tsx) */
+.alerte-contenu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.alerte-contenu p {
+  margin: 0;
+  line-height: 1.45;
+}
+.alerte-signe {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+}
+.alerte a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.alerte a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+/* « Attirer l'œil » : arrivée depuis le haut puis trois pulsations lentes (≈ 3 s au total), ensuite immobile. */
+.alerte--attention {
+  animation: alerte-arrivee 0.5s ease-out both;
+}
+.alerte--attention::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: alerte-reflet 0.9s ease-in-out 0.5s 3 both;
+}
+.alerte--attention .alerte-signe {
+  animation: alerte-pulse 0.9s ease-in-out 0.5s 3 both;
+}
+@keyframes alerte-arrivee {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes alerte-reflet {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes alerte-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 currentColor; }
+  50% { transform: scale(1.25); box-shadow: 0 0 0 6px transparent; }
 }
 .hero-horaires {
   font-size: 16px !important;
