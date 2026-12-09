@@ -12,6 +12,9 @@ import "@fontsource/figtree/700.css";
 import "../globals.css";
 import EnTete from "@/components/EnTete";
 import VisiteGuidee from "@/components/VisiteGuidee";
+import PopupAnnonce from "@/components/PopupAnnonce";
+import { popupsPublies } from "@/lib/popup-public";
+import type { PopupPublic } from "@/lib/popup";
 import PiedDePage from "@/components/PiedDePage";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, locales, type Locale } from "@/lib/i18n";
@@ -47,6 +50,7 @@ export default async function LayoutLangue({ children, params }: LayoutProps<"/[
   // Tant que la base ne connaît pas encore les bandeaux (0008 pas exécuté), on garde l'ancien réglage de lib/site.ts ;
   // sur les liens de test de Vercel seulement, un message d'exemple montre alors le bandeau à l'équipe.
   const bandeaux = await listeBandeaux(lang, dict.commun.alerteExemple);
+  const popups = await listePopups(lang);
   return (
     <html lang={lang}>
       <body>
@@ -74,6 +78,10 @@ export default async function LayoutLangue({ children, params }: LayoutProps<"/[
         />
         <main id="contenu">{children}</main>
         <PiedDePage lang={lang} dict={dict} />
+        {/* Fenêtre d'annonce (pop-up), gérée dans l'espace d'administration (/admin/popup). */}
+        <Suspense fallback={null}>
+          <PopupAnnonce popups={popups} lang={lang} t={{ fermer: dict.commun.annonceFermer, fermerCroix: dict.commun.annonceFermerCroix }} />
+        </Suspense>
         {/* Visite guidée : seulement avec « ?visite » dans l'adresse (content/visite.ts). */}
         <Suspense fallback={null}>
           <VisiteGuidee lang={lang} />
@@ -99,4 +107,13 @@ async function listeBandeaux(lang: Locale, exemple: string): Promise<BandeauPubl
 function lienDansLaLangue(lien: string | null, lang: Locale): string | null {
   if (!lien) return null;
   return lien.replace(/^\/(fr|nl|en)(?=\/|$)/, `/${lang}`);
+}
+
+async function listePopups(lang: Locale): Promise<PopupPublic[]> {
+  return (await popupsPublies())
+    .filter((p) => p.titre?.[lang]?.trim())
+    .map((p) => ({
+      id: p.id, titre: p.titre[lang], texte: p.texte?.[lang] ?? "", bouton: p.bouton, boutonTexte: p.bouton_texte?.[lang] ?? "",
+      lien: lienDansLaLangue(p.lien, lang), festif: p.festif, pages: p.pages, debut: p.debut, fin: p.fin,
+    }));
 }

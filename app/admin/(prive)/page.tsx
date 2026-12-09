@@ -36,6 +36,13 @@ async function Tableau() {
             <span className="admin-petit">Fermeture, congés, info urgente, en haut du site.</span>
           </Link>
         )}
+        {(admin || profil.role === "contenu") && (
+          <Link className="admin-tuile" href="/admin/popup">
+            <span className="admin-surtitre">ANNONCE</span>
+            <strong>Fenêtre d&apos;annonce</strong>
+            <span className="admin-petit">Lancement, campagne : une fenêtre vue une fois par visiteur.</span>
+          </Link>
+        )}
         {admin && (
           <Link className="admin-tuile" href="/admin/medicaments">
             <span className="admin-surtitre">MÉDICAMENTS</span>
