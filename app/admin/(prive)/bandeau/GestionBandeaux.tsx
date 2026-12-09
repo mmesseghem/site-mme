@@ -172,7 +172,7 @@ function Editeur({ initial, onFini, onAnnuler }: { initial: Bandeau; onFini: (r:
 
       <label style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, fontWeight: 400 }}>
         <input type="checkbox" checked={b.attirer_oeil} onChange={(e) => setB({ ...b, attirer_oeil: e.target.checked })} />
-        <span><strong>Attirer l&apos;œil</strong> : à la première visite, le bandeau glisse depuis le haut et pulse trois fois (environ 3 secondes), puis reste fixe.</span>
+        <span><strong>Attirer l&apos;œil</strong> : à l&apos;arrivée sur le site, le bandeau glisse depuis le haut et pulse trois fois (environ 3 secondes), puis reste fixe pendant toute la visite.</span>
       </label>
 
       {lienOuvert ? (

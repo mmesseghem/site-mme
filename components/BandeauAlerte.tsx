@@ -1,10 +1,11 @@
 "use client";
 // Bandeau d'alerte en haut de toutes les pages. Les bandeaux arrivent déjà filtrés (publiés, pas encore terminés) ;
 // le navigateur choisit ceux dont la période est en cours, et revérifie chaque minute.
-// « Attirer l'œil » : à la première visite (par bandeau et par navigateur), le bandeau glisse depuis le haut
-// et pulse trois fois (≈ 3 secondes), puis reste fixe. Aucun clignotement rapide (règle d'accessibilité :
-// jamais plus de 3 flashs par seconde). Si la personne a réglé son appareil sur « réduire les animations » : rien ne bouge.
-import { useEffect, useState, useSyncExternalStore } from "react";
+// « Attirer l'œil » : à l'arrivée sur le site, le bandeau glisse depuis le haut et pulse trois fois (≈ 3 secondes),
+// puis reste fixe. En passant d'une page à l'autre, il ne bouge plus (le cadre du site reste en place).
+// Rien n'est enregistré chez le visiteur (ni cookie ni stockage : la politique de confidentialité dit « pas de cookie »).
+// Aucun clignotement rapide (règle d'accessibilité : jamais plus de 3 flashs par seconde). Si la personne a réglé son appareil sur « réduire les animations » : rien ne bouge.
+import { useSyncExternalStore } from "react";
 import { couleursBandeau, type BandeauPublic } from "@/lib/bandeau";
 
 const abonner = (rappel: () => void) => {
@@ -12,15 +13,6 @@ const abonner = (rappel: () => void) => {
   return () => clearInterval(id);
 };
 const minute = () => Math.floor(Date.now() / 60_000);
-
-const cleVu = (id: string) => `mme-bandeau-vu-${id}`;
-function dejaVu(id: string): boolean {
-  try {
-    return window.localStorage.getItem(cleVu(id)) === "1";
-  } catch {
-    return true; // stockage indisponible : on n'anime pas à chaque page
-  }
-}
 
 type Props = { bandeaux: BandeauPublic[]; libelle: string; libelleLien: string };
 
@@ -40,15 +32,7 @@ export default function BandeauAlerte({ bandeaux, libelle, libelleLien }: Props)
 }
 
 function Ligne({ b, libelle, libelleLien }: { b: BandeauPublic; libelle: string; libelleLien: string }) {
-  // Lu une seule fois à l'apparition du bandeau (jamais pendant le rendu serveur).
-  const [animer] = useState(() => b.attirer_oeil && !dejaVu(b.id));
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(cleVu(b.id), "1");
-    } catch {
-      /* rien à faire */
-    }
-  }, [b.id]);
+  const animer = b.attirer_oeil;
   const k = couleursBandeau[b.couleur];
   const externe = b.lien?.startsWith("https://");
   return (
