@@ -153,7 +153,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
           "Les membres de l'équipe qui gèrent le contenu se connectent à l'espace d'administration avec leur adresse e-mail et un code sur leur téléphone. Leurs actions sont notées dans un journal, pour la sécurité du site.",
         ] },
         { t: "h2", texte: "Les sauvegardes" },
-        { t: "p", texte: "Pour pouvoir tout récupérer en cas de panne, le contenu de l'espace d'administration (planning, newsletters, fiches de l'équipe, comptes) est sauvegardé chaque nuit. Les sauvegardes sont chiffrées : seule la maison médicale peut les ouvrir. Chacune est effacée automatiquement après 14 jours. Les demandes de médicaments n'y figurent jamais." },
+        { t: "p", texte: "Pour pouvoir tout récupérer en cas de panne, le contenu de l'espace d'administration (planning et inscriptions aux activités, newsletters, fiches de l'équipe, comptes) est sauvegardé chaque nuit. Les sauvegardes sont chiffrées : seule la maison médicale peut les ouvrir. Chacune est effacée automatiquement après 14 jours. Les demandes de médicaments n'y figurent jamais." },
         { t: "h2", texte: "Nos prestataires" },
         { t: "p", texte: "Pour faire fonctionner le site, nous faisons appel à des prestataires qui traitent les données pour notre compte, selon nos instructions, et ne peuvent pas les utiliser pour eux-mêmes :" },
         { t: "liste", items: [
@@ -212,7 +212,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
           "De teamleden die de inhoud beheren, loggen in op de beheeromgeving met hun e-mailadres en een code op hun telefoon. Hun handelingen worden in een logboek bijgehouden, voor de veiligheid van de website.",
         ] },
         { t: "h2", texte: "De back-ups" },
-        { t: "p", texte: "Om bij een storing alles te kunnen herstellen, wordt de inhoud van de beheeromgeving (planning, nieuwsbrieven, fiches van het team, accounts) elke nacht geback-upt. De back-ups zijn versleuteld: alleen het wijkgezondheidscentrum kan ze openen. Elke back-up wordt na 14 dagen automatisch gewist. Aanvragen voor geneesmiddelen zitten er nooit in." },
+        { t: "p", texte: "Om bij een storing alles te kunnen herstellen, wordt de inhoud van de beheeromgeving (planning en inschrijvingen voor activiteiten, nieuwsbrieven, fiches van het team, accounts) elke nacht geback-upt. De back-ups zijn versleuteld: alleen het wijkgezondheidscentrum kan ze openen. Elke back-up wordt na 14 dagen automatisch gewist. Aanvragen voor geneesmiddelen zitten er nooit in." },
         { t: "h2", texte: "Onze dienstverleners" },
         { t: "p", texte: "Om de website te laten werken, doen we een beroep op dienstverleners die de gegevens voor ons verwerken, volgens onze instructies, en ze niet voor zichzelf mogen gebruiken:" },
         { t: "liste", items: [
@@ -271,7 +271,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
           "Team members who manage content log in to the administration area with their email address and a code on their phone. Their actions are recorded in a log, for the website's security.",
         ] },
         { t: "h2", texte: "Backups" },
-        { t: "p", texte: "So that everything can be recovered after a failure, the content of the administration area (schedule, newsletters, team profiles, accounts) is backed up every night. Backups are encrypted: only the health centre can open them. Each one is deleted automatically after 14 days. Medication requests are never included." },
+        { t: "p", texte: "So that everything can be recovered after a failure, the content of the administration area (schedule and activity registrations, newsletters, team profiles, accounts) is backed up every night. Backups are encrypted: only the health centre can open them. Each one is deleted automatically after 14 days. Medication requests are never included." },
         { t: "h2", texte: "Our service providers" },
         { t: "p", texte: "To run the website, we use service providers who process data on our behalf, following our instructions, and may not use it for their own purposes:" },
         { t: "liste", items: [
