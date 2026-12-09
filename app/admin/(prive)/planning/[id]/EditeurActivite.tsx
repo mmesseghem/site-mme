@@ -35,6 +35,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
     });
   };
   const [a, setA] = useState<Activite>(activite);
+  const nbModifiees = a.exceptions.length;
   // Décompte au moment de l'ouverture de la page (tenu par la base).
   const comptes = Object.values(activite.compte_inscriptions ?? {});
   const totalInscrits = comptes.reduce((n, c) => n + (c.inscrits ?? 0), 0);
@@ -170,11 +171,13 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
               </div>
             ))}
             {!fermer && (
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                {(Object.keys(libellesBlocs) as TypeBloc[]).map((t) => (
-                  <button key={t} type="button" className="admin-bouton-contour" style={{ borderStyle: "dashed" }} onClick={() => ajouterBloc(t)}>+ {libellesBlocs[t]}</button>
-                ))}
-              </div>
+              <Facultatif libelle="Ajouter un bloc (texte, photo, intertitre, bouton…)" rempli={false}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {(Object.keys(libellesBlocs) as TypeBloc[]).map((t) => (
+                    <button key={t} type="button" className="admin-bouton-contour" style={{ borderStyle: "dashed" }} onClick={() => ajouterBloc(t)}>+ {libellesBlocs[t]}</button>
+                  ))}
+                </div>
+              </Facultatif>
             )}
           </section>
 
@@ -188,12 +191,18 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                   {categories.filter((c) => !c.masquee || c.id === a.categorie_id).map((c) => <option key={c.id} value={c.id}>{c.nom.fr}</option>)}
                 </select>
               </label>
-              <label style={{ flex: "2 1 260px" }}>Pour qui ? ({langue.toUpperCase()}, facultatif)
-                <input value={a.public_vise[langue]} maxLength={120} placeholder="Parents et bébés (0–3 ans)" disabled={fermer} onChange={(e) => texte("public_vise", e.target.value)} />
-              </label>
-              <label style={{ flex: "2 1 260px" }}>Animé par ({langue.toUpperCase()}, facultatif)
-                <input value={a.anime_par[langue]} maxLength={150} placeholder="Marie, kinésithérapeute" disabled={fermer} onChange={(e) => texte("anime_par", e.target.value)} />
-              </label>
+            </div>
+            <div style={{ ...ligne, alignItems: "center" }}>
+              <Facultatif libelle="Pour qui ?" rempli={Object.values(a.public_vise).some((x) => x?.trim())}>
+                <label style={{ flex: "2 1 260px" }}>Pour qui ? ({langue.toUpperCase()})
+                  <input value={a.public_vise[langue]} maxLength={120} placeholder="Parents et bébés (0–3 ans)" disabled={fermer} onChange={(e) => texte("public_vise", e.target.value)} />
+                </label>
+              </Facultatif>
+              <Facultatif libelle="Animé par" rempli={Object.values(a.anime_par).some((x) => x?.trim())}>
+                <label style={{ flex: "2 1 260px" }}>Animé par ({langue.toUpperCase()})
+                  <input value={a.anime_par[langue]} maxLength={150} placeholder="Marie, kinésithérapeute" disabled={fermer} onChange={(e) => texte("anime_par", e.target.value)} />
+                </label>
+              </Facultatif>
             </div>
             <fieldset style={{ border: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
               <legend style={{ fontWeight: 600, marginBottom: 6 }}>Lieu</legend>
@@ -286,7 +295,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
             {/* Pauses */}
             {r.frequence !== "une" && (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                <span style={{ fontWeight: 600 }}>Pauses (vacances…)</span>
+                {a.pauses.length > 0 && <span style={{ fontWeight: 600 }}>Pauses (vacances…)</span>}
                 {a.pauses.map((p, i) => (
                   <div key={p.du + p.au} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                     <span>Du {formatDate(p.du, "fr")} au {formatDate(p.au, "fr", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
@@ -294,6 +303,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                   </div>
                 ))}
                 {!fermer && (
+                  <Facultatif libelle="Ajouter une pause (vacances…)" rempli={false}>
                   <div style={ligne}>
                     <label>Du<input type="date" value={pause.du} onChange={(e) => setPause({ ...pause, du: e.target.value })} /></label>
                     <label>Au<input type="date" value={pause.au} min={pause.du} onChange={(e) => setPause({ ...pause, au: e.target.value })} /></label>
@@ -303,13 +313,16 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                         changer({ pauses: [...a.pauses, pause] }); setPause({ du: "", au: "" });
                       }}>Ajouter la pause</button>
                   </div>
+                  </Facultatif>
                 )}
               </div>
             )}
 
-            {/* Séances */}
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontWeight: 600, marginBottom: 4 }}>Séances</span>
+            {/* Séances : repliées, le résumé au-dessus suffit le plus souvent */}
+            <details open={Boolean(deplacement) || undefined} style={{ display: "flex", flexDirection: "column" }}>
+              <summary style={{ fontWeight: 600, cursor: "pointer" }}>
+                Voir les séances (annuler ou déplacer une date){nbModifiees ? ` · ${nbModifiees} modifiée${nbModifiees > 1 ? "s" : ""}` : ""}
+              </summary>
               {liste.length === 0 && <span className="admin-petit">Aucune séance avec ces réglages.</span>}
               {montrees.map((s) => (
                 <div key={s.dateOrigine} style={{ borderBottom: "1px solid var(--bordure)", padding: "8px 0", display: "flex", flexDirection: "column", gap: 8 }}>
@@ -364,7 +377,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                   {toutVoir ? "Voir moins" : `Voir les ${liste.length} séances`}
                 </button>
               )}
-            </div>
+            </details>
           </section>
 
           {/* ---------- Mise en avant et inscription ---------- */}
@@ -388,101 +401,114 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
             )}
             <label style={enLigne}>
               <input type="checkbox" checked={a.inscription_requise} disabled={fermer} onChange={(e) => changer({ inscription_requise: e.target.checked })} />
-              <strong>Inscription obligatoire</strong>
+              <strong>Sur inscription</strong>
             </label>
             {a.inscription_requise && (
-              <>
-                {/* Inscription en ligne (0007, 9/12/2026) */}
-                <label style={enLigne}>
-                  <input type="checkbox" checked={a.inscription_en_ligne} disabled={fermer}
-                    onChange={(e) => changer({ inscription_en_ligne: e.target.checked, ...(e.target.checked && !a.places ? { places: 12 } : {}) })} />
-                  <strong>Inscription en ligne sur le site</strong>
-                </label>
-                {a.inscription_en_ligne && (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 10, padding: 12, borderRadius: 12, background: "var(--fond-vert)" }}>
-                    <fieldset style={{ border: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: 16 }}>
-                      <legend style={{ fontWeight: 600, marginBottom: 6 }}>On s&apos;inscrit…</legend>
-                      <label style={enLigne}>
-                        <input type="radio" name="mode-inscription" checked={a.inscription_mode === "cycle"} disabled={fermer || dejaInscrits}
-                          onChange={() => changer({ inscription_mode: "cycle" })} />
-                        au cycle entier (une place pour toutes les séances)
-                      </label>
-                      <label style={enLigne}>
-                        <input type="radio" name="mode-inscription" checked={a.inscription_mode === "seance"} disabled={fermer || dejaInscrits}
-                          onChange={() => changer({ inscription_mode: "seance" })} />
-                        séance par séance (places comptées pour chaque date)
-                      </label>
-                    </fieldset>
-                    {dejaInscrits && <span className="admin-petit">Des personnes sont déjà inscrites : ce choix ne peut plus changer.</span>}
+              <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingLeft: 26 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+                  <label style={enLigne}>
+                    <input type="radio" name="facon-inscription" checked={a.inscription_en_ligne} disabled={fermer}
+                      onChange={() => changer({ inscription_en_ligne: true, ...(!a.places ? { places: 12 } : {}) })} />
+                    En ligne, sur le site
+                  </label>
+                  <label style={enLigne}>
+                    <input type="radio" name="facon-inscription" checked={!a.inscription_en_ligne} disabled={fermer || dejaInscrits}
+                      onChange={() => changer({ inscription_en_ligne: false })} />
+                    À l&apos;accueil ou par téléphone
+                  </label>
+                </div>
+
+                {a.inscription_en_ligne ? (
+                  <>
                     <div style={ligne}>
-                      <label>Nombre de places{a.inscription_mode === "seance" ? " par séance" : ""}
-                        <input type="number" min={1} max={10000} step={1} style={{ width: 110 }} value={a.places ?? ""} disabled={fermer}
+                      <label>Places{a.inscription_mode === "seance" ? " par séance" : ""}
+                        <input type="number" min={1} max={10000} step={1} style={{ width: 100 }} value={a.places ?? ""} disabled={fermer}
                           onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
                       </label>
-                      <label>Date limite (facultatif)
-                        <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
-                      </label>
-                    </div>
-                    <label style={enLigne}>
-                      <input type="checkbox" checked={a.liste_attente} disabled={fermer} onChange={(e) => changer({ liste_attente: e.target.checked })} />
-                      Liste d&apos;attente quand c&apos;est complet
-                    </label>
-                    <label style={enLigne}>
-                      <input type="checkbox" checked={a.inscriptions_fermees} disabled={fermer} onChange={(e) => changer({ inscriptions_fermees: e.target.checked })} />
-                      Fermer les inscriptions en ligne maintenant (même s&apos;il reste des places)
-                    </label>
-                    <div style={ligne}>
-                      <label>Organisateur·rice (prévenu·e des inscriptions)
+                      {r.frequence !== "une" && (
+                        <label>On s&apos;inscrit
+                          <select value={a.inscription_mode} disabled={fermer || dejaInscrits}
+                            onChange={(e) => changer({ inscription_mode: e.target.value === "seance" ? "seance" : "cycle" })}>
+                            <option value="cycle">pour toutes les séances</option>
+                            <option value="seance">séance par séance</option>
+                          </select>
+                        </label>
+                      )}
+                      <label>Organisé par
                         <select value={organisation.organisateur_id ?? ""} disabled={fermer}
                           onChange={(e) => changerOrganisation({ ...organisation, organisateur_id: e.target.value || null })}>
                           <option value="">— personne —</option>
                           {equipe.map((p) => <option key={p.id} value={p.id}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
                         </select>
                       </label>
-                      <label style={{ ...enLigne, marginBottom: 6 }}>
-                        <input type="checkbox" checked={organisation.notifier} disabled={fermer || !organisation.organisateur_id}
-                          onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
-                        Prévenir par e-mail à chaque changement
-                      </label>
                     </div>
                     {messageOrg && <span className="admin-petit" role="status">{messageOrg}</span>}
-                    <span className="admin-petit">
-                      Le décompte se fait tout seul. Les inscriptions se gèrent sur la page{" "}
-                      <a href={`/admin/planning/${activite.id}/inscriptions`}>Inscriptions</a>
-                      {" "}({totalInscrits} inscrit{totalInscrits > 1 ? "s" : ""}{totalAttente ? `, ${totalAttente} en attente` : ""}). Pensez à enregistrer avant d&apos;y aller.
-                    </span>
-                  </div>
-                )}
-                <label>Comment s&apos;inscrire ? ({langue.toUpperCase()}){a.inscription_en_ligne ? " — facultatif" : ""}
-                  <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder={a.inscription_en_ligne ? "Aussi possible à l'accueil, au 02 424 25 40" : "À l'accueil ou au 02 424 25 40"}
-                    onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
-                  <span className="admin-petit" style={{ fontWeight: 400 }}>
-                    Une adresse e-mail ou un numéro de téléphone écrit ici devient cliquable sur le site : l&apos;e-mail s&apos;ouvre avec le sujet « Inscription : titre de l&apos;activité ».
-                  </span>
-                </label>
-                {!a.inscription_en_ligne && (
-                  <>
-                    <div style={ligne}>
-                      <label>Date limite (facultatif)
-                        <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+                    <label style={enLigne}>
+                      <input type="checkbox" checked={a.liste_attente} disabled={fermer} onChange={(e) => changer({ liste_attente: e.target.checked })} />
+                      Liste d&apos;attente quand c&apos;est complet
+                    </label>
+                    {organisation.organisateur_id && (
+                      <label style={enLigne}>
+                        <input type="checkbox" checked={organisation.notifier} disabled={fermer}
+                          onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
+                        Prévenir l&apos;organisateur·rice par e-mail à chaque changement
                       </label>
-                      <label>Nombre de places (facultatif)
-                        <input type="number" min={1} max={10000} step={1} style={{ width: 110 }} value={a.places ?? ""} disabled={fermer}
-                          onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
-                      </label>
-                      <label>Places restantes (à mettre à jour)
-                        <input type="number" min={0} max={a.places ?? 10000} step={1} style={{ width: 110 }} value={a.places_restantes ?? ""} disabled={fermer}
-                          onChange={(e) => changer({ places_restantes: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) })} />
-                      </label>
-                      <button type="button" className="admin-bouton-contour" disabled={fermer} style={{ marginBottom: 6, ...(a.places_restantes === 0 ? actif : {}) }}
-                        onClick={() => changer({ places_restantes: a.places_restantes === 0 ? null : 0 })}>
-                        {a.places_restantes === 0 ? "Complet ✓" : "Marquer complet"}
-                      </button>
+                    )}
+                    <div style={{ ...ligne, alignItems: "center" }}>
+                      <Facultatif libelle="Date limite" rempli={Boolean(a.inscription_avant)}>
+                        <label>Date limite
+                          <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+                        </label>
+                      </Facultatif>
+                      <Facultatif libelle="Autre façon de s'inscrire (accueil…)" rempli={Object.values(a.infos_inscription).some((x) => x?.trim())}>
+                        <label style={{ flex: "1 1 280px" }}>Autre façon de s&apos;inscrire ({langue.toUpperCase()})
+                          <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder="Aussi à l'accueil, au 02 424 25 40"
+                            onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
+                        </label>
+                      </Facultatif>
                     </div>
-                    <span className="admin-petit">Sans inscription en ligne, les places restantes se mettent à jour à la main (laisser vide pour n&apos;afficher que le total).</span>
+                    {(dejaInscrits || a.inscriptions_fermees) && (
+                      <label style={enLigne}>
+                        <input type="checkbox" checked={a.inscriptions_fermees} disabled={fermer} onChange={(e) => changer({ inscriptions_fermees: e.target.checked })} />
+                        Fermer les inscriptions en ligne (même s&apos;il reste des places)
+                      </label>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <label>Comment s&apos;inscrire ? ({langue.toUpperCase()})
+                      <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder="À l'accueil ou au 02 424 25 40"
+                        onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
+                      <span className="admin-petit" style={{ fontWeight: 400 }}>Une adresse e-mail ou un numéro écrit ici devient cliquable sur le site.</span>
+                    </label>
+                    <div style={{ ...ligne, alignItems: "center" }}>
+                      <Facultatif libelle="Date limite" rempli={Boolean(a.inscription_avant)}>
+                        <label>Date limite
+                          <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+                        </label>
+                      </Facultatif>
+                      <Facultatif libelle="Nombre de places limité" rempli={a.places !== null}>
+                        <label>Places
+                          <input type="number" min={1} max={10000} step={1} style={{ width: 100 }} value={a.places ?? ""} disabled={fermer}
+                            onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
+                        </label>
+                        {a.places !== null && (
+                          <>
+                            <label>Restantes
+                              <input type="number" min={0} max={a.places ?? 10000} step={1} style={{ width: 100 }} value={a.places_restantes ?? ""} disabled={fermer}
+                                onChange={(e) => changer({ places_restantes: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) })} />
+                            </label>
+                            <button type="button" className="admin-bouton-contour" disabled={fermer} style={{ marginBottom: 6, ...(a.places_restantes === 0 ? actif : {}) }}
+                              onClick={() => changer({ places_restantes: a.places_restantes === 0 ? null : 0 })}>
+                              {a.places_restantes === 0 ? "Complet ✓" : "Marquer complet"}
+                            </button>
+                          </>
+                        )}
+                      </Facultatif>
+                    </div>
                   </>
                 )}
-              </>
+              </div>
             )}
           </section>
         </div>
@@ -515,6 +541,11 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                   </span>
                 </>
               )}
+              {activite.inscription_en_ligne && (
+                <a className="admin-bouton-contour" href={`/admin/planning/${activite.id}/inscriptions`} style={{ textAlign: "center" }}>
+                  Inscriptions : {totalInscrits}{activite.places ? ` / ${activite.places}` : ""}{totalAttente ? ` + ${totalAttente} en attente` : ""}
+                </a>
+              )}
               <label style={enLigne}>
                 <input type="checkbox" checked={a.vitrine} onChange={(e) => changer({ vitrine: e.target.checked })} />
                 Montrer dans « Déjà réalisé » une fois terminée
@@ -535,4 +566,14 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
       </div>
     </>
   );
+}
+
+/**
+ * Réglage facultatif replié : un simple lien « + … » tant qu'il est vide, pour garder l'éditeur épuré.
+ * S'ouvre d'office quand le réglage a déjà une valeur.
+ */
+function Facultatif({ libelle, rempli, children }: { libelle: string; rempli: boolean; children: React.ReactNode }) {
+  const [ouvert, setOuvert] = useState(false);
+  if (rempli || ouvert) return <>{children}</>;
+  return <button type="button" className="admin-lien-plus" onClick={() => setOuvert(true)}>+ {libelle}</button>;
 }
