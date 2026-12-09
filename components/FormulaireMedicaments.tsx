@@ -14,8 +14,12 @@ export default function FormulaireMedicaments({ t, lang }: { t: TextesFormulaire
   const debut = useRef<HTMLInputElement>(null);
 
   // Heure d'ouverture du formulaire (anti-spam : un robot remplit tout en une fraction de seconde).
+  // Retenue une seule fois : après une erreur, le formulaire se réaffiche et ce champ est vidé ; on y remet
+  // l'heure de la PREMIÈRE ouverture, sinon une correction rapide passait pour un robot (corrigé le 9/12/2026).
+  const ouverture = useRef(0);
   useEffect(() => {
-    if (debut.current && !debut.current.value) debut.current.value = String(Date.now());
+    if (!ouverture.current) ouverture.current = Date.now();
+    if (debut.current && !debut.current.value) debut.current.value = String(ouverture.current);
   });
 
   if (etat.statut === "envoye" || etat.statut === "demo") {

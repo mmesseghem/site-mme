@@ -8,8 +8,7 @@ import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
 import {
   ajouterJours, couleurs, formatDate, formatPlage, jourSemaine, resumeHebdo, resumeRegle, seances, tempsFortAnnonce,
-  type Activite, type Categorie, type Seance,
-} from "@/lib/planning";
+  type Activite, type Categorie, type Seance, placesRestantes } from "@/lib/planning";
 import { Inscription, PastilleCategorie } from "./FicheActivite";
 import { useMaintenant } from "./useMaintenant";
 import type { DonneesPlanning } from "@/lib/planning-public";
@@ -103,7 +102,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
           {o.a.gratuit && <span>{t.gratuit}</span>}
           {o.a.repetition.frequence === "mois" && <span><IconePlanning nom="repete" taille={16} /> {resumeRegle({ ...o.a.repetition, fin: { type: "nombre", n: 0 } }, lang).replace(/, 0 (fois|keer|times)$/, "")}</span>}
           {o.a.anime_par[lang] && <span>{t.avec(o.a.anime_par[lang])}</span>}
-          {o.a.inscription_requise && <span className={`pl-etiquette${o.a.places_restantes === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(o.a, t)}</span>}
+          {o.a.inscription_requise && <span className={`pl-etiquette${placesRestantes(o.a, o.s.dateOrigine) === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(o.a, t, o.s.dateOrigine)}</span>}
         </span>
       </span>
     </li>
@@ -111,9 +110,10 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
 }
 
 /** « Inscription obligatoire », « 4 places restantes sur 30 » ou « Complet ». */
-function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale]) {
-  if (a.places_restantes === 0) return t.complet;
-  return a.places_restantes !== null ? t.restantes(a.places_restantes, a.places) : t.inscriptionObligatoire;
+function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale], date?: string) {
+  const n = placesRestantes(a, date);
+  if (n === 0) return a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet;
+  return n !== null ? t.restantes(n, a.places) : t.inscriptionObligatoire;
 }
 
 const estHebdo = (a: Activite) => a.repetition.frequence === "semaine" && !a.temps_fort;
@@ -205,7 +205,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                         </span>
                       ))}
                       {derniere && derniere < fenetre && <span>{t.derniere(court(derniere))}</span>}
-                      {a.inscription_requise && <span className={`pl-etiquette${a.places_restantes === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(a, t)}</span>}
+                      {a.inscription_requise && <span className={`pl-etiquette${placesRestantes(a, prochaine.dateOrigine) === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(a, t, prochaine.dateOrigine)}</span>}
                     </span>
                   </span>
                 </li>

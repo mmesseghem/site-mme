@@ -60,7 +60,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "photo", alt: "Un cabinet de consultation de la maison médicale", ...photoCabinet },
         { t: "p", texte: "Le pôle médical réunit des médecins généralistes et des médecins en spécialisation de médecine générale, en stage pour un à deux ans." },
-        { t: "p", texte: "L'équipe : les docteurs Magali Noki, Joseph Legros, Doris Kabore et Victoria Daudre-Vignier, médecins généralistes, et le docteur Élodie Nkiemene, médecin assistante en médecine générale." },
+        { t: "p", texte: "L'équipe : les docteurs Magali Noki, Joseph Legros, Doris Kabore et Victoria Daudre-Vignier, médecins généralistes, et le docteur Elodie Nkiemene, médecin assistante en médecine générale." },
         { t: "h2", texte: "Rendez-vous et visites à domicile" },
         { t: "p", texte: "Les médecins consultent sur rendez-vous et se rendent à domicile pour les patients qui ne peuvent pas se déplacer. Les rendez-vous se prennent à l'accueil, sur place ou par téléphone." },
         { t: "p", texte: "Chaque médecin dispose aussi d'un moment dans la journée pour répondre aux appels téléphoniques." },
@@ -77,7 +77,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "photo", alt: "Een consultatieruimte van het wijkgezondheidscentrum", ...photoCabinet },
         { t: "p", texte: "Het artsenteam bestaat uit huisartsen en artsen in opleiding tot huisarts, die hier één tot twee jaar stage lopen." },
-        { t: "p", texte: "Het team: dokter Magali Noki, dokter Joseph Legros, dokter Doris Kabore en dokter Victoria Daudre-Vignier, huisartsen, en dokter Élodie Nkiemene, arts in opleiding tot huisarts." },
+        { t: "p", texte: "Het team: dokter Magali Noki, dokter Joseph Legros, dokter Doris Kabore en dokter Victoria Daudre-Vignier, huisartsen, en dokter Elodie Nkiemene, arts in opleiding tot huisarts." },
         { t: "h2", texte: "Afspraken en huisbezoeken" },
         { t: "p", texte: "De artsen werken op afspraak en gaan op huisbezoek bij patiënten die zich niet kunnen verplaatsen. U maakt een afspraak aan het onthaal, ter plaatse of telefonisch." },
         { t: "p", texte: "Elke arts heeft ook een moment per dag om telefonische oproepen te beantwoorden." },
@@ -94,7 +94,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       blocs: [
         { t: "photo", alt: "A consultation room at the health centre", ...photoCabinet },
         { t: "p", texte: "The medical team brings together general practitioners and doctors training to become GPs, who spend one to two years with us." },
-        { t: "p", texte: "The team: Dr Magali Noki, Dr Joseph Legros, Dr Doris Kabore and Dr Victoria Daudre-Vignier, general practitioners, and Dr Élodie Nkiemene, GP trainee." },
+        { t: "p", texte: "The team: Dr Magali Noki, Dr Joseph Legros, Dr Doris Kabore and Dr Victoria Daudre-Vignier, general practitioners, and Dr Elodie Nkiemene, GP trainee." },
         { t: "h2", texte: "Appointments and home visits" },
         { t: "p", texte: "The doctors see patients by appointment and visit patients at home if they cannot travel. Appointments can be made at reception, in person or by phone." },
         { t: "p", texte: "Each doctor also has time set aside every day to answer phone calls." },
