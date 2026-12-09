@@ -292,10 +292,14 @@ export default function Trombinoscope({
           <div className="trombi-scene" ref={scene}>
             <div
               className={
-                "trombi-centre" + (groupe ? " trombi-centre-pole" : "")
+                "trombi-centre" + (groupe ? " trombi-centre-pole" : " trombi-centre-logo")
               }
             >
-              <span>{groupe ? groupe.nom[lang] : t.vous}</span>
+              {/* Au centre : le logo de la maison médicale (demande de Michaël du 9/12/2026) ; le nom du pôle quand on en choisit un. */}
+              {groupe ? <span>{groupe.nom[lang]}</span> : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/images/logo-mme-symbole.png" alt="" width={570} height={350} />
+              )}
               {groupe?.page && (
                 <Link href={href(lang, `/equipe/${groupe.page}`)} tabIndex={-1}>
                   {t.voirPage}

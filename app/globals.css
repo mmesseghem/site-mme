@@ -1792,6 +1792,20 @@ img {
 .trombi-initiales { display: grid; place-items: center; font-family: var(--titres); font-weight: 600; font-size: 17px; }
 .trombi-centre { position: absolute; left: 50%; top: 50%; z-index: 50; width: 104px; height: 104px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--bordeaux); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; font-family: var(--titres); font-weight: 600; font-size: 16px; line-height: 1.2; transition: width 0.5s, height 0.5s; }
 .trombi-centre-pole { width: 170px; height: 170px; font-size: 17px; }
+/* Centre de la sphère : le logo, sur un disque blanc légèrement bombé (lumière venant d'en haut à gauche). */
+.trombi-centre-logo {
+  width: 132px; height: 132px; padding: 0;
+  background: radial-gradient(circle at 36% 30%, #fff 0%, #fff 52%, #f8f1f1 72%, #ecdcdc 100%);
+  border: 1px solid rgba(108, 14, 15, 0.14);
+  box-shadow: 0 14px 30px rgba(78, 10, 11, 0.16), 0 3px 8px rgba(78, 10, 11, 0.08), inset 0 -8px 16px rgba(108, 14, 15, 0.07);
+  animation: trombi-flotte 6s ease-in-out infinite;
+}
+.trombi-centre-logo img { width: 86px; height: auto; display: block; }
+@keyframes trombi-flotte {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, calc(-50% - 4px)); }
+}
+@media (prefers-reduced-motion: reduce) { .trombi-centre-logo { animation: none; } }
 .trombi-centre a { color: #fff; font-family: var(--texte, inherit); font-weight: 400; font-size: 13px; margin-top: 8px; }
 .trombi-bulle { position: absolute; left: 16px; bottom: 16px; z-index: 100; margin: 0; background: var(--blanc); border-radius: 10px; padding: 6px 12px; font-size: 14px; border: 1px solid var(--bordure); }
 .trombi-filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
