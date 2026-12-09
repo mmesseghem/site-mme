@@ -4,7 +4,7 @@
 // Les dates sont des chaînes « AAAA-MM-JJ » (heure de Bruxelles implicite) et les heures des chaînes « HH:MM ».
 // On calcule en UTC pur pour éviter les décalages d'heure d'été.
 import type { Locale } from "@/lib/i18n";
-import type { Bloc, Textes } from "@/lib/newsletter";
+import { libellesBlocs, texteFacultatif, type Bloc, type Textes } from "@/lib/newsletter";
 
 export type Couleur = "bordeaux" | "vert" | "gris";
 export type Categorie = { id: string; nom: Textes; couleur: Couleur; icone: string; ordre: number; masquee: boolean };
@@ -243,13 +243,37 @@ export function resumeRegle(r: Repetition, lang: Locale): string {
 }
 
 /** Langues encore incomplètes (titre, résumé, un bloc vide, ou les infos d'inscription si elle est obligatoire). */
-export function languesManquantesActivite(a: Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "infos_inscription" | "anime_par">>): Locale[] {
+type ChampsLangues = Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "infos_inscription" | "anime_par">>;
+
+/**
+ * Ce qui manque dans une langue pour pouvoir publier, en clair (« Animé par », « bloc 2 (Texte) »…).
+ * La légende d'une photo ou d'une galerie est facultative ; la description de chaque photo est obligatoire.
+ */
+export function champsManquantsActivite(a: ChampsLangues, l: Locale): string[] {
   const animateurs = a.anime_par && Object.values(a.anime_par).some((x) => x?.trim());
-  return (["fr", "nl", "en"] as Locale[]).filter(
-    (l) => !a.titre[l]?.trim() || !a.description[l]?.trim() || a.blocs.some((b) => !b.textes[l]?.trim())
-      || Boolean(a.inscription_requise && !a.infos_inscription?.[l]?.trim())
-      || Boolean(animateurs && !a.anime_par?.[l]?.trim()),
-  );
+  const manque: string[] = [];
+  if (!a.titre[l]?.trim()) manque.push("titre");
+  if (!a.description[l]?.trim()) manque.push("résumé d'une ligne");
+  a.blocs.forEach((b, i) => {
+    if (!texteFacultatif(b.type) && !b.textes[l]?.trim()) manque.push(`bloc ${i + 1} (${libellesBlocs[b.type]})`);
+    if ((b.photos ?? []).some((p) => !p.alt[l]?.trim())) manque.push(`description de la photo, bloc ${i + 1}`);
+  });
+  if (a.inscription_requise && !a.infos_inscription?.[l]?.trim()) manque.push("infos d'inscription");
+  if (animateurs && !a.anime_par?.[l]?.trim()) manque.push("« Animé par »");
+  return manque;
+}
+
+export function languesManquantesActivite(a: ChampsLangues): Locale[] {
+  return (["fr", "nl", "en"] as Locale[]).filter((l) => champsManquantsActivite(a, l).length > 0);
+}
+
+/** Message de blocage détaillé : « NL : titre, bloc 2 (Texte) · EN : … ». */
+export function detailManquants(a: ChampsLangues): string {
+  return (["fr", "nl", "en"] as Locale[])
+    .map((l) => [l, champsManquantsActivite(a, l)] as const)
+    .filter(([, m]) => m.length)
+    .map(([l, m]) => `${l.toUpperCase()} : ${m.join(", ")}`)
+    .join(" · ");
 }
 
 // ---------- Temps forts ----------

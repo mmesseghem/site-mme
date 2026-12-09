@@ -3,12 +3,13 @@
 // règle de répétition avec la liste des séances (annuler, déplacer), pauses, publication.
 import { useMemo, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
-import { libellesBlocs, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
+import { libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
 import {
-  dateAnnonce, datesDeLaRegle, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
+  champsManquantsActivite, dateAnnonce, datesDeLaRegle, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
   type Activite, type Categorie, type Exception, type Repetition,
 } from "@/lib/planning";
 import FicheActivite from "@/components/planning/FicheActivite";
+import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
 import { enregistrerActivite, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
 
 const nomsLangues: Record<Locale, string> = { fr: "Français", nl: "Nederlands", en: "English" };
@@ -31,6 +32,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
   const [enCours, demarrer] = useTransition();
 
   const manquantes = languesManquantesActivite(a);
+  const sansPhoto = photosManquantes(a);
   const liste = useMemo(() => seances(a), [a]);
   const nbPrevues = useMemo(() => datesDeLaRegle(a.repetition).length, [a.repetition]);
   const aujourdhui = useMemo(() => maintenantBruxelles().date, []);
@@ -43,7 +45,13 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
   const deplacerBloc = (i: number, d: number) => {
     const ys = [...a.blocs]; const j = i + d; if (j < 0 || j >= ys.length) return; [ys[i], ys[j]] = [ys[j], ys[i]]; changer({ blocs: ys });
   };
-  const ajouterBloc = (type: TypeBloc) => changer({ blocs: [...a.blocs, { id: crypto.randomUUID(), type, textes: textesVides(), ...(type === "bouton" ? { lien: "/fr" } : {}) }] });
+  const ajouterBloc = (type: TypeBloc) => changer({ blocs: [...a.blocs, {
+    id: crypto.randomUUID(), type, textes: textesVides(),
+    ...(type === "bouton" ? { lien: "/fr" } : {}),
+    ...(type === "photo" ? { photos: [], taille: 100, position: "centre" as const } : {}),
+    ...(type === "photo-texte" ? { photos: [], taille: 40, position: "gauche" as const } : {}),
+    ...(type === "galerie" ? { photos: [] } : {}),
+  }] });
   const exception = (date: string, e: Exception | null) =>
     changer({ exceptions: [...a.exceptions.filter((x) => x.date !== date), ...(e ? [e] : [])] });
 
@@ -53,14 +61,21 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
     const r = await publierActivite(a.id, publier); setMessage(r); if (r.ok) setPubliee(publier);
   });
   const traduire = (vers: "nl" | "en") => demarrer(async () => {
-    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, a.anime_par.fr, ...a.blocs.map((b) => b.textes.fr)];
+    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, a.anime_par.fr, ...a.blocs.map((b) => b.textes.fr),
+      ...a.blocs.flatMap((b) => (b.photos ?? []).map((p) => p.alt.fr ?? ""))];
     const r = await proposerTraductionPlanning(sources, vers);
     if (r.erreur || !r.textes) { setMessage({ erreur: r.erreur }); return; }
-    const [titre, description, publicVise, infosInscription, animePar, ...blocs] = r.textes;
+    const [titre, description, publicVise, infosInscription, animePar, ...reste] = r.textes;
+    const blocs = reste.slice(0, a.blocs.length);
+    let k = a.blocs.length; // ensuite, les descriptions des photos, bloc par bloc
+    const alts = a.blocs.map((b) => (b.photos ?? []).map(() => reste[k++] ?? ""));
     setA((x) => ({
       ...x,
       titre: { ...x.titre, [vers]: titre }, description: { ...x.description, [vers]: description }, public_vise: { ...x.public_vise, [vers]: publicVise }, infos_inscription: { ...x.infos_inscription, [vers]: infosInscription }, anime_par: { ...x.anime_par, [vers]: animePar },
-      blocs: x.blocs.map((b, i) => ({ ...b, textes: { ...b.textes, [vers]: blocs[i] ?? "" } })),
+      blocs: x.blocs.map((b, i) => ({
+        ...b, textes: { ...b.textes, [vers]: blocs[i] ?? "" },
+        ...(b.photos ? { photos: b.photos.map((p, j) => ({ ...p, alt: { ...p.alt, [vers]: alts[i]?.[j] || p.alt[vers] } })) } : {}),
+      })),
     }));
     setARelire((l) => [...new Set([...l, vers])]); setModifie(true);
     setMessage({ ok: "Traduction proposée : relisez-la, corrigez si besoin, puis enregistrez." });
@@ -88,6 +103,11 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 </button>
               ))}
             </div>
+            {manquantes.includes(langue) && (
+              <p className="admin-petit" style={{ margin: 0 }}>
+                À compléter en {langue.toUpperCase()} : {champsManquantsActivite(a, langue).join(", ")}.
+              </p>
+            )}
             {langue !== "fr" && !fermer && (
               <button type="button" className="admin-bouton-contour" disabled={enCours} onClick={() => traduire(langue)}
                 style={{ alignSelf: "flex-start", borderColor: "var(--vert)", color: "var(--vert-texte)", background: "var(--fond-vert)" }}>
@@ -118,8 +138,10 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                     </span>
                   )}
                 </div>
-                <textarea rows={b.type === "texte" ? 5 : 2} value={b.textes[langue]} disabled={fermer} maxLength={4000}
-                  aria-label={`${libellesBlocs[b.type]} (${langue.toUpperCase()})`}
+                {b.photos && <BlocPhotos bloc={b} langue={langue} lectureSeule={fermer} onChange={(m) => majBloc(i, m)} />}
+                {texteFacultatif(b.type) && <span className="admin-petit">Légende ({langue.toUpperCase()}, facultative)</span>}
+                <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 5 : 2} value={b.textes[langue]} disabled={fermer} maxLength={4000}
+                  aria-label={`${texteFacultatif(b.type) ? "Légende" : libellesBlocs[b.type]} (${langue.toUpperCase()})`}
                   onChange={(e) => majBloc(i, { textes: { ...b.textes, [langue]: e.target.value } })} />
                 {b.type === "bouton" && (
                   <label className="admin-petit">Lien du bouton (page du site, par exemple /fr/pratique/faq, ou adresse https://…)
@@ -133,7 +155,6 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 {(Object.keys(libellesBlocs) as TypeBloc[]).map((t) => (
                   <button key={t} type="button" className="admin-bouton-contour" style={{ borderStyle: "dashed" }} onClick={() => ajouterBloc(t)}>+ {libellesBlocs[t]}</button>
                 ))}
-                <span className="admin-petit" style={{ alignSelf: "center" }}>Photos : bientôt (en même temps que pour la newsletter).</span>
               </div>
             )}
           </section>
@@ -355,6 +376,9 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 <label>Comment s&apos;inscrire ? ({langue.toUpperCase()})
                   <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder="À l'accueil ou au 02 424 25 40"
                     onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
+                  <span className="admin-petit" style={{ fontWeight: 400 }}>
+                    Une adresse e-mail ou un numéro de téléphone écrit ici devient cliquable sur le site : l&apos;e-mail s&apos;ouvre avec le sujet « Inscription : titre de l&apos;activité ».
+                  </span>
                 </label>
                 <div style={ligne}>
                   <label>Date limite (facultatif)
@@ -395,12 +419,13 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 </>
               ) : (
                 <>
-                  <button type="button" className="admin-bouton" disabled={enCours || manquantes.length > 0 || aRelire.length > 0 || liste.length === 0}
-                    onClick={() => basculerPublication(true)} style={manquantes.length || aRelire.length || !liste.length ? { background: "#b9aeac" } : undefined}>
+                  <button type="button" className="admin-bouton" disabled={enCours || manquantes.length > 0 || sansPhoto > 0 || aRelire.length > 0 || liste.length === 0}
+                    onClick={() => basculerPublication(true)} style={manquantes.length || sansPhoto || aRelire.length || !liste.length ? { background: "#b9aeac" } : undefined}>
                     Publier sur le site
                   </button>
                   <span className="admin-petit">
-                    {manquantes.length ? `Bloqué : à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")}.`
+                    {manquantes.length ? `Bloqué, à compléter : ${manquantes.map((l) => `${l.toUpperCase()} (${champsManquantsActivite(a, l).join(", ")})`).join(" · ")}.`
+                      : sansPhoto ? "Bloqué : un bloc photo n'a pas encore de photo."
                       : aRelire.length ? "Bloqué : une traduction automatique reste à relire."
                       : !liste.length ? "Bloqué : aucune séance." : "Tout est prêt."}
                   </span>
