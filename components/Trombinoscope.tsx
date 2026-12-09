@@ -3,6 +3,7 @@
 // seule sur téléphone). La liste reste lisible par les lecteurs d'écran, même quand la sphère est affichée.
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   textesTrombi,
@@ -129,6 +130,7 @@ export default function Trombinoscope({
   membres: MembreTrombi[];
 }) {
   const t = textesTrombi[lang];
+  const router = useRouter();
   const [vue, setVue] = useState<"sphere" | "liste">("sphere");
   const [filtre, setFiltre] = useState<number | null>(null);
   const [survol, setSurvol] = useState<string | null>(null);
@@ -143,6 +145,8 @@ export default function Trombinoscope({
     vr: 0,
     glisse: false,
     lx: 0,
+    dx0: 0,
+    dy0: 0,
     ly: 0,
     filtre: null as number | null,
     calme: false,
@@ -169,13 +173,24 @@ export default function Trombinoscope({
       // Un clic sur un lien (« Voir la page ») doit rester un clic : on ne lance pas la rotation.
       if ((ev.target as Element | null)?.closest("a")) return;
       e.glisse = true;
-      e.lx = ev.clientX;
-      e.ly = ev.clientY;
+      e.lx = e.dx0 = ev.clientX;
+      e.ly = e.dy0 = ev.clientY;
       e.vx = e.vy = e.vr = 0;
       el.setPointerCapture(ev.pointerId);
     };
-    const haut = () => {
+    const lache = () => {
       e.glisse = false;
+    };
+    // Un clic (sans glisser) sur un visage ouvre la page de la personne, ou celle de son pôle.
+    const haut = (ev: PointerEvent) => {
+      e.glisse = false;
+      if (Math.hypot(ev.clientX - e.dx0, ev.clientY - e.dy0) > 6) return;
+      if (el.hasPointerCapture(ev.pointerId)) el.releasePointerCapture(ev.pointerId);
+      const cible = document
+        .elementFromPoint(ev.clientX, ev.clientY)
+        ?.closest<HTMLElement>(".trombi-visage");
+      if (cible?.dataset.lien && cible.style.pointerEvents !== "none")
+        router.push(cible.dataset.lien);
     };
     const bouge = (ev: PointerEvent) => {
       if (!e.glisse) return;
@@ -201,7 +216,7 @@ export default function Trombinoscope({
     };
     el.addEventListener("pointerdown", bas);
     el.addEventListener("pointerup", haut);
-    el.addEventListener("pointercancel", haut);
+    el.addEventListener("pointercancel", lache);
     el.addEventListener("pointermove", bouge);
 
     const image = () => {
@@ -292,12 +307,17 @@ export default function Trombinoscope({
       cancelAnimationFrame(anim);
       el.removeEventListener("pointerdown", bas);
       el.removeEventListener("pointerup", haut);
-      el.removeEventListener("pointercancel", haut);
+      el.removeEventListener("pointercancel", lache);
       el.removeEventListener("pointermove", bouge);
     };
-  }, [vue, groupesTrombi, membresTrombi]);
+  }, [vue, groupesTrombi, membresTrombi, router]);
 
   const groupe = filtre === null ? null : groupesTrombi[filtre];
+  // Page vers laquelle mène un visage : la sienne (pôle « Psychosocial et paramédical ») ou celle de son pôle.
+  const lienDe = (m: MembreTrombi) => {
+    const page = m.page ?? groupesTrombi[m.groupes[0]].page;
+    return page ? href(lang, `/equipe/${page}`) : undefined;
+  };
 
   return (
     <div className={"trombi trombi-vue-" + vue}>
@@ -347,7 +367,8 @@ export default function Trombinoscope({
             {membresTrombi.map((m, i) => (
               <div
                 key={m.id ?? m.nom}
-                className="trombi-visage"
+                className={"trombi-visage" + (lienDe(m) ? " trombi-visage-lien" : "")}
+                data-lien={lienDe(m)}
                 ref={(d) => {
                   visages.current[i] = d;
                 }}

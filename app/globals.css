@@ -1786,6 +1786,7 @@ img {
 .trombi-scene { position: relative; height: 560px; background: var(--fond-rose); border-radius: 24px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
 .trombi-scene:active { cursor: grabbing; }
 .trombi-visage { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; will-change: transform; opacity: 0; }
+.trombi-visage-lien { cursor: pointer; }
 .trombi-visage .trombi-photo { width: 80px; height: 80px; }
 .trombi-visage .trombi-initiales { font-size: 24px; }
 .trombi-photo { display: block; border-radius: 50%; object-fit: cover; background: var(--blanc); }
