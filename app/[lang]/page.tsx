@@ -9,7 +9,6 @@ import { notFound } from "next/navigation";
 import IconeSoin, { IconeInfo } from "@/components/Icones";
 import MaisonAnimee from "@/components/MaisonAnimee";
 import StatutOuverture from "@/components/StatutOuverture";
-import VisiteGuidee from "@/components/VisiteGuidee";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, href } from "@/lib/i18n";
 import { contact, soins } from "@/lib/site";
@@ -223,11 +222,6 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
           </Link>
         </div>
       </section>
-
-      {/* Visite guidée : seulement avec « ?visite » dans l'adresse (lien en bas de page). */}
-      <Suspense fallback={null}>
-        <VisiteGuidee lang={lang} />
-      </Suspense>
     </>
   );
 }

@@ -82,7 +82,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
   const enCours = !o.s.annulee && o.s.date === maintenant.date && o.s.heureDebut <= maintenant.heure && (o.s.heureFin ?? o.s.heureDebut) > maintenant.heure;
   const lieu = o.a.lieu_type === "mme" ? (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : t.aLaMme) : (o.s.lieu ?? o.a.lieu);
   return (
-    <li className={`pl-ligne${o.s.annulee ? " pl-annulee" : ""}${o.a.temps_fort ? " pl-ligne-fort" : ""}`}>
+    <li data-visite={o.a.inscription_en_ligne ? "en-ligne" : undefined} className={`pl-ligne${o.s.annulee ? " pl-annulee" : ""}${o.a.temps_fort ? " pl-ligne-fort" : ""}`}>
       <span className="pl-tuile" style={c ? { background: couleurs[c.couleur].fond, color: couleurs[c.couleur].texte } : undefined}>
         <small>{formatDate(o.s.date, lang, { weekday: "short" })}</small>
         <b>{formatDate(o.s.date, lang, { day: "numeric" })}</b>
@@ -150,7 +150,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
           <h2 id="pl-forts" className="pl-partie-titre pl-partie-fort"><IconePlanning nom="etoile" taille={18} /> {t.neManquer}</h2>
           <ul className="pl-forts">
             {forts.map(({ a, s }) => (
-              <li key={a.id} className="pl-fort">
+              <li key={a.id} className="pl-fort" data-visite={a.inscription_en_ligne ? "en-ligne" : undefined}>
                 <span className="pl-tuile pl-tuile-fort">
                   <small>{formatDate(s.date, lang, { weekday: "short" })}</small>
                   <b>{formatDate(s.date, lang, { day: "numeric" })}</b>
@@ -183,7 +183,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
               const derniere = s.at(-1)?.date;
               const enCours = prochaine.date === auj && prochaine.heureDebut <= maintenant.heure && (prochaine.heureFin ?? prochaine.heureDebut) > maintenant.heure;
               return (
-                <li key={a.id} className="pl-ligne">
+                <li key={a.id} className="pl-ligne" data-visite={a.inscription_en_ligne ? "en-ligne" : undefined}>
                   <span className="pl-icone-ronde" style={c ? { background: couleurs[c.couleur].fond, color: couleurs[c.couleur].texte } : undefined}>
                     <IconePlanning nom={c?.icone ?? "repete"} />
                   </span>

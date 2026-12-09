@@ -1909,3 +1909,15 @@ img {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
+.visite-progression {
+  height: 4px;
+  margin: 0 0 14px;
+  border-radius: 999px;
+  background: var(--fond-rose);
+  overflow: hidden;
+}
+.visite-progression span {
+  display: block;
+  height: 100%;
+  background: var(--vert);
+}

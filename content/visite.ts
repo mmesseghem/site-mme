@@ -1,89 +1,196 @@
-// Visite guidée de la page d'accueil (components/VisiteGuidee.tsx), en FR/NL/EN.
-// Chaque étape vise une zone de la page marquée `data-visite="…"` ; si plusieurs cibles sont données,
-// la première visible est utilisée (ex. le menu sur ordinateur, le bouton ☰ sur téléphone).
-// Sans cible (ou cible invisible) : la bulle s'affiche au centre de l'écran.
+// Visite guidée complète du site (components/VisiteGuidee.tsx), en FR/NL/EN.
+// Elle passe de page en page. Chaque étape :
+// - `page` : adresse sans la langue ("" = accueil, "/actions/planning"…), ou "@activite" = la fiche d'une activité
+//   (de préférence une activité avec inscription en ligne, trouvée sur la page du planning) ;
+// - `cibles` : zones à mettre en évidence (sélecteurs CSS ; la première visible est utilisée, sinon bulle au centre) ;
+// - `chapitre` : repère affiché au-dessus du titre.
+// La visite vise des zones de mise en page, jamais des textes précis : elle suit d'elle-même les changements de contenu
+// (nouvelles activités, pages relues…). Les textes ci-dessous décrivent uniquement ce qui existe sur le site.
 import type { Locale } from "@/lib/i18n";
 
-export type EtapeVisite = { cibles: string[]; titre: string; texte: string };
-export type TextesVisite = {
-  etapes: EtapeVisite[];
-  commencer: string;
-  nonMerci: string;
-  suivant: string;
-  precedent: string;
-  terminer: string;
-  fermer: string;
-  compteur: (n: number, total: number) => string;
-  lienPied: string;
+export type Chapitre = "accueil" | "equipe" | "pratique" | "planning" | "activite" | "petiteEnfance" | "maison";
+export type EtapeVisite = { page: string; cibles: string[]; chapitre: Chapitre; textes: Record<Locale, [string, string]> };
+
+const dv = (nom: string) => `[data-visite="${nom}"]`;
+
+export const etapesVisite: EtapeVisite[] = [
+  // ---------- Accueil ----------
+  { page: "", cibles: [], chapitre: "accueil", textes: {
+    fr: ["Bienvenue sur notre nouveau site", "Une visite guidée de toutes les pages et fonctionnalités, étape par étape. Vous pouvez l'arrêter à tout moment avec la croix."],
+    nl: ["Welkom op onze nieuwe website", "Een rondleiding langs alle pagina's en functies, stap voor stap. U kunt ze op elk moment stoppen met het kruisje."],
+    en: ["Welcome to our new website", "A guided tour of every page and feature, step by step. You can stop it at any time with the cross."],
+  } },
+  { page: "", cibles: [".alerte"], chapitre: "accueil", textes: {
+    fr: ["Le bandeau d'alerte", "Pour une information urgente ou ponctuelle (fermeture, congés, campagne). L'équipe l'écrit elle-même dans l'espace d'administration, choisit sa couleur et ses dates : il apparaît et disparaît tout seul."],
+    nl: ["De waarschuwingsbanner", "Voor dringende of tijdelijke info (sluiting, vakantie, campagne). Het team schrijft ze zelf in de beheeromgeving en kiest kleur en data: ze verschijnt en verdwijnt vanzelf."],
+    en: ["The alert banner", "For urgent or one-off information (closure, holidays, campaign). The team writes it in the admin area and chooses its colour and dates: it appears and disappears on its own."],
+  } },
+  { page: "", cibles: [dv("menu"), dv("menu-tel")], chapitre: "accueil", textes: {
+    fr: ["Le menu", "L'équipe et ses pôles, les infos pratiques (médicaments, inscription, FAQ, numéros utiles, newsletter), nos actions en santé (planning des activités, petite enfance) et nos contacts."],
+    nl: ["Het menu", "Het team en zijn disciplines, praktische info (geneesmiddelen, inschrijving, FAQ, nuttige nummers, nieuwsbrief), onze gezondheidsacties (activiteitenplanning, jonge kinderen) en onze contactgegevens."],
+    en: ["The menu", "The team and its departments, practical information (medication, registration, FAQ, useful numbers, newsletter), our health activities (activity schedule, early childhood) and our contact details."],
+  } },
+  { page: "", cibles: [dv("langues")], chapitre: "accueil", textes: {
+    fr: ["Trois langues", "Tout le site existe en français, en néerlandais et en anglais. On change de langue ici."],
+    nl: ["Drie talen", "De hele website bestaat in het Frans, het Nederlands en het Engels. Hier verandert u van taal."],
+    en: ["Three languages", "The whole website is available in French, Dutch and English. Switch language here."],
+  } },
+  { page: "", cibles: [dv("contact")], chapitre: "accueil", textes: {
+    fr: ["Rendez-vous et médicaments", "Les deux demandes les plus fréquentes, tout en haut. À côté, le statut d'ouverture en direct : ouvert ou fermé, et quand nous rouvrons (jours fériés compris)."],
+    nl: ["Afspraken en geneesmiddelen", "De twee meest voorkomende vragen, helemaal bovenaan. Ernaast de openingsstatus, live: open of gesloten, en wanneer we weer opengaan (feestdagen inbegrepen)."],
+    en: ["Appointments and medication", "The two most common requests, right at the top. Next to them, the live opening status: open or closed, and when we reopen (public holidays included)."],
+  } },
+  { page: "", cibles: [dv("urgence")], chapitre: "accueil", textes: {
+    fr: ["Urgence ou maison médicale fermée", "Les numéros du médecin de garde et des urgences, toujours visibles."],
+    nl: ["Dringend of gesloten", "De nummers van de huisarts van wacht en de spoeddiensten, altijd zichtbaar."],
+    en: ["Emergency or centre closed", "The numbers for the on-call doctor and emergency services, always visible."],
+  } },
+  { page: "", cibles: [dv("souhaite")], chapitre: "accueil", textes: {
+    fr: ["Je souhaite…", "Des raccourcis vers ce que l'on cherche le plus souvent."],
+    nl: ["Ik wil…", "Snelkoppelingen naar wat het vaakst gezocht wordt."],
+    en: ["I would like to…", "Shortcuts to what people look for most often."],
+  } },
+  { page: "", cibles: [dv("soins")], chapitre: "accueil", textes: {
+    fr: ["Nos soins", "Un accès direct à chaque pôle de soins."],
+    nl: ["Ons zorgaanbod", "Rechtstreekse toegang tot elke zorgdiscipline."],
+    en: ["Our services", "Direct access to each care department."],
+  } },
+  { page: "", cibles: [dv("activites")], chapitre: "accueil", textes: {
+    fr: ["Activités santé et petite enfance", "Les prochaines activités s'affichent ici automatiquement, les temps forts en premier. À côté, la petite enfance. Nous allons voir les deux en détail."],
+    nl: ["Gezondheidsactiviteiten en jonge kinderen", "De volgende activiteiten verschijnen hier automatisch, de hoogtepunten eerst. Daarnaast het aanbod voor jonge kinderen. We bekijken beide straks in detail."],
+    en: ["Health activities and early childhood", "Upcoming activities appear here automatically, highlights first. Alongside: early childhood. We will look at both in detail."],
+  } },
+
+  // ---------- L'équipe ----------
+  { page: "/equipe/medecine-generale", cibles: [".page-entete .titre-page"], chapitre: "equipe", textes: {
+    fr: ["Une page par pôle", "Chaque pôle a sa page : qui vous accueille, comment prendre rendez-vous, comment cela fonctionne. Ici, la médecine générale."],
+    nl: ["Eén pagina per discipline", "Elke discipline heeft een eigen pagina: wie u ontvangt, hoe u een afspraak maakt, hoe het werkt. Hier: huisartsgeneeskunde."],
+    en: ["One page per department", "Each department has its own page: who you will see, how to make an appointment, how it works. Here: general practice."],
+  } },
+
+  // ---------- En pratique ----------
+  { page: "/pratique/demande-medicaments", cibles: [".formulaire"], chapitre: "pratique", textes: {
+    fr: ["Demander un médicament en ligne", "La demande arrive directement à l'accueil par e-mail ; réponse en 72 heures maximum. Si le patient donne son e-mail, il reçoit un accusé de réception. Le formulaire est protégé contre les envois automatiques (spam)."],
+    nl: ["Online een geneesmiddel aanvragen", "De aanvraag komt rechtstreeks per e-mail bij het onthaal; antwoord binnen maximaal 72 uur. Wie zijn e-mailadres geeft, krijgt een ontvangstbevestiging. Het formulier is beveiligd tegen automatische berichten (spam)."],
+    en: ["Requesting medication online", "The request goes straight to reception by e-mail; reply within 72 hours at most. Patients who give their e-mail receive an acknowledgement. The form is protected against automated messages (spam)."],
+  } },
+  { page: "/pratique/faq", cibles: [".questions"], chapitre: "pratique", textes: {
+    fr: ["Questions fréquentes", "Les réponses aux questions que l'on nous pose le plus souvent. On clique sur une question pour lire la réponse."],
+    nl: ["Veelgestelde vragen", "De antwoorden op de vragen die ons het vaakst gesteld worden. Klik op een vraag om het antwoord te lezen."],
+    en: ["Frequently asked questions", "Answers to the questions we are asked most often. Click a question to read the answer."],
+  } },
+  { page: "/pratique/numeros-utiles", cibles: [".numeros"], chapitre: "pratique", textes: {
+    fr: ["Numéros utiles", "Des services utiles réunis sur une page ; sur téléphone, on appelle d'un simple appui."],
+    nl: ["Nuttige nummers", "Nuttige diensten samen op één pagina; op de smartphone belt u met één tik."],
+    en: ["Useful numbers", "Useful services gathered on one page; on a phone, one tap to call."],
+  } },
+  { page: "/pratique/newsletter", cibles: [".archive-numeros", ".page-entete .titre-page"], chapitre: "pratique", textes: {
+    fr: ["La newsletter", "Les numéros publiés, à lire sur le site, en trois langues, avec photos. L'équipe les écrit dans l'espace d'administration ; la traduction est proposée automatiquement puis relue."],
+    nl: ["De nieuwsbrief", "De verschenen nummers, te lezen op de website, in drie talen, met foto's. Het team schrijft ze in de beheeromgeving; de vertaling wordt automatisch voorgesteld en daarna nagelezen."],
+    en: ["The newsletter", "Published issues, readable on the website, in three languages, with photos. The team writes them in the admin area; translation is suggested automatically, then checked."],
+  } },
+
+  // ---------- Planning ----------
+  { page: "/actions/planning", cibles: [".page-entete .titre-page"], chapitre: "planning", textes: {
+    fr: ["Le planning des activités", "Nouveau : toutes les activités de la maison médicale au même endroit, tenues à jour par l'équipe elle-même. Les activités passées disparaissent toutes seules."],
+    nl: ["De activiteitenplanning", "Nieuw: alle activiteiten van het wijkgezondheidscentrum op één plek, door het team zelf bijgehouden. Voorbije activiteiten verdwijnen vanzelf."],
+    en: ["The activity schedule", "New: all the health centre's activities in one place, kept up to date by the team itself. Past activities disappear on their own."],
+  } },
+  { page: "/actions/planning", cibles: [".pl-vues"], chapitre: "planning", textes: {
+    fr: ["Liste ou calendrier", "Deux façons de voir le planning. Dans le calendrier, des points de couleur marquent les jours d'activité ; un clic sur un jour montre son programme."],
+    nl: ["Lijst of kalender", "Twee manieren om de planning te bekijken. In de kalender tonen gekleurde stippen de dagen met activiteiten; klik op een dag voor het programma."],
+    en: ["List or calendar", "Two ways to view the schedule. In the calendar, coloured dots mark activity days; click a day to see its programme."],
+  } },
+  { page: "/actions/planning", cibles: [".pl-filtres"], chapitre: "planning", textes: {
+    fr: ["Filtrer par catégorie", "Chaque activité a une catégorie, avec sa couleur et son icône : on n'affiche que ce qui nous intéresse."],
+    nl: ["Filteren op categorie", "Elke activiteit heeft een categorie, met eigen kleur en icoon: toon alleen wat u interesseert."],
+    en: ["Filter by category", "Each activity has a category with its own colour and icon: show only what interests you."],
+  } },
+  { page: "/actions/planning", cibles: [".pl-partie:has(#pl-forts)"], chapitre: "planning", textes: {
+    fr: ["À ne pas manquer", "Les temps forts (événements exceptionnels) sont mis en avant ici et sur l'accueil, deux mois à l'avance."],
+    nl: ["Niet te missen", "De hoogtepunten (uitzonderlijke evenementen) worden hier en op de startpagina twee maanden vooraf in de kijker gezet."],
+    en: ["Don't miss", "Highlights (special events) are featured here and on the home page, two months ahead."],
+  } },
+  { page: "/actions/planning", cibles: [".pl-partie:has(#pl-hebdo)"], chapitre: "planning", textes: {
+    fr: ["Chaque semaine", "Les activités régulières, avec leur jour et leur heure. « En ce moment » s'affiche pendant qu'une activité a lieu."],
+    nl: ["Elke week", "De vaste activiteiten, met dag en uur. Een label toont wanneer een activiteit nu bezig is."],
+    en: ["Every week", "Regular activities, with their day and time. A label shows when an activity is happening right now."],
+  } },
+  { page: "/actions/planning", cibles: [dv("en-ligne"), ".pl-partie:has(#pl-agenda)"], chapitre: "planning", textes: {
+    fr: ["Inscription en ligne", "Nouveau : pour certaines activités, on s'inscrit directement sur le site. Les places restantes se mettent à jour toutes seules ; quand c'est complet, on peut rejoindre la liste d'attente."],
+    nl: ["Online inschrijven", "Nieuw: voor sommige activiteiten schrijft u zich rechtstreeks via de website in. De resterende plaatsen worden vanzelf bijgewerkt; is het volzet, dan kunt u op de wachtlijst."],
+    en: ["Online registration", "New: for some activities, you can register directly on the website. Remaining places update automatically; when full, you can join the waiting list."],
+  } },
+
+  // ---------- Fiche d'une activité ----------
+  { page: "@activite", cibles: [".pl-fiche-tete"], chapitre: "activite", textes: {
+    fr: ["La fiche d'une activité", "Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel."],
+    nl: ["De fiche van een activiteit", "Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs."],
+    en: ["An activity page", "Each activity has its own page: description, photos, who leads it, who it is for, any price."],
+  } },
+  { page: "@activite", cibles: [".pl-fiche-infos"], chapitre: "activite", textes: {
+    fr: ["Infos pratiques et dates", "Lieu, horaires et prochaines dates (séances annulées ou déplacées bien indiquées). « Ajouter à mon agenda » les met dans le calendrier du téléphone."],
+    nl: ["Praktische info en data", "Plaats, uren en volgende data (geannuleerde of verplaatste sessies duidelijk aangegeven). \"Toevoegen aan mijn agenda\" zet ze in de agenda van uw smartphone."],
+    en: ["Practical details and dates", "Place, times and next dates (cancelled or moved sessions clearly shown). \"Add to my calendar\" puts them in your phone's calendar."],
+  } },
+  { page: "@activite", cibles: [".pl-inscrire", ".pl-inscription"], chapitre: "activite", textes: {
+    fr: ["S'inscrire", "Nom, prénom, téléphone, et un e-mail si on le souhaite (confirmation et lien pour annuler). Liste d'attente automatique : quand une place se libère, la personne suivante est prévenue et a 48 heures pour confirmer. L'organisateur·rice est averti·e des changements et suit les inscrits dans l'espace d'administration (liste imprimable)."],
+    nl: ["Inschrijven", "Naam, voornaam, telefoon, en eventueel een e-mailadres (bevestiging en link om te annuleren). Automatische wachtlijst: komt er een plaats vrij, dan krijgt de volgende persoon bericht en heeft 48 uur om te bevestigen. De organisator wordt verwittigd bij wijzigingen en volgt de inschrijvingen in de beheeromgeving (afdrukbare lijst)."],
+    en: ["Registering", "Surname, first name, phone, and an e-mail if wished (confirmation and a link to cancel). Automatic waiting list: when a place frees up, the next person is notified and has 48 hours to confirm. The organiser is told of changes and follows registrations in the admin area (printable list)."],
+  } },
+
+  // ---------- Petite enfance ----------
+  { page: "/actions/petite-enfance", cibles: [".pe-activites"], chapitre: "petiteEnfance", textes: {
+    fr: ["Petite enfance : trois ateliers réunis", "Nouveau : La Récré, l'éveil musical et l'atelier de psychomotricité sont regroupés sur une seule page, pour les 0-3 ans et leurs parents."],
+    nl: ["Jonge kinderen: drie activiteiten samen", "Nieuw: La Récré, muzikale ontdekking en psychomotoriek staan samen op één pagina, voor 0- tot 3-jarigen en hun ouders."],
+    en: ["Early childhood: three activities together", "New: La Récré, music discovery and the psychomotor workshop are grouped on one page, for 0 to 3-year-olds and their parents."],
+  } },
+  { page: "/actions/petite-enfance", cibles: [".pe-activite"], chapitre: "petiteEnfance", textes: {
+    fr: ["Chaque atelier", "En un coup d'œil : quand, pour qui, comment ; des photos (avec l'accord écrit des parents) ; et une page détaillée pour en savoir plus."],
+    nl: ["Elke activiteit", "In één oogopslag: wanneer, voor wie, hoe; foto's (met schriftelijke toestemming van de ouders); en een uitgebreide pagina voor meer info."],
+    en: ["Each activity", "At a glance: when, for whom, how; photos (with parents' written consent); and a detailed page to find out more."],
+  } },
+  { page: "/actions/petite-enfance", cibles: [".pe-bas"], chapitre: "petiteEnfance", textes: {
+    fr: ["Flyer et contact", "Le flyer à télécharger, le contact direct de la petite enfance et nos partenaires."],
+    nl: ["Flyer en contact", "De flyer om te downloaden, het rechtstreekse contact voor jonge kinderen en onze partners."],
+    en: ["Flyer and contact", "The flyer to download, direct contact for early childhood and our partners."],
+  } },
+
+  // ---------- La maison médicale ----------
+  { page: "/historique", cibles: [".frise"], chapitre: "maison", textes: {
+    fr: ["Notre histoire", "L'histoire de la maison médicale, en frise chronologique. Notre philosophie a aussi sa page."],
+    nl: ["Onze geschiedenis", "De geschiedenis van het wijkgezondheidscentrum, als tijdlijn. Ook onze visie heeft een eigen pagina."],
+    en: ["Our history", "The health centre's history, as a timeline. Our philosophy also has its own page."],
+  } },
+  { page: "/contact", cibles: [".cartes-contact"], chapitre: "maison", textes: {
+    fr: ["Contacts", "Adresse, téléphone, e-mail et horaires."],
+    nl: ["Contact", "Adres, telefoon, e-mail en openingsuren."],
+    en: ["Contact", "Address, phone, e-mail and opening hours."],
+  } },
+  { page: "/contact", cibles: [dv("pied")], chapitre: "maison", textes: {
+    fr: ["En bas de chaque page", "Nos coordonnées et les liens utiles (FAQ, contact, notre philosophie, politique de confidentialité), et le lien pour relancer cette visite."],
+    nl: ["Onderaan elke pagina", "Onze contactgegevens en nuttige links (FAQ, contact, onze visie, privacybeleid), en de link om deze rondleiding opnieuw te starten."],
+    en: ["At the bottom of every page", "Our contact details and useful links (FAQ, contact, our philosophy, privacy policy), and the link to restart this tour."],
+  } },
+  { page: "/contact", cibles: [], chapitre: "maison", textes: {
+    fr: ["Bonne visite !", "C'est la fin du tour. Le site fonctionne aussi bien sur téléphone que sur ordinateur."],
+    nl: ["Veel plezier!", "Dit is het einde van de rondleiding. De website werkt even goed op smartphone als op computer."],
+    en: ["Enjoy the website!", "That's the end of the tour. The website works just as well on a phone as on a computer."],
+  } },
+];
+
+export const chapitresVisite: Record<Chapitre, Record<Locale, string>> = {
+  accueil: { fr: "Accueil", nl: "Startpagina", en: "Home" },
+  equipe: { fr: "L'équipe", nl: "Het team", en: "The team" },
+  pratique: { fr: "En pratique", nl: "Praktisch", en: "Practical" },
+  planning: { fr: "Planning des activités", nl: "Activiteitenplanning", en: "Activity schedule" },
+  activite: { fr: "Une activité", nl: "Een activiteit", en: "An activity" },
+  petiteEnfance: { fr: "Petite enfance", nl: "Jonge kinderen", en: "Early childhood" },
+  maison: { fr: "La maison médicale", nl: "Het wijkgezondheidscentrum", en: "The health centre" },
 };
 
-const fr: TextesVisite = {
-  etapes: [
-    { cibles: [], titre: "Bienvenue sur notre nouveau site", texte: "Une petite visite d'une minute pour découvrir où trouver l'essentiel ? Vous pouvez l'arrêter à tout moment." },
-    { cibles: ["menu", "menu-tel"], titre: "Le menu", texte: "L'équipe et ses pôles, les infos pratiques (médicaments, inscription, FAQ, newsletter), nos actions en santé (planning des activités, petite enfance) et nos contacts." },
-    { cibles: ["langues"], titre: "Trois langues", texte: "Le site existe en français, en néerlandais et en anglais. Changez de langue ici, à tout moment." },
-    { cibles: ["contact"], titre: "Rendez-vous et médicaments", texte: "Les deux demandes les plus fréquentes : nous appeler pour un rendez-vous, ou demander un médicament en ligne. Vous voyez aussi si la maison médicale est ouverte en ce moment." },
-    { cibles: ["urgence"], titre: "En dehors des heures d'ouverture", texte: "Les numéros du médecin de garde et des urgences, toujours visibles sur l'accueil." },
-    { cibles: ["souhaite"], titre: "Raccourcis", texte: "Les demandes les plus courantes, en un clic." },
-    { cibles: ["soins"], titre: "Nos soins", texte: "Chaque pôle a sa page : qui vous accueille, comment prendre rendez-vous, comment cela fonctionne." },
-    { cibles: ["activites"], titre: "Activités santé et petite enfance", texte: "Les prochaines activités de la maison médicale : le planning complet est sur sa page, et certaines activités se réservent en ligne. À côté, la petite enfance : La Récré, l'éveil musical et l'atelier de psychomotricité, pour les 0-3 ans et leurs parents." },
-    { cibles: ["pied"], titre: "En bas de chaque page", texte: "Nos coordonnées et les liens utiles : FAQ, contact, notre philosophie, politique de confidentialité." },
-    { cibles: [], titre: "Bonne visite !", texte: "Vous pouvez relancer cette visite à tout moment depuis le bas de la page d'accueil (« Visite guidée du site »)." },
-  ],
-  commencer: "C'est parti",
-  nonMerci: "Non merci",
-  suivant: "Suivant",
-  precedent: "Précédent",
-  terminer: "Terminer",
-  fermer: "Fermer la visite",
-  compteur: (n, total) => `${n} / ${total}`,
-  lienPied: "Visite guidée du site",
+export const boutonsVisite: Record<Locale, { commencer: string; nonMerci: string; suivant: string; precedent: string; terminer: string; fermer: string; lienPied: string }> = {
+  fr: { commencer: "C'est parti", nonMerci: "Non merci", suivant: "Suivant", precedent: "Précédent", terminer: "Terminer", fermer: "Fermer la visite", lienPied: "Visite guidée du site" },
+  nl: { commencer: "Starten", nonMerci: "Nee, bedankt", suivant: "Volgende", precedent: "Vorige", terminer: "Afsluiten", fermer: "Rondleiding sluiten", lienPied: "Rondleiding door de website" },
+  en: { commencer: "Let's go", nonMerci: "No thanks", suivant: "Next", precedent: "Back", terminer: "Finish", fermer: "Close the tour", lienPied: "Website tour" },
 };
-
-const nl: TextesVisite = {
-  etapes: [
-    { cibles: [], titre: "Welkom op onze nieuwe website", texte: "Zin in een korte rondleiding van een minuut om te ontdekken waar u het belangrijkste vindt? U kunt ze op elk moment stoppen." },
-    { cibles: ["menu", "menu-tel"], titre: "Het menu", texte: "Het team en zijn disciplines, praktische info (geneesmiddelen, inschrijving, FAQ, nieuwsbrief), onze gezondheidsacties (activiteitenplanning, jonge kinderen) en onze contactgegevens." },
-    { cibles: ["langues"], titre: "Drie talen", texte: "De website bestaat in het Frans, het Nederlands en het Engels. Hier verandert u op elk moment van taal." },
-    { cibles: ["contact"], titre: "Afspraken en geneesmiddelen", texte: "De twee meest voorkomende vragen: ons bellen voor een afspraak, of online een geneesmiddel aanvragen. U ziet ook of het wijkgezondheidscentrum nu open is." },
-    { cibles: ["urgence"], titre: "Buiten de openingsuren", texte: "De nummers van de huisarts van wacht en van de spoeddiensten, altijd zichtbaar op de startpagina." },
-    { cibles: ["souhaite"], titre: "Snelkoppelingen", texte: "De meest voorkomende vragen, met één klik." },
-    { cibles: ["soins"], titre: "Ons zorgaanbod", texte: "Elke discipline heeft een eigen pagina: wie u ontvangt, hoe u een afspraak maakt, hoe het werkt." },
-    { cibles: ["activites"], titre: "Gezondheidsactiviteiten en jonge kinderen", texte: "De volgende activiteiten van het wijkgezondheidscentrum: de volledige planning staat op een eigen pagina, en voor sommige activiteiten kunt u online reserveren. Daarnaast het aanbod voor jonge kinderen: La Récré, muzikale ontdekking en psychomotoriek, voor 0- tot 3-jarigen en hun ouders." },
-    { cibles: ["pied"], titre: "Onderaan elke pagina", texte: "Onze contactgegevens en nuttige links: FAQ, contact, onze visie, privacybeleid." },
-    { cibles: [], titre: "Veel plezier!", texte: "U kunt deze rondleiding op elk moment opnieuw starten onderaan de startpagina (\"Rondleiding door de website\")." },
-  ],
-  commencer: "Starten",
-  nonMerci: "Nee, bedankt",
-  suivant: "Volgende",
-  precedent: "Vorige",
-  terminer: "Afsluiten",
-  fermer: "Rondleiding sluiten",
-  compteur: (n, total) => `${n} / ${total}`,
-  lienPied: "Rondleiding door de website",
-};
-
-const en: TextesVisite = {
-  etapes: [
-    { cibles: [], titre: "Welcome to our new website", texte: "Would you like a one-minute tour to see where to find the essentials? You can stop it at any time." },
-    { cibles: ["menu", "menu-tel"], titre: "The menu", texte: "The team and its departments, practical information (medication, registration, FAQ, newsletter), our health activities (activity schedule, early childhood) and our contact details." },
-    { cibles: ["langues"], titre: "Three languages", texte: "The website is available in French, Dutch and English. Switch language here at any time." },
-    { cibles: ["contact"], titre: "Appointments and medication", texte: "The two most common requests: call us for an appointment, or request medication online. You can also see whether the health centre is open right now." },
-    { cibles: ["urgence"], titre: "Outside opening hours", texte: "The numbers for the on-call doctor and emergency services, always visible on the home page." },
-    { cibles: ["souhaite"], titre: "Shortcuts", texte: "The most common requests, in one click." },
-    { cibles: ["soins"], titre: "Our services", texte: "Each department has its own page: who you will see, how to make an appointment, how it works." },
-    { cibles: ["activites"], titre: "Health activities and early childhood", texte: "The health centre's upcoming activities: the full schedule has its own page, and some activities can be booked online. Alongside: early childhood, with La Récré, music discovery and the psychomotor workshop, for 0 to 3-year-olds and their parents." },
-    { cibles: ["pied"], titre: "At the bottom of every page", texte: "Our contact details and useful links: FAQ, contact, our philosophy, privacy policy." },
-    { cibles: [], titre: "Enjoy the website!", texte: "You can restart this tour at any time from the bottom of the home page (\"Website tour\")." },
-  ],
-  commencer: "Let's go",
-  nonMerci: "No thanks",
-  suivant: "Next",
-  precedent: "Back",
-  terminer: "Finish",
-  fermer: "Close the tour",
-  compteur: (n, total) => `${n} / ${total}`,
-  lienPied: "Website tour",
-};
-
-export const textesVisite: Record<Locale, TextesVisite> = { fr, nl, en };

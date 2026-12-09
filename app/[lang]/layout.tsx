@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 // Polices hébergées avec le site (pas d'appel aux serveurs de Google : mieux pour le RGPD).
@@ -10,6 +11,7 @@ import "@fontsource/figtree/600.css";
 import "@fontsource/figtree/700.css";
 import "../globals.css";
 import EnTete from "@/components/EnTete";
+import VisiteGuidee from "@/components/VisiteGuidee";
 import PiedDePage from "@/components/PiedDePage";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, locales } from "@/lib/i18n";
@@ -71,6 +73,10 @@ export default async function LayoutLangue({ children, params }: LayoutProps<"/[
         />
         <main id="contenu">{children}</main>
         <PiedDePage lang={lang} dict={dict} />
+        {/* Visite guidée : seulement avec « ?visite » dans l'adresse (content/visite.ts). */}
+        <Suspense fallback={null}>
+          <VisiteGuidee lang={lang} />
+        </Suspense>
       </body>
     </html>
   );
