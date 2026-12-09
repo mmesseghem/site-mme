@@ -14,15 +14,19 @@ export type Bloc =
   | { t: "lien"; texte: string; href: string }
   // Photo : par défaut moyenne, à droite du texte sur grand écran (le texte l'entoure).
   // petite : plus réduite (portraits) ; grande : toute la largeur du texte.
-  | { t: "photo"; src: string; alt: string; largeur: number; hauteur: number; petite?: true; grande?: true }
+  // fiche : page de la personne (ex. « logopedie ») ; la photo vient alors de sa fiche (Supabase), et seulement avec son accord.
+  | { t: "photo"; src?: string; fiche?: string; alt: string; largeur: number; hauteur: number; petite?: true; grande?: true }
   | { t: "dates"; items: { date: string; titre?: string; texte: string }[] }
   // Portraits : petite grille de photos avec nom et fonction (accord de chaque personne requis).
   // Sans photo (pas encore de photo ou pas d'accord) : un rond avec les initiales.
-  | { t: "portraits"; cote?: true; items: { src?: string; alt?: string; initiales?: string; nom: string; role: string }[] }
+  // pole : les personnes de ce pôle, lues dans les fiches de l'équipe (Supabase), dans l'ordre de l'espace d'administration.
+  | { t: "portraits"; cote?: true; pole?: string; items: { src?: string; alt?: string; initiales?: string; nom: string; role: string }[] }
   // Paragraphe accompagné d'un portrait rond (nom et fonction) à côté du texte.
   // Carte « personne » (option A, 3/12/2026) : titre de la mission, texte, grand portrait rond et étiquette nom · fonction ;
   // les cartes alternent gauche / droite et rose / vert.
-  | { t: "personne"; titre?: string; texte: string; src: string; alt: string; nom: string; role: string }
+  // fiche : fonction (en français) de la personne dans les fiches de l'équipe ; son nom, sa fonction et sa photo en viennent
+  // (sinon ses initiales). La fonction plutôt que le nom : chacun peut changer son nom affiché.
+  | { t: "personne"; titre?: string; texte: string; src?: string; fiche?: string; initiales?: string; alt: string; nom: string; role: string }
   // Numéros de téléphone utiles : chaque numéro est cliquable (appel direct sur téléphone).
   | { t: "numeros"; items: { numero: string; nom: string; texte: string; verifier?: true }[] }
   | { t: "citation"; texte: string }

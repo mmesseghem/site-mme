@@ -6,9 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
-  groupesTrombi,
-  membresTrombi,
   textesTrombi,
+  type GroupeTrombi,
   type MembreTrombi,
 } from "@/content/trombinoscope";
 import { href, type Locale } from "@/lib/i18n";
@@ -31,7 +30,7 @@ const croix = (a: Vec, b: Vec): Vec => [
 ];
 
 // Place de chaque personne sur la sphère : chaque pôle forme une « île » autour d'un point.
-function positions(): Vec[] {
+function positions(groupesTrombi: GroupeTrombi[], membresTrombi: MembreTrombi[]): Vec[] {
   const nb = groupesTrombi.length;
   const or = Math.PI * (3 - Math.sqrt(5));
   const centres: Vec[] = groupesTrombi.map((_, i) => {
@@ -97,8 +96,7 @@ function positions(): Vec[] {
   });
 }
 
-function Visage({ m, taille }: { m: MembreTrombi; taille: number }) {
-  const couleur = groupesTrombi[m.groupes[0]].couleur;
+function Visage({ m, taille, couleur }: { m: MembreTrombi; taille: number; couleur: string }) {
   const anneau = taille === TAILLE ? 4 : 3;
   return m.photo ? (
     <Image
@@ -122,7 +120,15 @@ function Visage({ m, taille }: { m: MembreTrombi; taille: number }) {
   );
 }
 
-export default function Trombinoscope({ lang }: { lang: Locale }) {
+export default function Trombinoscope({
+  lang,
+  groupes: groupesTrombi,
+  membres: membresTrombi,
+}: {
+  lang: Locale;
+  groupes: GroupeTrombi[];
+  membres: MembreTrombi[];
+}) {
   const t = textesTrombi[lang];
   const router = useRouter();
   const [vue, setVue] = useState<"sphere" | "liste">("sphere");
@@ -159,7 +165,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
     if (!el || !window.matchMedia("(min-width: 900px)").matches) return;
     const e = etat.current;
     e.calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const base = positions();
+    const base = positions(groupesTrombi, membresTrombi);
     const cur = membresTrombi.map(() => ({ x: 0, y: 0, s: 0.1 * E, o: 0 }));
     let anim = 0;
 
@@ -304,7 +310,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
       el.removeEventListener("pointercancel", lache);
       el.removeEventListener("pointermove", bouge);
     };
-  }, [vue, router]);
+  }, [vue, groupesTrombi, membresTrombi, router]);
 
   const groupe = filtre === null ? null : groupesTrombi[filtre];
   // Page vers laquelle mène un visage : la sienne (pôle « Psychosocial et paramédical ») ou celle de son pôle.
@@ -360,7 +366,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
             </div>
             {membresTrombi.map((m, i) => (
               <div
-                key={m.nom}
+                key={m.id ?? m.nom}
                 className={"trombi-visage" + (lienDe(m) ? " trombi-visage-lien" : "")}
                 data-lien={lienDe(m)}
                 ref={(d) => {
@@ -369,7 +375,7 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
                 onPointerEnter={() => setSurvol(`${m.nom} · ${m.role[lang]}`)}
                 onClick={() => setSurvol(`${m.nom} · ${m.role[lang]}`)}
               >
-                <Visage m={m} taille={TAILLE} />
+                <Visage m={m} taille={TAILLE} couleur={groupesTrombi[m.groupes[0]].couleur} />
               </div>
             ))}
             <p className="trombi-bulle">{survol ?? t.survol}</p>
@@ -425,9 +431,10 @@ export default function Trombinoscope({ lang }: { lang: Locale }) {
             <ul>
               {membresTrombi
                 .filter((m) => m.groupes.includes(gi))
+                .sort((a, b) => (a.ordres?.[a.groupes.indexOf(gi)] ?? 0) - (b.ordres?.[b.groupes.indexOf(gi)] ?? 0))
                 .map((m) => (
-                  <li key={m.nom}>
-                    <Visage m={m} taille={96} />
+                  <li key={m.id ?? m.nom}>
+                    <Visage m={m} taille={96} couleur={groupesTrombi[m.groupes[0]].couleur} />
                     <span className="portrait-nom">
                       {m.page && !g.page ? (
                         <Link href={href(lang, `/equipe/${m.page}`)}>

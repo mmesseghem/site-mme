@@ -73,6 +73,10 @@ async function Liste({ searchParams }: { searchParams: Promise<Record<string, st
     <>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
         <Link href="/admin/equipe/nouvelle" className="admin-bouton">Ajouter une personne</Link>
+        {/* TRANSITOIRE : tant qu'aucune fiche n'existe, lien vers la reprise des fiches écrites dans le code. */}
+        {profil.role === "administrateur" && !(fiches ?? []).length && (
+          <Link href="/admin/equipe/reprise" className="admin-bouton-contour">Reprendre les fiches actuelles</Link>
+        )}
         <nav aria-label="Présents, à venir, partis" className="admin-onglets">
           {(Object.keys(libellesVues) as Vue[]).map((v) => (
             <Link key={v} href={lien({ vue: v })} aria-current={v === vue ? "page" : undefined}>{libellesVues[v]} ({compte(v)})</Link>

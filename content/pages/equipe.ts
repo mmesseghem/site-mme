@@ -6,9 +6,9 @@ import type { PageTraduite } from "./types";
 const photoComptoir = { src: "/images/photos/accueil-comptoir.jpg", largeur: 1024, hauteur: 683 };
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
-const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
-const photoPsychologue = { src: "/images/photos/psychologue.jpg", largeur: 600, hauteur: 600, petite: true as const };
-const photoErgotherapie = { src: "/images/photos/equipe-severine.jpg", largeur: 600, hauteur: 600, petite: true as const };
+const photoLogopedie = { fiche: "logopedie", largeur: 600, hauteur: 600, petite: true as const };
+const photoPsychologue = { fiche: "psychologue", largeur: 600, hauteur: 600, petite: true as const };
+const photoErgotherapie = { fiche: "ergotherapie", largeur: 600, hauteur: 600, petite: true as const };
 
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
@@ -57,17 +57,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Nos médecins généralistes à votre disposition",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-magali.jpg", alt: "Portrait d'un médecin de la maison médicale", nom: "Dr Magali Noki", role: "Médecin généraliste" },
-            { src: "/images/photos/equipe-joseph.jpg", alt: "Portrait d'un médecin de la maison médicale", nom: "Dr Joseph Legros", role: "Médecin généraliste" },
-            { initiales: "DK", nom: "Dr Doris Kabore", role: "Médecin généraliste" },
-            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Médecin généraliste" },
-            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "Médecin assistante" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "medecine-generale", items: [] },
         { t: "p", texte: "Le pôle médical réunit des médecins généralistes et des médecins en spécialisation de médecine générale, en stage pour un à deux ans." },
         { t: "p", texte: "L'équipe : les docteurs Magali Noki, Joseph Legros, Doris Kabore et Victoria Daudre-Vignier, médecins généralistes, et le docteur Elodie Nkiemene, médecin assistante en médecine générale." },
         { t: "h2", texte: "Rendez-vous et visites à domicile" },
@@ -84,17 +74,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Onze huisartsen staan voor u klaar",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-magali.jpg", alt: "Portret van een arts van het wijkgezondheidscentrum", nom: "Dr Magali Noki", role: "Huisarts" },
-            { src: "/images/photos/equipe-joseph.jpg", alt: "Portret van een arts van het wijkgezondheidscentrum", nom: "Dr Joseph Legros", role: "Huisarts" },
-            { initiales: "DK", nom: "Dr Doris Kabore", role: "Huisarts" },
-            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Huisarts" },
-            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "Huisarts in opleiding" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "medecine-generale", items: [] },
         { t: "p", texte: "Het artsenteam bestaat uit huisartsen en artsen in opleiding tot huisarts, die hier één tot twee jaar stage lopen." },
         { t: "p", texte: "Het team: dokter Magali Noki, dokter Joseph Legros, dokter Doris Kabore en dokter Victoria Daudre-Vignier, huisartsen, en dokter Elodie Nkiemene, arts in opleiding tot huisarts." },
         { t: "h2", texte: "Afspraken en huisbezoeken" },
@@ -111,17 +91,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Our general practitioners are here for you",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-magali.jpg", alt: "Portrait of a doctor at the health centre", nom: "Dr Magali Noki", role: "General practitioner" },
-            { src: "/images/photos/equipe-joseph.jpg", alt: "Portrait of a doctor at the health centre", nom: "Dr Joseph Legros", role: "General practitioner" },
-            { initiales: "DK", nom: "Dr Doris Kabore", role: "General practitioner" },
-            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "General practitioner" },
-            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "GP trainee" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "medecine-generale", items: [] },
         { t: "p", texte: "The medical team brings together general practitioners and doctors training to become GPs, who spend one to two years with us." },
         { t: "p", texte: "The team: Dr Magali Noki, Dr Joseph Legros, Dr Doris Kabore and Dr Victoria Daudre-Vignier, general practitioners, and Dr Elodie Nkiemene, GP trainee." },
         { t: "h2", texte: "Appointments and home visits" },
@@ -235,15 +205,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Soins au dispensaire et à domicile",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-marie-helene.jpg", alt: "Portrait d'une infirmière de la maison médicale", nom: "Marie-Hélène", role: "Infirmière" },
-            { src: "/images/photos/equipe-elise.jpg", alt: "Portrait d'une infirmière de la maison médicale", nom: "Élise", role: "Infirmière" },
-            { initiales: "J", nom: "Joséphine", role: "Infirmière" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "pole-infirmier", items: [] },
         { t: "p", texte: "Notre mission est de prendre en charge le patient dans sa globalité. Son bien-être est notre priorité : nous travaillons avec empathie, dans un but thérapeutique positif." },
         { t: "p", texte: "Nous sommes à l'écoute des patients et de leur entourage pour mettre en place les aides techniques et matérielles qui facilitent le maintien et le confort à domicile." },
         { t: "h2", texte: "Au dispensaire, sur rendez-vous" },
@@ -267,15 +229,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Zorg in de verpleegpost en aan huis",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-marie-helene.jpg", alt: "Portret van een verpleegkundige van het wijkgezondheidscentrum", nom: "Marie-Hélène", role: "Verpleegkundige" },
-            { src: "/images/photos/equipe-elise.jpg", alt: "Portret van een verpleegkundige van het wijkgezondheidscentrum", nom: "Élise", role: "Verpleegkundige" },
-            { initiales: "J", nom: "Joséphine", role: "Verpleegkundige" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "pole-infirmier", items: [] },
         { t: "p", texte: "Onze opdracht is de patiënt in zijn geheel te verzorgen. Zijn welzijn staat voorop: we werken met empathie en met een positief therapeutisch doel." },
         { t: "p", texte: "We luisteren naar de patiënten en hun omgeving om de technische en materiële hulp te regelen die het verblijf en het comfort thuis vergemakkelijken." },
         { t: "h2", texte: "In de verpleegpost, op afspraak" },
@@ -299,15 +253,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Care at the nursing clinic and at home",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-marie-helene.jpg", alt: "Portrait of a nurse at the health centre", nom: "Marie-Hélène", role: "Nurse" },
-            { src: "/images/photos/equipe-elise.jpg", alt: "Portrait of a nurse at the health centre", nom: "Élise", role: "Nurse" },
-            { initiales: "J", nom: "Joséphine", role: "Nurse" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "pole-infirmier", items: [] },
         { t: "p", texte: "Our mission is to care for the patient as a whole. Their well-being is our priority: we work with empathy, with a positive therapeutic aim." },
         { t: "p", texte: "We listen to patients and their families to arrange the technical and practical support that makes life at home easier and more comfortable." },
         { t: "h2", texte: "At the nursing clinic, by appointment" },
@@ -597,14 +543,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Promotion de la santé et action communautaire",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-marta.jpg", alt: "Portrait d'une actrice en santé de la maison médicale", nom: "Marta", role: "Actrice en santé" },
-            { src: "/images/photos/equipe-severine.jpg", alt: "Portrait d'une actrice en santé de la maison médicale", nom: "Séverine", role: "Actrice en santé" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "actrices-en-sante", items: [] },
         { t: "p", texte: "Marta et Séverine sont les actrices en santé de la maison médicale. Leur rôle : vous aider à prendre soin de votre santé autrement qu'en consultation, en partageant des infos, en apprenant ensemble et en créant du lien dans le quartier." },
         { t: "p", texte: "Parce que se sentir entouré·e fait aussi partie de la santé, leurs activités sont pensées comme des moments de rencontre. On y rompt l'isolement, on fait connaissance avec d'autres et on partage un moment convivial." },
         { t: "p", texte: "Elles construisent ces activités avec vous, à partir de vos besoins et de vos envies. Pour elles, la santé est un projet commun, accessible à toutes et tous." },
@@ -631,14 +570,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Gezondheidspromotie en gemeenschapswerking",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-marta.jpg", alt: "Portret van een gezondheidswerker van het wijkgezondheidscentrum", nom: "Marta", role: "Gezondheidswerker" },
-            { src: "/images/photos/equipe-severine.jpg", alt: "Portret van een gezondheidswerker van het wijkgezondheidscentrum", nom: "Séverine", role: "Gezondheidswerker" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "actrices-en-sante", items: [] },
         { t: "p", texte: "Marta en Séverine zijn de gezondheidswerkers van het wijkgezondheidscentrum. Hun rol: u helpen om op een andere manier dan tijdens een consultatie voor uw gezondheid te zorgen, door informatie te delen, samen te leren en verbinding te maken in de wijk." },
         { t: "p", texte: "Omdat je omringd voelen ook bij gezondheid hoort, zijn hun activiteiten bedoeld als ontmoetingsmomenten. Je doorbreekt er de eenzaamheid, leert er anderen kennen en beleeft samen een gezellig moment." },
         { t: "p", texte: "Ze bouwen die activiteiten samen met u op, vanuit uw noden en wensen. Voor hen is gezondheid een gemeenschappelijk project, toegankelijk voor iedereen." },
@@ -665,14 +597,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Health promotion and community action",
       blocs: [
-        {
-          t: "portraits",
-          cote: true,
-          items: [
-            { src: "/images/photos/equipe-marta.jpg", alt: "Portrait of one of the health centre's community health workers", nom: "Marta", role: "Community health worker" },
-            { src: "/images/photos/equipe-severine.jpg", alt: "Portrait of one of the health centre's community health workers", nom: "Séverine", role: "Community health worker" },
-          ],
-        },
+        { t: "portraits", cote: true, pole: "actrices-en-sante", items: [] },
         { t: "p", texte: "Marta and Séverine are the health centre's community health workers. Their role: to help you look after your health in ways other than a consultation, by sharing information, learning together and building connections in the neighbourhood." },
         { t: "p", texte: "Because feeling supported is also part of health, their activities are designed as moments to meet others. They help break isolation, get to know other people and share a friendly moment." },
         { t: "p", texte: "They build these activities with you, based on your needs and wishes. For them, health is a shared project, open to everyone." },
@@ -703,27 +628,27 @@ export const pagesEquipe: Record<string, PageTraduite> = {
       soustitre: "Coordination, inscriptions et comptabilité",
       blocs: [
         { t: "p", texte: "Le pôle administratif fait tourner la maison médicale au quotidien." },
-        { t: "personne", titre: "Coordination", texte: "La coordination veille à ce que chaque pôle dispose des ressources nécessaires (personnel, informatique, matériel, locaux et moyens financiers) pour offrir des soins de qualité. Le coordinateur est aussi à la disposition des patients qui souhaitent signaler un problème rencontré à la maison médicale.", src: "/images/photos/equipe-bruno.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Bruno Sarrand", role: "Coordinateur" },
-        { t: "personne", titre: "Service administratif", texte: "Le service administratif gère le forfait : inscriptions des patients, échanges avec les mutuelles et facturation, mais aussi les remboursements de soins extérieurs et les commandes de matériel. Vous le rencontrez lors de votre rendez-vous d'inscription. En cas de souci avec votre mutuelle, ou si vous n'êtes pas en ordre d'assurabilité, il vous aide à régler la situation.", src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Emmanuel Ghesquiere", role: "Employé administratif" },
-        { t: "personne", titre: "Comptabilité", texte: "La comptabilité de l'ASBL : enregistrement des opérations, factures et paiements, opérations bancaires.", src: "/images/photos/equipe-ariane.jpg", alt: "Portrait d'un membre du pôle administratif", nom: "Ariane Mugisha", role: "Comptable" },
+        { t: "personne", titre: "Coordination", texte: "La coordination veille à ce que chaque pôle dispose des ressources nécessaires (personnel, informatique, matériel, locaux et moyens financiers) pour offrir des soins de qualité. Le coordinateur est aussi à la disposition des patients qui souhaitent signaler un problème rencontré à la maison médicale.", fiche: "Coordinateur", alt: "Portrait d'un membre du pôle administratif", nom: "Bruno Sarrand", role: "Coordinateur" },
+        { t: "personne", titre: "Service administratif", texte: "Le service administratif gère le forfait : inscriptions des patients, échanges avec les mutuelles et facturation, mais aussi les remboursements de soins extérieurs et les commandes de matériel. Vous le rencontrez lors de votre rendez-vous d'inscription. En cas de souci avec votre mutuelle, ou si vous n'êtes pas en ordre d'assurabilité, il vous aide à régler la situation.", fiche: "Employé administratif", alt: "Portrait d'un membre du pôle administratif", nom: "Emmanuel Ghesquiere", role: "Employé administratif" },
+        { t: "personne", titre: "Comptabilité", texte: "La comptabilité de l'ASBL : enregistrement des opérations, factures et paiements, opérations bancaires.", fiche: "Comptable", alt: "Portrait d'un membre du pôle administratif", nom: "Ariane Mugisha", role: "Comptable" },
       ],
     },
     nl: {
       soustitre: "Coördinatie, inschrijvingen en boekhouding",
       blocs: [
         { t: "p", texte: "Het administratief team zorgt ervoor dat het wijkgezondheidscentrum dag na dag draait." },
-        { t: "personne", titre: "Coördinatie", texte: "De coördinatie zorgt ervoor dat elk team de nodige middelen heeft (personeel, informatica, materiaal, gebouwen en financiële middelen) om kwaliteitsvolle zorg te bieden. De coördinator staat ook ter beschikking van patiënten die een probleem willen melden.", src: "/images/photos/equipe-bruno.jpg", alt: "Portret van een lid van het administratief team", nom: "Bruno Sarrand", role: "Coördinator" },
-        { t: "personne", titre: "Administratieve dienst", texte: "De administratieve dienst beheert het forfait: inschrijvingen van patiënten, contacten met de ziekenfondsen en facturatie, maar ook terugbetalingen van externe zorg en bestellingen van materiaal. U ontmoet de dienst bij uw inschrijvingsafspraak. Hebt u een probleem met uw ziekenfonds, of bent u niet in orde met uw verzekerbaarheid, dan helpt de dienst u om dat te regelen.", src: "/images/photos/equipe-emmanuel.jpg", alt: "Portret van een lid van het administratief team", nom: "Emmanuel Ghesquiere", role: "Administratief medewerker" },
-        { t: "personne", titre: "Boekhouding", texte: "De boekhouding van de vzw: registratie van verrichtingen, facturen en betalingen, bankverrichtingen.", src: "/images/photos/equipe-ariane.jpg", alt: "Portret van een lid van het administratief team", nom: "Ariane Mugisha", role: "Boekhouder" },
+        { t: "personne", titre: "Coördinatie", texte: "De coördinatie zorgt ervoor dat elk team de nodige middelen heeft (personeel, informatica, materiaal, gebouwen en financiële middelen) om kwaliteitsvolle zorg te bieden. De coördinator staat ook ter beschikking van patiënten die een probleem willen melden.", fiche: "Coordinateur", alt: "Portret van een lid van het administratief team", nom: "Bruno Sarrand", role: "Coördinator" },
+        { t: "personne", titre: "Administratieve dienst", texte: "De administratieve dienst beheert het forfait: inschrijvingen van patiënten, contacten met de ziekenfondsen en facturatie, maar ook terugbetalingen van externe zorg en bestellingen van materiaal. U ontmoet de dienst bij uw inschrijvingsafspraak. Hebt u een probleem met uw ziekenfonds, of bent u niet in orde met uw verzekerbaarheid, dan helpt de dienst u om dat te regelen.", fiche: "Employé administratif", alt: "Portret van een lid van het administratief team", nom: "Emmanuel Ghesquiere", role: "Administratief medewerker" },
+        { t: "personne", titre: "Boekhouding", texte: "De boekhouding van de vzw: registratie van verrichtingen, facturen en betalingen, bankverrichtingen.", fiche: "Comptable", alt: "Portret van een lid van het administratief team", nom: "Ariane Mugisha", role: "Boekhouder" },
       ],
     },
     en: {
       soustitre: "Coordination, registrations and accounts",
       blocs: [
         { t: "p", texte: "The administrative team keeps the health centre running day to day." },
-        { t: "personne", titre: "Coordination", texte: "Coordination makes sure each team has what it needs (staff, IT, equipment, premises and funding) to provide quality care. The coordinator is also available to patients who want to report a problem they have had at the health centre.", src: "/images/photos/equipe-bruno.jpg", alt: "Portrait of a member of the administrative team", nom: "Bruno Sarrand", role: "Coordinator" },
-        { t: "personne", titre: "Administration", texte: "The administration team manages the flat-fee system: patient registrations, contact with health insurance funds and invoicing, as well as reimbursements for outside care and equipment orders. You will meet them at your registration appointment. If you have a problem with your health insurance fund, or your insurance is not up to date, they will help you sort it out.", src: "/images/photos/equipe-emmanuel.jpg", alt: "Portrait of a member of the administrative team", nom: "Emmanuel Ghesquiere", role: "Administrative officer" },
-        { t: "personne", titre: "Accounts", texte: "The non-profit's accounts: recording transactions, invoices and payments, and banking.", src: "/images/photos/equipe-ariane.jpg", alt: "Portrait of a member of the administrative team", nom: "Ariane Mugisha", role: "Accountant" },
+        { t: "personne", titre: "Coordination", texte: "Coordination makes sure each team has what it needs (staff, IT, equipment, premises and funding) to provide quality care. The coordinator is also available to patients who want to report a problem they have had at the health centre.", fiche: "Coordinateur", alt: "Portrait of a member of the administrative team", nom: "Bruno Sarrand", role: "Coordinator" },
+        { t: "personne", titre: "Administration", texte: "The administration team manages the flat-fee system: patient registrations, contact with health insurance funds and invoicing, as well as reimbursements for outside care and equipment orders. You will meet them at your registration appointment. If you have a problem with your health insurance fund, or your insurance is not up to date, they will help you sort it out.", fiche: "Employé administratif", alt: "Portrait of a member of the administrative team", nom: "Emmanuel Ghesquiere", role: "Administrative officer" },
+        { t: "personne", titre: "Accounts", texte: "The non-profit's accounts: recording transactions, invoices and payments, and banking.", fiche: "Comptable", alt: "Portrait of a member of the administrative team", nom: "Ariane Mugisha", role: "Accountant" },
       ],
     },
   },

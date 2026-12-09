@@ -9,6 +9,7 @@ import ArchiveNewsletter from "@/components/ArchiveNewsletter";
 import { getTextesFormulaire } from "@/content/formulaires";
 import { getDictionnaire, type Dictionnaire } from "@/content/dictionnaires";
 import { pagesContenu } from "@/content/pages";
+import { remplirBlocsEquipe } from "@/lib/equipe-public";
 import { hasLocale, href, locales, type Locale } from "@/lib/i18n";
 import {
   actions,
@@ -59,7 +60,9 @@ export default async function PageProvisoire({ params }: PageProps<"/[lang]/[...
   const page = lire(lang, chemin);
   if (!page) notFound();
   const { dict, infos } = page;
-  const contenu = pagesContenu[chemin.join("/")]?.[page.lang];
+  const brut = pagesContenu[chemin.join("/")]?.[page.lang];
+  // Les portraits des pages de l'équipe viennent des fiches (Supabase) : photo seulement avec l'accord de la personne.
+  const contenu = brut && { ...brut, blocs: await remplirBlocsEquipe(brut.blocs, page.lang) };
 
   return (
     <>

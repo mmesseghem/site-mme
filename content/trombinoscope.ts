@@ -14,12 +14,14 @@ export type GroupeTrombi = {
 };
 
 export type MembreTrombi = {
+  id?: string;
   nom: string; // nom affiché, au choix de la personne (prénom, « Dr Legros »…)
   initiales: string;
   role: T;
   groupes: number[]; // indices dans `groupesTrombi` ; le premier fixe sa place sur la sphère
   photo?: string;
   page?: PoleSlug;
+  ordres?: number[]; // rang dans chaque pôle de `groupes` (même ordre)
 };
 
 const P = "/images/photos/";
@@ -212,7 +214,7 @@ export const membresTrombi: MembreTrombi[] = [
       nl: "Gezondheidswerker",
       en: "Community health worker",
     },
-    groupes: [5],
+    groupes: [5, 4], // actrice en santé, et aussi dans « Psychosocial et paramédical » (demande de Michaël, 7/12)
     photo: P + "equipe-marta.jpg",
   },
   {
