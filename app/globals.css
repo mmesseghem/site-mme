@@ -1801,3 +1801,111 @@ img {
 .pl-inscrire h2 { font-family: var(--titres); color: var(--bordeaux); }
 .pl-inscrire-attente { padding: 12px 16px; border-radius: 12px; background: var(--fond-rose); color: var(--bordeaux); }
 .pl-annuler { max-width: 36rem; }
+
+/* ---------- Visite guidée (components/VisiteGuidee.tsx) ---------- */
+.visite {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.visite-voile {
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 26, 27, 0.62);
+}
+.visite-trou {
+  position: fixed;
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgba(42, 26, 27, 0.62);
+  outline: 3px solid var(--vert);
+  outline-offset: 0;
+  transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+  pointer-events: none;
+}
+.visite-bulle {
+  position: fixed;
+  max-width: calc(100vw - 32px);
+  padding: 22px 22px 18px;
+  border-radius: 18px;
+  background: var(--blanc);
+  color: var(--encre);
+  box-shadow: 0 18px 50px rgba(42, 26, 27, 0.3);
+  animation: visite-apparition 0.25s ease-out both;
+}
+.visite-bulle--centre {
+  top: 50%;
+  left: 50%;
+  width: min(420px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+  animation: none;
+}
+.visite-bulle:focus {
+  outline: none;
+}
+.visite-bulle h2 {
+  margin: 0 28px 8px 0;
+  font-family: var(--titres);
+  font-size: 20px;
+  color: var(--bordeaux);
+}
+.visite-bulle p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.visite-compteur {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--vert-texte);
+}
+.visite-fermer {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gris);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.visite-fermer:hover {
+  background: var(--fond-rose);
+}
+.visite-boutons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.visite-boutons button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.visite-principal {
+  border: none;
+  background: var(--bordeaux);
+  color: var(--blanc);
+}
+.visite-secondaire {
+  border: 1.5px solid var(--encre);
+  background: var(--blanc);
+  color: var(--encre);
+}
+.visite button:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+@keyframes visite-apparition {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}

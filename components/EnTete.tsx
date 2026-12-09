@@ -89,7 +89,7 @@ export default function EnTete({ lang, dict }: Props) {
             <span>{dict.commun.horairesCourts}</span>
             <span>{dict.commun.gardeCourte}</span>
           </div>
-          <ul className="langues" aria-label={dict.commun.choisirLangue}>
+          <ul className="langues" data-visite="langues" aria-label={dict.commun.choisirLangue}>
             {locales.map((l) => (
               <li key={l}>
                 <Link href={versLangue(l)} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
@@ -111,7 +111,7 @@ export default function EnTete({ lang, dict }: Props) {
             </span>
           </Link>
 
-          <nav ref={navRef} className="nav-bureau" aria-label={dict.nav.principal}>
+          <nav ref={navRef} className="nav-bureau" data-visite="menu" aria-label={dict.nav.principal}>
             <Link href={href(lang)}>{dict.nav.accueil}</Link>
             {groupes.map((g) => (
               <div className="nav-groupe" key={g.cle}>
@@ -144,6 +144,7 @@ export default function EnTete({ lang, dict }: Props) {
           <button
             type="button"
             className="burger"
+            data-visite="menu-tel"
             aria-expanded={mobile}
             aria-controls="menu-mobile"
             aria-label={mobile ? dict.nav.fermerMenu : dict.nav.ouvrirMenu}

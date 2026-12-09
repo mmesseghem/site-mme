@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { href, type Locale } from "@/lib/i18n";
 import { contact } from "@/lib/site";
+import { textesVisite } from "@/content/visite";
 import type { Dictionnaire } from "@/content/dictionnaires";
 
 type Props = { lang: Locale; dict: Dictionnaire };
 
 export default function PiedDePage({ lang, dict }: Props) {
   return (
-    <footer className="pied">
+    <footer className="pied" data-visite="pied">
       <div className="wrap pied-colonnes">
         <div className="pied-colonne">
           <span className="pied-nom">{dict.commun.nomComplet}</span>
@@ -50,7 +51,8 @@ export default function PiedDePage({ lang, dict }: Props) {
         </nav>
       </div>
       <div className="wrap pied-bas">
-        © {dict.pied.asbl} · <Link href={href(lang, "/confidentialite")}>{dict.maison.confidentialite}</Link>
+        © {dict.pied.asbl} · <Link href={href(lang, "/confidentialite")}>{dict.maison.confidentialite}</Link> ·{" "}
+        <Link href={`${href(lang)}?visite`}>{textesVisite[lang].lienPied}</Link>
       </div>
     </footer>
   );
