@@ -106,7 +106,8 @@ export const pagesDivers: Record<string, PageTraduite> = {
     },
   },
 
-  // Politique de confidentialité (4/12/2026, revue le 8/12/2026). Contact : Michaël Wincq (décision du 7/12).
+  // Politique de confidentialité (4/12/2026, revue le 8/12/2026). Contact public : rgpd@mmesseghem.be (décision du 9/12 ;
+  // Netica fait arriver cette adresse chez Emmanuel et chez Michaël). L'accord photo de l'équipe garde l'adresse de Michaël.
   // Numéro d'entreprise et effacement dans ordoaccueil@ (« dès traitement, au plus tard 30 jours ») confirmés par Michaël le 8/12.
   // À tenir à jour : nouveau prestataire (ex. DeepL), inscription en ligne à la newsletter ou aux activités.
   confidentialite: {
@@ -116,7 +117,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "p", texte: "Cette page explique quelles données ce site recueille, pourquoi, combien de temps nous les gardons et comment exercer vos droits. Elle complète le secret médical, qui s'applique à toute l'équipe." },
         { t: "h2", texte: "Qui est responsable de vos données ?" },
         { t: "p", texte: "La Maison Médicale Esseghem ASBL, Rue Esseghem 24, 1090 Jette, numéro d'entreprise 0425.402.012." },
-        { t: "p", texte: "Personne de contact pour la protection des données : Michaël Wincq, michael.wincq@mmesseghem.be. Vous pouvez aussi écrire à l'adresse ci-dessus ou appeler l'accueil au 02 424 25 40." },
+        { t: "p", texte: "Contact pour la protection des données : rgpd@mmesseghem.be. Vous pouvez aussi écrire à l'adresse ci-dessus ou appeler l'accueil au 02 424 25 40." },
         { t: "h2", texte: "Un site qui ne vous suit pas" },
         { t: "liste", items: [
           "Aucun outil de mesure d'audience, aucune publicité, aucun bouton de réseau social qui vous suivrait.",
@@ -164,7 +165,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         ] },
         { t: "p", texte: "Vercel, Supabase, GitHub et Microsoft sont des sociétés américaines. Les données du site sont hébergées en Europe, mais ces sociétés peuvent y accéder depuis l'extérieur de l'Union européenne, par exemple pour la maintenance. Ces transferts sont encadrés par les garanties prévues par le RGPD, définies dans nos contrats avec elles (cadre de protection des données UE–États-Unis ou clauses contractuelles types de la Commission européenne)." },
         { t: "h2", texte: "Vos droits" },
-        { t: "p", texte: "Vous pouvez demander à consulter vos données, à les faire corriger ou effacer, à limiter leur utilisation, à vous y opposer, à les recevoir dans un format courant, ou retirer votre accord à tout moment. Écrivez à michael.wincq@mmesseghem.be ou à l'adresse de la maison médicale. Nous répondons dans un délai d'un mois. Pour protéger vos données, nous pouvons vous demander de prouver votre identité." },
+        { t: "p", texte: "Vous pouvez demander à consulter vos données, à les faire corriger ou effacer, à limiter leur utilisation, à vous y opposer, à les recevoir dans un format courant, ou retirer votre accord à tout moment. Écrivez à rgpd@mmesseghem.be ou à l'adresse de la maison médicale. Nous répondons dans un délai d'un mois. Pour protéger vos données, nous pouvons vous demander de prouver votre identité." },
         { t: "encadre", titre: "Une réclamation ?", texte: "Si vous estimez que vos données ne sont pas respectées, contactez-nous d'abord : nous chercherons une solution avec vous. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données, Rue de la Presse 35, 1000 Bruxelles (autoriteprotectiondonnees.be)." },
         { t: "p", texte: "Dernière mise à jour : décembre 2026." },
       ],
@@ -175,7 +176,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "p", texte: "Op deze pagina leest u welke gegevens deze website verzamelt, waarom, hoe lang we ze bewaren en hoe u uw rechten kunt uitoefenen. Ze vult het medisch beroepsgeheim aan, dat voor het hele team geldt." },
         { t: "h2", texte: "Wie is verantwoordelijk voor uw gegevens?" },
         { t: "p", texte: "De vzw Maison Médicale Esseghem, Esseghemstraat 24, 1090 Jette, ondernemingsnummer 0425.402.012." },
-        { t: "p", texte: "Contactpersoon voor gegevensbescherming: Michaël Wincq, michael.wincq@mmesseghem.be. U kunt ook schrijven naar het adres hierboven of het onthaal bellen op 02 424 25 40." },
+        { t: "p", texte: "Contact voor gegevensbescherming: rgpd@mmesseghem.be. U kunt ook schrijven naar het adres hierboven of het onthaal bellen op 02 424 25 40." },
         { t: "h2", texte: "Een website die u niet volgt" },
         { t: "liste", items: [
           "Geen bezoekersstatistieken, geen reclame, geen knoppen van sociale netwerken die u zouden volgen.",
@@ -223,7 +224,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         ] },
         { t: "p", texte: "Vercel, Supabase, GitHub en Microsoft zijn Amerikaanse bedrijven. De gegevens van de website worden in Europa gehost, maar deze bedrijven kunnen er van buiten de Europese Unie toegang toe hebben, bijvoorbeeld voor onderhoud. Die doorgiften zijn omkaderd door de waarborgen van de AVG, vastgelegd in onze contracten met hen (EU-VS-kader voor gegevensbescherming of modelcontractbepalingen van de Europese Commissie)." },
         { t: "h2", texte: "Uw rechten" },
-        { t: "p", texte: "U kunt vragen om uw gegevens in te kijken, ze te laten verbeteren of wissen, het gebruik ervan te beperken, u ertegen te verzetten, ze in een gangbaar formaat te ontvangen, of uw toestemming op elk moment intrekken. Schrijf naar michael.wincq@mmesseghem.be of naar het adres van het wijkgezondheidscentrum. We antwoorden binnen een maand. Om uw gegevens te beschermen, kunnen we u vragen uw identiteit aan te tonen." },
+        { t: "p", texte: "U kunt vragen om uw gegevens in te kijken, ze te laten verbeteren of wissen, het gebruik ervan te beperken, u ertegen te verzetten, ze in een gangbaar formaat te ontvangen, of uw toestemming op elk moment intrekken. Schrijf naar rgpd@mmesseghem.be of naar het adres van het wijkgezondheidscentrum. We antwoorden binnen een maand. Om uw gegevens te beschermen, kunnen we u vragen uw identiteit aan te tonen." },
         { t: "encadre", titre: "Een klacht?", texte: "Vindt u dat uw gegevens niet gerespecteerd worden, neem dan eerst contact met ons op: we zoeken samen met u een oplossing. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel (gegevensbeschermingsautoriteit.be)." },
         { t: "p", texte: "Laatst bijgewerkt: december 2026." },
       ],
@@ -234,7 +235,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "p", texte: "This page explains what data this website collects, why, how long we keep it and how to exercise your rights. It adds to medical confidentiality, which applies to the whole team." },
         { t: "h2", texte: "Who is responsible for your data?" },
         { t: "p", texte: "Maison Médicale Esseghem ASBL (non-profit), Rue Esseghem 24, 1090 Jette, company number 0425.402.012." },
-        { t: "p", texte: "Data protection contact: Michaël Wincq, michael.wincq@mmesseghem.be. You can also write to the address above or call reception on 02 424 25 40." },
+        { t: "p", texte: "Data protection contact: rgpd@mmesseghem.be. You can also write to the address above or call reception on 02 424 25 40." },
         { t: "h2", texte: "A website that does not track you" },
         { t: "liste", items: [
           "No audience measurement, no advertising, no social media buttons that would track you.",
@@ -282,7 +283,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         ] },
         { t: "p", texte: "Vercel, Supabase, GitHub and Microsoft are American companies. The website's data is hosted in Europe, but these companies may access it from outside the European Union, for example for maintenance. These transfers are covered by the GDPR safeguards set out in our contracts with them (EU–US Data Privacy Framework or the European Commission's standard contractual clauses)." },
         { t: "h2", texte: "Your rights" },
-        { t: "p", texte: "You can ask to see your data, to have it corrected or deleted, to restrict its use, to object to it, to receive it in a common format, or withdraw your consent at any time. Write to michael.wincq@mmesseghem.be or to the health centre's address. We reply within one month. To protect your data, we may ask you to prove your identity." },
+        { t: "p", texte: "You can ask to see your data, to have it corrected or deleted, to restrict its use, to object to it, to receive it in a common format, or withdraw your consent at any time. Write to rgpd@mmesseghem.be or to the health centre's address. We reply within one month. To protect your data, we may ask you to prove your identity." },
         { t: "encadre", titre: "A complaint?", texte: "If you feel your data is not being respected, please contact us first: we will look for a solution with you. You can also lodge a complaint with the Belgian Data Protection Authority, Rue de la Presse 35, 1000 Brussels (dataprotectionauthority.be)." },
         { t: "p", texte: "Last updated: December 2026." },
       ],
