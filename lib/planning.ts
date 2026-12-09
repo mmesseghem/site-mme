@@ -6,7 +6,7 @@
 import type { Locale } from "@/lib/i18n";
 import { libellesBlocs, texteFacultatif, type Bloc, type Textes } from "@/lib/newsletter";
 
-export type Couleur = "bordeaux" | "vert" | "gris";
+export type Couleur = "bordeaux" | "vert" | "gris" | "bleu" | "turquoise" | "jaune" | "orange" | "rose" | "violet" | "brun";
 export type Categorie = { id: string; nom: Textes; couleur: Couleur; icone: string; ordre: number; masquee: boolean };
 
 export type Fin = { type: "date"; date: string } | { type: "nombre"; n: number };
@@ -53,7 +53,13 @@ export type Activite = {
   infos_inscription: Textes;      // comment s'inscrire
   inscription_avant: string | null;
   places: number | null;
-  places_restantes: number | null; // tenu à la main en attendant l'inscription en ligne ; 0 = complet
+  places_restantes: number | null; // tenu à la main si pas d'inscription en ligne ; 0 = complet
+  // Inscription en ligne (0007, 9/12/2026)
+  inscription_en_ligne: boolean;
+  inscription_mode: "cycle" | "seance";   // au cycle entier, ou séance par séance
+  liste_attente: boolean;
+  inscriptions_fermees: boolean;          // fermées à la main
+  compte_inscriptions: Record<string, { inscrits: number; attente: number }>; // « cycle » ou date de séance ; tenu par la base
   anime_par: Textes;               // « Marie, kinésithérapeute » (facultatif)
   publiee: boolean;
   modifiee_le?: string;
@@ -243,7 +249,7 @@ export function resumeRegle(r: Repetition, lang: Locale): string {
 }
 
 /** Langues encore incomplètes (titre, résumé, un bloc vide, ou les infos d'inscription si elle est obligatoire). */
-type ChampsLangues = Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "infos_inscription" | "anime_par">>;
+type ChampsLangues = Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "inscription_en_ligne" | "infos_inscription" | "anime_par">>;
 
 /**
  * Ce qui manque dans une langue pour pouvoir publier, en clair (« Animé par », « bloc 2 (Texte) »…).
@@ -258,7 +264,8 @@ export function champsManquantsActivite(a: ChampsLangues, l: Locale): string[] {
     if (!texteFacultatif(b.type) && !b.textes[l]?.trim()) manque.push(`bloc ${i + 1} (${libellesBlocs[b.type]})`);
     if ((b.photos ?? []).some((p) => !p.alt[l]?.trim())) manque.push(`description de la photo, bloc ${i + 1}`);
   });
-  if (a.inscription_requise && !a.infos_inscription?.[l]?.trim()) manque.push("infos d'inscription");
+  // Avec l'inscription en ligne, « Comment s'inscrire ? » devient facultatif (le formulaire est sur la fiche).
+  if (a.inscription_requise && !a.inscription_en_ligne && !a.infos_inscription?.[l]?.trim()) manque.push("infos d'inscription");
   if (animateurs && !a.anime_par?.[l]?.trim()) manque.push("« Animé par »");
   return manque;
 }
@@ -310,6 +317,15 @@ export const couleurs: Record<Couleur, { nom: string; fond: string; texte: strin
   bordeaux: { nom: "Bordeaux", fond: "var(--fond-rose)", texte: "var(--bordeaux)", point: "var(--bordeaux)" },
   vert: { nom: "Vert", fond: "var(--fond-vert)", texte: "var(--vert-texte)", point: "var(--vert)" },
   gris: { nom: "Gris", fond: "#f1efe8", texte: "#444441", point: "var(--gris)" },
+  // Ajoutées le 9/12/2026 (décision de Michaël) : hors charte, réservées aux catégories du planning.
+  // Texte foncé sur fond clair, contraste d'au moins 6,5 pour 1 (lisible par tous).
+  bleu: { nom: "Bleu", fond: "#e6eef8", texte: "#1f4e79", point: "#2f6db5" },
+  turquoise: { nom: "Turquoise", fond: "#e0f2f1", texte: "#0f5e59", point: "#1a8a83" },
+  jaune: { nom: "Jaune", fond: "#fbf3d5", texte: "#6b5000", point: "#d4a514" },
+  orange: { nom: "Orange", fond: "#fcebdd", texte: "#8a3b00", point: "#e07a1f" },
+  rose: { nom: "Rose", fond: "#fbe7ef", texte: "#8c1d4f", point: "#d2558b" },
+  violet: { nom: "Violet", fond: "#efe8f7", texte: "#4e2a84", point: "#7b52b9" },
+  brun: { nom: "Brun", fond: "#f1e8e0", texte: "#5c3a1e", point: "#8b5e3c" },
 };
 
 /** Remet une ligne de la base dans la forme attendue (heures « HH:MM », champs JSON toujours présents). */
@@ -331,6 +347,36 @@ export function lireActivite(x: Activite): Activite {
     inscription_avant: x.inscription_avant ?? null,
     places: x.places ?? null,
     places_restantes: x.places_restantes ?? null,
+    inscription_en_ligne: Boolean(x.inscription_en_ligne),
+    inscription_mode: x.inscription_mode === "seance" ? "seance" : "cycle",
+    liste_attente: Boolean(x.liste_attente),
+    inscriptions_fermees: Boolean(x.inscriptions_fermees),
+    compte_inscriptions: x.compte_inscriptions && typeof x.compte_inscriptions === "object" ? x.compte_inscriptions : {},
     anime_par: { ...vide, ...x.anime_par },
   };
+}
+
+// ---------- Inscription en ligne ----------
+
+/** Clé du décompte : « cycle », ou la date PRÉVUE de la séance (`dateOrigine` : ne change pas si la séance est déplacée). */
+export const cleInscription = (a: Pick<Activite, "inscription_mode">, date?: string | null) =>
+  a.inscription_mode === "seance" ? date ?? null : "cycle";
+
+/**
+ * Places restantes à afficher. Avec l'inscription en ligne, calculées à partir du décompte de la base ;
+ * sinon, le nombre tenu à la main. `null` = on ne sait pas (n'afficher que « places limitées »).
+ */
+export function placesRestantes(a: Activite, date?: string | null): number | null {
+  if (!a.inscription_en_ligne) return a.places_restantes;
+  const cle = cleInscription(a, date);
+  if (a.places === null || !cle) return null;
+  return Math.max(0, a.places - (a.compte_inscriptions[cle]?.inscrits ?? 0));
+}
+
+/** Les inscriptions en ligne sont-elles ouvertes (indépendamment des places) ? `aujourdhui` au format AAAA-MM-JJ. */
+export function inscriptionsOuvertes(a: Activite, aujourdhui: string): boolean {
+  if (!a.inscription_en_ligne || a.inscriptions_fermees || !a.publiee) return false;
+  if (a.inscription_avant && aujourdhui > a.inscription_avant) return false;
+  if (a.derniere_date && aujourdhui > a.derniere_date) return false;
+  return true;
 }

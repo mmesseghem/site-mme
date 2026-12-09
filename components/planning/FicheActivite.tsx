@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
 import { BlocPhotoAffiche, estBlocPhoto } from "@/components/ApercuNumero";
-import { couleurs, formatDate, formatPlage, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
+import { couleurs, formatDate, formatPlage, placesRestantes, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
 
 const aNoter: Record<Locale, string> = { fr: "À NOTER", nl: "OM TE ONTHOUDEN", en: "PLEASE NOTE" };
 const sujetInscription: Record<Locale, string> = { fr: "Inscription", nl: "Inschrijving", en: "Registration" };
@@ -45,12 +45,13 @@ export function PastilleCategorie({ c, lang }: { c: Pick<Categorie, "nom" | "cou
 
 export function Inscription({ a, lang }: { a: Activite; lang: Locale }) {
   const t = textesPlanning[lang];
-  const complet = a.places_restantes === 0;
+  const restantes = placesRestantes(a); // séance par séance : null (le détail est dans le formulaire)
+  const complet = restantes === 0;
   const morceaux = complet ? [] : [
     a.inscription_avant ? t.inscriptionAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionObligatoire,
-    a.places_restantes !== null ? t.restantes(a.places_restantes, a.places) : a.places ? t.places(a.places) : null,
+    restantes !== null ? t.restantes(restantes, a.places) : a.places ? t.places(a.places) : null,
   ].filter(Boolean);
-  if (complet) return <span className="pl-inscription pl-complet"><strong>{t.complet}</strong></span>;
+  if (complet) return <span className="pl-inscription pl-complet"><strong>{a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet}</strong></span>;
   return (
     <span className="pl-inscription">
       <IconePlanning nom="creatif" taille={16} /> <strong>{morceaux.join(" · ")}</strong>

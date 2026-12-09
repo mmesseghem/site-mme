@@ -7,7 +7,7 @@ import { nettoyerBlocs, nettoyerTextes } from "@/lib/admin/nettoyage";
 import { traduire as traduireDeepL } from "@/lib/traduction";
 import { langues, photosManquantes, type Textes } from "@/lib/newsletter";
 import {
-  bornes, detailManquants, estDate, estHeure, languesManquantesActivite, maintenantBruxelles, regleParDefaut, seances, MAX_SEANCES,
+  bornes, couleurs, detailManquants, estDate, estHeure, languesManquantesActivite, maintenantBruxelles, regleParDefaut, seances, MAX_SEANCES,
   type Activite, type Categorie, type Couleur, type Exception, type Pause, type Repetition,
 } from "@/lib/planning";
 import { iconesCategories } from "@/components/IconesPlanning";
@@ -15,7 +15,7 @@ import { iconesCategories } from "@/components/IconesPlanning";
 const rolesEdition = ["administrateur", "contenu"] as const;
 export type Resultat = { ok?: string; erreur?: string };
 
-const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, lieu_type, lieu, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le";
+const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, lieu_type, lieu, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
 const texteCourt = (s: unknown, max: number) => (typeof s === "string" ? s.trim().slice(0, max) : "");
 const heure = (s: unknown) => (typeof s === "string" && estHeure(s.slice(0, 5)) ? s.slice(0, 5) : null);
 
@@ -56,7 +56,7 @@ function nettoyerExceptions(x: unknown): Exception[] {
   });
 }
 
-type DonneesActivite = Omit<Activite, "id" | "premiere_date" | "derniere_date" | "publiee" | "modifiee_le">;
+type DonneesActivite = Omit<Activite, "id" | "premiere_date" | "derniere_date" | "publiee" | "modifiee_le" | "compte_inscriptions">;
 
 function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivite & { premiere_date: string | null; derniere_date: string | null }; erreur?: string } {
   const repetition = nettoyerRepetition(a.repetition);
@@ -88,9 +88,15 @@ function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivi
     places: a.inscription_requise && Number(a.places) >= 1 ? Math.min(10000, Math.round(Number(a.places))) : null,
     places_restantes: null as number | null,
     anime_par: nettoyerTextes(a.anime_par, 150),
+    // Inscription en ligne : suppose « inscription obligatoire » et un nombre de places (règle aussi vérifiée par la base).
+    inscription_en_ligne: Boolean(a.inscription_requise && a.inscription_en_ligne),
+    inscription_mode: a.inscription_mode === "seance" ? ("seance" as const) : ("cycle" as const),
+    liste_attente: Boolean(a.inscription_requise && a.inscription_en_ligne && a.liste_attente),
+    inscriptions_fermees: Boolean(a.inscriptions_fermees),
   };
+  if (propre.inscription_en_ligne && propre.places === null) return { erreur: "Inscription en ligne : indiquez le nombre de places." };
   // Places restantes : seulement si l'inscription est obligatoire, entre 0 et le total.
-  if (propre.inscription_requise && a.places_restantes !== null && a.places_restantes !== undefined && String(a.places_restantes) !== "") {
+  if (propre.inscription_requise && !propre.inscription_en_ligne && a.places_restantes !== null && a.places_restantes !== undefined && String(a.places_restantes) !== "") {
     const n = Math.max(0, Math.round(Number(a.places_restantes)) || 0);
     if (propre.places !== null && n > propre.places) return { erreur: "Les places restantes ne peuvent pas dépasser le nombre de places." };
     propre.places_restantes = Math.min(10000, n);
@@ -117,10 +123,14 @@ export async function creerActivite() {
 export async function enregistrerActivite(id: string, donnees: Partial<DonneesActivite>): Promise<Resultat> {
   const { supabase, refuse } = await exigerSession([...rolesEdition]);
   if (refuse) return { erreur: "Votre rôle ne permet pas de modifier le planning." };
-  const { data: actuel } = await supabase.from("activites").select("publiee").eq("id", id).maybeSingle<{ publiee: boolean }>();
+  const { data: actuel } = await supabase.from("activites").select("publiee, inscription_mode, compte_inscriptions")
+    .eq("id", id).maybeSingle<{ publiee: boolean; inscription_mode: string; compte_inscriptions: Record<string, unknown> }>();
   if (!actuel) return { erreur: "Activité introuvable." };
   const { propre, erreur } = nettoyerActivite(donnees);
   if (!propre) return { erreur };
+  // On ne passe pas du cycle entier à « séance par séance » (ou l'inverse) quand des personnes sont déjà inscrites.
+  if (propre.inscription_mode !== actuel.inscription_mode && Object.keys(actuel.compte_inscriptions ?? {}).length)
+    return { erreur: "Des personnes sont déjà inscrites : on ne peut plus changer entre « cycle entier » et « séance par séance »." };
   if (actuel.publiee) {
     if (languesManquantesActivite(propre).length) return { erreur: `Cette activité est publiée : les trois langues doivent rester complètes (${detailManquants(propre)}).` };
     if (photosManquantes(propre)) return { erreur: "Cette activité est publiée : chaque bloc photo doit garder sa photo." };
@@ -179,7 +189,7 @@ export async function enregistrerCategorie(c: Partial<Categorie> & { id?: string
   const nom: Textes = nettoyerTextes(c.nom, 60);
   const manquantes = langues.filter((l) => !nom[l].trim());
   if (manquantes.length) return { erreur: `Nom à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")}.` };
-  const couleur: Couleur = c.couleur === "vert" || c.couleur === "gris" ? c.couleur : "bordeaux";
+  const couleur: Couleur = c.couleur && c.couleur in couleurs ? c.couleur : "bordeaux";
   const icone = iconesCategories.some((i) => i.cle === c.icone) ? c.icone! : "etoile";
   const ligne = { nom, couleur, icone, ordre: Math.max(0, Math.min(999, Math.round(Number(c.ordre) || 0))), masquee: Boolean(c.masquee) };
   const { error } = c.id && /^[0-9a-f-]{36}$/.test(c.id)
