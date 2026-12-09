@@ -38,22 +38,60 @@ function positions(groupesTrombi: GroupeTrombi[], membresTrombi: MembreTrombi[])
     const a = i * or * 1.7 + 0.6;
     return [Math.cos(a) * r, y, Math.sin(a) * r];
   });
-  return membresTrombi.map((m) => {
-    const g = m.groupes[0];
+  const seul = (g: number) =>
+    membresTrombi.filter((x) => x.groupes[0] === g).length === 1;
+  // Une personne seule dans son pôle (Marta, actrice en santé) ne reste pas isolée : elle se place
+  // juste au-dessus d'une collègue qui partage ce pôle (Séverine), un peu en dehors de son île
+  // (demande de Michaël du 9/12/2026). Cette collègue passe en haut de son île.
+  const lien = (m: MembreTrombi) =>
+    seul(m.groupes[0])
+      ? membresTrombi.find(
+          (x) =>
+            x !== m &&
+            x.groupes[0] !== m.groupes[0] &&
+            x.groupes.includes(m.groupes[0]),
+        )
+      : undefined;
+  const repere = (g: number) => {
     const c = centres[g];
-    const membres = membresTrombi.filter((x) => x.groupes[0] === g);
-    const k = membres.indexOf(m);
-    const n = membres.length;
     const haut: Vec = Math.abs(c[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
     const u = norm(croix(c, haut));
     const w = croix(c, u);
-    const rr = n === 1 ? 0 : 0.2 + 0.03 * n;
-    const a = (k / n) * 2 * Math.PI;
+    // Direction « vers le haut de l'écran » dans le plan de l'île (à l'écran, y grandit vers le bas).
+    const d = c[1] * c[1] < 0.999 ? [c[0] * c[1], c[1] * c[1] - 1, c[2] * c[1]] : [1, 0, 0];
+    const a0 = Math.atan2(
+      d[0] * w[0] + d[1] * w[1] + d[2] * w[2],
+      d[0] * u[0] + d[1] * u[1] + d[2] * u[2],
+    );
+    return { c, u, w, a0 };
+  };
+  const rayon = (n: number) => (n === 1 ? 0 : 0.2 + 0.03 * n);
+  const point = (g: number, rr: number, a: number): Vec => {
+    const { c, u, w } = repere(g);
     return norm(
       [0, 1, 2].map(
         (j) => c[j] + rr * (Math.cos(a) * u[j] + Math.sin(a) * w[j]),
       ) as Vec,
     );
+  };
+  const relais = new Set(
+    membresTrombi.map(lien).filter((x): x is MembreTrombi => !!x),
+  );
+  return membresTrombi.map((m) => {
+    const proche = lien(m);
+    if (proche) {
+      const g = proche.groupes[0];
+      const n = membresTrombi.filter((x) => x.groupes[0] === g).length;
+      return point(g, rayon(n) + 0.34, repere(g).a0);
+    }
+    const g = m.groupes[0];
+    // Ordre dans l'île : la collègue « relais » d'abord, placée en haut.
+    const membres = membresTrombi
+      .filter((x) => x.groupes[0] === g)
+      .sort((x, y) => Number(relais.has(y)) - Number(relais.has(x)));
+    const k = membres.indexOf(m);
+    const n = membres.length;
+    return point(g, rayon(n), repere(g).a0 + (k / n) * 2 * Math.PI);
   });
 }
 
