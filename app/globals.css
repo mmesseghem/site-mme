@@ -1531,7 +1531,7 @@ img {
 .numero-encadre span { font-size: 12px; letter-spacing: .14em; font-weight: 600; }
 .numero-encadre p { margin: 6px 0 0; white-space: pre-line; }
 /* Photos de la newsletter : taille réglée par un curseur (--taille), jamais sous la moitié de l'écran sur téléphone. */
-.numero img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.numero img, .pl-fiche-texte img { display: block; width: 100%; height: auto; border-radius: 14px; }
 .numero-photo { margin: 4px 0; width: var(--taille, 100%); }
 .numero-pos-gauche.numero-photo { margin-right: auto; }
 .numero-pos-centre.numero-photo { margin-left: auto; margin-right: auto; }
@@ -1795,3 +1795,9 @@ img {
 @media (max-width: 640px) {
   .portraits.portraits-cote { float: none; margin: 8px auto 24px; justify-content: center; }
 }
+
+/* Inscription en ligne à une activité (9/12/2026) */
+.pl-inscrire { margin-top: 32px; max-width: 44rem; }
+.pl-inscrire h2 { font-family: var(--titres); color: var(--bordeaux); }
+.pl-inscrire-attente { padding: 12px 16px; border-radius: 12px; background: var(--fond-rose); color: var(--bordeaux); }
+.pl-annuler { max-width: 36rem; }

@@ -13,7 +13,8 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
     { id: "00000000-0000-4000-8000-000000000003", nom: t("Parents-enfants", "Ouders en kinderen", "Parents and children"), couleur: "gris", icone: "enfants", ordre: 3, masquee: false },
   ];
   const base = { blocs: [], public_vise: vide, gratuit: true, prix: null, pauses: [], exceptions: [], premiere_date: null, derniere_date: null, vitrine: true, publiee: true,
-    temps_fort: false, annonce_des: null, inscription_requise: false, infos_inscription: vide, inscription_avant: null, places: null, places_restantes: null, anime_par: vide };
+    temps_fort: false, annonce_des: null, inscription_requise: false, infos_inscription: vide, inscription_avant: null, places: null, places_restantes: null, anime_par: vide,
+    inscription_en_ligne: false, inscription_mode: "cycle" as const, liste_attente: false, inscriptions_fermees: false, compte_inscriptions: {} };
   const texte = (fr: string, nl: string, en: string) => [{ id: "b1", type: "texte" as const, textes: t(fr, nl, en) }];
   const activites: Activite[] = [
     {

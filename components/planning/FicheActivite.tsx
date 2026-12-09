@@ -2,9 +2,37 @@
 import type { Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
-import { couleurs, formatDate, formatPlage, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
+import { BlocPhotoAffiche, estBlocPhoto } from "@/components/ApercuNumero";
+import { couleurs, formatDate, formatPlage, placesRestantes, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
 
 const aNoter: Record<Locale, string> = { fr: "À NOTER", nl: "OM TE ONTHOUDEN", en: "PLEASE NOTE" };
+const sujetInscription: Record<Locale, string> = { fr: "Inscription", nl: "Inschrijving", en: "Registration" };
+
+// Adresses e-mail et numéros de téléphone belges (02 424 25 40, 0470 12 34 56, +32 2 …) d'un texte libre.
+const RE_CONTACT = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:\+32 ?|0)\d(?:[ ./]?\d){7,8})/g; // 9 ou 10 chiffres : une date (01/01/2026) n'en a que 8
+
+/**
+ * Texte des infos d'inscription, avec les adresses e-mail et les numéros de téléphone cliquables.
+ * L'e-mail s'ouvre dans la messagerie de la personne, avec le sujet « Inscription : titre de l'activité ».
+ * Rien ne passe par le site : aucune donnée n'est recueillie ici.
+ */
+export function TexteContact({ texte, titre, lang }: { texte: string; titre: string; lang: Locale }) {
+  const morceaux: React.ReactNode[] = [];
+  let dernier = 0;
+  for (const m of texte.matchAll(RE_CONTACT)) {
+    const i = m.index ?? 0;
+    if (i > dernier) morceaux.push(texte.slice(dernier, i));
+    if (m[1]) {
+      const sujet = encodeURIComponent(`${sujetInscription[lang]} : ${titre}`);
+      morceaux.push(<a key={i} href={`mailto:${m[1]}?subject=${sujet}`}>{m[1]}</a>);
+    } else {
+      morceaux.push(<a key={i} href={`tel:${m[2].replace(/[ ./]/g, "").replace(/^0/, "+32")}`}>{m[2]}</a>);
+    }
+    dernier = i + m[0].length;
+  }
+  if (dernier < texte.length) morceaux.push(texte.slice(dernier));
+  return <>{morceaux}</>;
+}
 
 export function PastilleCategorie({ c, lang }: { c: Pick<Categorie, "nom" | "couleur" | "icone">; lang: Locale }) {
   const k = couleurs[c.couleur];
@@ -17,16 +45,17 @@ export function PastilleCategorie({ c, lang }: { c: Pick<Categorie, "nom" | "cou
 
 export function Inscription({ a, lang }: { a: Activite; lang: Locale }) {
   const t = textesPlanning[lang];
-  const complet = a.places_restantes === 0;
+  const restantes = placesRestantes(a); // séance par séance : null (le détail est dans le formulaire)
+  const complet = restantes === 0;
   const morceaux = complet ? [] : [
     a.inscription_avant ? t.inscriptionAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionObligatoire,
-    a.places_restantes !== null ? t.restantes(a.places_restantes, a.places) : a.places ? t.places(a.places) : null,
+    restantes !== null ? t.restantes(restantes, a.places) : a.places ? t.places(a.places) : null,
   ].filter(Boolean);
-  if (complet) return <span className="pl-inscription pl-complet"><strong>{t.complet}</strong></span>;
+  if (complet) return <span className="pl-inscription pl-complet"><strong>{a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet}</strong></span>;
   return (
     <span className="pl-inscription">
       <IconePlanning nom="creatif" taille={16} /> <strong>{morceaux.join(" · ")}</strong>
-      {a.infos_inscription[lang] && <span>{a.infos_inscription[lang]}</span>}
+      {a.infos_inscription[lang] && <span><TexteContact texte={a.infos_inscription[lang]} titre={a.titre[lang]} lang={lang} /></span>}
     </span>
   );
 }
@@ -52,6 +81,7 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
         <div className="pl-fiche-texte">
           {a.blocs.map((b) => {
             const x = b.textes[lang];
+            if (estBlocPhoto(b)) return <BlocPhotoAffiche key={b.id} b={b} langue={lang} />;
             if (b.type === "titre") return <h2 key={b.id} className="numero-intertitre">{x}</h2>;
             if (b.type === "encadre") return <div key={b.id} className="numero-encadre"><span>{aNoter[lang]}</span><p>{x}</p></div>;
             if (b.type === "bouton") return (
