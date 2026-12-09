@@ -53,13 +53,15 @@ export default async function LayoutLangue({ children, params }: LayoutProps<"/[
         <a href="#contenu" className="lien-evitement">
           {dict.commun.allerAuContenu}
         </a>
-        {bandeaux.length > 0 && (
+        {/* Toujours présent : la visite guidée peut y montrer un bandeau de démonstration. */}
+        <Suspense fallback={null}>
           <BandeauAlerte
             bandeaux={bandeaux}
             libelle={`${dict.commun.alerte}${deuxPoints(lang).trimEnd()}`}
             libelleLien={dict.commun.alerteLien}
+            lang={lang}
           />
-        )}
+        </Suspense>
         <EnTete
           lang={lang}
           dict={{

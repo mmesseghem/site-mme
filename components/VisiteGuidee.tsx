@@ -4,6 +4,7 @@
 // Lancement : lien « Visite guidée du site » en bas de chaque page, ou une adresse avec « ?visite » (réunion, bandeau…).
 // Chaque étape met une zone en évidence (assombrit le reste) avec une bulle d'explication. Si la zone n'existe pas
 // (ex. aucune activité « temps fort » ce mois-ci), la bulle s'affiche au centre : la visite s'adapte au contenu.
+// L'inscription en ligne se montre sur une activité de démonstration (hors base, rien n'est enregistré).
 // Rien n'est enregistré chez le visiteur. Clavier : Échap ferme, flèches gauche/droite pour naviguer.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -30,16 +31,6 @@ function cibleVisible(selecteurs: string[]): HTMLElement | null {
   return null;
 }
 
-const estFicheActivite = (chemin: string, lang: Locale) => new RegExp(`^/${lang}/actions/planning/[^/]+$`).test(chemin);
-
-/** Lien vers une activité, pris sur la page du planning : de préférence une activité avec inscription en ligne. */
-function lienActivite(): string | null {
-  const a =
-    document.querySelector<HTMLAnchorElement>('[data-visite="en-ligne"] a.pl-ligne-titre') ??
-    document.querySelector<HTMLAnchorElement>("a.pl-ligne-titre");
-  return a ? a.getAttribute("href") : null;
-}
-
 export default function VisiteGuidee({ lang }: { lang: Locale }) {
   const params = useSearchParams();
   const router = useRouter();
@@ -56,10 +47,6 @@ export default function VisiteGuidee({ lang }: { lang: Locale }) {
     (n: number) => {
       const cible = etapesVisite[n];
       if (!cible) return fermer();
-      if (cible.page === "@activite") {
-        if (estFicheActivite(chemin, lang)) return router.replace(`${chemin}?visite=${n}`, { scroll: false });
-        return router.push(`/${lang}/actions/planning?visite=${n}`); // le lien de l'activité sera trouvé sur le planning
-      }
       const adresse = `/${lang}${cible.page}`;
       if (adresse === chemin) router.replace(`${chemin}?visite=${n}`, { scroll: false });
       else router.push(`${adresse}?visite=${n}`);
@@ -67,35 +54,12 @@ export default function VisiteGuidee({ lang }: { lang: Locale }) {
     [chemin, lang, router, fermer],
   );
 
-  // Bonne page ? Sinon, on s'y rend (lien partagé, page changée à la main, étape « fiche d'activité »).
-  const attendue = !e || e.page === "@activite" ? null : `/${lang}${e.page}`;
-  const surLaBonnePage = !e ? false : e.page === "@activite" ? estFicheActivite(chemin, lang) : attendue === chemin;
-
+  // Bonne page ? Sinon (lien partagé, page changée à la main), on s'y rend.
+  const attendue = e ? `/${lang}${e.page}` : null;
+  const surLaBonnePage = attendue === chemin;
   useEffect(() => {
-    if (!e || surLaBonnePage) return;
-    if (attendue) {
-      router.replace(`${attendue}?visite=${etape}`);
-      return;
-    }
-    if (chemin !== `/${lang}/actions/planning`) {
-      router.replace(`/${lang}/actions/planning?visite=${etape}`);
-      return;
-    }
-    // Sur le planning : attendre que la liste soit affichée, puis ouvrir une activité ; s'il n'y en a aucune, sauter ces étapes.
-    const debut = Date.now();
-    const id = window.setInterval(() => {
-      const lien = lienActivite();
-      if (lien || Date.now() - debut > ATTENTE_MAX) {
-        window.clearInterval(id);
-        if (lien) router.push(`${lien}?visite=${etape}`);
-        else {
-          const suite = etapesVisite.findIndex((x, i) => i > etape && x.page !== "@activite");
-          aller(suite === -1 ? total - 1 : suite);
-        }
-      }
-    }, 150);
-    return () => window.clearInterval(id);
-  }, [e, surLaBonnePage, attendue, etape, chemin, lang, router, total, aller]);
+    if (attendue && !surLaBonnePage) router.replace(`${attendue}?visite=${etape}`);
+  }, [attendue, surLaBonnePage, etape, router]);
 
   if (!e) return null;
   if (!surLaBonnePage) return <div className="visite"><div className="visite-voile" /></div>;
@@ -118,6 +82,7 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
     if (!e.cibles.length) return;
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let el: HTMLElement | null = null;
+    const minuteurs: number[] = [];
     const mesurer = () => {
       if (!el) return;
       const r = el.getBoundingClientRect();
@@ -134,6 +99,8 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
           el.scrollIntoView({ block: r.height > window.innerHeight * 0.6 ? "start" : "center", behavior: comportement });
         }
         mesurer();
+        // La zone peut encore bouger (bandeau qui arrive en glissant, défilement doux) : on remesure un peu plus tard.
+        minuteurs.push(window.setTimeout(mesurer, 700), window.setTimeout(mesurer, 1400));
       }
       setPret(true);
     };
@@ -149,6 +116,7 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
     window.addEventListener("resize", mesurer);
     return () => {
       window.clearInterval(id);
+      minuteurs.forEach((m) => window.clearTimeout(m));
       window.removeEventListener("scroll", mesurer);
       window.removeEventListener("resize", mesurer);
     };

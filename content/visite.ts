@@ -1,7 +1,7 @@
 // Visite guidée complète du site (components/VisiteGuidee.tsx), en FR/NL/EN.
 // Elle passe de page en page. Chaque étape :
-// - `page` : adresse sans la langue ("" = accueil, "/actions/planning"…), ou "@activite" = la fiche d'une activité
-//   (de préférence une activité avec inscription en ligne, trouvée sur la page du planning) ;
+// - `page` : adresse sans la langue ("" = accueil, "/actions/planning"…). Pour l'inscription en ligne, la visite montre
+//   une activité de DÉMONSTRATION (/actions/planning/demonstration, hors base, rien n'est enregistré) ;
 // - `cibles` : zones à mettre en évidence (sélecteurs CSS ; la première visible est utilisée, sinon bulle au centre) ;
 // - `chapitre` : repère affiché au-dessus du titre.
 // La visite vise des zones de mise en page, jamais des textes précis : elle suit d'elle-même les changements de contenu
@@ -21,9 +21,9 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["Welcome to our new website", "A guided tour of every page and feature, step by step. You can stop it at any time with the cross."],
   } },
   { page: "", cibles: [".alerte"], chapitre: "accueil", textes: {
-    fr: ["Le bandeau d'alerte", "Pour une information urgente ou ponctuelle (fermeture, congés, campagne). L'équipe l'écrit elle-même dans l'espace d'administration, choisit sa couleur et ses dates : il apparaît et disparaît tout seul."],
-    nl: ["De waarschuwingsbanner", "Voor dringende of tijdelijke info (sluiting, vakantie, campagne). Het team schrijft ze zelf in de beheeromgeving en kiest kleur en data: ze verschijnt en verdwijnt vanzelf."],
-    en: ["The alert banner", "For urgent or one-off information (closure, holidays, campaign). The team writes it in the admin area and chooses its colour and dates: it appears and disappears on its own."],
+    fr: ["Le bandeau d'alerte", "Il arrive en glissant et pulse trois fois pour attirer l'œil, puis reste fixe. Pour une information urgente ou ponctuelle (fermeture, congés, campagne). L'équipe l'écrit elle-même dans l'espace d'administration, choisit sa couleur et ses dates : il apparaît et disparaît tout seul."],
+    nl: ["De waarschuwingsbanner", "Ze schuift binnen en pulseert drie keer om op te vallen, daarna blijft ze staan. Voor dringende of tijdelijke info (sluiting, vakantie, campagne). Het team schrijft ze zelf in de beheeromgeving en kiest kleur en data: ze verschijnt en verdwijnt vanzelf."],
+    en: ["The alert banner", "It slides in and pulses three times to catch the eye, then stays still. For urgent or one-off information (closure, holidays, campaign). The team writes it in the admin area and chooses its colour and dates: it appears and disappears on its own."],
   } },
   { page: "", cibles: [dv("menu"), dv("menu-tel")], chapitre: "accueil", textes: {
     fr: ["Le menu", "L'équipe et ses pôles, les infos pratiques (médicaments, inscription, FAQ, numéros utiles, newsletter), nos actions en santé (planning des activités, petite enfance) et nos contacts."],
@@ -123,20 +123,20 @@ export const etapesVisite: EtapeVisite[] = [
   } },
 
   // ---------- Fiche d'une activité ----------
-  { page: "@activite", cibles: [".pl-fiche-tete"], chapitre: "activite", textes: {
-    fr: ["La fiche d'une activité", "Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel."],
-    nl: ["De fiche van een activiteit", "Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs."],
-    en: ["An activity page", "Each activity has its own page: description, photos, who leads it, who it is for, any price."],
+  { page: "/actions/planning/demonstration", cibles: [".pl-fiche-tete"], chapitre: "activite", textes: {
+    fr: ["La fiche d'une activité", "Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel. Pour la démonstration, voici une activité imaginaire."],
+    nl: ["De fiche van een activiteit", "Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs. Voor de demonstratie: een denkbeeldige activiteit."],
+    en: ["An activity page", "Each activity has its own page: description, photos, who leads it, who it is for, any price. For the demonstration, here is an imaginary activity."],
   } },
-  { page: "@activite", cibles: [".pl-fiche-infos"], chapitre: "activite", textes: {
-    fr: ["Infos pratiques et dates", "Lieu, horaires et prochaines dates (séances annulées ou déplacées bien indiquées). « Ajouter à mon agenda » les met dans le calendrier du téléphone."],
-    nl: ["Praktische info en data", "Plaats, uren en volgende data (geannuleerde of verplaatste sessies duidelijk aangegeven). \"Toevoegen aan mijn agenda\" zet ze in de agenda van uw smartphone."],
-    en: ["Practical details and dates", "Place, times and next dates (cancelled or moved sessions clearly shown). \"Add to my calendar\" puts them in your phone's calendar."],
+  { page: "/actions/planning/demonstration", cibles: [".pl-fiche-infos"], chapitre: "activite", textes: {
+    fr: ["Infos pratiques et dates", "Lieu, horaires et prochaines dates (séances annulées ou déplacées bien indiquées). Sur les vraies activités, « Ajouter à mon agenda » les met dans le calendrier du téléphone."],
+    nl: ["Praktische info en data", "Plaats, uren en volgende data (geannuleerde of verplaatste sessies duidelijk aangegeven). Bij echte activiteiten zet \"Toevoegen aan mijn agenda\" ze in de agenda van uw smartphone."],
+    en: ["Practical details and dates", "Place, times and next dates (cancelled or moved sessions clearly shown). On real activities, \"Add to my calendar\" puts them in your phone's calendar."],
   } },
-  { page: "@activite", cibles: [".pl-inscrire", ".pl-inscription"], chapitre: "activite", textes: {
-    fr: ["S'inscrire", "Nom, prénom, téléphone, et un e-mail si on le souhaite (confirmation et lien pour annuler). Liste d'attente automatique : quand une place se libère, la personne suivante est prévenue et a 48 heures pour confirmer. L'organisateur·rice est averti·e des changements et suit les inscrits dans l'espace d'administration (liste imprimable)."],
-    nl: ["Inschrijven", "Naam, voornaam, telefoon, en eventueel een e-mailadres (bevestiging en link om te annuleren). Automatische wachtlijst: komt er een plaats vrij, dan krijgt de volgende persoon bericht en heeft 48 uur om te bevestigen. De organisator wordt verwittigd bij wijzigingen en volgt de inschrijvingen in de beheeromgeving (afdrukbare lijst)."],
-    en: ["Registering", "Surname, first name, phone, and an e-mail if wished (confirmation and a link to cancel). Automatic waiting list: when a place frees up, the next person is notified and has 48 hours to confirm. The organiser is told of changes and follows registrations in the admin area (printable list)."],
+  { page: "/actions/planning/demonstration", cibles: [".pl-inscrire"], chapitre: "activite", textes: {
+    fr: ["S'inscrire", "On choisit sa séance : ici, la première est complète (liste d'attente), les autres ont encore des places. Puis nom, prénom, téléphone, et un e-mail si on le souhaite (confirmation et lien pour annuler). Liste d'attente automatique : quand une place se libère, la personne suivante est prévenue et a 48 heures pour confirmer. L'organisateur·rice est averti·e des changements et suit les inscrits dans l'espace d'administration (liste imprimable)."],
+    nl: ["Inschrijven", "U kiest een sessie: hier is de eerste volzet (wachtlijst), de andere hebben nog plaats. Dan naam, voornaam, telefoon, en eventueel een e-mailadres (bevestiging en link om te annuleren). Automatische wachtlijst: komt er een plaats vrij, dan krijgt de volgende persoon bericht en heeft 48 uur om te bevestigen. De organisator wordt verwittigd bij wijzigingen en volgt de inschrijvingen in de beheeromgeving (afdrukbare lijst)."],
+    en: ["Registering", "Choose a session: here the first is full (waiting list), the others still have places. Then surname, first name, phone, and an e-mail if wished (confirmation and a link to cancel). Automatic waiting list: when a place frees up, the next person is notified and has 48 hours to confirm. The organiser is told of changes and follows registrations in the admin area (printable list)."],
   } },
 
   // ---------- Petite enfance ----------
@@ -179,6 +179,9 @@ export const etapesVisite: EtapeVisite[] = [
   } },
 ];
 
+/** Étape du bandeau d'alerte : le bandeau y rejoue son animation (et un bandeau de démonstration s'affiche s'il n'y en a aucun). */
+export const ETAPE_BANDEAU = etapesVisite.findIndex((e) => e.cibles.includes(".alerte"));
+
 export const chapitresVisite: Record<Chapitre, Record<Locale, string>> = {
   accueil: { fr: "Accueil", nl: "Startpagina", en: "Home" },
   equipe: { fr: "L'équipe", nl: "Het team", en: "The team" },
@@ -193,4 +196,11 @@ export const boutonsVisite: Record<Locale, { commencer: string; nonMerci: string
   fr: { commencer: "C'est parti", nonMerci: "Non merci", suivant: "Suivant", precedent: "Précédent", terminer: "Terminer", fermer: "Fermer la visite", lienPied: "Visite guidée du site" },
   nl: { commencer: "Starten", nonMerci: "Nee, bedankt", suivant: "Volgende", precedent: "Vorige", terminer: "Afsluiten", fermer: "Rondleiding sluiten", lienPied: "Rondleiding door de website" },
   en: { commencer: "Let's go", nonMerci: "No thanks", suivant: "Next", precedent: "Back", terminer: "Finish", fermer: "Close the tour", lienPied: "Website tour" },
+};
+
+/** Bandeau de démonstration, affiché seulement à l'étape du bandeau s'il n'y a aucun bandeau en cours. */
+export const bandeauDemo: Record<Locale, string> = {
+  fr: "Exemple : la maison médicale sera exceptionnellement fermée le … (bandeau de démonstration, visible seulement pendant la visite guidée).",
+  nl: "Voorbeeld: het wijkgezondheidscentrum is uitzonderlijk gesloten op … (demonstratiebanner, alleen zichtbaar tijdens de rondleiding).",
+  en: "Example: the health centre will exceptionally be closed on … (demonstration banner, only visible during the website tour).",
 };

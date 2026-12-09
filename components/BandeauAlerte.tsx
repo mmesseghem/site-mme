@@ -6,6 +6,9 @@
 // Rien n'est enregistré chez le visiteur (ni cookie ni stockage : la politique de confidentialité dit « pas de cookie »).
 // Aucun clignotement rapide (règle d'accessibilité : jamais plus de 3 flashs par seconde). Si la personne a réglé son appareil sur « réduire les animations » : rien ne bouge.
 import { useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { ETAPE_BANDEAU, bandeauDemo } from "@/content/visite";
+import type { Locale } from "@/lib/i18n";
 import { couleursBandeau, type BandeauPublic } from "@/lib/bandeau";
 
 const abonner = (rappel: () => void) => {
@@ -14,18 +17,24 @@ const abonner = (rappel: () => void) => {
 };
 const minute = () => Math.floor(Date.now() / 60_000);
 
-type Props = { bandeaux: BandeauPublic[]; libelle: string; libelleLien: string };
+type Props = { bandeaux: BandeauPublic[]; libelle: string; libelleLien: string; lang: Locale };
 
-export default function BandeauAlerte({ bandeaux, libelle, libelleLien }: Props) {
+export default function BandeauAlerte({ bandeaux, libelle, libelleLien, lang }: Props) {
   const m = useSyncExternalStore(abonner, minute, () => null);
+  // Visite guidée, étape « bandeau » : l'animation se rejoue (nouvel affichage) ; sans bandeau en cours, un exemple s'affiche.
+  const enVisite = useSearchParams().get("visite") === String(ETAPE_BANDEAU);
   if (m === null) return null; // l'heure réelle n'est connue que dans le navigateur
   const maintenant = m * 60_000;
-  const actifs = bandeaux.filter((b) => Date.parse(b.debut) <= maintenant + 59_999 && Date.parse(b.fin) > maintenant);
+  let actifs = bandeaux.filter((b) => Date.parse(b.debut) <= maintenant + 59_999 && Date.parse(b.fin) > maintenant);
+  if (enVisite) {
+    actifs = (actifs.length ? actifs : [{ id: "demo", texte: bandeauDemo[lang], lien: null, couleur: "orange" as const, debut: "", fin: "", attirer_oeil: true }])
+      .map((b) => ({ ...b, attirer_oeil: true }));
+  }
   if (!actifs.length) return null;
   return (
     <>
       {actifs.map((b) => (
-        <Ligne key={b.id} b={b} libelle={libelle} libelleLien={libelleLien} />
+        <Ligne key={enVisite ? `${b.id}-visite` : b.id} b={b} libelle={libelle} libelleLien={libelleLien} />
       ))}
     </>
   );
