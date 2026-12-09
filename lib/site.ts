@@ -31,7 +31,7 @@ export const medecins: string[] = [
   "Dr Legros Joseph",
   "Dr Kabore Doris",
   "Dr Daudre-Vignier Victoria",
-  "Dr Nkiemene Élodie",
+  "Dr Nkiemene Elodie",
 ];
 
 // Bandeau d'alerte en haut de toutes les pages (fermeture exceptionnelle, congés…).
