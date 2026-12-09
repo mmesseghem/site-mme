@@ -1,5 +1,5 @@
 "use client";
-// Gestion des catégories du planning : nom en FR/NL/EN, couleur (3 couleurs de la charte), icône, ordre, masquée.
+// Gestion des catégories du planning : nom en FR/NL/EN, couleur (3 couleurs de la charte + 7 couleurs douces depuis le 9/12), icône, ordre, masquée.
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import IconePlanning, { iconesCategories } from "@/components/IconesPlanning";

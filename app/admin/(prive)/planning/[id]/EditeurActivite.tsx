@@ -10,7 +10,7 @@ import {
 } from "@/lib/planning";
 import FicheActivite from "@/components/planning/FicheActivite";
 import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
-import { enregistrerActivite, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
+import { enregistrerActivite, enregistrerOrganisation, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
 
 const nomsLangues: Record<Locale, string> = { fr: "Français", nl: "Nederlands", en: "English" };
 const langues: Locale[] = ["fr", "nl", "en"];
@@ -19,8 +19,27 @@ const ligne = { display: "flex", flexWrap: "wrap" as const, gap: 12, alignItems:
 const enLigne = { flexDirection: "row" as const, alignItems: "center", gap: 8, fontWeight: 400 };
 const actif = { background: "var(--bordeaux)", color: "var(--blanc)", borderColor: "var(--bordeaux)" };
 
-export default function EditeurActivite({ activite, categories, lectureSeule }: { activite: Activite; categories: Categorie[]; lectureSeule: boolean }) {
+type Organisation = { organisateur_id: string | null; notifier: boolean };
+
+export default function EditeurActivite({ activite, categories, lectureSeule, equipe = [], moi, organisation: orgInitiale }: {
+  activite: Activite; categories: Categorie[]; lectureSeule: boolean;
+  equipe?: { id: string; nom: string }[]; moi?: string; organisation?: Organisation;
+}) {
+  const [organisation, setOrganisation] = useState<Organisation>(orgInitiale ?? { organisateur_id: null, notifier: true });
+  const [messageOrg, setMessageOrg] = useState("");
+  const changerOrganisation = (o: Organisation) => {
+    setOrganisation(o);
+    demarrer(async () => {
+      const r = await enregistrerOrganisation(activite.id, o.organisateur_id, o.notifier);
+      setMessageOrg(r.ok ?? r.erreur ?? "");
+    });
+  };
   const [a, setA] = useState<Activite>(activite);
+  // Décompte au moment de l'ouverture de la page (tenu par la base).
+  const comptes = Object.values(activite.compte_inscriptions ?? {});
+  const totalInscrits = comptes.reduce((n, c) => n + (c.inscrits ?? 0), 0);
+  const totalAttente = comptes.reduce((n, c) => n + (c.attente ?? 0), 0);
+  const dejaInscrits = comptes.length > 0;
   const [langue, setLangue] = useState<Locale>("fr");
   const [publiee, setPubliee] = useState(activite.publiee);
   const [message, setMessage] = useState<{ ok?: string; erreur?: string }>({});
@@ -373,31 +392,96 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
             </label>
             {a.inscription_requise && (
               <>
-                <label>Comment s&apos;inscrire ? ({langue.toUpperCase()})
-                  <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder="À l'accueil ou au 02 424 25 40"
+                {/* Inscription en ligne (0007, 9/12/2026) */}
+                <label style={enLigne}>
+                  <input type="checkbox" checked={a.inscription_en_ligne} disabled={fermer}
+                    onChange={(e) => changer({ inscription_en_ligne: e.target.checked, ...(e.target.checked && !a.places ? { places: 12 } : {}) })} />
+                  <strong>Inscription en ligne sur le site</strong>
+                </label>
+                {a.inscription_en_ligne && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10, padding: 12, borderRadius: 12, background: "var(--fond-vert)" }}>
+                    <fieldset style={{ border: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: 16 }}>
+                      <legend style={{ fontWeight: 600, marginBottom: 6 }}>On s&apos;inscrit…</legend>
+                      <label style={enLigne}>
+                        <input type="radio" name="mode-inscription" checked={a.inscription_mode === "cycle"} disabled={fermer || dejaInscrits}
+                          onChange={() => changer({ inscription_mode: "cycle" })} />
+                        au cycle entier (une place pour toutes les séances)
+                      </label>
+                      <label style={enLigne}>
+                        <input type="radio" name="mode-inscription" checked={a.inscription_mode === "seance"} disabled={fermer || dejaInscrits}
+                          onChange={() => changer({ inscription_mode: "seance" })} />
+                        séance par séance (places comptées pour chaque date)
+                      </label>
+                    </fieldset>
+                    {dejaInscrits && <span className="admin-petit">Des personnes sont déjà inscrites : ce choix ne peut plus changer.</span>}
+                    <div style={ligne}>
+                      <label>Nombre de places{a.inscription_mode === "seance" ? " par séance" : ""}
+                        <input type="number" min={1} max={10000} step={1} style={{ width: 110 }} value={a.places ?? ""} disabled={fermer}
+                          onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
+                      </label>
+                      <label>Date limite (facultatif)
+                        <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+                      </label>
+                    </div>
+                    <label style={enLigne}>
+                      <input type="checkbox" checked={a.liste_attente} disabled={fermer} onChange={(e) => changer({ liste_attente: e.target.checked })} />
+                      Liste d&apos;attente quand c&apos;est complet
+                    </label>
+                    <label style={enLigne}>
+                      <input type="checkbox" checked={a.inscriptions_fermees} disabled={fermer} onChange={(e) => changer({ inscriptions_fermees: e.target.checked })} />
+                      Fermer les inscriptions en ligne maintenant (même s&apos;il reste des places)
+                    </label>
+                    <div style={ligne}>
+                      <label>Organisateur·rice (prévenu·e des inscriptions)
+                        <select value={organisation.organisateur_id ?? ""} disabled={fermer}
+                          onChange={(e) => changerOrganisation({ ...organisation, organisateur_id: e.target.value || null })}>
+                          <option value="">— personne —</option>
+                          {equipe.map((p) => <option key={p.id} value={p.id}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
+                        </select>
+                      </label>
+                      <label style={{ ...enLigne, marginBottom: 6 }}>
+                        <input type="checkbox" checked={organisation.notifier} disabled={fermer || !organisation.organisateur_id}
+                          onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
+                        Prévenir par e-mail à chaque changement
+                      </label>
+                    </div>
+                    {messageOrg && <span className="admin-petit" role="status">{messageOrg}</span>}
+                    <span className="admin-petit">
+                      Le décompte se fait tout seul. Les inscriptions se gèrent sur la page{" "}
+                      <a href={`/admin/planning/${activite.id}/inscriptions`}>Inscriptions</a>
+                      {" "}({totalInscrits} inscrit{totalInscrits > 1 ? "s" : ""}{totalAttente ? `, ${totalAttente} en attente` : ""}). Pensez à enregistrer avant d&apos;y aller.
+                    </span>
+                  </div>
+                )}
+                <label>Comment s&apos;inscrire ? ({langue.toUpperCase()}){a.inscription_en_ligne ? " — facultatif" : ""}
+                  <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder={a.inscription_en_ligne ? "Aussi possible à l'accueil, au 02 424 25 40" : "À l'accueil ou au 02 424 25 40"}
                     onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
                   <span className="admin-petit" style={{ fontWeight: 400 }}>
                     Une adresse e-mail ou un numéro de téléphone écrit ici devient cliquable sur le site : l&apos;e-mail s&apos;ouvre avec le sujet « Inscription : titre de l&apos;activité ».
                   </span>
                 </label>
-                <div style={ligne}>
-                  <label>Date limite (facultatif)
-                    <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
-                  </label>
-                  <label>Nombre de places (facultatif)
-                    <input type="number" min={1} max={10000} step={1} style={{ width: 110 }} value={a.places ?? ""} disabled={fermer}
-                      onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
-                  </label>
-                  <label>Places restantes (à mettre à jour)
-                    <input type="number" min={0} max={a.places ?? 10000} step={1} style={{ width: 110 }} value={a.places_restantes ?? ""} disabled={fermer}
-                      onChange={(e) => changer({ places_restantes: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) })} />
-                  </label>
-                  <button type="button" className="admin-bouton-contour" disabled={fermer} style={{ marginBottom: 6, ...(a.places_restantes === 0 ? actif : {}) }}
-                    onClick={() => changer({ places_restantes: a.places_restantes === 0 ? null : 0 })}>
-                    {a.places_restantes === 0 ? "Complet ✓" : "Marquer complet"}
-                  </button>
-                </div>
-                <span className="admin-petit">Places restantes : à mettre à jour à la main pour l&apos;instant (laisser vide pour n&apos;afficher que le total). L&apos;inscription en ligne les calculera elle-même plus tard.</span>
+                {!a.inscription_en_ligne && (
+                  <>
+                    <div style={ligne}>
+                      <label>Date limite (facultatif)
+                        <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+                      </label>
+                      <label>Nombre de places (facultatif)
+                        <input type="number" min={1} max={10000} step={1} style={{ width: 110 }} value={a.places ?? ""} disabled={fermer}
+                          onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
+                      </label>
+                      <label>Places restantes (à mettre à jour)
+                        <input type="number" min={0} max={a.places ?? 10000} step={1} style={{ width: 110 }} value={a.places_restantes ?? ""} disabled={fermer}
+                          onChange={(e) => changer({ places_restantes: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) })} />
+                      </label>
+                      <button type="button" className="admin-bouton-contour" disabled={fermer} style={{ marginBottom: 6, ...(a.places_restantes === 0 ? actif : {}) }}
+                        onClick={() => changer({ places_restantes: a.places_restantes === 0 ? null : 0 })}>
+                        {a.places_restantes === 0 ? "Complet ✓" : "Marquer complet"}
+                      </button>
+                    </div>
+                    <span className="admin-petit">Sans inscription en ligne, les places restantes se mettent à jour à la main (laisser vide pour n&apos;afficher que le total).</span>
+                  </>
+                )}
               </>
             )}
           </section>

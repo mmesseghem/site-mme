@@ -10,7 +10,7 @@ export type Profil = { id: string; nom: string; role: Role; actif: boolean };
 export const libellesRoles: Record<Role, string> = {
   administrateur: "Administrateur",
   contenu: "Contenu (newsletter, planning, inscriptions)",
-  accueil: "Accueil (réservé pour plus tard)",
+  accueil: "Accueil (inscriptions aux activités)",
   lecture: "Lecture seule",
 };
 
