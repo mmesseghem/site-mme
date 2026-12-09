@@ -1,6 +1,6 @@
 // Tâche automatique : faire avancer les listes d'attente des activités (propositions expirées, places libres),
 // puis envoyer les e-mails. Lancée par Vercel (voir vercel.json), protégée par CRON_SECRET (réglage Vercel).
-// Sans Vercel Pro : une fois par jour. Avec Pro : passer le réglage de vercel.json à toutes les heures.
+// Toutes les heures, à la 41e minute (Vercel Pro depuis le 9/12/2026 ; le gratuit ne permettait qu'une fois par jour).
 // Les désinscriptions et confirmations sont de toute façon traitées tout de suite par le site.
 import { revalidateTag } from "next/cache";
 import { traiterEtPrevenir } from "@/lib/inscriptions-serveur";

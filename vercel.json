@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "regions": ["fra1"],
-  "crons": [{ "path": "/api/taches/liste-attente", "schedule": "41 6 * * *" }]
+  "crons": [{ "path": "/api/taches/liste-attente", "schedule": "41 * * * *" }]
 }
