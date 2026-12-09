@@ -68,6 +68,7 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
   // Ajout à la main
   const vide = { prenom: "", nom: "", telephone: "", email: "", langue: "fr" as Locale, forcer: false, confirmer: true };
   const [nouveau, setNouveau] = useState(vide);
+  const [ajoutOuvert, setAjoutOuvert] = useState(false);
   const ajouter = () => agir(async () => {
     const r = await ajouterInscription(a.id, parSeance ? choix : null, nouveau);
     if (r.ok) setNouveau(vide);
@@ -202,12 +203,13 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
             </button>
           </p>
         )}
-        {a.liste_attente && (
-          <p className="admin-petit admin-pas-imprimer" style={{ margin: 0 }}>
+        {a.liste_attente && (attente.length > 0 || proposees.length > 0) && (
+          <details className="admin-petit admin-pas-imprimer">
+            <summary style={{ cursor: "pointer" }}>Comment fonctionne la liste d&apos;attente ?</summary>
             Liste d&apos;attente automatique : quand une place se libère, elle est proposée par e-mail à la première personne en attente,
             qui a 48 heures pour confirmer (moins si la séance a lieu avant). Sans réponse, la place passe à la suivante.
             Une personne sans e-mail : l&apos;organisateur·rice est prévenu·e pour l&apos;appeler, puis « Confirmer (par téléphone) ».
-          </p>
+          </details>
         )}
         {libres !== null && libres < 0 && <p className="admin-erreur">Plus d&apos;inscrits que de places.</p>}
         {inscrits.length ? tableau(inscrits, "inscrit") : <p className="admin-petit" style={{ margin: 0 }}>Personne n&apos;est encore inscrit.</p>}
@@ -231,7 +233,12 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
         )}
       </section>
 
-      {(!parSeance || seance) && (
+      {(!parSeance || seance) && !ajoutOuvert && (
+        <button type="button" className="admin-bouton-contour admin-pas-imprimer" style={{ alignSelf: "flex-start" }} onClick={() => setAjoutOuvert(true)}>
+          + Ajouter une inscription (prise à l&apos;accueil ou par téléphone)
+        </button>
+      )}
+      {(!parSeance || seance) && ajoutOuvert && (
         <section style={carte} className="admin-pas-imprimer" aria-labelledby="t-ajouter">
           <h2 id="t-ajouter" style={{ margin: 0, fontSize: 18 }}>Ajouter une inscription (prise à l&apos;accueil ou par téléphone)</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
@@ -239,11 +246,11 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
             <label>Nom<input value={nouveau.nom} maxLength={120} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} /></label>
             <label>Téléphone<input type="tel" value={nouveau.telephone} maxLength={30} onChange={(e) => setNouveau({ ...nouveau, telephone: e.target.value })} /></label>
             <label>E-mail (facultatif)<input type="email" value={nouveau.email} maxLength={200} onChange={(e) => setNouveau({ ...nouveau, email: e.target.value })} /></label>
-            <label>Langue des e-mails
+            {nouveau.email && <label>Langue des e-mails
               <select value={nouveau.langue} onChange={(e) => setNouveau({ ...nouveau, langue: e.target.value as Locale })}>
                 <option value="fr">Français</option><option value="nl">Nederlands</option><option value="en">English</option>
               </select>
-            </label>
+            </label>}
           </div>
           <label style={enLigne}>
             <input type="checkbox" checked={nouveau.forcer} onChange={(e) => setNouveau({ ...nouveau, forcer: e.target.checked })} />
