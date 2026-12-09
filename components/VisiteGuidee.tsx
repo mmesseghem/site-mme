@@ -8,6 +8,8 @@
 // Rien n'est enregistré chez le visiteur. Clavier : Échap ferme, flèches gauche/droite pour naviguer.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
+import Confettis from "@/components/Confettis";
 import { boutonsVisite, chapitresVisite, etapesVisite, type EtapeVisite } from "@/content/visite";
 import type { Locale } from "@/lib/i18n";
 
@@ -155,11 +157,12 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
 
   return (
     <div className="visite" role="presentation">
+      {e.fete && <Confettis />}
       {rect ? <div className="visite-trou" style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }} /> : <div className="visite-voile" />}
       {pret && (
         <div
           ref={bulleRef}
-          className={`visite-bulle${rect ? "" : " visite-bulle--centre"}`}
+          className={`visite-bulle${rect ? "" : " visite-bulle--centre"}${e.fete ? " visite-bulle--fete" : ""}`}
           style={style}
           role="dialog"
           aria-modal="true"
@@ -173,6 +176,7 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
               {chapitresVisite[e.chapitre][lang]} · {etape} / {total - 1}
             </span>
           )}
+          {e.fete && <Image className="visite-logo" src="/images/logo-mme-symbole.png" alt="" width={570} height={350} sizes="96px" />}
           <h2 id="visite-titre">{titre}</h2>
           <p id="visite-texte">{texte}</p>
           <div className="visite-progression" aria-hidden="true">

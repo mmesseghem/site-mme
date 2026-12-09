@@ -9,16 +9,17 @@
 import type { Locale } from "@/lib/i18n";
 
 export type Chapitre = "accueil" | "equipe" | "pratique" | "planning" | "activite" | "petiteEnfance" | "maison";
-export type EtapeVisite = { page: string; cibles: string[]; chapitre: Chapitre; textes: Record<Locale, [string, string]> };
+export type EtapeVisite = { page: string; cibles: string[]; chapitre: Chapitre; textes: Record<Locale, [string, string]>; fete?: boolean };
 
 const dv = (nom: string) => `[data-visite="${nom}"]`;
 
 export const etapesVisite: EtapeVisite[] = [
   // ---------- Accueil ----------
-  { page: "", cibles: [], chapitre: "accueil", textes: {
-    fr: ["Bienvenue sur notre nouveau site", "Une visite guidée de toutes les pages et fonctionnalités, étape par étape. Vous pouvez l'arrêter à tout moment avec la croix."],
-    nl: ["Welkom op onze nieuwe website", "Een rondleiding langs alle pagina's en functies, stap voor stap. U kunt ze op elk moment stoppen met het kruisje."],
-    en: ["Welcome to our new website", "A guided tour of every page and feature, step by step. You can stop it at any time with the cross."],
+  // Fenêtre de bienvenue festive (confettis et serpentins), puis la visite s'enchaîne.
+  { page: "", cibles: [], chapitre: "accueil", fete: true, textes: {
+    fr: ["Notre nouveau site est arrivé !", "Plus clair, en trois langues, avec de nouveautés : le planning des activités, l'inscription en ligne, la petite enfance réunie sur une page… Envie d'une visite guidée ? Elle se fait étape par étape, et vous pouvez l'arrêter à tout moment."],
+    nl: ["Onze nieuwe website is er!", "Overzichtelijker, in drie talen, met nieuwe functies: de activiteitenplanning, online inschrijven, het aanbod voor jonge kinderen op één pagina… Zin in een rondleiding? Stap voor stap, en u kunt ze op elk moment stoppen."],
+    en: ["Our new website is here!", "Clearer, in three languages, with new features: the activity schedule, online registration, early childhood on one page… Fancy a guided tour? It goes step by step, and you can stop it at any time."],
   } },
   { page: "", cibles: [".alerte"], chapitre: "accueil", textes: {
     fr: ["Le bandeau d'alerte", "Il arrive en glissant et pulse trois fois pour attirer l'œil, puis reste fixe. Pour une information urgente ou ponctuelle (fermeture, congés, campagne). L'équipe l'écrit elle-même dans l'espace d'administration, choisit sa couleur et ses dates : il apparaît et disparaît tout seul."],
@@ -193,9 +194,9 @@ export const chapitresVisite: Record<Chapitre, Record<Locale, string>> = {
 };
 
 export const boutonsVisite: Record<Locale, { commencer: string; nonMerci: string; suivant: string; precedent: string; terminer: string; fermer: string; lienPied: string }> = {
-  fr: { commencer: "C'est parti", nonMerci: "Non merci", suivant: "Suivant", precedent: "Précédent", terminer: "Terminer", fermer: "Fermer la visite", lienPied: "Visite guidée du site" },
-  nl: { commencer: "Starten", nonMerci: "Nee, bedankt", suivant: "Volgende", precedent: "Vorige", terminer: "Afsluiten", fermer: "Rondleiding sluiten", lienPied: "Rondleiding door de website" },
-  en: { commencer: "Let's go", nonMerci: "No thanks", suivant: "Next", precedent: "Back", terminer: "Finish", fermer: "Close the tour", lienPied: "Website tour" },
+  fr: { commencer: "Faire la visite guidée", nonMerci: "Découvrir le site", suivant: "Suivant", precedent: "Précédent", terminer: "Terminer", fermer: "Fermer la visite", lienPied: "Visite guidée du site" },
+  nl: { commencer: "Rondleiding starten", nonMerci: "Naar de website", suivant: "Volgende", precedent: "Vorige", terminer: "Afsluiten", fermer: "Rondleiding sluiten", lienPied: "Rondleiding door de website" },
+  en: { commencer: "Take the tour", nonMerci: "Explore the website", suivant: "Next", precedent: "Back", terminer: "Finish", fermer: "Close the tour", lienPied: "Website tour" },
 };
 
 /** Bandeau de démonstration, affiché seulement à l'étape du bandeau s'il n'y a aucun bandeau en cours. */

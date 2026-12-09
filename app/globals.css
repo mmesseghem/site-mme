@@ -1985,3 +1985,35 @@ img {
   height: 100%;
   background: var(--vert);
 }
+.confettis {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 102;
+  pointer-events: none;
+}
+.visite-bulle--fete {
+  width: min(480px, calc(100vw - 32px));
+  padding-top: 26px;
+  text-align: center;
+  border-top: 6px solid var(--vert);
+  animation: visite-fete 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.visite-bulle--fete h2 {
+  margin: 8px 0 10px;
+  font-size: 26px;
+}
+.visite-bulle--fete .visite-boutons {
+  justify-content: center;
+}
+.visite-logo {
+  display: block;
+  margin: 0 auto;
+  width: 96px;
+  height: auto;
+}
+@keyframes visite-fete {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
