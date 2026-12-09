@@ -1,5 +1,6 @@
 // Page publique d'une activité (texte, infos pratiques, prochaines dates, ajout à l'agenda).
 import type { Metadata } from "next";
+import { alternatesPour } from "@/lib/referencement";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +28,13 @@ async function trouver(lang: string, id: string) {
 export async function generateMetadata({ params }: PageProps<"/[lang]/actions/planning/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
   const x = await trouver(lang, id);
-  return x ? { title: x.a.titre[x.lang], description: x.a.description[x.lang] } : {};
+  return x
+    ? {
+        title: x.a.titre[x.lang],
+        description: x.a.description[x.lang],
+        alternates: alternatesPour(x.lang, `/actions/planning/${x.a.id}`),
+      }
+    : {};
 }
 
 export default function Page({ params }: PageProps<"/[lang]/actions/planning/[id]">) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesPour } from "@/lib/referencement";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +11,7 @@ import { contact } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDictionnaire(lang).contact.titre } : {};
+  return hasLocale(lang) ? { title: getDictionnaire(lang).contact.titre, alternates: alternatesPour(lang, "/contact") } : {};
 }
 
 export default async function Contact({ params }: PageProps<"/[lang]/contact">) {
