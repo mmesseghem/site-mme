@@ -1,4 +1,4 @@
-// Page d'annulation d'une inscription, ouverte depuis le lien reçu par e-mail.
+// Page du lien reçu par e-mail : annuler son inscription, ou confirmer une place proposée (liste d'attente).
 // Ouvrir la page n'annule rien (certaines messageries ouvrent les liens toutes seules) :
 // il faut cliquer sur le bouton. La page ne montre aucun nom, seulement l'activité et la date.
 import type { Metadata } from "next";
@@ -12,6 +12,8 @@ import { decrireQuand } from "@/lib/inscriptions";
 import { lireActivite, maintenantBruxelles, type Activite } from "@/lib/planning";
 import { clientService, serviceConfigure } from "@/lib/supabase/service";
 import BoutonAnnuler from "./BoutonAnnuler";
+import BoutonsProposition from "./BoutonsProposition";
+import { formatLimite } from "@/lib/inscriptions-serveur";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -41,7 +43,7 @@ async function Contenu({ params }: { params: Promise<{ lang: string; code: strin
 
   const base = clientService();
   const { data: i } = await base.rpc("inscription_par_code", { p_code: code })
-    .maybeSingle<{ activite_id: string; seance: string | null; statut: string }>();
+    .maybeSingle<{ activite_id: string; seance: string | null; statut: string; proposee_jusqua: string | null }>();
   const { data: ligne } = i
     ? await base.from("activites").select("id, titre, heure_debut, heure_fin, repetition, pauses, exceptions, lieu, derniere_date").eq("id", i.activite_id).maybeSingle<Activite>()
     : { data: null };
@@ -50,11 +52,25 @@ async function Contenu({ params }: { params: Promise<{ lang: string; code: strin
   const quand = decrireQuand(a, i.seance, lang);
   const passe = (i.seance ?? a.derniere_date ?? "9999-12-31") < maintenantBruxelles().date;
 
+  const proposee = i.statut === "proposee" && i.proposee_jusqua && new Date(i.proposee_jusqua) > new Date();
+  if (proposee && !passe) {
+    return (
+      <>
+        <h1>{t.propTitre}</h1>
+        <p><strong>{t.annulTexte(a.titre[lang], quand)}</strong></p>
+        <p>{t.propTexte(formatLimite(i.proposee_jusqua!, lang))}</p>
+        <BoutonsProposition code={code} lang={lang} />
+        {retour}
+      </>
+    );
+  }
   return (
     <>
       <h1>{t.annulTitre}</h1>
       <p><strong>{t.annulTexte(a.titre[lang], quand)}</strong></p>
-      {i.statut === "annule" ? <p>{t.annulDeja}</p> : passe ? <p>{t.annulPasse}</p> : <BoutonAnnuler code={code} lang={lang} />}
+      {i.statut === "inscrit" && !passe && <p>{t.statutInscrit}</p>}
+      {i.statut === "attente" && !passe && <p>{t.statutAttente}</p>}
+      {i.statut === "annule" ? <p>{t.annulDeja}</p> : i.statut === "proposee" ? <p>{t.propExpiree}</p> : passe ? <p>{t.annulPasse}</p> : <BoutonAnnuler code={code} lang={lang} />}
       {retour}
     </>
   );

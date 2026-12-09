@@ -6,6 +6,7 @@ import { updateTag } from "next/cache";
 import { exigerSession, type Role } from "@/lib/admin/session";
 import { envoyerEmail } from "@/lib/mailjet";
 import { decrireQuand } from "@/lib/inscriptions";
+import { traiterEtPrevenir } from "@/lib/inscriptions-serveur";
 import { lireActivite, type Activite } from "@/lib/planning";
 import { textesInscription } from "@/content/inscriptions";
 import type { Locale } from "@/lib/i18n";
@@ -69,7 +70,11 @@ export async function ajouterInscription(activiteId: string, seance: string | nu
   return { ok: `${prenom} ${nom} : ${data.statut === "inscrit" ? "inscrit·e" : "en liste d'attente"}${envoye ? ", confirmation envoyée par e-mail" : ""}.` };
 }
 
-/** Passer une inscription en « inscrit », « attente » ou « annulé ». Prévenir par e-mail si demandé (attente → inscrit). */
+/**
+ * Passer une inscription en « inscrit », « attente » ou « annulé ». Prévenir par e-mail si demandé (attente → inscrit).
+ * « Inscrit » depuis une place proposée = confirmation prise par téléphone.
+ * Après une annulation, la liste d'attente avance toute seule (place proposée à la personne suivante).
+ */
 export async function changerStatut(id: string, statut: "inscrit" | "attente" | "annule", prevenir = false): Promise<Resultat> {
   const { supabase, refuse } = await exigerSession(rolesInscriptions);
   if (refuse) return { erreur: "Votre rôle ne permet pas de gérer les inscriptions." };
@@ -83,6 +88,11 @@ export async function changerStatut(id: string, statut: "inscrit" | "attente" | 
     return { erreur: "La modification a échoué." };
   }
   updateTag("planning");
+  let suite = "";
+  if (statut === "annule" || statut === "attente") {
+    const n = await traiterEtPrevenir(i.activite_id, await origine());
+    if (n) suite = " La place libérée a été proposée à la personne suivante sur la liste d'attente.";
+  }
   if (prevenir && statut === "inscrit" && i.email) {
     const a = await activite(supabase, i.activite_id);
     if (a) {
@@ -96,7 +106,17 @@ export async function changerStatut(id: string, statut: "inscrit" | "attente" | 
       return ok ? { ok: "Fait. La personne a été prévenue par e-mail." } : { erreur: "Fait, mais l'e-mail n'a pas pu partir : prévenez la personne par téléphone." };
     }
   }
-  return { ok: "Fait." };
+  return { ok: `Fait.${suite}` };
+}
+
+/** Faire avancer la liste d'attente à la main (par exemple après avoir augmenté le nombre de places). */
+export async function avancerListeAttente(activiteId: string): Promise<Resultat> {
+  const { refuse } = await exigerSession(rolesInscriptions);
+  if (refuse) return { erreur: "Votre rôle ne permet pas de gérer les inscriptions." };
+  if (!estId(activiteId)) return { erreur: "Activité introuvable." };
+  const n = await traiterEtPrevenir(activiteId, await origine());
+  if (n) updateTag("planning");
+  return { ok: n ? `${n} changement${n > 1 ? "s" : ""} dans la liste d'attente.` : "Rien à faire : pas de place libre à proposer." };
 }
 
 /** Effacer définitivement une inscription annulée (sinon, effacement automatique après 30 jours). */

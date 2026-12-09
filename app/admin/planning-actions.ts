@@ -1,7 +1,9 @@
 "use server";
 // Actions du planning (rôles « contenu » et « administrateur »). Revérifiées côté serveur à chaque appel.
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { updateTag } from "next/cache";
+import { traiterEtPrevenir } from "@/lib/inscriptions-serveur";
 import { exigerSession } from "@/lib/admin/session";
 import { nettoyerBlocs, nettoyerTextes } from "@/lib/admin/nettoyage";
 import { traduire as traduireDeepL } from "@/lib/traduction";
@@ -108,7 +110,7 @@ function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivi
 
 // ---------- Activités ----------
 export async function creerActivite() {
-  const { supabase, refuse } = await exigerSession([...rolesEdition]);
+  const { supabase, refuse, profil } = await exigerSession([...rolesEdition]);
   if (refuse) redirect("/admin/planning");
   const aujourdhui = maintenantBruxelles().date;
   const vide = { fr: "", nl: "", en: "" };
@@ -117,6 +119,8 @@ export async function creerActivite() {
     blocs: [{ id: crypto.randomUUID(), type: "texte", textes: vide }],
     repetition: regleParDefaut(aujourdhui), premiere_date: aujourdhui, derniere_date: aujourdhui,
   }).select("id").single<{ id: string }>();
+  // Par défaut, l'organisateur·rice est la personne qui crée l'activité (prévenue des inscriptions).
+  if (data) await supabase.from("activites_organisation").insert({ activite_id: data.id, organisateur_id: profil.id });
   redirect(data ? `/admin/planning/${data.id}` : "/admin/planning");
 }
 
@@ -139,7 +143,23 @@ export async function enregistrerActivite(id: string, donnees: Partial<DonneesAc
   const { error } = await supabase.from("activites").update({ ...propre, modifiee_le: new Date().toISOString() }).eq("id", id);
   if (error) return { erreur: "L'enregistrement a échoué." };
   if (actuel.publiee) updateTag("planning");
+  // Places ajoutées ? La liste d'attente avance toute seule.
+  if (propre.inscription_en_ligne && propre.liste_attente) {
+    const h = await headers();
+    const n = await traiterEtPrevenir(id, `${h.get("x-forwarded-proto") ?? "https"}://${h.get("x-forwarded-host") ?? h.get("host")}`);
+    if (n) { updateTag("planning"); return { ok: "Enregistré. Des places libres ont été proposées à la liste d'attente." }; }
+  }
   return { ok: "Enregistré." };
+}
+
+/** Organisateur·rice de l'activité (prévenu·e par e-mail des inscriptions) et option « me prévenir ». */
+export async function enregistrerOrganisation(activiteId: string, organisateurId: string | null, notifier: boolean): Promise<Resultat> {
+  const { supabase, refuse } = await exigerSession([...rolesEdition]);
+  if (refuse) return { erreur: "Votre rôle ne permet pas de modifier le planning." };
+  if (!/^[0-9a-f-]{36}$/.test(activiteId) || (organisateurId !== null && !/^[0-9a-f-]{36}$/.test(organisateurId))) return { erreur: "Demande invalide." };
+  const { error } = await supabase.from("activites_organisation")
+    .upsert({ activite_id: activiteId, organisateur_id: organisateurId, notifier: Boolean(notifier) });
+  return error ? { erreur: "L'enregistrement de l'organisateur·rice a échoué." } : { ok: "Organisateur·rice enregistré·e." };
 }
 
 export async function publierActivite(id: string, publier: boolean): Promise<Resultat> {

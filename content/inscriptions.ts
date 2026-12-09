@@ -12,16 +12,20 @@ export type TextesInscription = {
   erreurs: { requis: string; telephone: string; email: string; long: string; seance: string };
   erreurChamps: string; erreurTitre: string; erreurComplet: string; erreurFerme: string; erreurDoublon: string;
   erreurTrop: string; erreurEnvoi: string; demoTitre: string; demo: string;
-  rgpdTitre: string; rgpd: string; rgpdLien: string;
+  rgpdTitre: string; rgpd: string; rgpdLien: string; consentement: string; erreurConsentement: string;
   cycleEntier: string;
   // E-mails
   mailSujetOk: (activite: string) => string; mailSujetAttente: (activite: string) => string; mailSujetPlace: (activite: string) => string;
   mailBonjour: (prenom: string) => string; mailOk: (activite: string, quand: string) => string; mailAttente: (activite: string, quand: string) => string;
   mailPlace: (activite: string, quand: string) => string;
   mailAnnuler: string; mailFin: string;
+  mailSujetProposee: (activite: string) => string; mailProposee: (activite: string, quand: string, jusqua: string) => string; mailConfirmer: string;
+  mailSujetExpiree: (activite: string) => string; mailExpiree: (activite: string, quand: string) => string;
   // Page d'annulation
   annulTitre: string; annulTexte: (activite: string, quand: string) => string; annulBouton: string; annulEnCours: string;
   annulOk: string; annulDeja: string; annulInconnu: string; annulPasse: string; retourPlanning: string;
+  propTitre: string; propTexte: (jusqua: string) => string; propConfirmer: string; propRefuser: string; propEnCours: string;
+  propOk: string; propExpiree: string; statutAttente: string; statutInscrit: string;
 };
 
 export const textesInscription: Record<Locale, TextesInscription> = {
@@ -52,6 +56,8 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     rgpdTitre: "Vos données",
     rgpd: "Votre nom, votre téléphone et votre e-mail servent uniquement à organiser cette activité. Seule l'équipe de la maison médicale les voit. Ils sont effacés 30 jours après l'activité.",
     rgpdLien: "Politique de confidentialité",
+    consentement: "J'accepte que la maison médicale utilise ces coordonnées pour organiser cette activité.",
+    erreurConsentement: "Cochez la case pour pouvoir vous inscrire.",
     cycleEntier: "toutes les séances",
     mailSujetOk: (a) => `Inscription confirmée : ${a}`, mailSujetAttente: (a) => `Liste d'attente : ${a}`, mailSujetPlace: (a) => `Une place s'est libérée : ${a}`,
     mailBonjour: (p) => `Bonjour ${p},`, mailOk: (a, q) => `Votre inscription est confirmée : ${a}, ${q}.`,
@@ -59,10 +65,19 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     mailPlace: (a, q) => `Bonne nouvelle : une place s'est libérée et elle est pour vous. Vous êtes inscrit·e : ${a}, ${q}.`,
     mailAnnuler: "Si vous ne pouvez plus venir, annulez ici pour libérer votre place :",
     mailFin: "À bientôt,\nLa Maison Médicale Esseghem\nRue Esseghem 24, 1090 Jette · 02 424 25 40",
+    mailSujetProposee: (a) => `Une place s'est libérée pour vous : ${a}`,
+    mailProposee: (a, q, j) => `Bonne nouvelle : une place s'est libérée pour ${a}, ${q}. Elle vous est réservée jusqu'au ${j}. Confirmez-la avant cette date, sinon elle sera proposée à la personne suivante.`,
+    mailConfirmer: "Pour confirmer (ou dire que vous ne venez pas), cliquez ici :",
+    mailSujetExpiree: (a) => `Place non confirmée : ${a}`,
+    mailExpiree: (a, q) => `La place qui vous était réservée pour ${a}, ${q}, n'a pas été confirmée à temps : elle a été proposée à quelqu'un d'autre. Pour toute question, appelez l'accueil.`,
     annulTitre: "Annuler mon inscription", annulTexte: (a, q) => `${a}, ${q}.`, annulBouton: "Oui, annuler mon inscription", annulEnCours: "Annulation…",
     annulOk: "Votre inscription est annulée. Merci d'avoir libéré votre place.", annulDeja: "Cette inscription est déjà annulée.",
     annulInconnu: "Ce lien n'est plus valable (l'inscription a peut-être déjà été effacée).", annulPasse: "Cette séance est passée.",
     retourPlanning: "Voir le planning des activités",
+    propTitre: "Une place s'est libérée pour vous", propTexte: (j) => `Elle vous est réservée jusqu'au ${j}.`,
+    propConfirmer: "Je confirme ma place", propRefuser: "Je ne peux pas venir", propEnCours: "Un instant…",
+    propOk: "C'est confirmé : votre place est réservée. À bientôt !", propExpiree: "Le délai pour confirmer est dépassé : la place a été proposée à quelqu'un d'autre.",
+    statutAttente: "Vous êtes sur la liste d'attente.", statutInscrit: "Vous êtes inscrit·e.",
   },
   nl: {
     titre: "Online inschrijven", intro: "Eén inschrijving = één plaats. Wilt u meerdere personen inschrijven, vul dan voor elk het formulier in.",
@@ -91,6 +106,8 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     rgpdTitre: "Uw gegevens",
     rgpd: "Uw naam, telefoonnummer en e-mailadres dienen alleen om deze activiteit te organiseren. Alleen het team van het wijkgezondheidscentrum ziet ze. Ze worden 30 dagen na de activiteit gewist.",
     rgpdLien: "Privacybeleid",
+    consentement: "Ik ga ermee akkoord dat het wijkgezondheidscentrum deze gegevens gebruikt om deze activiteit te organiseren.",
+    erreurConsentement: "Vink het vakje aan om u te kunnen inschrijven.",
     cycleEntier: "alle sessies",
     mailSujetOk: (a) => `Inschrijving bevestigd: ${a}`, mailSujetAttente: (a) => `Wachtlijst: ${a}`, mailSujetPlace: (a) => `Er is een plaats vrijgekomen: ${a}`,
     mailBonjour: (p) => `Beste ${p},`, mailOk: (a, q) => `Uw inschrijving is bevestigd: ${a}, ${q}.`,
@@ -98,10 +115,19 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     mailPlace: (a, q) => `Goed nieuws: er is een plaats vrijgekomen en die is voor u. U bent ingeschreven: ${a}, ${q}.`,
     mailAnnuler: "Kunt u niet meer komen? Annuleer hier om uw plaats vrij te maken:",
     mailFin: "Tot binnenkort,\nWijkgezondheidscentrum Esseghem\nEsseghemstraat 24, 1090 Jette · 02 424 25 40",
+    mailSujetProposee: (a) => `Er is een plaats vrijgekomen voor u: ${a}`,
+    mailProposee: (a, q, j) => `Goed nieuws: er is een plaats vrijgekomen voor ${a}, ${q}. Ze is voor u gereserveerd tot ${j}. Bevestig ze vóór die datum, anders wordt ze aan de volgende persoon aangeboden.`,
+    mailConfirmer: "Klik hier om te bevestigen (of om te laten weten dat u niet komt):",
+    mailSujetExpiree: (a) => `Plaats niet bevestigd: ${a}`,
+    mailExpiree: (a, q) => `De plaats die voor u gereserveerd was voor ${a}, ${q}, werd niet op tijd bevestigd: ze is aan iemand anders aangeboden. Met vragen kunt u het onthaal bellen.`,
     annulTitre: "Mijn inschrijving annuleren", annulTexte: (a, q) => `${a}, ${q}.`, annulBouton: "Ja, mijn inschrijving annuleren", annulEnCours: "Bezig met annuleren…",
     annulOk: "Uw inschrijving is geannuleerd. Bedankt om uw plaats vrij te maken.", annulDeja: "Deze inschrijving is al geannuleerd.",
     annulInconnu: "Deze link is niet meer geldig (de inschrijving is misschien al gewist).", annulPasse: "Deze sessie is voorbij.",
     retourPlanning: "Naar de activiteitenplanning",
+    propTitre: "Er is een plaats vrijgekomen voor u", propTexte: (j) => `Ze is voor u gereserveerd tot ${j}.`,
+    propConfirmer: "Ik bevestig mijn plaats", propRefuser: "Ik kan niet komen", propEnCours: "Even geduld…",
+    propOk: "Bevestigd: uw plaats is gereserveerd. Tot binnenkort!", propExpiree: "De termijn om te bevestigen is verstreken: de plaats is aan iemand anders aangeboden.",
+    statutAttente: "U staat op de wachtlijst.", statutInscrit: "U bent ingeschreven.",
   },
   en: {
     titre: "Register online", intro: "One registration = one place. To register several people, fill in the form for each of them.",
@@ -130,6 +156,8 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     rgpdTitre: "Your data",
     rgpd: "Your name, phone number and email are used only to organise this activity. Only the health centre team can see them. They are deleted 30 days after the activity.",
     rgpdLien: "Privacy policy",
+    consentement: "I agree that the health centre may use these details to organise this activity.",
+    erreurConsentement: "Tick the box to be able to register.",
     cycleEntier: "all sessions",
     mailSujetOk: (a) => `Registration confirmed: ${a}`, mailSujetAttente: (a) => `Waiting list: ${a}`, mailSujetPlace: (a) => `A place has become free: ${a}`,
     mailBonjour: (p) => `Hello ${p},`, mailOk: (a, q) => `Your registration is confirmed: ${a}, ${q}.`,
@@ -137,9 +165,18 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     mailPlace: (a, q) => `Good news: a place has become free and it's yours. You're registered: ${a}, ${q}.`,
     mailAnnuler: "If you can no longer come, cancel here to free up your place:",
     mailFin: "See you soon,\nEsseghem Health Centre\nRue Esseghem 24, 1090 Jette · 02 424 25 40",
+    mailSujetProposee: (a) => `A place has become free for you: ${a}`,
+    mailProposee: (a, q, j) => `Good news: a place has become free for ${a}, ${q}. It is held for you until ${j}. Please confirm it before then, otherwise it will be offered to the next person.`,
+    mailConfirmer: "To confirm (or to tell us you can't come), click here:",
+    mailSujetExpiree: (a) => `Place not confirmed: ${a}`,
+    mailExpiree: (a, q) => `The place held for you for ${a}, ${q}, was not confirmed in time: it has been offered to someone else. If you have any questions, please call reception.`,
     annulTitre: "Cancel my registration", annulTexte: (a, q) => `${a}, ${q}.`, annulBouton: "Yes, cancel my registration", annulEnCours: "Cancelling…",
     annulOk: "Your registration has been cancelled. Thank you for freeing up your place.", annulDeja: "This registration has already been cancelled.",
     annulInconnu: "This link is no longer valid (the registration may already have been deleted).", annulPasse: "This session is over.",
     retourPlanning: "See the activity schedule",
+    propTitre: "A place has become free for you", propTexte: (j) => `It is held for you until ${j}.`,
+    propConfirmer: "I confirm my place", propRefuser: "I can't come", propEnCours: "One moment…",
+    propOk: "Confirmed: your place is booked. See you soon!", propExpiree: "The time to confirm has passed: the place has been offered to someone else.",
+    statutAttente: "You're on the waiting list.", statutInscrit: "You're registered.",
   },
 };

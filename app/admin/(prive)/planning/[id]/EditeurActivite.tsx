@@ -10,7 +10,7 @@ import {
 } from "@/lib/planning";
 import FicheActivite from "@/components/planning/FicheActivite";
 import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
-import { enregistrerActivite, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
+import { enregistrerActivite, enregistrerOrganisation, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
 
 const nomsLangues: Record<Locale, string> = { fr: "Français", nl: "Nederlands", en: "English" };
 const langues: Locale[] = ["fr", "nl", "en"];
@@ -19,7 +19,21 @@ const ligne = { display: "flex", flexWrap: "wrap" as const, gap: 12, alignItems:
 const enLigne = { flexDirection: "row" as const, alignItems: "center", gap: 8, fontWeight: 400 };
 const actif = { background: "var(--bordeaux)", color: "var(--blanc)", borderColor: "var(--bordeaux)" };
 
-export default function EditeurActivite({ activite, categories, lectureSeule }: { activite: Activite; categories: Categorie[]; lectureSeule: boolean }) {
+type Organisation = { organisateur_id: string | null; notifier: boolean };
+
+export default function EditeurActivite({ activite, categories, lectureSeule, equipe = [], moi, organisation: orgInitiale }: {
+  activite: Activite; categories: Categorie[]; lectureSeule: boolean;
+  equipe?: { id: string; nom: string }[]; moi?: string; organisation?: Organisation;
+}) {
+  const [organisation, setOrganisation] = useState<Organisation>(orgInitiale ?? { organisateur_id: null, notifier: true });
+  const [messageOrg, setMessageOrg] = useState("");
+  const changerOrganisation = (o: Organisation) => {
+    setOrganisation(o);
+    demarrer(async () => {
+      const r = await enregistrerOrganisation(activite.id, o.organisateur_id, o.notifier);
+      setMessageOrg(r.ok ?? r.erreur ?? "");
+    });
+  };
   const [a, setA] = useState<Activite>(activite);
   // Décompte au moment de l'ouverture de la page (tenu par la base).
   const comptes = Object.values(activite.compte_inscriptions ?? {});
@@ -417,6 +431,21 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                       <input type="checkbox" checked={a.inscriptions_fermees} disabled={fermer} onChange={(e) => changer({ inscriptions_fermees: e.target.checked })} />
                       Fermer les inscriptions en ligne maintenant (même s&apos;il reste des places)
                     </label>
+                    <div style={ligne}>
+                      <label>Organisateur·rice (prévenu·e des inscriptions)
+                        <select value={organisation.organisateur_id ?? ""} disabled={fermer}
+                          onChange={(e) => changerOrganisation({ ...organisation, organisateur_id: e.target.value || null })}>
+                          <option value="">— personne —</option>
+                          {equipe.map((p) => <option key={p.id} value={p.id}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
+                        </select>
+                      </label>
+                      <label style={{ ...enLigne, marginBottom: 6 }}>
+                        <input type="checkbox" checked={organisation.notifier} disabled={fermer || !organisation.organisateur_id}
+                          onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
+                        Prévenir par e-mail à chaque changement
+                      </label>
+                    </div>
+                    {messageOrg && <span className="admin-petit" role="status">{messageOrg}</span>}
                     <span className="admin-petit">
                       Le décompte se fait tout seul. Les inscriptions se gèrent sur la page{" "}
                       <a href={`/admin/planning/${activite.id}/inscriptions`}>Inscriptions</a>

@@ -9,10 +9,11 @@ import { clientService, serviceConfigure } from "@/lib/supabase/service";
 import { envoyerEmail } from "@/lib/mailjet";
 import { lireActivite, maintenantBruxelles, seances, type Activite } from "@/lib/planning";
 import { decrireQuand } from "@/lib/inscriptions";
+import { lireActiviteService, notifierOrganisateur, traiterEtPrevenir } from "@/lib/inscriptions-serveur";
 import { textesInscription } from "@/content/inscriptions";
 
-export type ChampInscription = "prenom" | "nom" | "telephone" | "email" | "seance";
-export type CodeErreurInscription = "requis" | "telephone" | "email" | "long" | "seance";
+export type ChampInscription = "prenom" | "nom" | "telephone" | "email" | "seance" | "consentement";
+export type CodeErreurInscription = "requis" | "telephone" | "email" | "long" | "seance" | "consentement";
 export type EtatInscription =
   | { statut: "initial" }
   | { statut: "ok"; resultat: "inscrit" | "attente"; quand: string; email: boolean }
@@ -63,6 +64,8 @@ export async function inscrire(_precedent: EtatInscription, form: FormData): Pro
     if (!/^[0-9+\s./()-]+$/.test(valeurs.telephone) || chiffres.length < 8 || chiffres.length > 15) erreurs.telephone = "telephone";
   }
   if (form.get("mode") === "seance" && !/^\d{4}-\d{2}-\d{2}$/.test(valeurs.seance)) erreurs.seance = "seance";
+  // Accord explicite (décision du 9/12/2026 : certaines activités peuvent révéler une information de santé).
+  if (form.get("consentement") !== "oui") erreurs.consentement = "consentement";
   if (Object.keys(erreurs).length) return { statut: "invalide", erreurs, valeurs };
   if (!/^[0-9a-f-]{36}$/.test(activiteId)) return { statut: "refus", raison: "erreur", valeurs };
 
@@ -77,6 +80,9 @@ export async function inscrire(_precedent: EtatInscription, form: FormData): Pro
   const { data: ligne } = await base.from("activites").select(COLONNES).eq("id", activiteId).eq("publiee", true).maybeSingle<Activite>();
   if (!ligne) return { statut: "refus", raison: "ferme", valeurs };
   const a = lireActivite(ligne);
+  const site = await origine();
+  // D'abord, libérer les places dont la proposition a expiré (la liste d'attente avance).
+  if (a.liste_attente && (await traiterEtPrevenir(a.id, site)) > 0) updateTag("planning");
 
   // Séance : doit exister dans la règle, ne pas être annulée, et ne pas avoir déjà commencé.
   let seance: string | null = null;
@@ -107,40 +113,71 @@ export async function inscrire(_precedent: EtatInscription, form: FormData): Pro
   if (valeurs.email) {
     const t = textesInscription[lang];
     const titre = a.titre[lang];
-    const lien = `${await origine()}/${lang}/inscription/${data.code_annulation}`;
+    const lien = `${site}/${lang}/inscription/${data.code_annulation}`;
     email = await envoyerEmail({
       a: valeurs.email,
       sujet: data.statut === "inscrit" ? t.mailSujetOk(titre) : t.mailSujetAttente(titre),
       texte: [t.mailBonjour(valeurs.prenom), "", data.statut === "inscrit" ? t.mailOk(titre, quand) : t.mailAttente(titre, quand), "", t.mailAnnuler, lien, "", t.mailFin].join("\n"),
     });
   }
-  // Prévenir l'équipe, seulement si une adresse est réglée dans Vercel (INSCRIPTIONS_DESTINATAIRE).
-  const equipe = process.env.INSCRIPTIONS_DESTINATAIRE;
-  if (equipe) {
-    await envoyerEmail({
-      a: equipe,
-      nomExpediteur: "Site MME – inscriptions",
-      sujet: `${data.statut === "inscrit" ? "Nouvelle inscription" : "Liste d'attente"} – ${a.titre.fr}`,
-      texte: `${a.titre.fr} – ${decrireQuand(a, seance, "fr")}\n${data.statut === "inscrit" ? "Inscrit·e" : "En liste d'attente"} : ${valeurs.prenom} ${valeurs.nom}\n\nListe complète : espace d'administration > Planning > l'activité > Inscriptions.`,
-    });
-  }
+  await notifierOrganisateur(a.id, `${data.statut === "inscrit" ? "Nouvelle inscription" : "Liste d'attente"} – ${a.titre.fr}`, [
+    `${a.titre.fr} – ${decrireQuand(a, seance, "fr")}`,
+    `${data.statut === "inscrit" ? "Inscrit·e" : "En liste d'attente"} : ${valeurs.prenom} ${valeurs.nom} (inscription sur le site).`,
+  ]);
   return { statut: "ok", resultat: data.statut, quand, email };
 }
 
-// ---------- Annulation avec le lien reçu par e-mail ----------
-export type EtatAnnulation = { statut: "initial" | "ok" | "deja" | "inconnu" | "erreur" };
+// ---------- Annulation ou confirmation avec le lien reçu par e-mail ----------
+export type EtatAnnulation = { statut: "initial" | "ok" | "deja" | "inconnu" | "erreur" | "confirme" | "expiree" };
+
+type InfosCode = { activite_id: string; seance: string | null; statut: string; proposee_jusqua: string | null };
 
 export async function annulerParLien(_p: EtatAnnulation, form: FormData): Promise<EtatAnnulation> {
   const code = texte(form, "code");
   if (!/^[0-9a-f]{32}$/.test(code)) return { statut: "inconnu" };
   if (!serviceConfigure()) return { statut: "erreur" };
   const base = clientService();
-  const { data: avant } = await base.rpc("inscription_par_code", { p_code: code }).maybeSingle<{ statut: string }>();
+  const { data: avant } = await base.rpc("inscription_par_code", { p_code: code }).maybeSingle<InfosCode>();
   if (!avant) return { statut: "inconnu" };
   if (avant.statut === "annule") return { statut: "deja" };
+  const { data: i } = await base.from("inscriptions").select("prenom, nom").eq("code_annulation", code).maybeSingle<{ prenom: string; nom: string }>();
   const { data, error } = await base.rpc("annuler_par_code", { p_code: code }).maybeSingle<{ activite_id: string }>();
   if (error) return { statut: "erreur" };
   if (!data) return { statut: "deja" };
+  const a = await lireActiviteService(avant.activite_id);
+  if (a) {
+    const libelle = { inscrit: "s'est désinscrit·e", attente: "a quitté la liste d'attente", proposee: "a refusé la place proposée" }[avant.statut] ?? "a annulé";
+    await notifierOrganisateur(a.id, `Désinscription – ${a.titre.fr}`, [
+      `${a.titre.fr} – ${decrireQuand(a, avant.seance, "fr")}`,
+      `${i ? `${i.prenom} ${i.nom}` : "Une personne"} ${libelle} (lien reçu par e-mail).`,
+    ]);
+  }
+  await traiterEtPrevenir(avant.activite_id, await origine());  // la place libérée passe à la personne suivante
   updateTag("planning");
   return { statut: "ok" };
 }
+
+export async function confirmerParLien(_p: EtatAnnulation, form: FormData): Promise<EtatAnnulation> {
+  const code = texte(form, "code");
+  if (!/^[0-9a-f]{32}$/.test(code)) return { statut: "inconnu" };
+  if (!serviceConfigure()) return { statut: "erreur" };
+  const base = clientService();
+  const { data: avant } = await base.rpc("inscription_par_code", { p_code: code }).maybeSingle<InfosCode>();
+  if (!avant) return { statut: "inconnu" };
+  if (avant.statut === "inscrit") return { statut: "confirme" };
+  if (avant.statut !== "proposee") return { statut: "expiree" };
+  const { data, error } = await base.rpc("confirmer_par_code", { p_code: code }).maybeSingle<{ activite_id: string }>();
+  if (error) return { statut: "erreur" };
+  if (!data) return { statut: "expiree" };
+  const { data: i } = await base.from("inscriptions").select("prenom, nom").eq("code_annulation", code).maybeSingle<{ prenom: string; nom: string }>();
+  const a = await lireActiviteService(avant.activite_id);
+  if (a) {
+    await notifierOrganisateur(a.id, `Place confirmée – ${a.titre.fr}`, [
+      `${a.titre.fr} – ${decrireQuand(a, avant.seance, "fr")}`,
+      `${i ? `${i.prenom} ${i.nom}` : "La personne"} a confirmé la place qui lui était proposée : elle est inscrite.`,
+    ]);
+  }
+  updateTag("planning");
+  return { statut: "confirme" };
+}
+

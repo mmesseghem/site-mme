@@ -23,7 +23,7 @@ async function Chargement({ params }: { params: Promise<{ id: string }> }) {
   if (refuse) return <p className="admin-erreur">Votre rôle ne permet pas de voir les inscriptions.</p>;
   const [{ data: a }, { data: inscriptions }] = await Promise.all([
     supabase.from("activites").select("*").eq("id", id).maybeSingle<Activite>(),
-    supabase.from("inscriptions").select("id, seance, prenom, nom, telephone, email, langue, statut, source, cree_le, annule_le")
+    supabase.from("inscriptions").select("id, seance, prenom, nom, telephone, email, langue, statut, source, cree_le, annule_le, annule_par, propose_le, proposee_jusqua, confirme_le")
       .eq("activite_id", id).order("cree_le").returns<Inscription[]>(),
   ]);
   if (!a) notFound();

@@ -70,7 +70,8 @@ export default function FormulaireInscription({ a, lang }: { a: Activite; lang: 
 
   const erreurs = etat.statut === "invalide" ? etat.erreurs : {};
   const valeurs = etat.statut === "invalide" || etat.statut === "refus" ? etat.valeurs ?? {} : {};
-  const msg = (c: ChampInscription) => erreurs[c] ? <span className="form-erreur" id={`err-i-${c}`}>{t.erreurs[erreurs[c]!]}</span> : null;
+  const msg = (c: ChampInscription) => erreurs[c] && erreurs[c] !== "consentement"
+    ? <span className="form-erreur" id={`err-i-${c}`}>{t.erreurs[erreurs[c] as keyof typeof t.erreurs]}</span> : null;
   const aria = (c: ChampInscription) => erreurs[c] ? { "aria-invalid": true as const, "aria-describedby": `err-i-${c}` } : {};
   const requis = <span className="form-requis"> ({t.obligatoire})</span>;
   const refus = etat.statut === "refus" ? {
@@ -98,7 +99,8 @@ export default function FormulaireInscription({ a, lang }: { a: Activite; lang: 
       {parSeance && (
         <label className="form-champ">
           <span>{t.choisirSeance}{requis}</span>
-          <select name="seance" required defaultValue={valeurs.seance ?? ""} {...aria("seance")}>
+          {/* « key » : la séance choisie est remise après une erreur (une liste ne reprend pas seule sa valeur) */}
+          <select key={`seance-${etat.statut}-${valeurs.seance ?? ""}`} name="seance" required defaultValue={valeurs.seance ?? ""} {...aria("seance")}>
             <option value="" disabled>—</option>
             {options.map(({ s, n, possible }) => (
               <option key={s.dateOrigine} value={s.dateOrigine} disabled={!possible}>
@@ -144,6 +146,12 @@ export default function FormulaireInscription({ a, lang }: { a: Activite; lang: 
         <p>{t.rgpd}</p>
         <p><Link href={href(lang, "/confidentialite")}>{t.rgpdLien}</Link></p>
       </div>
+
+      <label className="form-case">
+        <input type="checkbox" name="consentement" value="oui" required {...aria("consentement")} />
+        <span>{t.consentement}{requis}</span>
+      </label>
+      {erreurs.consentement && <span className="form-erreur" id="err-i-consentement">{t.erreurConsentement}</span>}
 
       <button type="submit" className="bouton bouton-plein" disabled={enCours}>
         {enCours ? t.envoi : completCycle ? t.envoyerAttente : t.envoyer}

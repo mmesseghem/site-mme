@@ -4,12 +4,23 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
 import { formatDate, formatHeure, maintenantBruxelles, seances, type Activite } from "@/lib/planning";
-import { ajouterInscription, changerStatut, effacerInscription } from "../../../../inscriptions-actions";
+import { ajouterInscription, avancerListeAttente, changerStatut, effacerInscription } from "../../../../inscriptions-actions";
 
 export type Inscription = {
   id: string; seance: string | null; prenom: string; nom: string; telephone: string; email: string | null;
-  langue: Locale; statut: "inscrit" | "attente" | "annule"; source: "site" | "equipe"; cree_le: string; annule_le: string | null;
+  langue: Locale; statut: "inscrit" | "attente" | "proposee" | "annule"; source: "site" | "equipe"; cree_le: string; annule_le: string | null;
+  annule_par: "personne" | "equipe" | "delai" | null; propose_le: string | null; proposee_jusqua: string | null; confirme_le: string | null;
 };
+
+/** Ce qui s'est passé pour une inscription, en une ligne. */
+function suivi(i: Inscription): string {
+  const etapes = [`${i.source === "equipe" ? "ajoutée par l'équipe" : "sur le site"} le ${quandCourt(i.cree_le)}`];
+  if (i.propose_le) etapes.push(`place proposée le ${quandCourt(i.propose_le)}`);
+  if (i.confirme_le) etapes.push(`confirmée le ${quandCourt(i.confirme_le)}`);
+  if (i.statut === "proposee" && i.proposee_jusqua) etapes.push(`à confirmer avant le ${quandCourt(i.proposee_jusqua)}`);
+  if (i.annule_le) etapes.push(`${{ personne: "annulée par la personne", equipe: "annulée par l'équipe", delai: "délai dépassé" }[i.annule_par ?? "equipe"]} le ${quandCourt(i.annule_le)}`);
+  return etapes.join(" · ");
+}
 
 const carte = { border: "1px solid var(--bordure)", borderRadius: 16, padding: 16, background: "var(--blanc)", display: "flex", flexDirection: "column" as const, gap: 12 };
 const enLigne = { flexDirection: "row" as const, alignItems: "center", gap: 8, fontWeight: 400 };
@@ -39,10 +50,11 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
 
   const du = inscriptions.filter((i) => (parSeance ? i.seance === choix : i.seance === null));
   const inscrits = du.filter((i) => i.statut === "inscrit");
+  const proposees = du.filter((i) => i.statut === "proposee");
   const attente = du.filter((i) => i.statut === "attente");
   const annules = du.filter((i) => i.statut === "annule");
-  const libres = a.places !== null ? Math.max(0, a.places - inscrits.length) : null;
-  const emails = [...inscrits, ...attente].map((i) => i.email).filter(Boolean) as string[];
+  const libres = a.places !== null ? Math.max(0, a.places - inscrits.length - proposees.length) : null;
+  const emails = [...inscrits, ...proposees, ...attente].map((i) => i.email).filter(Boolean) as string[];
 
   const agir = (f: () => Promise<{ ok?: string; erreur?: string }>, confirmation?: string) => {
     if (confirmation && !window.confirm(confirmation)) return;
@@ -66,11 +78,11 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
     ? seance ? `${jour(seance.date)} · ${formatHeure(seance.heure, "fr")}` : "Choisissez une séance"
     : "Cycle entier (toutes les séances)";
 
-  const tableau = (lignes: Inscription[], type: "inscrit" | "attente" | "annule") => (
+  const tableau = (lignes: Inscription[], type: "inscrit" | "attente" | "proposee" | "annule") => (
     <table className="admin-tableau" style={{ width: "100%" }}>
       <thead>
         <tr>
-          <th>#</th><th>Nom</th><th>Téléphone</th><th>E-mail</th><th className="admin-pas-imprimer">{type === "annule" ? "Annulée le" : "Le"}</th>
+          <th>#</th><th>Nom</th><th>Téléphone</th><th>E-mail</th><th className="admin-pas-imprimer">Suivi</th>
           <th className="admin-pas-imprimer">Actions</th>
           {type === "inscrit" && <th className="admin-seulement-imprimer">Présent·e</th>}
         </tr>
@@ -82,8 +94,13 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
             <td><strong>{i.nom.toUpperCase()}</strong> {i.prenom}{i.source === "equipe" && <span className="admin-petit"> (accueil)</span>}</td>
             <td><a href={`tel:${i.telephone.replace(/[^\d+]/g, "")}`}>{i.telephone}</a></td>
             <td>{i.email ? <a href={`mailto:${i.email}`}>{i.email}</a> : "—"}</td>
-            <td className="admin-pas-imprimer">{quandCourt(type === "annule" && i.annule_le ? i.annule_le : i.cree_le)}</td>
+            <td className="admin-pas-imprimer admin-petit">{suivi(i)}</td>
             <td className="admin-pas-imprimer" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {type === "proposee" && (
+                <button type="button" className="admin-bouton-contour" disabled={enCours} onClick={() => agir(() => changerStatut(i.id, "inscrit"))}>
+                  Confirmer (par téléphone)
+                </button>
+              )}
               {type === "attente" && (
                 <>
                   <button type="button" className="admin-bouton-contour" disabled={enCours}
@@ -148,7 +165,7 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
         <label className="admin-pas-imprimer">Séance
           <select value={choix ?? ""} onChange={(e) => { setChoix(e.target.value); setMessage({}); }}>
             {liste.map((s) => {
-              const n = inscriptions.filter((i) => i.seance === s.cle && i.statut === "inscrit").length;
+              const n = inscriptions.filter((i) => i.seance === s.cle && (i.statut === "inscrit" || i.statut === "proposee")).length;
               const w = inscriptions.filter((i) => i.seance === s.cle && i.statut === "attente").length;
               return (
                 <option key={s.cle} value={s.cle}>
@@ -166,6 +183,7 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
         <p style={{ margin: 0 }}>
           <strong>{inscrits.length}</strong> inscrit{inscrits.length > 1 ? "s" : ""}{a.places !== null ? ` sur ${a.places}` : ""}
           {libres !== null && ` · ${libres} place${libres > 1 ? "s" : ""} libre${libres > 1 ? "s" : ""}`}
+          {proposees.length > 0 && ` · ${proposees.length} place${proposees.length > 1 ? "s" : ""} proposée${proposees.length > 1 ? "s" : ""} (en attente de confirmation)`}
           {attente.length > 0 && ` · ${attente.length} en attente`}
         </p>
         {seance && (seance.annulee || seance.retiree) && (inscrits.length + attente.length) > 0 && (
@@ -178,12 +196,27 @@ export default function GestionInscriptions({ activite: a, inscriptions }: { act
         )}
         {libres !== null && libres > 0 && attente.length > 0 && (
           <p className="admin-message admin-pas-imprimer" style={{ margin: 0 }}>
-            {libres} place{libres > 1 ? "s" : ""} libre{libres > 1 ? "s" : ""} et {attente.length} personne{attente.length > 1 ? "s" : ""} en attente :
-            utilisez « Inscrire » dans la liste d&apos;attente (dans l&apos;ordre d&apos;arrivée).
+            {libres} place{libres > 1 ? "s" : ""} libre{libres > 1 ? "s" : ""} et {attente.length} personne{attente.length > 1 ? "s" : ""} en attente.{" "}
+            <button type="button" className="admin-bouton-contour" disabled={enCours} onClick={() => agir(() => avancerListeAttente(a.id))}>
+              Proposer les places maintenant
+            </button>
+          </p>
+        )}
+        {a.liste_attente && (
+          <p className="admin-petit admin-pas-imprimer" style={{ margin: 0 }}>
+            Liste d&apos;attente automatique : quand une place se libère, elle est proposée par e-mail à la première personne en attente,
+            qui a 48 heures pour confirmer (moins si la séance a lieu avant). Sans réponse, la place passe à la suivante.
+            Une personne sans e-mail : l&apos;organisateur·rice est prévenu·e pour l&apos;appeler, puis « Confirmer (par téléphone) ».
           </p>
         )}
         {libres !== null && libres < 0 && <p className="admin-erreur">Plus d&apos;inscrits que de places.</p>}
         {inscrits.length ? tableau(inscrits, "inscrit") : <p className="admin-petit" style={{ margin: 0 }}>Personne n&apos;est encore inscrit.</p>}
+        {proposees.length > 0 && (
+          <>
+            <h3 style={{ margin: "8px 0 0" }}>Places proposées (en attente de confirmation)</h3>
+            {tableau(proposees, "proposee")}
+          </>
+        )}
         {attente.length > 0 && (
           <>
             <h3 style={{ margin: "8px 0 0" }}>Liste d&apos;attente (dans l&apos;ordre d&apos;arrivée)</h3>
