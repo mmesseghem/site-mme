@@ -11,9 +11,12 @@ import { useMaintenant } from "./useMaintenant";
 
 const initial: EtatInscription = { statut: "initial" };
 
-export default function FormulaireInscription({ a, lang }: { a: Activite; lang: Locale }) {
+// Démonstration (visite guidée) : rien n'est envoyé au serveur, un message explique ce qui se passerait en vrai.
+const inscrireDemo = async (): Promise<EtatInscription> => ({ statut: "demo" });
+
+export default function FormulaireInscription({ a, lang, demo = false }: { a: Activite; lang: Locale; demo?: boolean }) {
   const t = textesInscription[lang];
-  const [etat, action, enCours] = useActionState(inscrire, initial);
+  const [etat, action, enCours] = useActionState(demo ? inscrireDemo : inscrire, initial);
   const [nouvelle, setNouvelle] = useState(0);
   // Heure d'ouverture du formulaire (anti-spam), fixée une seule fois : elle ne doit pas repartir de zéro
   // quand le formulaire se réaffiche après une erreur, sinon une correction rapide passerait pour un robot.
@@ -62,8 +65,8 @@ export default function FormulaireInscription({ a, lang }: { a: Activite; lang: 
   if (etat.statut === "demo") {
     return (
       <div className="form-message form-message-demo pl-inscrire" role="status">
-        <h2>{t.demoTitre}</h2>
-        <p>{t.demo}</p>
+        <h2>{demo ? t.demoVisiteTitre : t.demoTitre}</h2>
+        <p>{demo ? t.demoVisite : t.demo}</p>
       </div>
     );
   }
