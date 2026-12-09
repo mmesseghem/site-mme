@@ -10,7 +10,10 @@ export async function GET(requete: Request) {
   if (!secret || requete.headers.get("authorization") !== `Bearer ${secret}`) {
     return new Response("Non autorisé", { status: 401 });
   }
-  const origine = new URL(requete.url).origin;
+  // Adresse des liens dans les e-mails : le domaine de production du projet, fourni par Vercel
+  // (site-mme.vercel.app aujourd'hui, www.maisonmedicaleesseghem.be une fois le domaine ajouté dans Vercel).
+  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const origine = production ? `https://${production}` : new URL(requete.url).origin;
   const n = await traiterEtPrevenir(null, origine);
   if (n) revalidateTag("planning", "max");
   return Response.json({ changements: n });
