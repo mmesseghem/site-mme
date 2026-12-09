@@ -2,6 +2,7 @@
 // et le statut d'ouverture à côté ; bloc d'infos pratiques ; urgences ; « Je souhaite… » ;
 // nos soins ; soins au forfait ; activités et La Récré ; « Notre philosophie » en version courte.
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +15,7 @@ import { contact, soins } from "@/lib/site";
 import { planningPublie } from "@/lib/planning-public";
 import AccueilActivites from "@/components/planning/AccueilActivites";
 import type { Locale } from "@/lib/i18n";
+import { alternatesPour } from "@/lib/referencement";
 
 function Fleche() {
   return (
@@ -27,6 +29,11 @@ function Fleche() {
 async function ProchainesActivites({ lang }: { lang: Locale }) {
   const { activites, categories } = await planningPublie();
   return <AccueilActivites activites={activites} categories={categories} lang={lang} />;
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  return hasLocale(lang) ? { alternates: alternatesPour(lang) } : {};
 }
 
 export default async function Accueil({ params }: PageProps<"/[lang]">) {
