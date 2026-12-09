@@ -122,6 +122,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "liste", items: [
           "Aucun outil de mesure d'audience, aucune publicité, aucun bouton de réseau social qui vous suivrait.",
           "Pas de cookie pour les visiteurs. Seuls les membres de l'équipe qui se connectent à l'espace d'administration reçoivent des cookies, indispensables à leur connexion.",
+          "Une seule petite note technique peut être gardée dans votre navigateur : le fait que vous avez déjà vu une fenêtre d'annonce (par exemple celle du lancement du site), pour ne pas vous la remontrer. Elle ne contient aucune donnée personnelle, n'est jamais envoyée à personne, et disparaît si vous effacez les données du site dans votre navigateur.",
           "Les polices de caractères sont hébergées avec le site : votre navigateur ne contacte pas Google ni un autre service pour les afficher.",
         ] },
         { t: "h2", texte: "La demande de médicaments en ligne" },
@@ -181,6 +182,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "liste", items: [
           "Geen bezoekersstatistieken, geen reclame, geen knoppen van sociale netwerken die u zouden volgen.",
           "Geen cookies voor bezoekers. Alleen teamleden die inloggen op de beheeromgeving krijgen cookies, die nodig zijn om in te loggen.",
+          "Uw browser kan één kleine technische notitie bewaren: dat u een aankondigingsvenster al gezien hebt (bijvoorbeeld dat van de lancering van de website), zodat het niet opnieuw verschijnt. Ze bevat geen persoonsgegevens, wordt nooit naar iemand verstuurd en verdwijnt als u de websitegegevens in uw browser wist.",
           "De lettertypes worden samen met de website gehost: uw browser neemt geen contact op met Google of een andere dienst om ze te tonen.",
         ] },
         { t: "h2", texte: "Online geneesmiddelen aanvragen" },
@@ -240,6 +242,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "liste", items: [
           "No audience measurement, no advertising, no social media buttons that would track you.",
           "No cookies for visitors. Only team members who log in to the administration area receive cookies, which are needed for them to log in.",
+          "Your browser may keep one small technical note: that you have already seen an announcement window (for example the one for the website launch), so that it is not shown again. It contains no personal data, is never sent to anyone, and disappears if you clear the site's data in your browser.",
           "Fonts are hosted with the website: your browser does not contact Google or any other service to display them.",
         ] },
         { t: "h2", texte: "Online medication requests" },
