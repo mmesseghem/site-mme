@@ -34,6 +34,8 @@ async function Tableau() {
             <span className="admin-surtitre">BANDEAU</span>
             <strong>Message d&apos;alerte</strong>
             <span className="admin-petit">Fermeture, congés, info urgente, en haut du site.</span>
+          </Link>
+        )}
         {gereEquipe(profil) && (
           <Link className="admin-tuile" href="/admin/equipe">
             <span className="admin-surtitre">ÉQUIPE</span>

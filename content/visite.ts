@@ -63,10 +63,20 @@ export const etapesVisite: EtapeVisite[] = [
   } },
 
   // ---------- L'équipe ----------
-  { page: "/equipe/medecine-generale", cibles: [".page-entete .titre-page"], chapitre: "equipe", textes: {
-    fr: ["Une page par pôle", "Chaque pôle a sa page : qui vous accueille, comment prendre rendez-vous, comment cela fonctionne. Ici, la médecine générale."],
-    nl: ["Eén pagina per discipline", "Elke discipline heeft een eigen pagina: wie u ontvangt, hoe u een afspraak maakt, hoe het werkt. Hier: huisartsgeneeskunde."],
-    en: ["One page per department", "Each department has its own page: who you will see, how to make an appointment, how it works. Here: general practice."],
+  { page: "/equipe", cibles: [".trombi-sphere-bloc", ".trombi-liste-bloc"], chapitre: "equipe", textes: {
+    fr: ["Toute l'équipe", "Nouveau : toute l'équipe en un coup d'œil, autour du logo de la maison médicale. On fait glisser pour faire tourner la sphère ; un clic sur un visage ouvre la page de la personne ou de son pôle. Sur téléphone, l'équipe s'affiche en liste."],
+    nl: ["Het hele team", "Nieuw: het hele team in één oogopslag, rond het logo van het wijkgezondheidscentrum. Sleep om de bol te laten draaien; een klik op een gezicht opent de pagina van de persoon of van zijn discipline. Op de smartphone verschijnt het team als lijst."],
+    en: ["The whole team", "New: the whole team at a glance, around the health centre's logo. Drag to turn the sphere; click a face to open the page of that person or their department. On a phone, the team is shown as a list."],
+  } },
+  { page: "/equipe", cibles: [".trombi-filtres", ".trombi-vues"], chapitre: "equipe", textes: {
+    fr: ["Pôle par pôle", "On choisit un pôle pour le voir de plus près, ou on passe en vue liste. Sur le site, chaque photo ne s'affiche qu'avec l'accord écrit de la personne ; sinon, ses initiales."],
+    nl: ["Discipline per discipline", "Kies een discipline om ze van dichterbij te bekijken, of schakel over naar de lijstweergave. Op de website verschijnt een foto alleen met de schriftelijke toestemming van de persoon; anders de initialen."],
+    en: ["Department by department", "Choose a department to see it up close, or switch to the list view. On the website, a photo only appears with the person's written consent; otherwise, their initials."],
+  } },
+  { page: "/equipe/medecine-generale", cibles: ["ul.portraits", ".page-entete .titre-page"], chapitre: "equipe", textes: {
+    fr: ["Une page par pôle", "Chaque pôle a sa page : qui vous accueille (avec les visages de l'équipe), comment prendre rendez-vous, comment cela fonctionne. Ici, la médecine générale."],
+    nl: ["Eén pagina per discipline", "Elke discipline heeft een eigen pagina: wie u ontvangt (met de gezichten van het team), hoe u een afspraak maakt, hoe het werkt. Hier: huisartsgeneeskunde."],
+    en: ["One page per department", "Each department has its own page: who you will see (with the team's faces), how to make an appointment, how it works. Here: general practice."],
   } },
 
   // ---------- En pratique ----------
@@ -117,17 +127,12 @@ export const etapesVisite: EtapeVisite[] = [
     nl: ["Elke week", "De vaste activiteiten, met dag en uur. Een label toont wanneer een activiteit nu bezig is."],
     en: ["Every week", "Regular activities, with their day and time. A label shows when an activity is happening right now."],
   } },
-  { page: "/actions/planning", cibles: [dv("en-ligne"), ".pl-partie:has(#pl-agenda)"], chapitre: "planning", textes: {
-    fr: ["Inscription en ligne", "Nouveau : pour certaines activités, on s'inscrit directement sur le site. Les places restantes se mettent à jour toutes seules ; quand c'est complet, on peut rejoindre la liste d'attente."],
-    nl: ["Online inschrijven", "Nieuw: voor sommige activiteiten schrijft u zich rechtstreeks via de website in. De resterende plaatsen worden vanzelf bijgewerkt; is het volzet, dan kunt u zich op de wachtlijst zetten."],
-    en: ["Online registration", "New: for some activities, you can register directly on the website. Remaining places update automatically; when full, you can join the waiting list."],
-  } },
 
   // ---------- Fiche d'une activité ----------
   { page: "/actions/planning/demonstration", cibles: [".pl-fiche-tete"], chapitre: "activite", textes: {
-    fr: ["La fiche d'une activité", "Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel. Pour la démonstration, voici une activité imaginaire."],
-    nl: ["De fiche van een activiteit", "Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs. Voor de demonstratie: een denkbeeldige activiteit."],
-    en: ["An activity page", "Each activity has its own page: description, photos, who leads it, who it is for, any price. For the demonstration, here is an imaginary activity."],
+    fr: ["Nouveau : l'inscription en ligne", "Pour certaines activités, on s'inscrit directement sur le site ; les places restantes se mettent à jour toutes seules. Voici une activité imaginaire, pour la démonstration. Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel."],
+    nl: ["Nieuw: online inschrijven", "Voor sommige activiteiten schrijft u zich rechtstreeks via de website in; de resterende plaatsen worden vanzelf bijgewerkt. Hier een denkbeeldige activiteit, voor de demonstratie. Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs."],
+    en: ["New: online registration", "For some activities, you can register directly on the website; remaining places update automatically. Here is an imaginary activity, for the demonstration. Each activity has its own page: description, photos, who leads it, who it is for, any price."],
   } },
   { page: "/actions/planning/demonstration", cibles: [".pl-fiche-infos"], chapitre: "activite", textes: {
     fr: ["Infos pratiques et dates", "Lieu, horaires et prochaines dates (séances annulées ou déplacées bien indiquées). Sur les vraies activités, « Ajouter à mon agenda » les met dans le calendrier du téléphone."],

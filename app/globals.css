@@ -1878,6 +1878,15 @@ img {
   position: fixed;
   inset: 0;
   z-index: 100;
+  pointer-events: none; /* la zone mise en évidence reste utilisable */
+}
+.visite-voile,
+.visite-bloc,
+.visite-bulle {
+  pointer-events: auto;
+}
+.visite-bloc {
+  position: fixed;
 }
 .visite-voile {
   position: absolute;
