@@ -62,7 +62,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       soustitre: "Les nouvelles de la maison médicale et du quartier",
       blocs: [
         { t: "p", texte: "La newsletter présente les activités, les campagnes de prévention et les nouvelles de l'équipe. Elle est aussi disponible en salle d'attente." },
-        { t: "p", texte: "Les numéros publiés sont à lire ci-dessous. L'inscription en ligne, pour recevoir la newsletter par e-mail, arrivera bientôt sur cette page." },
+        { t: "p", texte: "Pour la recevoir par e-mail, inscrivez-vous ci-dessous. Les numéros publiés sont à lire plus bas." },
         { t: "lien", texte: "Voir le planning des activités", href: "/actions/planning" },
       ],
     },
@@ -70,7 +70,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       soustitre: "Nieuws van het wijkgezondheidscentrum en de wijk",
       blocs: [
         { t: "p", texte: "De nieuwsbrief stelt de activiteiten, preventiecampagnes en het nieuws van het team voor. U vindt hem ook in de wachtzaal." },
-        { t: "p", texte: "De verschenen nummers kunt u hieronder lezen. De online inschrijving, om de nieuwsbrief per e-mail te ontvangen, komt binnenkort op deze pagina." },
+        { t: "p", texte: "Schrijf u hieronder in om hem per e-mail te ontvangen. De verschenen nummers kunt u verderop lezen." },
         { t: "lien", texte: "Bekijk de activiteitenplanning", href: "/actions/planning" },
       ],
     },
@@ -78,7 +78,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
       soustitre: "News from the health centre and the neighbourhood",
       blocs: [
         { t: "p", texte: "The newsletter presents our activities, prevention campaigns and team news. It is also available in the waiting room." },
-        { t: "p", texte: "Published issues can be read below. Online sign-up, to receive the newsletter by email, will soon be available on this page." },
+        { t: "p", texte: "To receive it by e-mail, sign up below. Published issues can be read further down." },
         { t: "lien", texte: "See the activity schedule", href: "/actions/planning" },
       ],
     },

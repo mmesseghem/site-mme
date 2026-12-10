@@ -88,3 +88,32 @@ export async function envoyerCampagne(c: { numero: number; langue: Locale; liste
   if (!envoi.ok) return { ok: false, erreur: "Mailjet a refusé l'envoi (crédits du compte ? expéditeur ?). Vérifiez dans Mailjet avant de réessayer." };
   return { ok: true };
 }
+
+// ---------- Inscription à la newsletter depuis le site ----------
+
+/** Liste Mailjet qui reçoit les inscriptions du site (numéro de la liste, réglage Vercel NEWSLETTER_LISTE_ID). */
+export function listeInscriptions(): number | null {
+  const n = Number(process.env.NEWSLETTER_LISTE_ID);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+export const inscriptionsConfigurees = () => campagnesConfigurees() && listeInscriptions() !== null;
+
+/** Crée au besoin la propriété « langue » des contacts (pour envoyer à chacun la newsletter dans sa langue). */
+async function proprieteLangue(): Promise<boolean> {
+  const r = await appel<{ Data: { Name: string }[] }>("/contactmetadata?Limit=1000");
+  if (!r.ok) return false;
+  if (r.donnees?.Data.some((m) => m.Name === "langue")) return true;
+  return (await appel("/contactmetadata", { methode: "POST", corps: { Datatype: "str", Name: "langue", NameSpace: "static" } })).ok;
+}
+
+/** Ajoute (ou réinscrit) une adresse confirmée dans la liste des inscriptions, avec sa langue. */
+export async function ajouterInscrit(email: string, langue: Locale): Promise<boolean> {
+  const liste = listeInscriptions();
+  if (!campagnesConfigurees() || !liste) return false;
+  if (!(await proprieteLangue())) return false;
+  const r = await appel(`/contactslist/${liste}/managecontact`, {
+    methode: "POST",
+    corps: { Email: email, Action: "addforce", Properties: { langue } },
+  });
+  return r.ok;
+}
