@@ -33,6 +33,12 @@ function cibleVisible(selecteurs: string[]): HTMLElement | null {
   return null;
 }
 
+/** La touche vient-elle d'un champ où l'on écrit ou choisit (formulaire mis en évidence) ? */
+function dansUnChamp(cible: EventTarget | null): boolean {
+  const el = cible as HTMLElement | null;
+  return Boolean(el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName)));
+}
+
 export default function VisiteGuidee({ lang }: { lang: Locale }) {
   const params = useSearchParams();
   const router = useRouter();
@@ -74,6 +80,7 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
   const [rect, setRect] = useState<Rect | null>(null);
   const [pret, setPret] = useState(e.cibles.length === 0);
   const bulleRef = useRef<HTMLDivElement>(null);
+  const aUneZone = useRef(false); // une zone est mise en évidence : on peut s'en servir, la bulle ne retient plus le focus
   const b = boutonsVisite[lang];
   const [titre, texte] = e.textes[lang];
   const premier = etape === 0;
@@ -85,9 +92,14 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let el: HTMLElement | null = null;
     const minuteurs: number[] = [];
+    const intervalles: number[] = [];
+    let observateur: ResizeObserver | null = null;
     const mesurer = () => {
+      // La page peut avoir redessiné la zone (planning calculé dans le navigateur) : on la retrouve.
+      if (el && !el.isConnected) el = cibleVisible(e.cibles);
       if (!el) return;
       const r = el.getBoundingClientRect();
+      aUneZone.current = true;
       setRect({ top: r.top - MARGE, left: r.left - MARGE, width: r.width + 2 * MARGE, height: r.height + 2 * MARGE });
     };
     const montrer = () => {
@@ -101,8 +113,22 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
           el.scrollIntoView({ block: r.height > window.innerHeight * 0.6 ? "start" : "center", behavior: comportement });
         }
         mesurer();
-        // La zone peut encore bouger (bandeau qui arrive en glissant, défilement doux) : on remesure un peu plus tard.
-        minuteurs.push(window.setTimeout(mesurer, 700), window.setTimeout(mesurer, 1400));
+        // La page peut encore bouger pendant quelques secondes (planning qui se construit, photos qui arrivent,
+        // bandeau qui glisse) : on suit la zone en continu, et on la recentre une fois si elle est sortie de l'écran.
+        const suivi = window.setInterval(mesurer, 200);
+        minuteurs.push(window.setTimeout(() => window.clearInterval(suivi), 4000));
+        minuteurs.push(window.setTimeout(() => {
+          if (el && !el.isConnected) el = cibleVisible(e.cibles);
+          if (!el) return;
+          const z = el.getBoundingClientRect();
+          if (z.top < 0 || z.top > window.innerHeight * 0.7) el.scrollIntoView({ block: z.height > window.innerHeight * 0.6 ? "start" : "center", behavior: comportement });
+        }, 900));
+        intervalles.push(suivi);
+        if (typeof ResizeObserver !== "undefined") {
+          observateur = new ResizeObserver(mesurer);
+          observateur.observe(document.body);
+          observateur.observe(el);
+        }
       }
       setPret(true);
     };
@@ -119,6 +145,8 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
     return () => {
       window.clearInterval(id);
       minuteurs.forEach((m) => window.clearTimeout(m));
+      intervalles.forEach((m) => window.clearInterval(m));
+      observateur?.disconnect();
       window.removeEventListener("scroll", mesurer);
       window.removeEventListener("resize", mesurer);
     };
@@ -130,9 +158,10 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
     bulleRef.current?.focus({ preventScroll: true });
     const touche = (ev: KeyboardEvent) => {
       if (ev.key === "Escape") onFermer();
+      else if (dansUnChamp(ev.target)) return; // on écrit dans le formulaire mis en évidence : les flèches restent au champ
       else if (ev.key === "ArrowRight" && !dernier) onAller(etape + 1);
       else if (ev.key === "ArrowLeft" && !premier) onAller(etape - 1);
-      else if (ev.key === "Tab" && bulleRef.current) {
+      else if (ev.key === "Tab" && bulleRef.current && !aUneZone.current) {
         const f = bulleRef.current.querySelectorAll<HTMLElement>("button");
         if (!f.length) return;
         const a = document.activeElement;
@@ -155,17 +184,32 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
     else Object.assign(style, { bottom: 16, left, width: largeur });
   }
 
+  // La zone entourée reste utilisable (dérouler une question, ouvrir une liste…) : seul le reste de la page est bloqué,
+  // par quatre panneaux transparents autour d'elle. Sans zone : un voile sur toute la page.
+  const blocs = rect
+    ? [
+        { top: 0, left: 0, width: "100vw", height: Math.max(0, rect.top) },
+        { top: rect.top + rect.height, left: 0, width: "100vw", height: `calc(100vh - ${rect.top + rect.height}px)` },
+        { top: rect.top, left: 0, width: Math.max(0, rect.left), height: rect.height },
+        { top: rect.top, left: rect.left + rect.width, width: `calc(100vw - ${rect.left + rect.width}px)`, height: rect.height },
+      ]
+    : [];
   return (
     <div className="visite" role="presentation">
       {e.fete && <Confettis />}
-      {rect ? <div className="visite-trou" style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }} /> : <div className="visite-voile" />}
+      {rect ? (
+        <>
+          <div className="visite-trou" style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }} />
+          {blocs.map((x, i) => <div key={i} className="visite-bloc" style={x} />)}
+        </>
+      ) : <div className="visite-voile" />}
       {pret && (
         <div
           ref={bulleRef}
           className={`visite-bulle${rect ? "" : " visite-bulle--centre"}${e.fete ? " visite-bulle--fete" : ""}`}
           style={style}
           role="dialog"
-          aria-modal="true"
+          aria-modal={rect ? undefined : true}
           aria-labelledby="visite-titre"
           aria-describedby="visite-texte"
           tabIndex={-1}

@@ -155,7 +155,7 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     erreurTrop: "Too many registrations from this device. Try again in an hour or call reception on 02 424 25 40.",
     erreurEnvoi: "A technical problem occurred. Try again or call reception on 02 424 25 40.",
     demoTitre: "Test mode", demo: "The form is not yet connected to the database: no registration was saved.",
-    demoVisiteTitre: "Demonstration", demoVisite: "For real, the person would now be registered (or on the waiting list) and receive an e-mail confirmation with a link to cancel. Here, nothing has been saved.",
+    demoVisiteTitre: "Demonstration", demoVisite: "In real use, the person would now be registered (or on the waiting list) and would receive an e-mail confirmation with a link to cancel. Here, nothing has been saved.",
     rgpdTitre: "Your data",
     rgpd: "Your name, phone number and email are used only to organise this activity. Only the health centre team can see them. They are deleted 30 days after the activity.",
     rgpdLien: "Privacy policy",

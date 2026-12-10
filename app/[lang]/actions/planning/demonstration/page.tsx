@@ -15,10 +15,12 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = { title: "Démonstration", robots: { index: false, follow: false } };
 
+const fil = { fr: "Démonstration", nl: "Demonstratie", en: "Demonstration" };
+
 const bandeau = {
-  fr: "Démonstration : cette activité est imaginaire. Le formulaire fonctionne « à blanc », rien n'est enregistré.",
-  nl: "Demonstratie: deze activiteit is denkbeeldig. Het formulier werkt \"blanco\", er wordt niets opgeslagen.",
-  en: "Demonstration: this activity is imaginary. The form works as a dry run; nothing is saved.",
+  fr: "Démonstration : cette activité est imaginaire. Le formulaire fonctionne « à blanc » : rien n'est envoyé ni enregistré.",
+  nl: "Demonstratie: deze activiteit is denkbeeldig. Het formulier is een proefversie: er wordt niets verstuurd of opgeslagen.",
+  en: "Demonstration: this activity is imaginary. The form is a dry run: nothing is sent or saved.",
 };
 
 export default async function Page({ params }: PageProps<"/[lang]/actions/planning/demonstration">) {
@@ -31,7 +33,7 @@ export default async function Page({ params }: PageProps<"/[lang]/actions/planni
         <ol>
           <li><Link href={href(lang)}>{dict.commun.accueil}</Link></li>
           <li><Link href={href(lang, "/actions/planning")}>{dict.actions.planning}</Link></li>
-          <li aria-current="page">Démonstration</li>
+          <li aria-current="page">{fil[lang]}</li>
         </ol>
       </nav>
       <p className="pl-exemple" role="note" style={{ marginBottom: 24 }}>{bandeau[lang]}</p>
