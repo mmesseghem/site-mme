@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { href, locales, type Locale } from "@/lib/i18n";
 import { actions, contact, equipe, pratique } from "@/lib/site";
+import { textesTrombi } from "@/content/trombinoscope";
 import type { Dictionnaire } from "@/content/dictionnaires";
 
 type Props = {
@@ -64,7 +65,10 @@ export default function EnTete({ lang, dict }: Props) {
     {
       cle: "equipe",
       titre: dict.nav.equipe,
-      liens: equipe.map((s) => ({ href: href(lang, `/equipe/${s}`), texte: dict.poles[s] })),
+      liens: [
+        { href: href(lang, "/equipe"), texte: textesTrombi[lang].toute },
+        ...equipe.map((s) => ({ href: href(lang, `/equipe/${s}`), texte: dict.poles[s] })),
+      ],
     },
     {
       cle: "pratique",

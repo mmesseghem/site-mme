@@ -5,7 +5,10 @@ import { headers } from "next/headers";
 import { clientSupabase, supabaseConfigure } from "@/lib/supabase/serveur";
 
 export type Role = "administrateur" | "contenu" | "accueil" | "lecture";
-export type Profil = { id: string; nom: string; role: Role; actif: boolean };
+export type Profil = { id: string; nom: string; role: Role; actif: boolean; gere_equipe: boolean };
+
+/** Fiches de l'équipe : l'administrateur, ou un compte avec la case « Gère l'équipe » (décision du 4/12/2026). */
+export const gereEquipe = (p: Pick<Profil, "role" | "gere_equipe">) => p.role === "administrateur" || p.gere_equipe;
 
 export const libellesRoles: Record<Role, string> = {
   administrateur: "Administrateur",
@@ -29,7 +32,7 @@ export async function exigerSession(roles?: Role[]) {
 
   const { data: profil } = await supabase
     .from("profils")
-    .select("id, nom, role, actif")
+    .select("id, nom, role, actif, gere_equipe")
     .eq("id", utilisateur.user.id)
     .maybeSingle<Profil>();
   if (!profil || !profil.actif) {

@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
+  // Qualités d'image autorisées : 75 par défaut, 90 pour les portraits du trombinoscope (plus nets).
+  images: { qualities: [75, 90] },
+
   // L'adresse racine mène vers la version française ; les adresses de l'ancien site mènent aux nouvelles pages.
   async redirects() {
     return [

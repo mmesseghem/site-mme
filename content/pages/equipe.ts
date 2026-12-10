@@ -4,7 +4,6 @@
 import type { PageTraduite } from "./types";
 
 const photoComptoir = { src: "/images/photos/accueil-comptoir.jpg", largeur: 1024, hauteur: 683 };
-const photoCabinet = { src: "/images/photos/cabinet-consultation.jpg", largeur: 1024, hauteur: 683 };
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
@@ -58,7 +57,17 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Nos médecins généralistes à votre disposition",
       blocs: [
-        { t: "photo", alt: "Un cabinet de consultation de la maison médicale", ...photoCabinet },
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { src: "/images/photos/equipe-magali.jpg", alt: "Portrait d'un médecin de la maison médicale", nom: "Dr Magali Noki", role: "Médecin généraliste" },
+            { src: "/images/photos/equipe-joseph.jpg", alt: "Portrait d'un médecin de la maison médicale", nom: "Dr Joseph Legros", role: "Médecin généraliste" },
+            { initiales: "DK", nom: "Dr Doris Kabore", role: "Médecin généraliste" },
+            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Médecin généraliste" },
+            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "Médecin assistante" },
+          ],
+        },
         { t: "p", texte: "Le pôle médical réunit des médecins généralistes et des médecins en spécialisation de médecine générale, en stage pour un à deux ans." },
         { t: "p", texte: "L'équipe : les docteurs Magali Noki, Joseph Legros, Doris Kabore et Victoria Daudre-Vignier, médecins généralistes, et le docteur Elodie Nkiemene, médecin assistante en médecine générale." },
         { t: "h2", texte: "Rendez-vous et visites à domicile" },
@@ -75,7 +84,17 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Onze huisartsen staan voor u klaar",
       blocs: [
-        { t: "photo", alt: "Een consultatieruimte van het wijkgezondheidscentrum", ...photoCabinet },
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { src: "/images/photos/equipe-magali.jpg", alt: "Portret van een arts van het wijkgezondheidscentrum", nom: "Dr Magali Noki", role: "Huisarts" },
+            { src: "/images/photos/equipe-joseph.jpg", alt: "Portret van een arts van het wijkgezondheidscentrum", nom: "Dr Joseph Legros", role: "Huisarts" },
+            { initiales: "DK", nom: "Dr Doris Kabore", role: "Huisarts" },
+            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Huisarts" },
+            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "Huisarts in opleiding" },
+          ],
+        },
         { t: "p", texte: "Het artsenteam bestaat uit huisartsen en artsen in opleiding tot huisarts, die hier één tot twee jaar stage lopen." },
         { t: "p", texte: "Het team: dokter Magali Noki, dokter Joseph Legros, dokter Doris Kabore en dokter Victoria Daudre-Vignier, huisartsen, en dokter Elodie Nkiemene, arts in opleiding tot huisarts." },
         { t: "h2", texte: "Afspraken en huisbezoeken" },
@@ -92,7 +111,17 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Our general practitioners are here for you",
       blocs: [
-        { t: "photo", alt: "A consultation room at the health centre", ...photoCabinet },
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { src: "/images/photos/equipe-magali.jpg", alt: "Portrait of a doctor at the health centre", nom: "Dr Magali Noki", role: "General practitioner" },
+            { src: "/images/photos/equipe-joseph.jpg", alt: "Portrait of a doctor at the health centre", nom: "Dr Joseph Legros", role: "General practitioner" },
+            { initiales: "DK", nom: "Dr Doris Kabore", role: "General practitioner" },
+            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "General practitioner" },
+            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "GP trainee" },
+          ],
+        },
         { t: "p", texte: "The medical team brings together general practitioners and doctors training to become GPs, who spend one to two years with us." },
         { t: "p", texte: "The team: Dr Magali Noki, Dr Joseph Legros, Dr Doris Kabore and Dr Victoria Daudre-Vignier, general practitioners, and Dr Elodie Nkiemene, GP trainee." },
         { t: "h2", texte: "Appointments and home visits" },
@@ -206,6 +235,15 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Soins au dispensaire et à domicile",
       blocs: [
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { src: "/images/photos/equipe-marie-helene.jpg", alt: "Portrait d'une infirmière de la maison médicale", nom: "Marie-Hélène", role: "Infirmière" },
+            { src: "/images/photos/equipe-elise.jpg", alt: "Portrait d'une infirmière de la maison médicale", nom: "Élise", role: "Infirmière" },
+            { initiales: "J", nom: "Joséphine", role: "Infirmière" },
+          ],
+        },
         { t: "p", texte: "Notre mission est de prendre en charge le patient dans sa globalité. Son bien-être est notre priorité : nous travaillons avec empathie, dans un but thérapeutique positif." },
         { t: "p", texte: "Nous sommes à l'écoute des patients et de leur entourage pour mettre en place les aides techniques et matérielles qui facilitent le maintien et le confort à domicile." },
         { t: "h2", texte: "Au dispensaire, sur rendez-vous" },
@@ -229,6 +267,15 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Zorg in de verpleegpost en aan huis",
       blocs: [
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { src: "/images/photos/equipe-marie-helene.jpg", alt: "Portret van een verpleegkundige van het wijkgezondheidscentrum", nom: "Marie-Hélène", role: "Verpleegkundige" },
+            { src: "/images/photos/equipe-elise.jpg", alt: "Portret van een verpleegkundige van het wijkgezondheidscentrum", nom: "Élise", role: "Verpleegkundige" },
+            { initiales: "J", nom: "Joséphine", role: "Verpleegkundige" },
+          ],
+        },
         { t: "p", texte: "Onze opdracht is de patiënt in zijn geheel te verzorgen. Zijn welzijn staat voorop: we werken met empathie en met een positief therapeutisch doel." },
         { t: "p", texte: "We luisteren naar de patiënten en hun omgeving om de technische en materiële hulp te regelen die het verblijf en het comfort thuis vergemakkelijken." },
         { t: "h2", texte: "In de verpleegpost, op afspraak" },
@@ -252,6 +299,15 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Care at the nursing clinic and at home",
       blocs: [
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { src: "/images/photos/equipe-marie-helene.jpg", alt: "Portrait of a nurse at the health centre", nom: "Marie-Hélène", role: "Nurse" },
+            { src: "/images/photos/equipe-elise.jpg", alt: "Portrait of a nurse at the health centre", nom: "Élise", role: "Nurse" },
+            { initiales: "J", nom: "Joséphine", role: "Nurse" },
+          ],
+        },
         { t: "p", texte: "Our mission is to care for the patient as a whole. Their well-being is our priority: we work with empathy, with a positive therapeutic aim." },
         { t: "p", texte: "We listen to patients and their families to arrange the technical and practical support that makes life at home easier and more comfortable." },
         { t: "h2", texte: "At the nursing clinic, by appointment" },
