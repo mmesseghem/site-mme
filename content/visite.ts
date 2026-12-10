@@ -63,7 +63,7 @@ export const etapesVisite: EtapeVisite[] = [
   } },
 
   // ---------- L'équipe ----------
-  { page: "/equipe/medecine-generale", cibles: ["ul.portraits", ".page-entete .titre-page"], chapitre: "equipe", textes: {
+  { page: "/equipe/medecine-generale", cibles: ["main"], chapitre: "equipe", textes: {
     fr: ["Une page par pôle", "Chaque pôle a sa page : qui vous accueille, comment prendre rendez-vous, comment cela fonctionne. Ici, la médecine générale."],
     nl: ["Eén pagina per discipline", "Elke discipline heeft een eigen pagina: wie u ontvangt, hoe u een afspraak maakt, hoe het werkt. Hier: huisartsgeneeskunde."],
     en: ["One page per department", "Each department has its own page: who you will see, how to make an appointment, how it works. Here: general practice."],
