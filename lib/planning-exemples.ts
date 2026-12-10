@@ -12,7 +12,7 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
     { id: "00000000-0000-4000-8000-000000000002", nom: t("Ateliers et rencontres", "Workshops en ontmoetingen", "Workshops and meetings"), couleur: "bordeaux", icone: "discussion", ordre: 2, masquee: false },
     { id: "00000000-0000-4000-8000-000000000003", nom: t("Parents-enfants", "Ouders en kinderen", "Parents and children"), couleur: "gris", icone: "enfants", ordre: 3, masquee: false },
   ];
-  const base = { blocs: [], public_vise: vide, gratuit: true, prix: null, pauses: [], exceptions: [], premiere_date: null, derniere_date: null, vitrine: true, publiee: true,
+  const base = { blocs: [], public_vise: vide, publics: [] as Activite["publics"], gratuit: true, prix: null, pauses: [], exceptions: [], premiere_date: null, derniere_date: null, vitrine: true, publiee: true,
     temps_fort: false, annonce_des: null, inscription_requise: false, infos_inscription: vide, inscription_avant: null, places: null, places_restantes: null, anime_par: vide,
     inscription_en_ligne: false, inscription_mode: "cycle" as const, liste_attente: false, inscriptions_fermees: false, compte_inscriptions: {} };
   const texte = (fr: string, nl: string, en: string) => [{ id: "b1", type: "texte" as const, textes: t(fr, nl, en) }];
@@ -22,7 +22,7 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
       titre: t("Rencontre parents-bébés (exemple)", "Ontmoeting ouders-baby's (voorbeeld)", "Parents and babies meet-up (example)"),
       description: t("Un moment d'éveil et d'échange pour les tout-petits et leurs parents.", "Een moment van ontdekken en uitwisselen voor de kleintjes en hun ouders.", "A time to play and share for little ones and their parents."),
       blocs: texte("Texte d'exemple : ici, Séverine décrit l'activité.", "Voorbeeldtekst: hier beschrijft Séverine de activiteit.", "Example text: Séverine describes the activity here."),
-      public_vise: t("Parents et bébés", "Ouders en baby's", "Parents and babies"),
+      public_vise: t("Parents et bébés", "Ouders en baby's", "Parents and babies"), publics: ["0-3"],
       anime_par: t("Prénom, psychomotricienne (exemple)", "Voornaam, psychomotoricienne (voorbeeld)", "First name, psychomotor therapist (example)"),
       lieu_type: "mme", lieu: "Salle commune", heure_debut: "10:30", heure_fin: "11:30",
       repetition: { premier: "2026-11-02", frequence: "semaine", intervalle: 1, jours: [0], mensuel: "rang", fin: { type: "date", date: "2027-06-28" } },

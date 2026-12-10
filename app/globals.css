@@ -1801,3 +1801,6 @@ img {
 .pl-inscrire h2 { font-family: var(--titres); color: var(--bordeaux); }
 .pl-inscrire-attente { padding: 12px 16px; border-radius: 12px; background: var(--fond-rose); color: var(--bordeaux); }
 .pl-annuler { max-width: 36rem; }
+/* Planning : filtre « Pour qui ? » (0010, 10/12/2026), sous les catégories. */
+.pl-filtres-public { flex-basis: 100%; align-items: center; }
+.pl-filtres-titre { font-family: var(--titres); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--gris, #5E5F62); margin-right: 4px; }

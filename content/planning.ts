@@ -1,5 +1,6 @@
 // Textes fixes du planning (page publique, fiche d'une activité, bloc de l'accueil), dans les trois langues.
 import type { Locale } from "@/lib/i18n";
+import type { PublicCible } from "@/lib/planning";
 
 export type TextesPlanning = {
   liste: string; calendrier: string; toutes: string; filtrer: string;
@@ -15,12 +16,15 @@ export type TextesPlanning = {
   inscriptionObligatoire: string; inscriptionAvant: (d: string) => string; places: (n: number) => string;
   prochaine: (d: string) => string; pasDeSeance: (d: string) => string; changementLe: (d: string) => string;
   derniere: (d: string) => string; agendaVide: string; voirSuite: string;
+  publics: Record<PublicCible, string>; tousPublics: string; filtrerPublic: string; aucunPublic: string;
   animePar: string; avec: (x: string) => string; restantes: (n: number, total: number | null) => string; complet: string; completAttente: string;
 };
 
 export const textesPlanning: Record<Locale, TextesPlanning> = {
   fr: {
     liste: "Liste", calendrier: "Calendrier", toutes: "Toutes", filtrer: "Filtrer par catégorie",
+    publics: { "0-3": "0–3 ans", enfants: "Enfants (3 ans et +)", adultes: "Adultes et seniors" }, tousPublics: "Tous", filtrerPublic: "Pour qui ?",
+    aucunPublic: "Aucune activité à venir pour ce public.",
     aVenir: "Activités à venir", aucune: "Aucune activité programmée pour l'instant. Renseignez-vous à l'accueil.",
     aucuneFiltre: "Aucune activité à venir dans cette catégorie.", annule: "Annulé", deplace: "Changement",
     aLaMme: "À la maison médicale", gratuit: "Gratuit", quand: "Quand", ou: "Où", pourQui: "Pour qui", prix: "Prix",
@@ -44,6 +48,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     infoPratique: "Infos pratiques", chargement: "Chargement du planning…",
   },
   nl: {
+    publics: { "0-3": "0–3 jaar", enfants: "Kinderen (vanaf 3 jaar)", adultes: "Volwassenen en senioren" }, tousPublics: "Iedereen", filtrerPublic: "Voor wie?",
+    aucunPublic: "Geen komende activiteiten voor deze doelgroep.",
     liste: "Lijst", calendrier: "Kalender", toutes: "Alle", filtrer: "Filteren op categorie",
     aVenir: "Komende activiteiten", aucune: "Momenteel zijn er geen activiteiten gepland. Vraag ernaar aan het onthaal.",
     aucuneFiltre: "Geen komende activiteiten in deze categorie.", annule: "Geannuleerd", deplace: "Wijziging",
@@ -68,6 +74,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     infoPratique: "Praktische info", chargement: "Planning wordt geladen…",
   },
   en: {
+    publics: { "0-3": "Ages 0–3", enfants: "Children (3+)", adultes: "Adults and seniors" }, tousPublics: "Everyone", filtrerPublic: "Who for?",
+    aucunPublic: "No upcoming activities for this group.",
     liste: "List", calendrier: "Calendar", toutes: "All", filtrer: "Filter by category",
     aVenir: "Upcoming activities", aucune: "No activities are scheduled at the moment. Ask at reception.",
     aucuneFiltre: "No upcoming activities in this category.", annule: "Cancelled", deplace: "Change",
