@@ -100,7 +100,10 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
       if (!el) return;
       const r = el.getBoundingClientRect();
       aUneZone.current = true;
-      setRect({ top: r.top - MARGE, left: r.left - MARGE, width: r.width + 2 * MARGE, height: r.height + 2 * MARGE });
+      // Zone plus grande que l'écran (une page entière) : on encadre seulement la partie visible.
+      const haut = Math.max(r.top - MARGE, 4);
+      const bas = Math.min(r.bottom + MARGE, window.innerHeight - 4);
+      setRect({ top: haut, left: r.left - MARGE, width: r.width + 2 * MARGE, height: Math.max(0, bas - haut) });
     };
     const montrer = () => {
       if (el) {

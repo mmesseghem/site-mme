@@ -73,7 +73,7 @@ export const etapesVisite: EtapeVisite[] = [
     nl: ["Discipline per discipline", "Kies een discipline om ze van dichterbij te bekijken, of schakel over naar de lijstweergave. Op de website verschijnt een foto alleen met de schriftelijke toestemming van de persoon; anders de initialen."],
     en: ["Department by department", "Choose a department to see it up close, or switch to the list view. On the website, a photo only appears with the person's written consent; otherwise, their initials."],
   } },
-  { page: "/equipe/medecine-generale", cibles: ["ul.portraits", ".page-entete .titre-page"], chapitre: "equipe", textes: {
+  { page: "/equipe/medecine-generale", cibles: ["main"], chapitre: "equipe", textes: {
     fr: ["Une page par pôle", "Chaque pôle a sa page : qui vous accueille (avec les visages de l'équipe), comment prendre rendez-vous, comment cela fonctionne. Ici, la médecine générale."],
     nl: ["Eén pagina per discipline", "Elke discipline heeft een eigen pagina: wie u ontvangt (met de gezichten van het team), hoe u een afspraak maakt, hoe het werkt. Hier: huisartsgeneeskunde."],
     en: ["One page per department", "Each department has its own page: who you will see (with the team's faces), how to make an appointment, how it works. Here: general practice."],
