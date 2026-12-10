@@ -40,7 +40,7 @@ export function activiteDemo(aujourdhui: string): Activite {
       ) },
     ],
     categorie_id: categorieDemo.id,
-    public_vise: t("Adultes (exemple)", "Volwassenen (voorbeeld)", "Adults (example)"),
+    public_vise: t("Adultes (exemple)", "Volwassenen (voorbeeld)", "Adults (example)"), publics: ["adultes"],
     lieu_type: "mme", lieu: null,
     gratuit: true, prix: null,
     heure_debut: "14:00", heure_fin: "15:00",

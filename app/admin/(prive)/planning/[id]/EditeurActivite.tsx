@@ -5,9 +5,10 @@ import { useMemo, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import { libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
 import {
-  champsManquantsActivite, dateAnnonce, datesDeLaRegle, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
+  champsManquantsActivite, dateAnnonce, datesDeLaRegle, publicsCibles, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
   type Activite, type Categorie, type Exception, type Repetition,
 } from "@/lib/planning";
+import { textesPlanning } from "@/content/planning";
 import FicheActivite from "@/components/planning/FicheActivite";
 import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
 import { enregistrerActivite, enregistrerOrganisation, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
@@ -191,11 +192,24 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                   {categories.filter((c) => !c.masquee || c.id === a.categorie_id).map((c) => <option key={c.id} value={c.id}>{c.nom.fr}</option>)}
                 </select>
               </label>
+              {/* Public (0010, choix de Séverine du 10/12/2026) : rien de coché = tout public. */}
+              <fieldset style={{ flex: "2 1 300px", border: 0, padding: 0, margin: 0 }}>
+                <legend style={{ padding: 0 }}>Pour qui ? <span style={{ fontWeight: 400, color: "#5E5F62" }}>(rien de coché = tout public)</span></legend>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 6 }}>
+                  {publicsCibles.map((p) => (
+                    <label key={p} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 400 }}>
+                      <input type="checkbox" checked={a.publics.includes(p)} disabled={fermer}
+                        onChange={(e) => changer({ publics: publicsCibles.filter((x) => (x === p ? e.target.checked : a.publics.includes(x))) })} />
+                      {textesPlanning.fr.publics[p]}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
             </div>
             <div style={{ ...ligne, alignItems: "center" }}>
-              <Facultatif libelle="Pour qui ?" rempli={Object.values(a.public_vise).some((x) => x?.trim())}>
-                <label style={{ flex: "2 1 260px" }}>Pour qui ? ({langue.toUpperCase()})
-                  <input value={a.public_vise[langue]} maxLength={120} placeholder="Parents et bébés (0–3 ans)" disabled={fermer} onChange={(e) => texte("public_vise", e.target.value)} />
+              <Facultatif libelle="Préciser le public" rempli={Object.values(a.public_vise).some((x) => x?.trim())}>
+                <label style={{ flex: "2 1 260px" }}>Précision sur le public ({langue.toUpperCase()})
+                  <input value={a.public_vise[langue]} maxLength={120} placeholder="Parents et bébés, futures mamans…" disabled={fermer} onChange={(e) => texte("public_vise", e.target.value)} />
                 </label>
               </Facultatif>
               <Facultatif libelle="Animé par" rempli={Object.values(a.anime_par).some((x) => x?.trim())}>
