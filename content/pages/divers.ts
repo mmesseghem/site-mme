@@ -145,6 +145,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         ] },
         { t: "h2", texte: "La newsletter" },
         { t: "p", texte: "Si vous êtes inscrit·e à notre newsletter, nous gardons votre adresse e-mail et votre langue, uniquement pour vous l'envoyer. Chaque newsletter contient un lien pour vous désinscrire en un clic ; votre adresse est alors retirée de la liste." },
+        { t: "p", texte: "Si vous vous inscrivez sur le site, vous recevez d'abord un e-mail pour confirmer votre inscription : sans confirmation, votre adresse n'est ajoutée nulle part, et le site lui-même ne la garde pas." },
         { t: "h2", texte: "Les membres de l'équipe" },
         { t: "p", texte: "Le site présente l'équipe (page de l'équipe, pages des pôles, planning des activités et newsletter). Pour chaque membre, nous gardons une fiche : le nom choisi par la personne, sa fonction et son pôle, et sa photo uniquement si elle a donné son accord. Le nom complet et l'adresse e-mail professionnelle servent seulement à demander cet accord et ne sont jamais affichés." },
         { t: "liste", items: [
@@ -205,6 +206,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         ] },
         { t: "h2", texte: "De nieuwsbrief" },
         { t: "p", texte: "Als u ingeschreven bent op onze nieuwsbrief, bewaren we uw e-mailadres en uw taal, alleen om u de nieuwsbrief te sturen. Elke nieuwsbrief bevat een link om u met één klik uit te schrijven; uw adres wordt dan van de lijst gehaald." },
+        { t: "p", texte: "Als u zich via de website inschrijft, krijgt u eerst een e-mail om uw inschrijving te bevestigen: zonder bevestiging wordt uw adres nergens toegevoegd, en de website zelf bewaart het niet." },
         { t: "h2", texte: "De teamleden" },
         { t: "p", texte: "De website stelt het team voor (teampagina, pagina's van de diensten, activiteitenplanning en nieuwsbrief). Voor elk teamlid houden we een fiche bij: de naam die de persoon kiest, de functie en de dienst, en de foto alleen als de persoon daarvoor toestemming heeft gegeven. De volledige naam en het professionele e-mailadres dienen alleen om die toestemming te vragen en worden nooit getoond." },
         { t: "liste", items: [
@@ -265,6 +267,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         ] },
         { t: "h2", texte: "The newsletter" },
         { t: "p", texte: "If you subscribe to our newsletter, we keep your email address and your language, only to send it to you. Every newsletter has a link to unsubscribe in one click; your address is then removed from the list." },
+        { t: "p", texte: "If you subscribe on the website, you first receive an email to confirm your subscription: without confirmation, your address is not added anywhere, and the website itself does not keep it." },
         { t: "h2", texte: "Team members" },
         { t: "p", texte: "The website presents the team (team page, department pages, activity schedule and newsletter). For each team member, we keep a profile: the name they choose, their role and department, and their photo only if they have agreed. Their full name and work email address are used only to ask for that agreement and are never displayed." },
         { t: "liste", items: [
