@@ -90,6 +90,11 @@ export const etapesVisite: EtapeVisite[] = [
     nl: ["De nieuwsbrief", "De verschenen nummers, te lezen op de website, in drie talen, met foto's. Het team schrijft ze in de beheeromgeving; de vertaling wordt automatisch voorgesteld en daarna nagelezen."],
     en: ["The newsletter", "Published issues, readable on the website, in three languages, with photos. The team writes them in the admin area; translation is suggested automatically, then checked."],
   } },
+  { page: "/newsletter/dernier", cibles: [".numero"], chapitre: "pratique", textes: {
+    fr: ["Un numéro de la newsletter", "Voici le dernier numéro paru : les affiches en grand, les textes, les encadrés « À noter ». La même mise en page sert à l'e-mail envoyé aux personnes inscrites, chacune dans sa langue."],
+    nl: ["Een nummer van de nieuwsbrief", "Dit is het laatst verschenen nummer: de affiches in het groot, de teksten, de kaders ‘Om te onthouden’. Dezelfde opmaak wordt gebruikt voor de e-mail aan de ingeschreven personen, elk in zijn taal."],
+    en: ["A newsletter issue", "Here is the latest issue: posters in large format, texts, ‘Please note’ boxes. The same layout is used for the e-mail sent to subscribers, each in their own language."],
+  } },
 
   // ---------- Planning ----------
   { page: "/actions/planning", cibles: [".page-entete .titre-page"], chapitre: "planning", textes: {
