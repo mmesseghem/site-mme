@@ -16,11 +16,11 @@ const POLICE_TITRE = "Outfit, 'Trebuchet MS', Arial, sans-serif";
 const POLICE = "Figtree, Arial, Helvetica, sans-serif";
 
 const textes = {
-  fr: { surtitre: "NEWSLETTER", aNoter: "À NOTER", enLigne: "Lire cette newsletter sur le site", autres: "Aussi en", desinscrire: "Se désinscrire",
+  fr: { surtitre: "NEWSLETTER", aNoter: "À NOTER", enLigne: "Lire cette newsletter sur le site", autres: "Aussi en", desinscrire: "Se désinscrire", changer: "Recevoir la newsletter dans une autre langue", 
     raison: "Vous recevez cet e-mail parce que vous êtes inscrit·e à la newsletter de la Maison Médicale Esseghem.", garde: "En dehors des heures d'ouverture : garde médicale 1733 · Urgence : 112" },
-  nl: { surtitre: "NIEUWSBRIEF", aNoter: "OM TE ONTHOUDEN", enLigne: "Deze nieuwsbrief op de website lezen", autres: "Ook in het", desinscrire: "Uitschrijven",
+  nl: { surtitre: "NIEUWSBRIEF", aNoter: "OM TE ONTHOUDEN", enLigne: "Deze nieuwsbrief op de website lezen", autres: "Ook in het", desinscrire: "Uitschrijven", changer: "De nieuwsbrief in een andere taal ontvangen", 
     raison: "U ontvangt deze e-mail omdat u ingeschreven bent voor de nieuwsbrief van het Wijkgezondheidscentrum Esseghem.", garde: "Buiten de openingsuren: wachtdienst 1733 · Noodgeval: 112" },
-  en: { surtitre: "NEWSLETTER", aNoter: "PLEASE NOTE", enLigne: "Read this newsletter on the website", autres: "Also in", desinscrire: "Unsubscribe",
+  en: { surtitre: "NEWSLETTER", aNoter: "PLEASE NOTE", enLigne: "Read this newsletter on the website", autres: "Also in", desinscrire: "Unsubscribe", changer: "Receive the newsletter in another language", 
     raison: "You are receiving this e-mail because you subscribed to the Maison Médicale Esseghem newsletter.", garde: "Outside opening hours: on-call doctor 1733 · Emergency: 112" },
 } satisfies Record<Locale, Record<string, string>>;
 const nomsLangues: Record<Locale, Record<Locale, string>> = {
@@ -113,6 +113,8 @@ export function emailNewsletter({ titre, blocs, langue: l, numero, mode }: Optio
   const autres = (["fr", "nl", "en"] as Locale[]).filter((x) => x !== l);
   const lienAutre = (x: Locale) => numero ? `${site}/${x}/newsletter/${numero}` : `${site}/${x}/pratique/newsletter`;
   const desinscrire = mode === "envoi" ? desinscription[l] : `${site}/${l}/pratique/newsletter`;
+  // Changer de langue = se réinscrire depuis la page Newsletter en choisissant une autre langue (la propriété est mise à jour).
+  const changerLangue = `${site}/${l}/pratique/newsletter#inscription`;
   const petit = `font-family:${POLICE};font-size:13px;line-height:1.6;color:${C.gris};`;
   const lienPetit = `color:${C.bordeaux};text-decoration:underline;`;
 
@@ -166,7 +168,7 @@ ${blocs.map((b) => blocHtml(b, l, site)).join("\n")}
   </td></tr></table>
 </td></tr>
 </table>
-<p style="margin:16px 0 0 0;max-width:560px;${petit}text-align:center;">${tx.raison}<br><a href="${echapper(desinscrire)}" style="${lienPetit}">${tx.desinscrire}</a></p>
+<p style="margin:16px 0 0 0;max-width:560px;${petit}text-align:center;">${tx.raison}<br><a href="${echapper(changerLangue)}" style="${lienPetit}">${tx.changer}</a> · <a href="${echapper(desinscrire)}" style="${lienPetit}">${tx.desinscrire}</a></p>
 </td></tr>
 </table>
 </body>
@@ -196,6 +198,7 @@ ${blocs.map((b) => blocHtml(b, l, site)).join("\n")}
     tx.garde,
     "",
     tx.raison,
+    `${tx.changer} : ${changerLangue}`,
     `${tx.desinscrire} : ${desinscrire}`,
   ].join("\n");
 

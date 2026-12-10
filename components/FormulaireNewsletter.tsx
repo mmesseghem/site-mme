@@ -32,9 +32,10 @@ export default function FormulaireNewsletter({ lang }: { lang: Locale }) {
   const requis = <span className="form-requis"> ({t.obligatoire})</span>;
 
   return (
-    <form action={action} className="formulaire" noValidate>
+    <form action={action} className="formulaire" id="inscription" noValidate>
       <h2>{t.titre}</h2>
       <p style={{ margin: 0 }}>{t.intro}</p>
+      <p className="form-aide" style={{ margin: 0 }}>{t.changerLangue}</p>
       {(etat.statut === "erreur" || etat.statut === "trop") && (
         <p className="form-alerte" role="alert">{etat.statut === "trop" ? t.erreurTrop : t.erreurEnvoi}</p>
       )}

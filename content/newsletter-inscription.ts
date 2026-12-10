@@ -5,6 +5,7 @@ export const textesInscription = {
   fr: {
     titre: "Recevoir la newsletter par e-mail",
     intro: "Les activités, les campagnes de prévention et les nouvelles de la maison médicale.",
+    changerLangue: "Déjà inscrit·e et vous voulez une autre langue ? Inscrivez-vous à nouveau en la choisissant : votre choix sera mis à jour.",
     email: "Votre adresse e-mail", langue: "Langue", obligatoire: "obligatoire",
     consentement: "J'accepte que la Maison Médicale Esseghem utilise mon adresse e-mail pour m'envoyer sa newsletter. Je peux me désinscrire à tout moment par le lien présent dans chaque e-mail.",
     politique: "Politique de confidentialité",
@@ -28,6 +29,7 @@ export const textesInscription = {
   nl: {
     titre: "De nieuwsbrief per e-mail ontvangen",
     intro: "De activiteiten, preventiecampagnes en het nieuws van het wijkgezondheidscentrum.",
+    changerLangue: "Al ingeschreven en wilt u een andere taal? Schrijf u opnieuw in en kies die taal: uw keuze wordt bijgewerkt.",
     email: "Uw e-mailadres", langue: "Taal", obligatoire: "verplicht",
     consentement: "Ik ga ermee akkoord dat het Wijkgezondheidscentrum Esseghem mijn e-mailadres gebruikt om mij zijn nieuwsbrief te sturen. Ik kan me op elk moment uitschrijven via de link in elke e-mail.",
     politique: "Privacybeleid",
@@ -51,6 +53,7 @@ export const textesInscription = {
   en: {
     titre: "Get the newsletter by e-mail",
     intro: "Activities, prevention campaigns and news from the health centre.",
+    changerLangue: "Already subscribed and want another language? Subscribe again and choose it: your choice will be updated.",
     email: "Your e-mail address", langue: "Language", obligatoire: "required",
     consentement: "I agree that the Maison Médicale Esseghem may use my e-mail address to send me its newsletter. I can unsubscribe at any time with the link in every e-mail.",
     politique: "Privacy policy",

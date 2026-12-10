@@ -9,7 +9,7 @@ import { retirerMetadonnees } from "@/lib/admin/jpeg";
 import { langues, languesManquantes, photosManquantes, RANGEMENT_IMAGES, type Bloc, type Numero, type Textes } from "@/lib/newsletter";
 import { emailNewsletter } from "@/lib/newsletter-email";
 import { envoyerEmail, mailjetConfigure } from "@/lib/mailjet";
-import { campagnesConfigurees, envoyerCampagne, listesMailjet, type Liste } from "@/lib/mailjet-campagnes";
+import { campagnesConfigurees, envoyerCampagne, envoyerParLangue, listesMailjet, repartitionParLangue, type Liste, type Repartition } from "@/lib/mailjet-campagnes";
 import type { Locale } from "@/lib/i18n";
 import { clientService, serviceConfigure } from "@/lib/supabase/service";
 
@@ -166,4 +166,56 @@ export async function envoyerAuxInscrits(id: string, langue: Locale, listeId: nu
     await clientService().from("journal").insert({ qui: profil.id, action: "newsletter : envoi e-mail",
       detail: { numero: n.numero, langue, liste: liste.nom, inscrits: liste.inscrits } }).then(() => undefined, () => undefined);
   return { ok: `Envoi lancé : numéro ${n.numero} en ${langue.toUpperCase()} vers « ${liste.nom} » (${liste.inscrits} inscrits). Mailjet l'envoie dans les minutes qui suivent ; les statistiques sont dans Mailjet.` };
+}
+
+const nomsLangues: Record<Locale, string> = { fr: "français", nl: "néerlandais", en: "anglais" };
+
+/** Répartition des inscrits d'une liste par langue, pour la confirmation (rien n'est envoyé). */
+export async function preparerEnvoiParLangue(listeId: number): Promise<{ repartition: Repartition | null; inscrits?: number; erreur?: string }> {
+  const { refuse } = await exigerSession([...rolesEdition]);
+  if (refuse) return { repartition: null, erreur: "Votre rôle ne permet pas d'envoyer la newsletter." };
+  const liste = (await listesMailjet())?.find((x) => x.id === listeId);
+  if (!liste) return { repartition: null, erreur: "Liste Mailjet introuvable." };
+  return { repartition: await repartitionParLangue(liste.id, liste.inscrits), inscrits: liste.inscrits };
+}
+
+/** Envoi « chacun dans sa langue » : NL et EN aux inscrits qui ont choisi ces langues, FR à tous les autres. */
+export async function envoyerAuxInscritsParLangue(id: string, listeId: number, inscritsAnnonces: number): Promise<Resultat> {
+  const { supabase, profil, refuse } = await exigerSession([...rolesEdition]);
+  if (refuse) return { erreur: "Votre rôle ne permet pas d'envoyer la newsletter." };
+  if (!Number.isInteger(listeId) || listeId <= 0) return { erreur: "Choix invalide." };
+  const { data: n } = await supabase.from("newsletters").select("id, numero, titre, blocs, statut").eq("id", id).maybeSingle<Numero>();
+  if (!n) return { erreur: "Numéro introuvable." };
+  if (n.statut !== "publiee" || !n.numero) return { erreur: "Publiez d'abord le numéro sur le site : l'e-mail renvoie vers sa page." };
+  const manque = langues.filter((l) => !n.titre[l]?.trim());
+  if (manque.length) return { erreur: `Le titre manque en ${manque.map((l) => l.toUpperCase()).join(", ")}.` };
+  const liste = (await listesMailjet())?.find((x) => x.id === listeId);
+  if (!liste) return { erreur: "Liste Mailjet introuvable." };
+  if (liste.inscrits !== inscritsAnnonces) return { erreur: `La liste compte maintenant ${liste.inscrits} inscrits : vérifiez et confirmez à nouveau.` };
+  const repartition = await repartitionParLangue(liste.id, liste.inscrits);
+  const numero = n.numero;
+  const contenus = Object.fromEntries(langues.map((l) => {
+    const { html, texte } = emailNewsletter({ titre: n.titre[l], blocs: n.blocs, langue: l, numero, mode: "envoi" });
+    return [l, { sujet: n.titre[l], html, texte }];
+  })) as Record<Locale, { sujet: string; html: string; texte: string }>;
+
+  const r = await envoyerParLangue({ numero, listeId: liste.id, repartition, contenus });
+  if (!r.ok) return { erreur: r.erreur };
+  const parties = r.resultats.filter((x) => x.etat === "envoye").map((x) => x.langue);
+  if (parties.length && serviceConfigure())
+    await clientService().from("journal").insert({ qui: profil.id, action: "newsletter : envoi e-mail par langue",
+      detail: { numero, liste: liste.nom, inscrits: liste.inscrits, langues: parties, repartition } }).then(() => undefined, () => undefined);
+
+  const ligne = (x: (typeof r.resultats)[number]) => {
+    const nb = repartition ? ` (${repartition[x.langue]})` : "";
+    if (x.etat === "envoye") return `${nomsLangues[x.langue]}${nb} : envoyé`;
+    if (x.etat === "deja") return `${nomsLangues[x.langue]} : déjà envoyé auparavant`;
+    if (x.etat === "vide") return `${nomsLangues[x.langue]} : personne dans cette langue`;
+    return `${nomsLangues[x.langue]} : PAS envoyé (${x.erreur})`;
+  };
+  const resume = r.resultats.map(ligne).join(" · ");
+  const pasFait = (["nl", "en", "fr"] as Locale[]).filter((l) => !r.resultats.some((x) => x.langue === l));
+  const erreur = r.resultats.find((x) => x.etat === "erreur");
+  if (erreur) return { erreur: `${resume}${pasFait.length ? ` · ${pasFait.map((l) => nomsLangues[l]).join(", ")} : pas envoyé (arrêt après l'erreur)` : ""}. Corrigez puis relancez : ce qui est déjà parti ne sera pas renvoyé.` };
+  return { ok: `Envoi lancé vers « ${liste.nom} » : ${resume}. Mailjet l'envoie dans les minutes qui suivent ; les statistiques sont dans Mailjet.` };
 }
