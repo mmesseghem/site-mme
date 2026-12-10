@@ -63,7 +63,7 @@ export const etapesVisite: EtapeVisite[] = [
   } },
 
   // ---------- L'équipe ----------
-  { page: "/equipe/medecine-generale", cibles: [".page-entete .titre-page"], chapitre: "equipe", textes: {
+  { page: "/equipe/medecine-generale", cibles: ["ul.portraits", ".page-entete .titre-page"], chapitre: "equipe", textes: {
     fr: ["Une page par pôle", "Chaque pôle a sa page : qui vous accueille, comment prendre rendez-vous, comment cela fonctionne. Ici, la médecine générale."],
     nl: ["Eén pagina per discipline", "Elke discipline heeft een eigen pagina: wie u ontvangt, hoe u een afspraak maakt, hoe het werkt. Hier: huisartsgeneeskunde."],
     en: ["One page per department", "Each department has its own page: who you will see, how to make an appointment, how it works. Here: general practice."],
@@ -117,17 +117,12 @@ export const etapesVisite: EtapeVisite[] = [
     nl: ["Elke week", "De vaste activiteiten, met dag en uur. Een label toont wanneer een activiteit nu bezig is."],
     en: ["Every week", "Regular activities, with their day and time. A label shows when an activity is happening right now."],
   } },
-  { page: "/actions/planning", cibles: [dv("en-ligne"), ".pl-partie:has(#pl-agenda)"], chapitre: "planning", textes: {
-    fr: ["Inscription en ligne", "Nouveau : pour certaines activités, on s'inscrit directement sur le site. Les places restantes se mettent à jour toutes seules ; quand c'est complet, on peut rejoindre la liste d'attente."],
-    nl: ["Online inschrijven", "Nieuw: voor sommige activiteiten schrijft u zich rechtstreeks via de website in. De resterende plaatsen worden vanzelf bijgewerkt; is het volzet, dan kunt u zich op de wachtlijst zetten."],
-    en: ["Online registration", "New: for some activities, you can register directly on the website. Remaining places update automatically; when full, you can join the waiting list."],
-  } },
 
   // ---------- Fiche d'une activité ----------
   { page: "/actions/planning/demonstration", cibles: [".pl-fiche-tete"], chapitre: "activite", textes: {
-    fr: ["La fiche d'une activité", "Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel. Pour la démonstration, voici une activité imaginaire."],
-    nl: ["De fiche van een activiteit", "Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs. Voor de demonstratie: een denkbeeldige activiteit."],
-    en: ["An activity page", "Each activity has its own page: description, photos, who leads it, who it is for, any price. For the demonstration, here is an imaginary activity."],
+    fr: ["Nouveau : l'inscription en ligne", "Pour certaines activités, on s'inscrit directement sur le site ; les places restantes se mettent à jour toutes seules. Voici une activité imaginaire, pour la démonstration. Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel."],
+    nl: ["Nieuw: online inschrijven", "Voor sommige activiteiten schrijft u zich rechtstreeks via de website in; de resterende plaatsen worden vanzelf bijgewerkt. Hier een denkbeeldige activiteit, voor de demonstratie. Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs."],
+    en: ["New: online registration", "For some activities, you can register directly on the website; remaining places update automatically. Here is an imaginary activity, for the demonstration. Each activity has its own page: description, photos, who leads it, who it is for, any price."],
   } },
   { page: "/actions/planning/demonstration", cibles: [".pl-fiche-infos"], chapitre: "activite", textes: {
     fr: ["Infos pratiques et dates", "Lieu, horaires et prochaines dates (séances annulées ou déplacées bien indiquées). Sur les vraies activités, « Ajouter à mon agenda » les met dans le calendrier du téléphone."],
