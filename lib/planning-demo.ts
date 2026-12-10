@@ -3,6 +3,7 @@
 // Le formulaire d'inscription y fonctionne « à blanc » : rien n'est envoyé ni enregistré.
 // Les dates suivent le jour réel (6 mardis à partir de la semaine prochaine) ; la 1re séance est complète
 // avec une liste d'attente, les suivantes ont encore des places : on voit les deux cas.
+// Pendant la visite guidée, elle apparaît aussi dans le planning (« À ne pas manquer »), où elle mène à sa page de démonstration.
 import { seances, type Activite, type Categorie } from "@/lib/planning";
 
 const t = (fr: string, nl: string, en: string) => ({ fr, nl, en });
@@ -46,7 +47,7 @@ export function activiteDemo(aujourdhui: string): Activite {
     repetition: { premier, frequence: "semaine", intervalle: 1, jours: [1], mensuel: "rang", fin: { type: "nombre", n: 6 } },
     pauses: [], exceptions: [],
     premiere_date: premier, derniere_date: null,
-    vitrine: false, temps_fort: false, annonce_des: null,
+    vitrine: false, temps_fort: true, annonce_des: null,
     inscription_requise: true, infos_inscription: t("", "", ""), inscription_avant: null,
     places: 8, places_restantes: null,
     inscription_en_ligne: true, inscription_mode: "seance", liste_attente: true, inscriptions_fermees: false,
@@ -59,4 +60,14 @@ export function activiteDemo(aujourdhui: string): Activite {
   const remplissage = [8, 6, 3, 1, 0, 0];
   a.compte_inscriptions = Object.fromEntries(dates.map((d, i) => [d, { inscrits: remplissage[i] ?? 0, attente: i === 0 ? 2 : 0 }]));
   return a;
+}
+
+/** Le planning tel qu'il s'affiche pendant la visite guidée : les vraies activités + l'activité de démonstration. */
+export function avecDemonstration<T extends { activites: Activite[]; categories: Categorie[] }>(donnees: T, aujourdhui: string): T {
+  const demo = { ...activiteDemo(aujourdhui), id: "demonstration" }; // lien : /actions/planning/demonstration
+  return {
+    ...donnees,
+    activites: [...donnees.activites.filter((a) => a.id !== "demonstration"), demo],
+    categories: donnees.categories.some((c) => c.id === categorieDemo.id) ? donnees.categories : [...donnees.categories, categorieDemo],
+  };
 }
