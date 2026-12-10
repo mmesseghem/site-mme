@@ -1,0 +1,28 @@
+# Contrôle de la bascule : lancé à la main (Actions > « Contrôle de la bascule » > Run workflow).
+# Visite le site comme un visiteur et vérifie : accueil, langues, anciennes adresses, Google, /admin.
+# Lecture seule : aucun secret, aucune publication. Voir scripts/controle-bascule.mts.
+name: Contrôle de la bascule
+
+on:
+  workflow_dispatch:
+    inputs:
+      adresse:
+        description: "Adresse à contrôler (vide = adresse officielle ; https://site-mme.vercel.app = essai à blanc)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Contrôle du site
+        env:
+          ADRESSE: ${{ inputs.adresse }}
+        run: node --experimental-strip-types scripts/controle-bascule.mts "$ADRESSE"
