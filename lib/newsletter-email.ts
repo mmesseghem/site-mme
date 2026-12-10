@@ -142,7 +142,7 @@ export function emailNewsletter({ titre, blocs, langue: l, numero, mode }: Optio
 <tr><td class="interieur" style="padding:26px 20px 0 20px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
     <td valign="middle" width="70" style="width:70px;"><a href="${site}/${l}"><img src="${site}/images/logo-mme.png" alt="Maison Médicale Esseghem" width="64" style="display:block;width:64px;height:auto;border:0;"></a></td>
-    <td valign="middle" style="padding-left:12px;font-family:${POLICE};font-size:12px;letter-spacing:2px;font-weight:bold;color:${C.vert};">${tx.surtitre}${numero ? ` · N° ${numero}` : ""}</td>
+    <td valign="middle" align="right" style="padding-left:12px;font-family:${POLICE};font-size:12px;letter-spacing:2px;font-weight:bold;color:${C.vert};">${numero ? `N° ${numero}` : ""}</td>
   </tr></table>
 </td></tr>
 <tr><td class="interieur" style="padding:18px 20px 0 20px;">
