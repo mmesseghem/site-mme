@@ -24,7 +24,7 @@ export async function enregistrerBandeau(b: Partial<Bandeau>, publier: boolean):
   if (Date.parse(b.fin) <= Date.parse(b.debut)) return { erreur: "La fin doit être après le début." };
   const lien = typeof b.lien === "string" && b.lien.trim() ? b.lien.trim() : null;
   if (lien && (!lienValide(lien) || lien.length > 500)) {
-    return { erreur: "Lien non valable : une page du site (ex. /fr/en-pratique/faq) ou une adresse commençant par https://." };
+    return { erreur: "Lien non valable : une page du site (ex. /fr/pratique/faq) ou une adresse commençant par https://." };
   }
   if (publier) {
     const manquantes = langues.filter((l) => !message[l]);
