@@ -17,14 +17,14 @@ export const etapesVisite: EtapeVisite[] = [
   // ---------- Accueil ----------
   // Fenêtre de bienvenue festive (confettis et serpentins), puis la visite s'enchaîne.
   { page: "", cibles: [], chapitre: "accueil", fete: true, textes: {
-    fr: ["Notre nouveau site est arrivé !", "Plus clair, en trois langues, avec de nouveautés : le planning des activités, l'inscription en ligne, la petite enfance réunie sur une page… Envie d'une visite guidée ? Elle se fait étape par étape, et vous pouvez l'arrêter à tout moment."],
+    fr: ["Notre nouveau site est arrivé !", "Plus clair, en trois langues, avec des nouveautés : le planning des activités, l'inscription en ligne, la petite enfance réunie sur une page… Envie d'une visite guidée ? Elle se fait étape par étape, et vous pouvez l'arrêter à tout moment."],
     nl: ["Onze nieuwe website is er!", "Overzichtelijker, in drie talen, met nieuwe functies: de activiteitenplanning, online inschrijven, het aanbod voor jonge kinderen op één pagina… Zin in een rondleiding? Stap voor stap, en u kunt ze op elk moment stoppen."],
     en: ["Our new website is here!", "Clearer, in three languages, with new features: the activity schedule, online registration, early childhood on one page… Fancy a guided tour? It goes step by step, and you can stop it at any time."],
   } },
   { page: "", cibles: [".alerte"], chapitre: "accueil", textes: {
-    fr: ["Le bandeau d'alerte", "Il arrive en glissant et pulse trois fois pour attirer l'œil, puis reste fixe. Pour une information urgente ou ponctuelle (fermeture, congés, campagne). L'équipe l'écrit elle-même dans l'espace d'administration, choisit sa couleur et ses dates : il apparaît et disparaît tout seul."],
-    nl: ["De waarschuwingsbanner", "Ze schuift binnen en pulseert drie keer om op te vallen, daarna blijft ze staan. Voor dringende of tijdelijke info (sluiting, vakantie, campagne). Het team schrijft ze zelf in de beheeromgeving en kiest kleur en data: ze verschijnt en verdwijnt vanzelf."],
-    en: ["The alert banner", "It slides in and pulses three times to catch the eye, then stays still. For urgent or one-off information (closure, holidays, campaign). The team writes it in the admin area and chooses its colour and dates: it appears and disappears on its own."],
+    fr: ["Le bandeau d'alerte", "Il sert aux informations urgentes ou ponctuelles (fermeture, congés, campagne). Il arrive en glissant et pulse trois fois pour attirer l'œil, puis reste fixe. L'équipe l'écrit elle-même dans l'espace d'administration et choisit sa couleur et ses dates : il apparaît et disparaît tout seul."],
+    nl: ["De waarschuwingsbanner", "Hij dient voor dringende of tijdelijke informatie (sluiting, vakantie, campagne). Hij schuift binnen en pulseert drie keer om de aandacht te trekken, daarna blijft hij staan. Het team schrijft hem zelf in de beheeromgeving en kiest kleur en data: hij verschijnt en verdwijnt vanzelf."],
+    en: ["The alert banner", "It is used for urgent or one-off information (closure, holidays, campaign). It slides in and pulses three times to catch the eye, then stays still. The team writes it in the admin area and chooses its colour and dates: it appears and disappears on its own."],
   } },
   { page: "", cibles: [dv("menu"), dv("menu-tel")], chapitre: "accueil", textes: {
     fr: ["Le menu", "L'équipe et ses pôles, les infos pratiques (médicaments, inscription, FAQ, numéros utiles, newsletter), nos actions en santé (planning des activités, petite enfance) et nos contacts."],
@@ -32,9 +32,9 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["The menu", "The team and its departments, practical information (medication, registration, FAQ, useful numbers, newsletter), our health activities (activity schedule, early childhood) and our contact details."],
   } },
   { page: "", cibles: [dv("langues")], chapitre: "accueil", textes: {
-    fr: ["Trois langues", "Tout le site existe en français, en néerlandais et en anglais. On change de langue ici."],
-    nl: ["Drie talen", "De hele website bestaat in het Frans, het Nederlands en het Engels. Hier verandert u van taal."],
-    en: ["Three languages", "The whole website is available in French, Dutch and English. Switch language here."],
+    fr: ["Trois langues", "Tout le site existe en français, en néerlandais et en anglais. En tapant l'adresse du site, chacun arrive directement dans la langue de son téléphone ou de son ordinateur. On peut toujours en changer ici."],
+    nl: ["Drie talen", "De hele website bestaat in het Frans, het Nederlands en het Engels. Wie het adres van de website intikt, komt meteen terecht in de taal van zijn smartphone of computer. Hier kunt u altijd van taal veranderen."],
+    en: ["Three languages", "The whole website is available in French, Dutch and English. Visitors who type in the website address land directly in the language of their phone or computer. You can always switch language here."],
   } },
   { page: "", cibles: [dv("contact")], chapitre: "accueil", textes: {
     fr: ["Rendez-vous et médicaments", "Les deux demandes les plus fréquentes, tout en haut. À côté, le statut d'ouverture en direct : ouvert ou fermé, et quand nous rouvrons (jours fériés compris)."],
@@ -119,7 +119,7 @@ export const etapesVisite: EtapeVisite[] = [
   } },
   { page: "/actions/planning", cibles: [dv("en-ligne"), ".pl-partie:has(#pl-agenda)"], chapitre: "planning", textes: {
     fr: ["Inscription en ligne", "Nouveau : pour certaines activités, on s'inscrit directement sur le site. Les places restantes se mettent à jour toutes seules ; quand c'est complet, on peut rejoindre la liste d'attente."],
-    nl: ["Online inschrijven", "Nieuw: voor sommige activiteiten schrijft u zich rechtstreeks via de website in. De resterende plaatsen worden vanzelf bijgewerkt; is het volzet, dan kunt u op de wachtlijst."],
+    nl: ["Online inschrijven", "Nieuw: voor sommige activiteiten schrijft u zich rechtstreeks via de website in. De resterende plaatsen worden vanzelf bijgewerkt; is het volzet, dan kunt u zich op de wachtlijst zetten."],
     en: ["Online registration", "New: for some activities, you can register directly on the website. Remaining places update automatically; when full, you can join the waiting list."],
   } },
 
@@ -137,7 +137,7 @@ export const etapesVisite: EtapeVisite[] = [
   { page: "/actions/planning/demonstration", cibles: [".pl-inscrire"], chapitre: "activite", textes: {
     fr: ["S'inscrire", "On choisit sa séance : ici, la première est complète (liste d'attente), les autres ont encore des places. Puis nom, prénom, téléphone, et un e-mail si on le souhaite (confirmation et lien pour annuler). Liste d'attente automatique : quand une place se libère, la personne suivante est prévenue et a 48 heures pour confirmer. L'organisateur·rice est averti·e des changements et suit les inscrits dans l'espace d'administration (liste imprimable)."],
     nl: ["Inschrijven", "U kiest een sessie: hier is de eerste volzet (wachtlijst), de andere hebben nog plaats. Dan naam, voornaam, telefoon, en eventueel een e-mailadres (bevestiging en link om te annuleren). Automatische wachtlijst: komt er een plaats vrij, dan krijgt de volgende persoon bericht en heeft 48 uur om te bevestigen. De organisator wordt verwittigd bij wijzigingen en volgt de inschrijvingen in de beheeromgeving (afdrukbare lijst)."],
-    en: ["Registering", "Choose a session: here the first is full (waiting list), the others still have places. Then surname, first name, phone, and an e-mail if wished (confirmation and a link to cancel). Automatic waiting list: when a place frees up, the next person is notified and has 48 hours to confirm. The organiser is told of changes and follows registrations in the admin area (printable list)."],
+    en: ["Registering", "Choose a session: here the first is full (waiting list), the others still have places. Then surname, first name, phone, and an e-mail if wished (confirmation and a link to cancel). Automatic waiting list: when a place frees up, the next person is notified and has 48 hours to confirm. The organiser is notified of changes and follows registrations in the admin area (printable list)."],
   } },
 
   // ---------- Petite enfance ----------
@@ -202,6 +202,6 @@ export const boutonsVisite: Record<Locale, { commencer: string; nonMerci: string
 /** Bandeau de démonstration, affiché seulement à l'étape du bandeau s'il n'y a aucun bandeau en cours. */
 export const bandeauDemo: Record<Locale, string> = {
   fr: "Exemple : la maison médicale sera exceptionnellement fermée le … (bandeau de démonstration, visible seulement pendant la visite guidée).",
-  nl: "Voorbeeld: het wijkgezondheidscentrum is uitzonderlijk gesloten op … (demonstratiebanner, alleen zichtbaar tijdens de rondleiding).",
+  nl: "Voorbeeld: het wijkgezondheidscentrum zal uitzonderlijk gesloten zijn op … (demonstratiebanner, alleen zichtbaar tijdens de rondleiding).",
   en: "Example: the health centre will exceptionally be closed on … (demonstration banner, only visible during the website tour).",
 };
