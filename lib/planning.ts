@@ -28,13 +28,18 @@ export type Exception = {
   lieu?: string;
 };
 
+/** Publics d'une activité (0010, décision du 10/12/2026). Aucun coché = tout public. */
+export type PublicCible = "0-3" | "enfants" | "adultes";
+export const publicsCibles: PublicCible[] = ["0-3", "enfants", "adultes"];
+
 export type Activite = {
   id: string;
   titre: Textes;
   description: Textes;         // résumé d'une ligne (listes et accueil)
   blocs: Bloc[];
   categorie_id: string | null;
-  public_vise: Textes;
+  public_vise: Textes;          // précision libre sur le public (facultatif)
+  publics: PublicCible[];
   lieu_type: "mme" | "ailleurs";
   lieu: string | null;
   gratuit: boolean;
@@ -335,6 +340,7 @@ export function lireActivite(x: Activite): Activite {
     ...x,
     titre: { ...vide, ...x.titre }, description: { ...vide, ...x.description }, public_vise: { ...vide, ...x.public_vise },
     blocs: Array.isArray(x.blocs) ? x.blocs : [],
+    publics: Array.isArray(x.publics) ? publicsCibles.filter((p) => x.publics.includes(p)) : [],
     heure_debut: (x.heure_debut ?? "10:00").slice(0, 5),
     heure_fin: x.heure_fin ? x.heure_fin.slice(0, 5) : null,
     repetition: estDate(x.repetition?.premier) ? { ...regleParDefaut(x.repetition.premier), ...x.repetition } : regleParDefaut(x.premiere_date ?? "2026-01-01"),

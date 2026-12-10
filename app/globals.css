@@ -2103,3 +2103,6 @@ img {
   .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { width: 96px; height: 96px; }
   .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { font-size: 26px; }
 }
+/* Planning : filtre « Pour qui ? » (0010, 10/12/2026), sous les catégories. */
+.pl-filtres-public { flex-basis: 100%; align-items: center; }
+.pl-filtres-titre { font-family: var(--titres); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--gris, #5E5F62); margin-right: 4px; }
