@@ -108,9 +108,9 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["Filter by category", "Each activity has a category with its own colour and icon: show only what interests you."],
   } },
   { page: "/actions/planning", cibles: [".pl-partie:has(#pl-forts)"], chapitre: "planning", textes: {
-    fr: ["À ne pas manquer", "Les temps forts (événements exceptionnels) sont mis en avant ici et sur l'accueil, deux mois à l'avance."],
-    nl: ["Niet te missen", "De hoogtepunten (uitzonderlijke evenementen) worden hier en op de startpagina twee maanden vooraf in de kijker gezet."],
-    en: ["Don't miss", "Highlights (special events) are featured here and on the home page, two months ahead."],
+    fr: ["À ne pas manquer", "Les temps forts (événements exceptionnels) sont mis en avant ici et sur l'accueil, deux mois à l'avance, avec les places restantes quand on s'inscrit en ligne. Pendant la visite, une activité de démonstration y figure en exemple."],
+    nl: ["Niet te missen", "De hoogtepunten (uitzonderlijke evenementen) worden hier en op de startpagina twee maanden vooraf in de kijker gezet, met de resterende plaatsen als u online kunt inschrijven. Tijdens de rondleiding staat er een demonstratieactiviteit als voorbeeld."],
+    en: ["Don't miss", "Highlights (special events) are featured here and on the home page, two months ahead, with remaining places when online registration is open. During the tour, a demonstration activity is shown as an example."],
   } },
   { page: "/actions/planning", cibles: [".pl-partie:has(#pl-hebdo)"], chapitre: "planning", textes: {
     fr: ["Chaque semaine", "Les activités régulières, avec leur jour et leur heure. « En ce moment » s'affiche pendant qu'une activité a lieu."],

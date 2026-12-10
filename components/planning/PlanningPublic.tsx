@@ -3,6 +3,8 @@
 // filtres par catégorie, puis la vitrine « Déjà réalisé » (activités terminées depuis moins de 12 mois).
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { avecDemonstration } from "@/lib/planning-demo";
 import { href, type Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
@@ -16,9 +18,13 @@ import type { DonneesPlanning } from "@/lib/planning-public";
 type Occurrence = { a: Activite; s: Seance };
 const SEMAINES_PAR_PAGE = 8;
 
-export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlanning; lang: Locale }) {
+export default function PlanningPublic({ donnees: recues, lang }: { donnees: DonneesPlanning; lang: Locale }) {
   const t = textesPlanning[lang];
   const maintenant = useMaintenant();
+  // Visite guidée : on ajoute l'activité de démonstration (temps fort avec inscription en ligne), pour la montrer.
+  const enVisite = useSearchParams().has("visite");
+  const jourDemo = enVisite ? maintenant?.date ?? null : null;
+  const donnees = useMemo(() => (jourDemo ? avecDemonstration(recues, jourDemo) : recues), [recues, jourDemo]);
   const [vue, setVue] = useState<"liste" | "calendrier">("liste");
   const [filtre, setFiltre] = useState<string>("toutes");
   const [semaines, setSemaines] = useState(SEMAINES_PAR_PAGE);
