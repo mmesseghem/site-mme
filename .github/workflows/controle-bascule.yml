@@ -25,4 +25,4 @@ jobs:
       - name: Contrôle du site
         env:
           ADRESSE: ${{ inputs.adresse }}
-        run: node --experimental-strip-types scripts/controle-bascule.mts "$ADRESSE"
+        run: node --experimental-strip-types --no-warnings scripts/controle-bascule.mts "$ADRESSE"

@@ -62,7 +62,7 @@ if (officielle) {
 for (const l of ["fr", "nl", "en"]) {
   const p = await visiter(`${base}/${l}`);
   if ("erreur" in p) { note(false, `/${l} : ne répond pas (${p.erreur})`); continue; }
-  note(p.status === 200 && p.html.includes(`<html lang="${l}"`), `/${l} : code ${p.status}, page en ${l.toUpperCase()}`);
+  note(p.status === 200 && new RegExp(`<html[^>]*\\slang="${l}"`).test(p.html), `/${l} : code ${p.status}, page en ${l.toUpperCase()}`);
 }
 
 // 4. Les pages du nouveau site vers lesquelles mènent les anciennes adresses.
