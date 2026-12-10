@@ -99,7 +99,10 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
             <div><dt><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} /> {t.ou}</dt>
               <dd>{a.lieu_type === "mme" ? <>{t.aLaMme}<br />Rue Esseghem 24, 1090 Jette{a.lieu ? <><br />{a.lieu}</> : null}</> : a.lieu}</dd></div>
             {a.anime_par[lang] && <div><dt><IconePlanning nom="discussion" /> {t.animePar}</dt><dd>{a.anime_par[lang]}</dd></div>}
-            {a.public_vise[lang] && <div><dt><IconePlanning nom="public" /> {t.pourQui}</dt><dd>{a.public_vise[lang]}</dd></div>}
+            {(a.publics.length > 0 || a.public_vise[lang]) && (
+              <div><dt><IconePlanning nom="public" /> {t.pourQui}</dt>
+                <dd>{a.publics.map((p) => t.publics[p]).join(" · ")}{a.publics.length > 0 && a.public_vise[lang] ? <br /> : null}{a.public_vise[lang]}</dd></div>
+            )}
             <div><dt><IconePlanning nom="info" /> {t.prix}</dt><dd>{a.gratuit ? t.gratuit : a.prix}</dd></div>
             {a.inscription_requise && <div><dt><IconePlanning nom="creatif" /> {t.inscription}</dt><dd><Inscription a={a} lang={lang} /></dd></div>}
           </dl>

@@ -8,7 +8,7 @@ import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
 import {
   ajouterJours, couleurs, formatDate, formatPlage, jourSemaine, resumeHebdo, resumeRegle, seances, tempsFortAnnonce,
-  type Activite, type Categorie, type Seance, placesRestantes } from "@/lib/planning";
+  type Activite, type Categorie, type Seance, type PublicCible, placesRestantes, publicsCibles } from "@/lib/planning";
 import { Inscription, PastilleCategorie } from "./FicheActivite";
 import { useMaintenant } from "./useMaintenant";
 import type { DonneesPlanning } from "@/lib/planning-public";
@@ -21,6 +21,7 @@ export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlan
   const maintenant = useMaintenant();
   const [vue, setVue] = useState<"liste" | "calendrier">("liste");
   const [filtre, setFiltre] = useState<string>("toutes");
+  const [publicChoisi, setPublicChoisi] = useState<PublicCible | null>(null);
   const [semaines, setSemaines] = useState(SEMAINES_PAR_PAGE);
   const [mois, setMois] = useState<string | null>(null);
   const [jour, setJour] = useState<string | null>(null);
@@ -33,7 +34,11 @@ export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlan
 
   if (!maintenant) return <p className="pl-petit">{t.chargement}</p>;
   const aujourdhui = maintenant.date;
-  const garder = (o: Occurrence) => filtre === "toutes" || o.a.categorie_id === filtre;
+  // Une activité sans public coché est « tout public » : elle reste visible quel que soit le public choisi.
+  const pourPublic = (a: Activite) => !publicChoisi || !a.publics.length || a.publics.includes(publicChoisi);
+  const garderActivite = (a: Activite) => (filtre === "toutes" || a.categorie_id === filtre) && pourPublic(a);
+  const garder = (o: Occurrence) => garderActivite(o.a);
+  const publicsUtilises = publicsCibles.filter((p) => toutes.some((o) => o.a.publics.includes(p) && o.s.date >= aujourdhui));
   const aVenir = toutes.filter((o) => o.s.date >= aujourdhui && garder(o));
   const utilisees = donnees.categories.filter((c) => !c.masquee && toutes.some((o) => o.a.categorie_id === c.id && o.s.date >= aujourdhui));
 
@@ -60,12 +65,21 @@ export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlan
             ))}
           </div>
         )}
+        {publicsUtilises.length > 0 && (
+          <div className="pl-filtres pl-filtres-public" role="group" aria-label={t.filtrerPublic}>
+            <span className="pl-filtres-titre">{t.filtrerPublic}</span>
+            <button type="button" aria-pressed={publicChoisi === null} onClick={() => setPublicChoisi(null)}>{t.tousPublics}</button>
+            {publicsUtilises.map((p) => (
+              <button key={p} type="button" aria-pressed={publicChoisi === p} onClick={() => setPublicChoisi(p)}>{t.publics[p]}</button>
+            ))}
+          </div>
+        )}
       </div>
 
       {vue === "liste" ? (
-        <VueListe activites={donnees.activites.filter((a) => filtre === "toutes" || a.categorie_id === filtre)} occurrences={aVenir}
+        <VueListe activites={donnees.activites.filter(garderActivite)} occurrences={aVenir}
           limite={ajouterJours(aujourdhui, semaines * 7)} plus={() => setSemaines((n) => n + SEMAINES_PAR_PAGE)}
-          maintenant={maintenant} categories={categories} lang={lang} vide={filtre === "toutes" ? t.aucune : t.aucuneFiltre} />
+          maintenant={maintenant} categories={categories} lang={lang} vide={filtre !== "toutes" ? t.aucuneFiltre : publicChoisi ? t.aucunPublic : t.aucune} />
       ) : (
         <Calendrier occurrences={toutes.filter(garder)} mois={mois ?? aujourdhui.slice(0, 7)} setMois={(m) => { setMois(m); setJour(null); }}
           jour={jour ?? (mois === null ? aujourdhui : null)} setJour={setJour} aujourdhui={aujourdhui} categories={categories} lang={lang} />
