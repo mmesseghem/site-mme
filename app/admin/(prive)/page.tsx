@@ -29,6 +29,13 @@ async function Tableau() {
           <strong>Activités</strong>
           <span className="admin-petit">Ajouter une activité, gérer les places.</span>
         </Link>
+        {(admin || profil.role === "contenu") && (
+          <Link className="admin-tuile" href="/admin/bandeau">
+            <span className="admin-surtitre">BANDEAU</span>
+            <strong>Message d&apos;alerte</strong>
+            <span className="admin-petit">Fermeture, congés, info urgente, en haut du site.</span>
+          </Link>
+        )}
         {admin && (
           <Link className="admin-tuile" href="/admin/medicaments">
             <span className="admin-surtitre">MÉDICAMENTS</span>

@@ -3,6 +3,8 @@
 // filtres par catégorie, puis la vitrine « Déjà réalisé » (activités terminées depuis moins de 12 mois).
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { avecDemonstration } from "@/lib/planning-demo";
 import { href, type Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
@@ -16,9 +18,13 @@ import type { DonneesPlanning } from "@/lib/planning-public";
 type Occurrence = { a: Activite; s: Seance };
 const SEMAINES_PAR_PAGE = 8;
 
-export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlanning; lang: Locale }) {
+export default function PlanningPublic({ donnees: recues, lang }: { donnees: DonneesPlanning; lang: Locale }) {
   const t = textesPlanning[lang];
   const maintenant = useMaintenant();
+  // Visite guidée : on ajoute l'activité de démonstration (temps fort avec inscription en ligne), pour la montrer.
+  const enVisite = useSearchParams().has("visite");
+  const jourDemo = enVisite ? maintenant?.date ?? null : null;
+  const donnees = useMemo(() => (jourDemo ? avecDemonstration(recues, jourDemo) : recues), [recues, jourDemo]);
   const [vue, setVue] = useState<"liste" | "calendrier">("liste");
   const [filtre, setFiltre] = useState<string>("toutes");
   const [publicChoisi, setPublicChoisi] = useState<PublicCible | null>(null);
@@ -96,7 +102,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
   const enCours = !o.s.annulee && o.s.date === maintenant.date && o.s.heureDebut <= maintenant.heure && (o.s.heureFin ?? o.s.heureDebut) > maintenant.heure;
   const lieu = o.a.lieu_type === "mme" ? (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : t.aLaMme) : (o.s.lieu ?? o.a.lieu);
   return (
-    <li className={`pl-ligne${o.s.annulee ? " pl-annulee" : ""}${o.a.temps_fort ? " pl-ligne-fort" : ""}`}>
+    <li data-visite={o.a.inscription_en_ligne ? "en-ligne" : undefined} className={`pl-ligne${o.s.annulee ? " pl-annulee" : ""}${o.a.temps_fort ? " pl-ligne-fort" : ""}`}>
       <span className="pl-tuile" style={c ? { background: couleurs[c.couleur].fond, color: couleurs[c.couleur].texte } : undefined}>
         <small>{formatDate(o.s.date, lang, { weekday: "short" })}</small>
         <b>{formatDate(o.s.date, lang, { day: "numeric" })}</b>
@@ -164,7 +170,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
           <h2 id="pl-forts" className="pl-partie-titre pl-partie-fort"><IconePlanning nom="etoile" taille={18} /> {t.neManquer}</h2>
           <ul className="pl-forts">
             {forts.map(({ a, s }) => (
-              <li key={a.id} className="pl-fort">
+              <li key={a.id} className="pl-fort" data-visite={a.inscription_en_ligne ? "en-ligne" : undefined}>
                 <span className="pl-tuile pl-tuile-fort">
                   <small>{formatDate(s.date, lang, { weekday: "short" })}</small>
                   <b>{formatDate(s.date, lang, { day: "numeric" })}</b>
@@ -197,7 +203,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
               const derniere = s.at(-1)?.date;
               const enCours = prochaine.date === auj && prochaine.heureDebut <= maintenant.heure && (prochaine.heureFin ?? prochaine.heureDebut) > maintenant.heure;
               return (
-                <li key={a.id} className="pl-ligne">
+                <li key={a.id} className="pl-ligne" data-visite={a.inscription_en_ligne ? "en-ligne" : undefined}>
                   <span className="pl-icone-ronde" style={c ? { background: couleurs[c.couleur].fond, color: couleurs[c.couleur].texte } : undefined}>
                     <IconePlanning nom={c?.icone ?? "repete"} />
                   </span>

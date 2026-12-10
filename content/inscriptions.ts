@@ -11,7 +11,7 @@ export type TextesInscription = {
   okEmail: string; okSansEmail: string; autre: string;
   erreurs: { requis: string; telephone: string; email: string; long: string; seance: string };
   erreurChamps: string; erreurTitre: string; erreurComplet: string; erreurFerme: string; erreurDoublon: string;
-  erreurTrop: string; erreurEnvoi: string; demoTitre: string; demo: string;
+  erreurTrop: string; erreurEnvoi: string; demoTitre: string; demo: string; demoVisiteTitre: string; demoVisite: string;
   rgpdTitre: string; rgpd: string; rgpdLien: string; consentement: string; erreurConsentement: string;
   cycleEntier: string;
   // E-mails
@@ -53,6 +53,7 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     erreurTrop: "Trop d'inscriptions depuis cet appareil. Réessayez dans une heure ou appelez l'accueil au 02 424 25 40.",
     erreurEnvoi: "Un problème technique est survenu. Réessayez ou appelez l'accueil au 02 424 25 40.",
     demoTitre: "Mode test", demo: "Le formulaire n'est pas encore relié à la base : aucune inscription n'a été enregistrée.",
+    demoVisiteTitre: "Démonstration", demoVisite: "En vrai, la personne serait maintenant inscrite (ou sur la liste d'attente) et recevrait une confirmation par e-mail avec un lien pour annuler. Ici, rien n'a été enregistré.",
     rgpdTitre: "Vos données",
     rgpd: "Votre nom, votre téléphone et votre e-mail servent uniquement à organiser cette activité. Seule l'équipe de la maison médicale les voit. Ils sont effacés 30 jours après l'activité.",
     rgpdLien: "Politique de confidentialité",
@@ -103,6 +104,7 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     erreurTrop: "Te veel inschrijvingen vanaf dit toestel. Probeer over een uur opnieuw of bel het onthaal op 02 424 25 40.",
     erreurEnvoi: "Er is een technisch probleem. Probeer opnieuw of bel het onthaal op 02 424 25 40.",
     demoTitre: "Testmodus", demo: "Het formulier is nog niet verbonden met de databank: er is geen inschrijving opgeslagen.",
+    demoVisiteTitre: "Demonstratie", demoVisite: "In het echt zou de persoon nu ingeschreven zijn (of op de wachtlijst staan) en een bevestiging per e-mail krijgen met een link om te annuleren. Hier is niets opgeslagen.",
     rgpdTitre: "Uw gegevens",
     rgpd: "Uw naam, telefoonnummer en e-mailadres dienen alleen om deze activiteit te organiseren. Alleen het team van het wijkgezondheidscentrum ziet ze. Ze worden 30 dagen na de activiteit gewist.",
     rgpdLien: "Privacybeleid",
@@ -153,6 +155,7 @@ export const textesInscription: Record<Locale, TextesInscription> = {
     erreurTrop: "Too many registrations from this device. Try again in an hour or call reception on 02 424 25 40.",
     erreurEnvoi: "A technical problem occurred. Try again or call reception on 02 424 25 40.",
     demoTitre: "Test mode", demo: "The form is not yet connected to the database: no registration was saved.",
+    demoVisiteTitre: "Demonstration", demoVisite: "In real use, the person would now be registered (or on the waiting list) and would receive an e-mail confirmation with a link to cancel. Here, nothing has been saved.",
     rgpdTitre: "Your data",
     rgpd: "Your name, phone number and email are used only to organise this activity. Only the health centre team can see them. They are deleted 30 days after the activity.",
     rgpdLien: "Privacy policy",
