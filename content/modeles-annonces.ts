@@ -18,6 +18,8 @@ export type ModeleAnnonce = {
   lien?: string;
   festif?: boolean;
   pages: PagePopup[];
+  /** Durée proposée à la création, en jours (21 par défaut). */
+  jours?: number;
 };
 
 export const modelesAnnonce = {
@@ -30,7 +32,7 @@ export const modelesAnnonce = {
       nl: "Overzichtelijker, in drie talen, met nieuwe functies: de activiteitenplanning, online inschrijven, het aanbod voor jonge kinderen op één pagina… Zin in een rondleiding?",
       en: "Clearer, in three languages, with new features: the activity schedule, online registration, early childhood on one page… Fancy a guided tour?",
     })],
-    bouton: "visite", festif: true, pages: ["accueil"],
+    bouton: "visite", festif: true, pages: ["accueil"], jours: 31,
   },
   campagne: {
     nom: "💉 Campagne de santé",

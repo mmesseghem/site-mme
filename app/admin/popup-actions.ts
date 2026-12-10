@@ -22,7 +22,7 @@ export async function creerAnnonce(modele?: CleModele) {
   const m: ModeleAnnonce | null = modele && modele in modelesAnnonce ? modelesAnnonce[modele] : null;
   const debut = new Date();
   debut.setSeconds(0, 0);
-  const fin = new Date(debut.getTime() + 21 * 86_400_000);
+  const fin = new Date(debut.getTime() + (m?.jours ?? 21) * 86_400_000);
   const ligne = {
     titre: m?.titre ?? textesVides(),
     blocs: (m?.blocs ?? []).map((b) => ({ ...b, id: crypto.randomUUID() })),
