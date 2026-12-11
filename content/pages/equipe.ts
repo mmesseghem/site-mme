@@ -4,7 +4,6 @@
 import type { PageTraduite } from "./types";
 
 const photoComptoir = { src: "/images/photos/accueil-comptoir.jpg", largeur: 1024, hauteur: 683 };
-const photoCabinet = { src: "/images/photos/cabinet-consultation.jpg", largeur: 1024, hauteur: 683 };
 const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, hauteur: 683 };
 
 const photoLogopedie = { src: "/images/photos/logopedie.jpg", largeur: 600, hauteur: 600, petite: true as const };
@@ -58,7 +57,17 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     fr: {
       soustitre: "Nos médecins généralistes à votre disposition",
       blocs: [
-        { t: "photo", alt: "Un cabinet de consultation de la maison médicale", ...photoCabinet },
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { initiales: "MN", nom: "Dr Magali Noki", role: "Médecin généraliste" },
+            { initiales: "JL", nom: "Dr Joseph Legros", role: "Médecin généraliste" },
+            { initiales: "DK", nom: "Dr Doris Kabore", role: "Médecin généraliste" },
+            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Médecin généraliste" },
+            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "Médecin assistante" },
+          ],
+        },
         { t: "p", texte: "Le pôle médical réunit des médecins généralistes et des médecins en spécialisation de médecine générale, en stage pour un à deux ans." },
         { t: "p", texte: "L'équipe : les docteurs Magali Noki, Joseph Legros, Doris Kabore et Victoria Daudre-Vignier, médecins généralistes, et le docteur Elodie Nkiemene, médecin assistante en médecine générale." },
         { t: "h2", texte: "Rendez-vous et visites à domicile" },
@@ -75,7 +84,17 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     nl: {
       soustitre: "Onze huisartsen staan voor u klaar",
       blocs: [
-        { t: "photo", alt: "Een consultatieruimte van het wijkgezondheidscentrum", ...photoCabinet },
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { initiales: "MN", nom: "Dr Magali Noki", role: "Huisarts" },
+            { initiales: "JL", nom: "Dr Joseph Legros", role: "Huisarts" },
+            { initiales: "DK", nom: "Dr Doris Kabore", role: "Huisarts" },
+            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "Huisarts" },
+            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "Huisarts in opleiding" },
+          ],
+        },
         { t: "p", texte: "Het artsenteam bestaat uit huisartsen en artsen in opleiding tot huisarts, die hier één tot twee jaar stage lopen." },
         { t: "p", texte: "Het team: dokter Magali Noki, dokter Joseph Legros, dokter Doris Kabore en dokter Victoria Daudre-Vignier, huisartsen, en dokter Elodie Nkiemene, arts in opleiding tot huisarts." },
         { t: "h2", texte: "Afspraken en huisbezoeken" },
@@ -92,7 +111,17 @@ export const pagesEquipe: Record<string, PageTraduite> = {
     en: {
       soustitre: "Our general practitioners are here for you",
       blocs: [
-        { t: "photo", alt: "A consultation room at the health centre", ...photoCabinet },
+        {
+          t: "portraits",
+          cote: true,
+          items: [
+            { initiales: "MN", nom: "Dr Magali Noki", role: "General practitioner" },
+            { initiales: "JL", nom: "Dr Joseph Legros", role: "General practitioner" },
+            { initiales: "DK", nom: "Dr Doris Kabore", role: "General practitioner" },
+            { initiales: "VD", nom: "Dr Victoria Daudre-Vignier", role: "General practitioner" },
+            { initiales: "EN", nom: "Dr Elodie Nkiemene", role: "GP trainee" },
+          ],
+        },
         { t: "p", texte: "The medical team brings together general practitioners and doctors training to become GPs, who spend one to two years with us." },
         { t: "p", texte: "The team: Dr Magali Noki, Dr Joseph Legros, Dr Doris Kabore and Dr Victoria Daudre-Vignier, general practitioners, and Dr Elodie Nkiemene, GP trainee." },
         { t: "h2", texte: "Appointments and home visits" },
