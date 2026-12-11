@@ -2129,3 +2129,7 @@ img {
 .annonce-page .titre-page {
   margin-bottom: 24px;
 }
+
+/* Planning : filtre « Pour qui ? » (0010, 10/12/2026), sous les catégories. */
+.pl-filtres-public { flex-basis: 100%; align-items: center; }
+.pl-filtres-titre { font-family: var(--titres); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--gris, #5E5F62); margin-right: 4px; }
