@@ -1,5 +1,6 @@
 // Textes du formulaire de demande de médicaments, dans les trois langues.
 // Mention RGPD validée par Michaël le 26/11/2026 ; version avec copie de secours de 30 jours (branche espace-admin).
+// Lien vers la politique de confidentialité ajouté le 8/12/2026 (à fusionner après la page, n°27).
 import type { Locale } from "@/lib/i18n";
 
 const fr = {
@@ -16,6 +17,7 @@ const fr = {
   consentement:
     "J'accepte que ces informations soient envoyées à l'équipe médicale de la maison médicale pour traiter ma demande.",
   rgpdTitre: "Vos données",
+  rgpdLien: "Tout savoir sur vos données : politique de confidentialité",
   rgpd:
     "Les informations de ce formulaire sont envoyées par e-mail à l'équipe de la Maison Médicale Esseghem ASBL, uniquement pour préparer votre prescription. Si vous indiquez votre adresse e-mail, vous recevez un accusé de réception, qui ne reprend pas le contenu de votre demande. Une copie de secours est conservée de façon sécurisée pendant 30 jours (pour retrouver une demande si un e-mail se perd), puis effacée automatiquement ; seul l'administrateur du site peut la consulter. Pour toute question sur vos données, ou pour exercer vos droits (accès, rectification, effacement), écrivez à info@mmesseghem.be.",
   obligatoire: "obligatoire",
@@ -75,6 +77,7 @@ const nl: TextesFormulaire = {
   consentement:
     "Ik ga ermee akkoord dat deze gegevens naar het medisch team van het wijkgezondheidscentrum worden gestuurd om mijn aanvraag te behandelen.",
   rgpdTitre: "Uw gegevens",
+  rgpdLien: "Alles over uw gegevens: privacybeleid",
   rgpd:
     "De gegevens van dit formulier worden per e-mail naar het team van Maison Médicale Esseghem vzw gestuurd, uitsluitend om uw voorschrift klaar te maken. Als u uw e-mailadres opgeeft, ontvangt u een ontvangstbevestiging, zonder de inhoud van uw aanvraag. Een reservekopie wordt 30 dagen beveiligd bewaard (om een aanvraag terug te vinden als een e-mail verloren gaat) en daarna automatisch gewist; alleen de beheerder van de website kan ze inkijken. Voor vragen over uw gegevens, of om uw rechten uit te oefenen (inzage, verbetering, wissing), schrijft u naar info@mmesseghem.be.",
   obligatoire: "verplicht",
@@ -131,6 +134,7 @@ const en: TextesFormulaire = {
   aideMedicaments: "For each medicine: the name, the dose, the manufacturer if needed, and the number of tablets or the box size.",
   consentement: "I agree that this information will be sent to the health centre's medical team to process my request.",
   rgpdTitre: "Your data",
+  rgpdLien: "All about your data: privacy policy",
   rgpd:
     "The information in this form is sent by email to the team of Maison Médicale Esseghem ASBL, only to prepare your prescription. If you give your email address, you receive an acknowledgement of receipt, which does not repeat the content of your request. A backup copy is kept securely for 30 days (to recover a request if an email gets lost), then deleted automatically; only the site administrator can view it. For any question about your data, or to exercise your rights (access, correction, deletion), write to info@mmesseghem.be.",
   obligatoire: "required",
