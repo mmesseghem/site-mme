@@ -898,6 +898,10 @@ img {
   .contenu h2 {
     clear: both;
   }
+  /* Après une colonne de portraits à droite, les titres continuent à côté (pas de grand vide). */
+  .contenu .portraits-cote ~ h2 {
+    clear: none;
+  }
 }
 .contenu-lien a {
   font-weight: 600;
@@ -1732,6 +1736,8 @@ img {
 .portraits li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .portraits img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; box-shadow: 0 0 0 6px var(--fond-rose); transition: transform 0.35s ease; }
 .portraits li:nth-child(even) img { box-shadow: 0 0 0 6px var(--fond-vert); }
+.portrait-initiales { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; margin-bottom: 12px; background: var(--blanc); color: var(--bordeaux); border: 2px solid currentColor; font-family: var(--titres); font-weight: 600; font-size: 38px; box-shadow: 0 0 0 6px var(--fond-rose); }
+.portraits li:nth-child(even) .portrait-initiales { color: var(--vert); box-shadow: 0 0 0 6px var(--fond-vert); }
 @media (prefers-reduced-motion: no-preference) { .portraits li:hover img { transform: scale(1.06) rotate(-3deg); } }
 .portrait-nom { font-family: var(--titres); font-weight: 600; color: var(--bordeaux); }
 .portrait-role { font-size: 14px; color: var(--gris); }
@@ -1855,7 +1861,8 @@ img {
 
 /* Portraits sur le côté (Actrices en santé, 4/12/2026) : à droite du texte, qui les entoure */
 .portraits.portraits-cote { float: right; clear: right; width: auto; grid-template-columns: repeat(2, 130px); gap: 16px; margin: 4px 0 20px 32px; }
-.portraits.portraits-cote img { width: 112px; height: 112px; }
+.portraits.portraits-cote img, .portraits.portraits-cote .portrait-initiales { width: 112px; height: 112px; }
+.portraits.portraits-cote .portrait-initiales { font-size: 30px; }
 @media (max-width: 640px) {
   .portraits.portraits-cote { float: none; margin: 8px auto 24px; justify-content: center; }
 }
@@ -2136,3 +2143,15 @@ img {
 
 /* Lien « S'inscrire en ligne » sous la mention d'inscription (11/12/2026) */
 .pl-lien-inscrire { font-weight: 600; color: var(--vert-texte, #137A39); }
+
+/* Grand écran : une page avec des portraits sur le côté utilise toute la largeur.
+   Le texte garde une largeur confortable à lire ; les portraits (et la photo) vont dans l'espace à droite,
+   en une seule colonne verticale quand il y a 4 personnes ou plus (Médecine générale). */
+@media (min-width: 1100px) {
+  .contenu:has(> .portraits-cote) { max-width: none; }
+  .contenu:has(> .portraits-cote) > :not(.portraits-cote):not(.contenu-photo) { max-width: 46rem; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) { grid-template-columns: 180px; gap: 18px; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) img,
+  .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { width: 96px; height: 96px; }
+  .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { font-size: 26px; }
+}

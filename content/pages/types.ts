@@ -17,7 +17,8 @@ export type Bloc =
   | { t: "photo"; src: string; alt: string; largeur: number; hauteur: number; petite?: true; mini?: true; grande?: true }
   | { t: "dates"; items: { date: string; titre?: string; texte: string }[] }
   // Portraits : petite grille de photos avec nom et fonction (accord de chaque personne requis).
-  | { t: "portraits"; cote?: true; items: { src: string; alt: string; nom: string; role: string }[] }
+  // Sans photo (pas encore d'accord écrit) : un rond avec les initiales.
+  | { t: "portraits"; cote?: true; items: { src?: string; alt?: string; initiales?: string; nom: string; role: string }[] }
   // Paragraphe accompagné d'un portrait rond (nom et fonction) à côté du texte.
   // Carte « personne » (option A, 3/12/2026) : titre de la mission, texte, grand portrait rond et étiquette nom · fonction ;
   // les cartes alternent gauche / droite et rose / vert.
