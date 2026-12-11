@@ -9,7 +9,7 @@ import { nettoyerBlocs, nettoyerTextes } from "@/lib/admin/nettoyage";
 import { traduire as traduireDeepL } from "@/lib/traduction";
 import { langues, photosManquantes, type Textes } from "@/lib/newsletter";
 import {
-  bornes, couleurs, detailManquants, estDate, estHeure, languesManquantesActivite, maintenantBruxelles, regleParDefaut, seances, MAX_SEANCES,
+  bornes, couleurs, detailManquants, publicsCibles, estDate, estHeure, languesManquantesActivite, maintenantBruxelles, regleParDefaut, seances, MAX_SEANCES,
   type Activite, type Categorie, type Couleur, type Exception, type Pause, type Repetition,
 } from "@/lib/planning";
 import { iconesCategories } from "@/components/IconesPlanning";
@@ -17,7 +17,7 @@ import { iconesCategories } from "@/components/IconesPlanning";
 const rolesEdition = ["administrateur", "contenu"] as const;
 export type Resultat = { ok?: string; erreur?: string };
 
-const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, lieu_type, lieu, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
+const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
 const texteCourt = (s: unknown, max: number) => (typeof s === "string" ? s.trim().slice(0, max) : "");
 const heure = (s: unknown) => (typeof s === "string" && estHeure(s.slice(0, 5)) ? s.slice(0, 5) : null);
 
@@ -74,6 +74,7 @@ function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivi
     blocs: nettoyerBlocs(a.blocs),
     categorie_id: typeof a.categorie_id === "string" && /^[0-9a-f-]{36}$/.test(a.categorie_id) ? a.categorie_id : null,
     public_vise: nettoyerTextes(a.public_vise, 120),
+    publics: Array.isArray(a.publics) ? publicsCibles.filter((p) => a.publics!.includes(p)) : [],
     lieu_type: a.lieu_type === "ailleurs" ? ("ailleurs" as const) : ("mme" as const),
     lieu: texteCourt(a.lieu, 200) || null,
     gratuit: a.gratuit !== false,

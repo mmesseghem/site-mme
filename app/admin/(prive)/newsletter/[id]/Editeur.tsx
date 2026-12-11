@@ -3,7 +3,8 @@
 import { useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import { langues, languesManquantes, libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Numero, type Textes, type TypeBloc } from "@/lib/newsletter";
-import { enregistrer, proposerTraduction, publier, supprimerBrouillon } from "../../../newsletter-actions";
+import { apercuEmail, enregistrer, proposerTraduction, publier, supprimerBrouillon } from "../../../newsletter-actions";
+import EnvoiEmail from "./EnvoiEmail";
 import BlocPhotos from "./BlocPhotos";
 import ApercuNumero from "@/components/ApercuNumero";
 
@@ -18,6 +19,8 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
   const [aRelire, setARelire] = useState<Locale[]>([]);
   const [modifie, setModifie] = useState(false);
   const [enCours, demarrer] = useTransition();
+  const [vue, setVue] = useState<"site" | "email">("site");
+  const [htmlEmail, setHtmlEmail] = useState<string | null>(null);
 
   const manquantes = languesManquantes({ titre, blocs });
   const sansPhoto = photosManquantes({ blocs });
@@ -146,13 +149,30 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
               )}
             </>
           )}
+          {!lectureSeule && <EnvoiEmail id={numero.id} publie={statut === "publiee"} modifie={modifie} langueDepart={langue} />}
         </aside>
       </div>
 
-      <h2 style={{ fontFamily: "var(--titres)", margin: "12px 0 0" }}>Aperçu ({nomsLangues[langue]})</h2>
-      <div style={{ border: "1px dashed var(--bordure)", borderRadius: 16, padding: 8 }}>
-        <ApercuNumero titre={titre[langue]} blocs={blocs} langue={langue} numero={numero.numero} />
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "12px 0 0" }}>
+        <h2 style={{ fontFamily: "var(--titres)", margin: 0 }}>Aperçu ({nomsLangues[langue]})</h2>
+        <div role="group" aria-label="Type d'aperçu" style={{ display: "flex", gap: 6 }}>
+          <button type="button" className={vue === "site" ? "admin-bouton" : "admin-bouton-contour"} aria-pressed={vue === "site"} onClick={() => setVue("site")}>Sur le site</button>
+          <button type="button" className={vue === "email" ? "admin-bouton" : "admin-bouton-contour"} aria-pressed={vue === "email"} disabled={enCours}
+            onClick={() => demarrer(async () => { const r = await apercuEmail(titre, blocs, langue, numero.numero); setHtmlEmail(r.html ?? null); setVue("email"); })}>
+            Dans une boîte mail
+          </button>
+        </div>
       </div>
+      {vue === "site" ? (
+        <div style={{ border: "1px dashed var(--bordure)", borderRadius: 16, padding: 8 }}>
+          <ApercuNumero titre={titre[langue]} blocs={blocs} langue={langue} numero={numero.numero} />
+        </div>
+      ) : (
+        <>
+          <p className="admin-petit" style={{ margin: 0 }}>Aperçu de l&apos;e-mail tel qu&apos;il partira (version de l&apos;éditeur). Après un changement, recliquez sur « Dans une boîte mail ».</p>
+          <iframe title="Aperçu de l'e-mail" srcDoc={htmlEmail ?? ""} sandbox="" style={{ width: "100%", maxWidth: 680, height: 900, border: "1px dashed var(--bordure)", borderRadius: 16, background: "#F6EEEE" }} />
+        </>
+      )}
     </>
   );
 }

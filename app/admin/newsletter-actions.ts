@@ -6,7 +6,12 @@ import { exigerSession } from "@/lib/admin/session";
 import { traduire as traduireDeepL } from "@/lib/traduction";
 import { nettoyerBlocs, nettoyerTextes } from "@/lib/admin/nettoyage";
 import { retirerMetadonnees } from "@/lib/admin/jpeg";
-import { languesManquantes, photosManquantes, RANGEMENT_IMAGES, type Bloc, type Numero, type Textes } from "@/lib/newsletter";
+import { langues, languesManquantes, photosManquantes, RANGEMENT_IMAGES, type Bloc, type Numero, type Textes } from "@/lib/newsletter";
+import { emailNewsletter } from "@/lib/newsletter-email";
+import { envoyerEmail, mailjetConfigure } from "@/lib/mailjet";
+import { campagnesConfigurees, envoyerCampagne, listesMailjet, type Liste } from "@/lib/mailjet-campagnes";
+import type { Locale } from "@/lib/i18n";
+import { clientService, serviceConfigure } from "@/lib/supabase/service";
 
 const rolesEdition = ["administrateur", "contenu"] as const;
 export type Resultat = { ok?: string; erreur?: string };
@@ -80,7 +85,7 @@ export async function publier(id: string): Promise<Resultat> {
     .update({ statut: "publiee", numero, publiee_le: new Date().toISOString() }).eq("id", id);
   if (error) return { erreur: "La publication a échoué." };
   updateTag("newsletters");
-  return { ok: `Numéro ${numero} publié sur le site. (L'envoi par e-mail sera branché avec la liste Mailjet.)` };
+  return { ok: `Numéro ${numero} publié sur le site. Vous pouvez maintenant l'envoyer par e-mail (encadré « Envoi par e-mail »).` };
 }
 
 export async function supprimerBrouillon(id: string) {
@@ -106,4 +111,59 @@ export async function televerserImage(form: FormData): Promise<{ chemin?: string
   const { error } = await supabase.storage.from(RANGEMENT_IMAGES).upload(chemin, propre, { contentType: "image/jpeg", upsert: false });
   if (error) return { erreur: "La photo n'a pas pu être enregistrée. Réessayez." };
   return { chemin };
+}
+
+/** Version e-mail du numéro tel qu'il est dans l'éditeur (pour l'aperçu, rien n'est envoyé). */
+export async function apercuEmail(titre: Textes, blocs: Bloc[], langue: Locale, numero: number | null): Promise<{ html?: string; erreur?: string }> {
+  const { refuse } = await exigerSession();
+  if (refuse) return { erreur: "Accès refusé." };
+  const propre = { titre: nettoyerTextes(titre, 200), blocs: nettoyerBlocs(blocs) };
+  return { html: emailNewsletter({ titre: propre.titre[langue], blocs: propre.blocs, langue, numero, mode: "essai" }).html };
+}
+
+/** E-mail de test : envoyé uniquement à l'adresse de la personne connectée (compte Mailjet du site). */
+export async function envoyerTest(id: string, langue: Locale): Promise<Resultat> {
+  const { supabase, refuse } = await exigerSession([...rolesEdition]);
+  if (refuse) return { erreur: "Votre rôle ne permet pas d'envoyer la newsletter." };
+  const { data: moi } = await supabase.auth.getUser();
+  const adresse = moi.user?.email;
+  if (!adresse) return { erreur: "Adresse e-mail du compte introuvable." };
+  const { data: n } = await supabase.from("newsletters").select("id, numero, titre, blocs, statut").eq("id", id).maybeSingle<Numero>();
+  if (!n) return { erreur: "Numéro introuvable." };
+  if (!n.titre[langue]?.trim()) return { erreur: `Le titre manque en ${langue.toUpperCase()}.` };
+  if (!mailjetConfigure()) return { erreur: "Envoi d'e-mails non configuré (réglages Mailjet dans Vercel)." };
+  const { html, texte } = emailNewsletter({ titre: n.titre[langue], blocs: n.blocs, langue, numero: n.numero, mode: "essai" });
+  const ok = await envoyerEmail({ a: adresse, sujet: `[TEST] ${n.titre[langue]}`, texte, html });
+  return ok ? { ok: `E-mail de test envoyé à ${adresse} (${langue.toUpperCase()}). Enregistrez d'abord vos changements : le test part de la version enregistrée.` }
+    : { erreur: "Mailjet a refusé l'envoi du test. Réessayez dans quelques minutes." };
+}
+
+/** Listes Mailjet du compte principal (null = pas encore configuré). */
+export async function listesPourEnvoi(): Promise<{ listes: Liste[] | null; configure: boolean }> {
+  const { refuse } = await exigerSession([...rolesEdition]);
+  if (refuse) return { listes: null, configure: false };
+  return { listes: await listesMailjet(), configure: campagnesConfigurees() };
+}
+
+/** Envoi aux inscrits d'une liste Mailjet, dans une langue. Le numéro doit être publié sur le site. */
+export async function envoyerAuxInscrits(id: string, langue: Locale, listeId: number, inscritsAnnonces: number): Promise<Resultat> {
+  const { supabase, profil, refuse } = await exigerSession([...rolesEdition]);
+  if (refuse) return { erreur: "Votre rôle ne permet pas d'envoyer la newsletter." };
+  if (!langues.includes(langue) || !Number.isInteger(listeId) || listeId <= 0) return { erreur: "Choix invalide." };
+  const { data: n } = await supabase.from("newsletters").select("id, numero, titre, blocs, statut").eq("id", id).maybeSingle<Numero>();
+  if (!n) return { erreur: "Numéro introuvable." };
+  if (n.statut !== "publiee" || !n.numero) return { erreur: "Publiez d'abord le numéro sur le site : l'e-mail renvoie vers sa page." };
+  const listes = await listesMailjet();
+  const liste = listes?.find((x) => x.id === listeId);
+  if (!liste) return { erreur: "Liste Mailjet introuvable." };
+  // Le nombre a pu changer entre l'affichage et la confirmation : on redemande si c'est le cas.
+  if (liste.inscrits !== inscritsAnnonces) return { erreur: `La liste compte maintenant ${liste.inscrits} inscrits : vérifiez et confirmez à nouveau.` };
+  const { html, texte } = emailNewsletter({ titre: n.titre[langue], blocs: n.blocs, langue, numero: n.numero, mode: "envoi" });
+  const r = await envoyerCampagne({ numero: n.numero, langue, listeId, sujet: n.titre[langue], html, texte });
+  if (!r.ok) return { erreur: r.erreur };
+  // Trace dans le journal (lecture réservée à l'administrateur) : qui a envoyé quoi, à quelle liste.
+  if (serviceConfigure())
+    await clientService().from("journal").insert({ qui: profil.id, action: "newsletter : envoi e-mail",
+      detail: { numero: n.numero, langue, liste: liste.nom, inscrits: liste.inscrits } }).then(() => undefined, () => undefined);
+  return { ok: `Envoi lancé : numéro ${n.numero} en ${langue.toUpperCase()} vers « ${liste.nom} » (${liste.inscrits} inscrits). Mailjet l'envoie dans les minutes qui suivent ; les statistiques sont dans Mailjet.` };
 }
