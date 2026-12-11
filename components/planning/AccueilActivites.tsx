@@ -55,7 +55,7 @@ export default function AccueilActivites({ activites, categories, lang }: { acti
               <Link href={href(lang, `/actions/planning/${a.id}`)}>{a.titre[lang]}</Link>
               <span>
                 {capitaliser(formatDate(s.date, lang, { weekday: "long", day: "numeric", month: "long" }))} · {formatHeure(s.heureDebut, lang)}
-                {a.inscription_requise ? ` · ${placesRestantes(a, s.dateOrigine) === 0 ? (a.inscription_en_ligne && a.liste_attente ? t.completAttente : t.complet) : placesRestantes(a, s.dateOrigine) !== null ? t.restantes(placesRestantes(a, s.dateOrigine)!, a.places) : a.inscription_avant ? t.inscriptionAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionObligatoire}` : ""}
+                {a.inscription_requise ? ` · ${placesRestantes(a, s.dateOrigine) === 0 ? (a.inscription_en_ligne && a.liste_attente ? t.completAttente : t.complet) : placesRestantes(a, s.dateOrigine) !== null ? t.restantes(placesRestantes(a, s.dateOrigine)!, a.places) : a.inscription_en_ligne && !a.inscriptions_fermees ? (a.inscription_avant ? t.inscriptionEnLigneAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionEnLigne) : a.inscription_avant ? t.inscriptionAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionObligatoire}` : ""}
               </span>
             </span>
             <span className="pl-etiquette pl-etiquette-fort">{s.date === auj ? t.aujourdhui : s.date === demain ? t.demain : t.tempsFort}</span>

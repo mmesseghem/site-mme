@@ -4,7 +4,7 @@
 // Les dates suivent le jour réel (6 mardis à partir de la semaine prochaine) ; la 1re séance est complète
 // avec une liste d'attente, les suivantes ont encore des places : on voit les deux cas.
 // Pendant la visite guidée, elle apparaît aussi dans le planning (« À ne pas manquer »), où elle mène à sa page de démonstration.
-import { seances, type Activite, type Categorie } from "@/lib/planning";
+import { inscriptionsOuvertes, seances, tempsFortAnnonce, type Activite, type Categorie } from "@/lib/planning";
 
 const t = (fr: string, nl: string, en: string) => ({ fr, nl, en });
 
@@ -70,4 +70,24 @@ export function avecDemonstration<T extends { activites: Activite[]; categories:
     activites: [...donnees.activites.filter((a) => a.id !== "demonstration"), demo],
     categories: donnees.categories.some((c) => c.id === categorieDemo.id) ? donnees.categories : [...donnees.categories, categorieDemo],
   };
+}
+
+/**
+ * Vraie activité à montrer pendant la visite guidée pour l'inscription en ligne : publiée, inscriptions ouvertes,
+ * avec une séance à venir. Les temps forts déjà annoncés passent en premier, puis la séance la plus proche.
+ * null s'il n'y en a aucune : la visite montre alors l'activité de démonstration.
+ */
+export function activitePourVisite(activites: Activite[], aujourdhui: string): Activite | null {
+  const candidates = activites
+    .filter((a) => a.id !== "demonstration" && inscriptionsOuvertes(a, aujourdhui))
+    .map((a) => ({ a, prochaine: seances(a).find((s) => !s.annulee && s.date >= aujourdhui)?.date ?? null, fort: Boolean(tempsFortAnnonce(a, aujourdhui)) }))
+    .filter((x) => x.prochaine !== null)
+    .sort((x, y) => Number(y.fort) - Number(x.fort) || x.prochaine!.localeCompare(y.prochaine!));
+  return candidates[0]?.a ?? null;
+}
+
+/** Faut-il ajouter l'activité de démonstration au planning pendant la visite ? Seulement s'il manque de vrais exemples. */
+export function demonstrationUtile(activites: Activite[], aujourdhui: string): boolean {
+  const tempsFort = activites.some((a) => tempsFortAnnonce(a, aujourdhui));
+  return !tempsFort || !activitePourVisite(activites, aujourdhui);
 }
