@@ -1,7 +1,8 @@
 // Visite guidée complète du site (components/VisiteGuidee.tsx), en FR/NL/EN.
 // Elle passe de page en page. Chaque étape :
-// - `page` : adresse sans la langue ("" = accueil, "/actions/planning"…). Pour l'inscription en ligne, la visite montre
-//   une activité de DÉMONSTRATION (/actions/planning/demonstration, hors base, rien n'est enregistré) ;
+// - `page` : adresse sans la langue ("" = accueil, "/actions/planning"…). PAGE_ACTIVITE = la page d'une VRAIE activité
+//   avec inscription en ligne ouverte (choisie au moment de la visite, temps forts d'abord) ; s'il n'y en a aucune,
+//   l'activité de DÉMONSTRATION (/actions/planning/demonstration, hors base, rien n'est enregistré), avec `textesDemo` ;
 // - `cibles` : zones à mettre en évidence (sélecteurs CSS ; la première visible est utilisée, sinon bulle au centre) ;
 // - `chapitre` : repère affiché au-dessus du titre.
 // La visite vise des zones de mise en page, jamais des textes précis : elle suit d'elle-même les changements de contenu
@@ -9,7 +10,15 @@
 import type { Locale } from "@/lib/i18n";
 
 export type Chapitre = "accueil" | "equipe" | "pratique" | "planning" | "activite" | "petiteEnfance" | "maison";
-export type EtapeVisite = { page: string; cibles: string[]; chapitre: Chapitre; textes: Record<Locale, [string, string]>; fete?: boolean };
+export type EtapeVisite = {
+  page: string; cibles: string[]; chapitre: Chapitre; textes: Record<Locale, [string, string]>; fete?: boolean;
+  /** Textes pour l'activité de démonstration (étapes PAGE_ACTIVITE, quand aucune vraie activité ne convient). */
+  textesDemo?: Record<Locale, [string, string]>;
+};
+
+/** Étape sur la page d'une vraie activité avec inscription en ligne (ou la démonstration à défaut). */
+export const PAGE_ACTIVITE = "@activite";
+export const PAGE_DEMONSTRATION = "/actions/planning/demonstration";
 
 const dv = (nom: string) => `[data-visite="${nom}"]`;
 
@@ -123,9 +132,9 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["Filter by category", "Each activity has a category with its own colour and icon: show only what interests you."],
   } },
   { page: "/actions/planning", cibles: [".pl-partie:has(#pl-forts)"], chapitre: "planning", textes: {
-    fr: ["À ne pas manquer", "Les temps forts (événements exceptionnels) sont mis en avant ici et sur l'accueil, deux mois à l'avance, avec les places restantes quand on s'inscrit en ligne. Pendant la visite, une activité de démonstration y figure en exemple."],
-    nl: ["Niet te missen", "De hoogtepunten (uitzonderlijke evenementen) worden hier en op de startpagina twee maanden vooraf in de kijker gezet, met de resterende plaatsen als u online kunt inschrijven. Tijdens de rondleiding staat er een demonstratieactiviteit als voorbeeld."],
-    en: ["Don't miss", "Highlights (special events) are featured here and on the home page, two months ahead, with remaining places when online registration is open. During the tour, a demonstration activity is shown as an example."],
+    fr: ["À ne pas manquer", "Les temps forts (événements exceptionnels) sont mis en avant ici et sur l'accueil, deux mois à l'avance, avec les places restantes quand on s'inscrit en ligne. S'il n'y en a pas encore, la visite ajoute une activité de démonstration en exemple."],
+    nl: ["Niet te missen", "De hoogtepunten (uitzonderlijke evenementen) worden hier en op de startpagina twee maanden vooraf in de kijker gezet, met de resterende plaatsen als u online kunt inschrijven. Zijn er nog geen, dan voegt de rondleiding een demonstratieactiviteit toe als voorbeeld."],
+    en: ["Don't miss", "Highlights (special events) are featured here and on the home page, two months ahead, with remaining places when online registration is open. If there are none yet, the tour adds a demonstration activity as an example."],
   } },
   { page: "/actions/planning", cibles: [".pl-partie:has(#pl-hebdo)"], chapitre: "planning", textes: {
     fr: ["Chaque semaine", "Les activités régulières, avec leur jour et leur heure. « En ce moment » s'affiche pendant qu'une activité a lieu."],
@@ -133,18 +142,30 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["Every week", "Regular activities, with their day and time. A label shows when an activity is happening right now."],
   } },
 
-  // ---------- Fiche d'une activité ----------
-  { page: "/actions/planning/demonstration", cibles: [".pl-fiche-tete"], chapitre: "activite", textes: {
+  // ---------- Fiche d'une activité (vraie activité avec inscription en ligne, sinon démonstration) ----------
+  { page: PAGE_ACTIVITE, cibles: [".pl-fiche-tete"], chapitre: "activite", textes: {
+    fr: ["Nouveau : l'inscription en ligne", "Pour certaines activités, comme celle-ci, on s'inscrit directement sur le site ; les places restantes se mettent à jour toutes seules. Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel."],
+    nl: ["Nieuw: online inschrijven", "Voor sommige activiteiten, zoals deze, schrijft u zich rechtstreeks via de website in; de resterende plaatsen worden vanzelf bijgewerkt. Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs."],
+    en: ["New: online registration", "For some activities, like this one, you can register directly on the website; remaining places update automatically. Each activity has its own page: description, photos, who leads it, who it is for, any price."],
+  }, textesDemo: {
     fr: ["Nouveau : l'inscription en ligne", "Pour certaines activités, on s'inscrit directement sur le site ; les places restantes se mettent à jour toutes seules. Voici une activité imaginaire, pour la démonstration. Chaque activité a sa page : description, photos, qui l'anime, pour qui, prix éventuel."],
     nl: ["Nieuw: online inschrijven", "Voor sommige activiteiten schrijft u zich rechtstreeks via de website in; de resterende plaatsen worden vanzelf bijgewerkt. Hier een denkbeeldige activiteit, voor de demonstratie. Elke activiteit heeft een eigen pagina: beschrijving, foto's, wie ze begeleidt, voor wie, eventuele prijs."],
     en: ["New: online registration", "For some activities, you can register directly on the website; remaining places update automatically. Here is an imaginary activity, for the demonstration. Each activity has its own page: description, photos, who leads it, who it is for, any price."],
   } },
-  { page: "/actions/planning/demonstration", cibles: [".pl-fiche-infos"], chapitre: "activite", textes: {
+  { page: PAGE_ACTIVITE, cibles: [".pl-fiche-infos"], chapitre: "activite", textes: {
+    fr: ["Infos pratiques et dates", "Lieu, horaires et prochaines dates (séances annulées ou déplacées bien indiquées). « Ajouter à mon agenda » les met dans le calendrier du téléphone."],
+    nl: ["Praktische info en data", "Plaats, uren en volgende data (geannuleerde of verplaatste sessies duidelijk aangegeven). \"Toevoegen aan mijn agenda\" zet ze in de agenda van uw smartphone."],
+    en: ["Practical details and dates", "Place, times and next dates (cancelled or moved sessions clearly shown). \"Add to my calendar\" puts them in your phone's calendar."],
+  }, textesDemo: {
     fr: ["Infos pratiques et dates", "Lieu, horaires et prochaines dates (séances annulées ou déplacées bien indiquées). Sur les vraies activités, « Ajouter à mon agenda » les met dans le calendrier du téléphone."],
     nl: ["Praktische info en data", "Plaats, uren en volgende data (geannuleerde of verplaatste sessies duidelijk aangegeven). Bij echte activiteiten zet \"Toevoegen aan mijn agenda\" ze in de agenda van uw smartphone."],
     en: ["Practical details and dates", "Place, times and next dates (cancelled or moved sessions clearly shown). On real activities, \"Add to my calendar\" puts them in your phone's calendar."],
   } },
-  { page: "/actions/planning/demonstration", cibles: [".pl-inscrire"], chapitre: "activite", textes: {
+  { page: PAGE_ACTIVITE, cibles: [".pl-inscrire"], chapitre: "activite", textes: {
+    fr: ["S'inscrire", "On choisit sa séance s'il y en a plusieurs, puis nom, prénom, téléphone, et un e-mail si on le souhaite (confirmation et lien pour annuler). Quand c'est complet, liste d'attente automatique : si une place se libère, la personne suivante est prévenue et a 48 heures pour confirmer. Attention : ce formulaire est réel, une inscription envoyée ici compte vraiment."],
+    nl: ["Inschrijven", "U kiest een sessie als er meerdere zijn, dan naam, voornaam, telefoon, en eventueel een e-mailadres (bevestiging en link om te annuleren). Is het volzet, dan is er een automatische wachtlijst: komt er een plaats vrij, dan krijgt de volgende persoon bericht en heeft 48 uur om te bevestigen. Let op: dit formulier is echt, een inschrijving hier telt echt."],
+    en: ["Registering", "Choose a session if there are several, then surname, first name, phone, and an e-mail if wished (confirmation and a link to cancel). When it is full, there is an automatic waiting list: if a place frees up, the next person is notified and has 48 hours to confirm. Please note: this form is real, a registration sent here really counts."],
+  }, textesDemo: {
     fr: ["S'inscrire", "On choisit sa séance : ici, la première est complète (liste d'attente), les autres ont encore des places. Puis nom, prénom, téléphone, et un e-mail si on le souhaite (confirmation et lien pour annuler). Liste d'attente automatique : quand une place se libère, la personne suivante est prévenue et a 48 heures pour confirmer. L'organisateur·rice est averti·e des changements et suit les inscrits dans l'espace d'administration (liste imprimable)."],
     nl: ["Inschrijven", "U kiest een sessie: hier is de eerste volzet (wachtlijst), de andere hebben nog plaats. Dan naam, voornaam, telefoon, en eventueel een e-mailadres (bevestiging en link om te annuleren). Automatische wachtlijst: komt er een plaats vrij, dan krijgt de volgende persoon bericht en heeft 48 uur om te bevestigen. De organisator wordt verwittigd bij wijzigingen en volgt de inschrijvingen in de beheeromgeving (afdrukbare lijst)."],
     en: ["Registering", "Choose a session: here the first is full (waiting list), the others still have places. Then surname, first name, phone, and an e-mail if wished (confirmation and a link to cancel). Automatic waiting list: when a place frees up, the next person is notified and has 48 hours to confirm. The organiser is notified of changes and follows registrations in the admin area (printable list)."],
