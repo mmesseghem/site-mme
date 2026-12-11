@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { avecDemonstration } from "@/lib/planning-demo";
+import { avecDemonstration, demonstrationUtile } from "@/lib/planning-demo";
 import { href, type Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
@@ -21,10 +21,14 @@ const SEMAINES_PAR_PAGE = 8;
 export default function PlanningPublic({ donnees: recues, lang }: { donnees: DonneesPlanning; lang: Locale }) {
   const t = textesPlanning[lang];
   const maintenant = useMaintenant();
-  // Visite guidée : on ajoute l'activité de démonstration (temps fort avec inscription en ligne), pour la montrer.
+  // Visite guidée : on montre les vraies activités ; l'activité de démonstration (temps fort avec inscription en ligne)
+  // ne s'ajoute que s'il n'y a pas encore de vrai temps fort ou de vraie activité avec inscription en ligne ouverte.
   const enVisite = useSearchParams().has("visite");
   const jourDemo = enVisite ? maintenant?.date ?? null : null;
-  const donnees = useMemo(() => (jourDemo ? avecDemonstration(recues, jourDemo) : recues), [recues, jourDemo]);
+  const donnees = useMemo(
+    () => (jourDemo && demonstrationUtile(recues.activites, jourDemo) ? avecDemonstration(recues, jourDemo) : recues),
+    [recues, jourDemo],
+  );
   const [vue, setVue] = useState<"liste" | "calendrier">("liste");
   const [filtre, setFiltre] = useState<string>("toutes");
   const [publicChoisi, setPublicChoisi] = useState<PublicCible | null>(null);
@@ -133,7 +137,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
 function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale], date?: string) {
   const n = placesRestantes(a, date);
   if (n === 0) return a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet;
-  return n !== null ? t.restantes(n, a.places) : t.inscriptionObligatoire;
+  return n !== null ? t.restantes(n, a.places) : a.inscription_en_ligne && !a.inscriptions_fermees ? t.inscriptionEnLigne : t.inscriptionObligatoire;
 }
 
 const estHebdo = (a: Activite) => a.repetition.frequence === "semaine" && !a.temps_fort;
@@ -184,7 +188,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                     <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : s.lieu ?? a.lieu}</span>
                   </span>
                   {a.anime_par[lang] && <span className="pl-petit">{t.avec(a.anime_par[lang])}</span>}
-                  {a.inscription_requise && <Inscription a={a} lang={lang} />}
+                  {a.inscription_requise && <Inscription a={a} lang={lang} lienFiche={`${href(lang, `/actions/planning/${a.id}`)}#titre-inscription`} />}
                 </span>
               </li>
             ))}

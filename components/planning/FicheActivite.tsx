@@ -43,19 +43,35 @@ export function PastilleCategorie({ c, lang }: { c: Pick<Categorie, "nom" | "cou
   );
 }
 
-export function Inscription({ a, lang }: { a: Activite; lang: Locale }) {
+/**
+ * Mention « inscription » d'une activité.
+ * Inscription en ligne : « Inscription en ligne » + lien vers le formulaire ; l'autre façon de s'inscrire (texte libre,
+ * souvent un e-mail) n'apparaît que sur la page de l'activité, en second (« Autre possibilité »), pour que les gens
+ * utilisent le formulaire plutôt que d'écrire. Sinon : « Inscription obligatoire » + comment s'inscrire.
+ */
+export function Inscription({ a, lang, lienFiche, surLaFiche = false }: { a: Activite; lang: Locale; lienFiche?: string; surLaFiche?: boolean }) {
   const t = textesPlanning[lang];
   const restantes = placesRestantes(a); // séance par séance : null (le détail est dans le formulaire)
   const complet = restantes === 0;
+  const enLigne = a.inscription_en_ligne && !a.inscriptions_fermees;
+  const avant = a.inscription_avant ? formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" }) : null;
   const morceaux = complet ? [] : [
-    a.inscription_avant ? t.inscriptionAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionObligatoire,
+    enLigne ? (avant ? t.inscriptionEnLigneAvant(avant) : t.inscriptionEnLigne) : (avant ? t.inscriptionAvant(avant) : t.inscriptionObligatoire),
     restantes !== null ? t.restantes(restantes, a.places) : a.places ? t.places(a.places) : null,
   ].filter(Boolean);
+  const autre = a.infos_inscription[lang];
   if (complet) return <span className="pl-inscription pl-complet"><strong>{a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet}</strong></span>;
   return (
     <span className="pl-inscription">
       <IconePlanning nom="creatif" taille={16} /> <strong>{morceaux.join(" · ")}</strong>
-      {a.infos_inscription[lang] && <span><TexteContact texte={a.infos_inscription[lang]} titre={a.titre[lang]} lang={lang} /></span>}
+      {enLigne ? (
+        <>
+          {lienFiche && <span><a href={lienFiche} className="pl-lien-inscrire">{t.sInscrireEnLigne} →</a></span>}
+          {surLaFiche && autre && <span className="pl-petit">{t.autrePossibilite} <TexteContact texte={autre} titre={a.titre[lang]} lang={lang} /></span>}
+        </>
+      ) : (
+        autre && <span><TexteContact texte={autre} titre={a.titre[lang]} lang={lang} /></span>
+      )}
     </span>
   );
 }
@@ -104,7 +120,7 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
                 <dd>{a.publics.map((p) => t.publics[p]).join(" · ")}{a.publics.length > 0 && a.public_vise[lang] ? <br /> : null}{a.public_vise[lang]}</dd></div>
             )}
             <div><dt><IconePlanning nom="info" /> {t.prix}</dt><dd>{a.gratuit ? t.gratuit : a.prix}</dd></div>
-            {a.inscription_requise && <div><dt><IconePlanning nom="creatif" /> {t.inscription}</dt><dd><Inscription a={a} lang={lang} /></dd></div>}
+            {a.inscription_requise && <div><dt><IconePlanning nom="creatif" /> {t.inscription}</dt><dd><Inscription a={a} lang={lang} lienFiche="#titre-inscription" surLaFiche /></dd></div>}
           </dl>
           {montrees.length > 0 && (
             <>
