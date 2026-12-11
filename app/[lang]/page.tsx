@@ -56,7 +56,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
             <span className="surtitre">{a.surtitre}</span>
             <h1>{a.titre}</h1>
             <p>{a.texte}</p>
-            <div className="hero-actions">
+            <div className="hero-actions" data-visite="contact">
               <div className="boutons">
                 <a href={contact.telephoneLien} className="bouton bouton-plein">
                   {a.boutonAppeler}
@@ -122,7 +122,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="wrap" aria-labelledby="titre-urgence" style={{ paddingTop: 24 }}>
-        <div className="urgence">
+        <div className="urgence" data-visite="urgence">
           <div>
             <h2 id="titre-urgence">{a.urgenceTitre}</h2>
             <p>{a.urgenceTexte}</p>
@@ -147,7 +147,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         <h2 id="titre-souhaite" className="titre-section">
           {a.souhaitTitre}
         </h2>
-        <ul className="acces" style={{ paddingTop: 0 }}>
+        <ul className="acces" data-visite="souhaite" style={{ paddingTop: 0 }}>
           {a.souhaits.map((carte, i) => (
             <li key={carte.titre} className={i === 0 ? "acces-mis-en-avant" : undefined}>
               <Link href={liensSouhaits[i]}>
@@ -164,7 +164,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         <h2 id="titre-soins" className="titre-section">
           {a.soinsTitre}
         </h2>
-        <ul className="grille-soins">
+        <ul className="grille-soins" data-visite="soins">
           {soins.map((s) => (
             <li key={s}>
               <Link href={href(lang, `/equipe/${s}`)}>
@@ -191,7 +191,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="wrap activites" aria-label={`${a.activitesTitre} · ${a.recreTitre}`}>
+      <section className="wrap activites" data-visite="activites" aria-label={`${a.activitesTitre} · ${a.recreTitre}`}>
         <div className="activite">
           <h2>{a.activitesTitre}</h2>
           <p>{a.activitesTexte}</p>

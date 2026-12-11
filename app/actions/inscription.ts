@@ -40,7 +40,7 @@ const texte = (form: FormData, cle: string) => {
   return typeof v === "string" ? v.trim() : "";
 };
 
-const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, lieu_type, lieu, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
+const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
 
 /** Adresse du site pour le lien d'annulation (celle sur laquelle la personne s'est inscrite). */
 async function origine(): Promise<string> {
