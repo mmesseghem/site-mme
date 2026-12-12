@@ -21,3 +21,11 @@ next-env.d.ts
 *.tsbuildinfo
 *.pem
 /coverage
+
+# Sauvegardes et clés : ne jamais envoyer sur GitHub (dépôt public)
+*.age
+cle-privee*
+*recovery-codes*
+jeton-github.xml
+Cle-sauvegarde/
+Sauvegardes/
