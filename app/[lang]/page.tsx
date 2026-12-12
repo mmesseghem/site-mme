@@ -1,6 +1,6 @@
 // Page d'accueil — version B : menu de la version A ; haut de page avec les boutons empilés
 // et le statut d'ouverture à côté ; bloc d'infos pratiques ; urgences ; « Je souhaite… » ;
-// nos soins ; soins au forfait ; activités et La Récré ; « Notre philosophie » en version courte.
+// nos soins ; soins au forfait ; activités (toute la largeur), petite enfance (3 mini-cadres) et newsletter ; « Notre philosophie » en version courte.
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -14,6 +14,7 @@ import { deuxPoints, hasLocale, href } from "@/lib/i18n";
 import { contact, soins } from "@/lib/site";
 import { planningPublie } from "@/lib/planning-public";
 import AccueilActivites from "@/components/planning/AccueilActivites";
+import { AccueilNewsletter, AccueilPetiteEnfance } from "@/components/AccueilBas";
 import type { Locale } from "@/lib/i18n";
 import { alternatesPour } from "@/lib/referencement";
 
@@ -191,19 +192,31 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="wrap activites" data-visite="activites" aria-label={`${a.activitesTitre} · ${a.recreTitre}`}>
-        <div className="activite">
-          <h2>{a.activitesTitre}</h2>
-          <p>{a.activitesTexte}</p>
+      <section className="wrap activites" aria-label={`${a.activitesTitre} · ${a.recreTitre} · ${a.newsTitre}`}>
+        <div className="activite activite-large" data-visite="activites">
+          <div className="activite-tete">
+            <div>
+              <h2>{a.activitesTitre}</h2>
+              <p>{a.activitesTexte}</p>
+            </div>
+            <Link href={href(lang, "/actions/planning")}>{a.activitesLien} →</Link>
+          </div>
           <Suspense fallback={<p className="activite-date">{a.prochaineDate}</p>}>
             <ProchainesActivites lang={lang} />
           </Suspense>
-          <Link href={href(lang, "/actions/planning")}>{a.activitesLien}</Link>
         </div>
-        <div className="activite">
+        <div className="activite activite-pe" data-visite="petite-enfance">
           <h2>{a.recreTitre}</h2>
           <p>{a.recreTexte}</p>
-          <Link href={href(lang, "/actions/petite-enfance")}>{a.recreLien}</Link>
+          <AccueilPetiteEnfance lang={lang} />
+          <Link href={href(lang, "/actions/petite-enfance")}>{a.recreLien} →</Link>
+        </div>
+        <div className="activite activite-news" data-visite="newsletter">
+          <h2>{a.newsTitre}</h2>
+          <Suspense fallback={null}>
+            <AccueilNewsletter lang={lang} a={a} />
+          </Suspense>
+          <Link className="acc-news-abonner" href={href(lang, "/pratique/newsletter")}>{a.newsAbonner}</Link>
         </div>
       </section>
 

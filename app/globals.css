@@ -1352,9 +1352,46 @@ img {
 }
 .activites {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 24px;
   padding-bottom: 96px;
+}
+/* Bas de l'accueil (12/12/2026) : activités sur toute la largeur, puis petite enfance et newsletter. */
+.activite-large { grid-column: 1 / -1; }
+.activite-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 24px; flex-wrap: wrap; }
+.activite-tete > div { max-width: 40rem; }
+.activite-large .acc-pl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-bottom: 0; }
+.activite-pe, .activite-news { display: flex; flex-direction: column; }
+.activite-pe > a:last-child, .activite-news > a:last-child { margin-top: auto; }
+.acc-pe { list-style: none; margin: 4px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.acc-pe a { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--fond-vert); color: var(--encre); text-decoration: none; overflow: hidden; transition: transform 0.2s ease; }
+.acc-pe a:hover { transform: translateY(-2px); }
+.acc-pe a:hover strong { text-decoration: underline; }
+.acc-pe img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.acc-pe-texte { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+.acc-pe-texte strong { font-family: var(--titres); font-size: 17px; color: var(--bordeaux); }
+.acc-pe-texte span { font-size: 14px; color: var(--gris); line-height: 1.4; }
+.acc-news-date { font-weight: 600; color: var(--vert-texte); }
+.acc-news-couverture { display: block; align-self: center; width: min(100%, 220px); margin: 4px 0 16px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--bordure); background: var(--fond-rose); transition: transform 0.2s ease; }
+.acc-news-couverture:hover { transform: translateY(-2px); }
+.acc-news-couverture img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: top; }
+.acc-news-couverture span { display: block; padding: 32px 16px; text-align: center; color: var(--bordeaux); font-weight: 600; }
+.activite .acc-news-liens { margin: 0 0 8px; }
+.activite .acc-news-abonner { font-weight: 400; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .acc-pe a, .acc-news-couverture { transition: none; }
+  .acc-pe a:hover, .acc-news-couverture:hover { transform: none; }
+}
+@media (max-width: 1100px) {
+  .activites { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .acc-pe img { height: 90px; }
+}
+@media (max-width: 640px) {
+  .activite-large .acc-pl { grid-template-columns: minmax(0, 1fr); }
+  .acc-pe { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .acc-pe a { flex-direction: row; align-items: center; }
+  .acc-pe img { width: 96px; height: 80px; flex: none; }
+  .acc-pe-texte { padding: 10px 14px; }
 }
 .activite {
   padding: 36px;
