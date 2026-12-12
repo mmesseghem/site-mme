@@ -41,7 +41,7 @@ export function activiteDemo(aujourdhui: string): Activite {
     ],
     categorie_id: categorieDemo.id,
     public_vise: t("Adultes (exemple)", "Volwassenen (voorbeeld)", "Adults (example)"), publics: ["adultes"],
-    lieu_type: "mme", lieu: null,
+    lieu_type: "mme", lieu: null, lieu_langues: {},
     gratuit: true, prix: null,
     heure_debut: "14:00", heure_fin: "15:00",
     repetition: { premier, frequence: "semaine", intervalle: 1, jours: [1], mensuel: "rang", fin: { type: "nombre", n: 6 } },

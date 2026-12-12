@@ -10,7 +10,7 @@ import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
 import {
   ajouterJours, couleurs, formatDate, formatPlage, jourSemaine, resumeHebdo, resumeRegle, seances, tempsFortAnnonce,
-  type Activite, type Categorie, type Seance, type PublicCible, placesRestantes, publicsCibles } from "@/lib/planning";
+  type Activite, type Categorie, type Seance, type PublicCible, lieuEn, placesRestantes, publicsCibles } from "@/lib/planning";
 import { Inscription, PastilleCategorie } from "./FicheActivite";
 import { useMaintenant } from "./useMaintenant";
 import type { DonneesPlanning } from "@/lib/planning-public";
@@ -104,7 +104,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
   const t = textesPlanning[lang];
   const c = o.a.categorie_id ? categories.get(o.a.categorie_id) : undefined;
   const enCours = !o.s.annulee && o.s.date === maintenant.date && o.s.heureDebut <= maintenant.heure && (o.s.heureFin ?? o.s.heureDebut) > maintenant.heure;
-  const lieu = o.a.lieu_type === "mme" ? (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : t.aLaMme) : (o.s.lieu ?? o.a.lieu);
+  const lieu = o.a.lieu_type === "mme" ? (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : t.aLaMme) : (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : lieuEn(o.a, lang));
   return (
     <li data-visite={o.a.inscription_en_ligne ? "en-ligne" : undefined} className={`pl-ligne${o.s.annulee ? " pl-annulee" : ""}${o.a.temps_fort ? " pl-ligne-fort" : ""}`}>
       <span className="pl-tuile" style={c ? { background: couleurs[c.couleur].fond, color: couleurs[c.couleur].texte } : undefined}>
@@ -185,7 +185,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                   {a.description[lang] && <span className="pl-fort-resume">{a.description[lang]}</span>}
                   <span className="pl-meta">
                     <span><IconePlanning nom="horloge" taille={16} /> {formatPlage(s.heureDebut, s.heureFin, lang)}</span>
-                    <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : s.lieu ?? a.lieu}</span>
+                    <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : s.lieu && s.lieu !== a.lieu ? s.lieu : lieuEn(a, lang)}</span>
                   </span>
                   {a.anime_par[lang] && <span className="pl-petit">{t.avec(a.anime_par[lang])}</span>}
                   {a.inscription_requise && <Inscription a={a} lang={lang} lienFiche={`${href(lang, `/actions/planning/${a.id}`)}#titre-inscription`} />}
@@ -218,7 +218,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                     </span>
                     <span className="pl-meta">
                       <span><IconePlanning nom="horloge" taille={16} /> {resumeHebdo(a.repetition, lang)}, {formatPlage(a.heure_debut, a.heure_fin, lang)}</span>
-                      <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : a.lieu}</span>
+                      <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : lieuEn(a, lang)}</span>
                       {a.anime_par[lang] && <span>{t.avec(a.anime_par[lang])}</span>}
                     </span>
                     <span className="pl-meta">

@@ -17,7 +17,7 @@ import { iconesCategories } from "@/components/IconesPlanning";
 const rolesEdition = ["administrateur", "contenu"] as const;
 export type Resultat = { ok?: string; erreur?: string };
 
-const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
+const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, lieu_langues, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
 const texteCourt = (s: unknown, max: number) => (typeof s === "string" ? s.trim().slice(0, max) : "");
 const heure = (s: unknown) => (typeof s === "string" && estHeure(s.slice(0, 5)) ? s.slice(0, 5) : null);
 
@@ -79,6 +79,10 @@ function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivi
     publics: Array.isArray(a.publics) ? publicsCibles.filter((p) => a.publics!.includes(p)) : [],
     lieu_type: a.lieu_type === "ailleurs" ? ("ailleurs" as const) : ("mme" as const),
     lieu: texteCourt(a.lieu, 200) || null,
+    // Traductions du lieu : seulement s'il y a un lieu en français.
+    lieu_langues: texteCourt(a.lieu, 200)
+      ? Object.fromEntries((["nl", "en"] as const).map((l) => [l, texteCourt(a.lieu_langues?.[l], 200)]).filter(([, v]) => v))
+      : {},
     gratuit: a.gratuit !== false,
     prix: a.gratuit === false ? texteCourt(a.prix, 60) || null : null,
     heure_debut, heure_fin, repetition,
