@@ -27,7 +27,9 @@ function nettoyerRepetition(x: unknown): Repetition | null {
   if (!estDate(r.premier)) return null;
   const frequence = r.frequence === "semaine" || r.frequence === "mois" ? r.frequence : "une";
   const jours = Array.isArray(r.jours) ? [...new Set(r.jours.filter((j) => Number.isInteger(j) && j >= 0 && j <= 6))] : [];
-  const fin = r.fin?.type === "date" && estDate(r.fin.date)
+  const fin = r.fin?.type === "aucune" && (r.frequence === "semaine" || r.frequence === "mois")
+    ? { type: "aucune" as const }
+    : r.fin?.type === "date" && estDate(r.fin.date)
     ? { type: "date" as const, date: r.fin.date }
     : { type: "nombre" as const, n: Math.max(1, Math.min(MAX_SEANCES, Math.round(Number((r.fin as { n?: number })?.n) || 1))) };
   return {
@@ -105,8 +107,13 @@ function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivi
     propre.places_restantes = Math.min(10000, n);
   }
   if (propre.lieu_type === "ailleurs" && !propre.lieu) return { erreur: "Indiquez l'adresse ou le point de rendez-vous." };
+  // Sans date de fin, une inscription « pour tout le cycle » ne s'effacerait jamais : seulement séance par séance.
+  if (propre.repetition.fin.type === "aucune" && propre.inscription_en_ligne && propre.inscription_mode === "cycle")
+    return { erreur: "Activité sans fin : l'inscription en ligne doit se faire séance par séance (pas pour tout le cycle)." };
   const { premiere, derniere } = bornes(propre);
-  return { propre: { ...propre, premiere_date: premiere, derniere_date: derniere } };
+  // Sans date de fin : pas de « dernière date » (l'activité n'est jamais terminée ni effacée automatiquement).
+  const sansFin = propre.repetition.fin.type === "aucune";
+  return { propre: { ...propre, premiere_date: sansFin ? propre.repetition.premier : premiere, derniere_date: sansFin ? null : derniere } };
 }
 
 // ---------- Activités ----------

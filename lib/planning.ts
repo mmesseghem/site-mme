@@ -9,7 +9,11 @@ import { libellesBlocs, texteFacultatif, type Bloc, type Textes } from "@/lib/ne
 export type Couleur = "bordeaux" | "vert" | "gris" | "bleu" | "turquoise" | "jaune" | "orange" | "rose" | "violet" | "brun";
 export type Categorie = { id: string; nom: Textes; couleur: Couleur; icone: string; ordre: number; masquee: boolean };
 
-export type Fin = { type: "date"; date: string } | { type: "nombre"; n: number };
+// « aucune » (sans date de fin, 12/12/2026) : les séances sont calculées sur une fenêtre glissante,
+// d'environ un an en arrière à un an en avant, et l'activité n'est jamais considérée comme terminée.
+export type Fin = { type: "date"; date: string } | { type: "nombre"; n: number } | { type: "aucune" };
+/** Sans date de fin : nombre de jours calculés à l'avance (et gardés en arrière, pour « Déjà réalisé »). */
+export const FENETRE_SANS_FIN = 366;
 export type Repetition = {
   premier: string;
   frequence: "une" | "semaine" | "mois";
@@ -132,12 +136,18 @@ function dateMensuelle(annee: number, mois: number, r: Repetition): string | nul
 /** Dates prévues par la règle (avant exceptions), pauses déjà retirées. Les pauses ne comptent pas dans « après N séances ». */
 export function datesDeLaRegle(r: Repetition, pauses: Pause[] = []): string[] {
   if (!estDate(r.premier)) return [];
-  const limite = ajouterJours(r.premier, 366 * MAX_ANNEES);
+  const sansFin = r.fin.type === "aucune";
+  const aujourdhui = maintenantBruxelles().date;
+  // Sans fin : de un an avant aujourd'hui (au plus tôt le premier jour) à un an après (au plus tôt après le premier jour).
+  const depuis = sansFin ? [r.premier, ajouterJours(aujourdhui, -FENETRE_SANS_FIN)].sort()[1] : r.premier;
+  const limite = sansFin
+    ? ajouterJours([r.premier, aujourdhui].sort()[1], FENETRE_SANS_FIN)
+    : ajouterJours(r.premier, 366 * MAX_ANNEES);
   const finDate = r.fin.type === "date" && estDate(r.fin.date) ? (r.fin.date < limite ? r.fin.date : limite) : limite;
   const maxN = r.fin.type === "nombre" ? Math.max(1, Math.min(MAX_SEANCES, Math.round(r.fin.n) || 1)) : MAX_SEANCES;
   const pas = Math.max(1, Math.min(12, Math.round(r.intervalle) || 1));
   const out: string[] = [];
-  const garder = (d: string) => { if (d >= r.premier && !enPause(d, pauses)) out.push(d); };
+  const garder = (d: string) => { if (d >= depuis && !enPause(d, pauses)) out.push(d); };
 
   if (r.frequence === "une") {
     if (!enPause(r.premier, pauses)) out.push(r.premier);
@@ -229,7 +239,9 @@ export function resumeRegle(r: Repetition, lang: Locale): string {
     const et = { fr: " et ", nl: " en ", en: " and " }[lang];
     return xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + et + xs[xs.length - 1];
   };
-  const fin = r.fin.type === "date"
+  const fin = r.fin.type === "aucune"
+    ? ""
+    : r.fin.type === "date"
     ? { fr: `, jusqu'au ${formatDate(r.fin.date, "fr", { day: "numeric", month: "long", year: "numeric" })}`, nl: `, tot ${formatDate(r.fin.date, "nl", { day: "numeric", month: "long", year: "numeric" })}`, en: `, until ${formatDate(r.fin.date, "en", { day: "numeric", month: "long", year: "numeric" })}` }[lang]
     : { fr: `, ${r.fin.n} fois`, nl: `, ${r.fin.n} keer`, en: `, ${r.fin.n} times` }[lang];
   if (r.frequence === "une") return { fr: "Une seule fois", nl: "Eenmalig", en: "Once" }[lang];

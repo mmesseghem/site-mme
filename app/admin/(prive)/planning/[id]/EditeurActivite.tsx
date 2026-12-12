@@ -298,11 +298,14 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                 <input type="number" aria-label="Nombre de séances" min={1} max={300} step={1} style={{ width: 80 }} disabled={fermer || r.fin.type !== "nombre"}
                   value={r.fin.type === "nombre" ? r.fin.n : ""} onChange={(e) => regle({ fin: { type: "nombre", n: Math.max(1, Math.min(300, Math.round(Number(e.target.value)) || 1)) } })} />
                 <span>séances</span>
+                <label style={enLigne}><input type="radio" name="fin" checked={r.fin.type === "aucune"} disabled={fermer}
+                  onChange={() => regle({ fin: { type: "aucune" } })} /> pas de fin</label>
               </div>
             )}
             <p className="admin-message" style={{ margin: 0 }}>
               {resumeRegle(r, "fr")} · {formatPlage(a.heure_debut, a.heure_fin, "fr")} · <strong>{liste.filter((s) => !s.annulee).length} séance{liste.filter((s) => !s.annulee).length > 1 ? "s" : ""}</strong>
               {nbPrevues !== liste.length ? ` (pauses déduites)` : ""}
+              {r.fin.type === "aucune" ? " sur l'année à venir (sans fin : la suite s'ajoute toute seule)" : ""}
             </p>
             {r.frequence === "semaine" && !r.jours.length && <p className="admin-erreur" style={{ margin: 0 }}>Cochez au moins un jour.</p>}
 
