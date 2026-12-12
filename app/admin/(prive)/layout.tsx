@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { exigerSession } from "@/lib/admin/session";
 import { seDeconnecter } from "../actions";
+import VisiteAdmin from "@/components/admin/VisiteAdmin";
 
 // Cadre commun des pages protégées : barre du haut et menu selon le rôle.
 // Chaque page revérifie elle-même la personne connectée.
@@ -17,6 +18,9 @@ export default function CadrePrive({ children }: { children: React.ReactNode }) 
         </Suspense>
         <main className="admin-contenu">{children}</main>
       </div>
+      <Suspense fallback={null}>
+        <VisiteAdmin />
+      </Suspense>
     </>
   );
 }
