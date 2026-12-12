@@ -28,8 +28,9 @@ async function Contenu() {
   const liste = activites ?? [];
   const groupes = [
     { titre: "Brouillons", items: liste.filter((a) => !a.publiee) },
-    { titre: "En cours et à venir", items: liste.filter((a) => a.publiee && (a.derniere_date ?? "") >= aujourdhui) },
-    { titre: "Terminées (« Déjà réalisé » sur le site pendant 12 mois)", items: liste.filter((a) => a.publiee && (a.derniere_date ?? "") < aujourdhui).reverse() },
+    // Sans dernière date (activité « sans fin ») : toujours en cours.
+    { titre: "En cours et à venir", items: liste.filter((a) => a.publiee && (!a.derniere_date || a.derniere_date >= aujourdhui)) },
+    { titre: "Terminées (« Déjà réalisé » sur le site pendant 12 mois)", items: liste.filter((a) => a.publiee && a.derniere_date && a.derniere_date < aujourdhui).reverse() },
   ];
 
   return (
@@ -60,7 +61,7 @@ async function Contenu() {
                     <span className="admin-petit">
                       {resumeRegle(a.repetition, "fr")}
                       {a.premiere_date ? ` · du ${formatDate(a.premiere_date, "fr", { day: "numeric", month: "short", year: "numeric" })}` : ""}
-                      {a.derniere_date && a.derniere_date !== a.premiere_date ? ` au ${formatDate(a.derniere_date, "fr", { day: "numeric", month: "short", year: "numeric" })}` : ""}
+                      {a.repetition?.fin?.type === "aucune" ? " · sans fin" : a.derniere_date && a.derniere_date !== a.premiere_date ? ` au ${formatDate(a.derniere_date, "fr", { day: "numeric", month: "short", year: "numeric" })}` : ""}
                       {a.categorie_id && nomCategorie.get(a.categorie_id) ? ` · ${nomCategorie.get(a.categorie_id)}` : ""}
                     </span>
                   </span>
