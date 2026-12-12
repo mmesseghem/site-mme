@@ -45,7 +45,8 @@ export type Activite = {
   public_vise: Textes;          // précision libre sur le public (facultatif)
   publics: PublicCible[];
   lieu_type: "mme" | "ailleurs";
-  lieu: string | null;
+  lieu: string | null;           // en français (et la langue par défaut)
+  lieu_langues: { nl?: string; en?: string }; // traductions du lieu (0011, 12/12/2026)
   gratuit: boolean;
   prix: string | null;
   heure_debut: string;
@@ -358,6 +359,7 @@ export function lireActivite(x: Activite): Activite {
     repetition: estDate(x.repetition?.premier) ? { ...regleParDefaut(x.repetition.premier), ...x.repetition } : regleParDefaut(x.premiere_date ?? "2026-01-01"),
     pauses: Array.isArray(x.pauses) ? x.pauses : [],
     exceptions: Array.isArray(x.exceptions) ? x.exceptions : [],
+    lieu_langues: x.lieu_langues && typeof x.lieu_langues === "object" ? x.lieu_langues : {},
     temps_fort: Boolean(x.temps_fort),
     annonce_des: x.annonce_des ?? null,
     inscription_requise: Boolean(x.inscription_requise),
@@ -397,4 +399,10 @@ export function inscriptionsOuvertes(a: Activite, aujourdhui: string): boolean {
   if (a.inscription_avant && aujourdhui > a.inscription_avant) return false;
   if (a.derniere_date && aujourdhui > a.derniere_date) return false;
   return true;
+}
+
+/** Lieu dans la langue du visiteur (traduction si elle existe, sinon le lieu en français). */
+export function lieuEn(a: Pick<Activite, "lieu" | "lieu_langues">, lang: Locale): string | null {
+  const t = lang === "fr" ? "" : (a.lieu_langues?.[lang] ?? "").trim();
+  return t || a.lieu;
 }

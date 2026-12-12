@@ -5,7 +5,7 @@ import Link from "next/link";
 import { href, type Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
-import { ajouterJours, couleurs, placesRestantes, formatDate, formatHeure, jourSemaine, seances, tempsFortAnnonce, type Activite, type Categorie, type Seance } from "@/lib/planning";
+import { ajouterJours, couleurs, lieuEn, placesRestantes, formatDate, formatHeure, jourSemaine, seances, tempsFortAnnonce, type Activite, type Categorie, type Seance } from "@/lib/planning";
 import { useMaintenant } from "./useMaintenant";
 
 const MAX_LIGNES = 4;
@@ -71,7 +71,7 @@ export default function AccueilActivites({ activites, categories, lang }: { acti
               <span className="acc-pl-icone" style={c ? { color: couleurs[c.couleur].texte } : undefined}><IconePlanning nom={c?.icone ?? "etoile"} /></span>
               <span className="acc-pl-corps">
                 <Link href={href(lang, `/actions/planning/${a.id}`)}>{a.titre[lang]}</Link>
-                <span>{capitaliser(quand)} · {formatHeure(p.heureDebut, lang)}{a.lieu_type === "ailleurs" && a.lieu ? ` · ${a.lieu}` : ""}</span>
+                <span>{capitaliser(quand)} · {formatHeure(p.heureDebut, lang)}{a.lieu_type === "ailleurs" && a.lieu ? ` · ${lieuEn(a, lang)}` : ""}</span>
               </span>
               {enCours ? <span className="pl-etiquette pl-etiquette-direct">{t.enCeMoment}</span>
                 : p.date === auj ? <span className="pl-etiquette">{t.aujourdhui}</span>

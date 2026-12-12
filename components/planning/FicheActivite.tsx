@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
 import { BlocPhotoAffiche, estBlocPhoto } from "@/components/ApercuNumero";
-import { couleurs, formatDate, formatPlage, placesRestantes, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
+import { couleurs, lieuEn, formatDate, formatPlage, placesRestantes, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
 
 const aNoter: Record<Locale, string> = { fr: "À NOTER", nl: "OM TE ONTHOUDEN", en: "PLEASE NOTE" };
 const sujetInscription: Record<Locale, string> = { fr: "Inscription", nl: "Inschrijving", en: "Registration" };
@@ -113,7 +113,7 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
           <dl>
             <div><dt><IconePlanning nom="repete" /> {t.quand}</dt><dd>{resumeRegle(a.repetition, lang)}<br />{formatPlage(a.heure_debut, a.heure_fin, lang)}</dd></div>
             <div><dt><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} /> {t.ou}</dt>
-              <dd>{a.lieu_type === "mme" ? <>{t.aLaMme}<br />Rue Esseghem 24, 1090 Jette{a.lieu ? <><br />{a.lieu}</> : null}</> : a.lieu}</dd></div>
+              <dd>{a.lieu_type === "mme" ? <>{t.aLaMme}<br />Rue Esseghem 24, 1090 Jette{a.lieu ? <><br />{lieuEn(a, lang)}</> : null}</> : lieuEn(a, lang)}</dd></div>
             {a.anime_par[lang] && <div><dt><IconePlanning nom="discussion" /> {t.animePar}</dt><dd>{a.anime_par[lang]}</dd></div>}
             {(a.publics.length > 0 || a.public_vise[lang]) && (
               <div><dt><IconePlanning nom="public" /> {t.pourQui}</dt>

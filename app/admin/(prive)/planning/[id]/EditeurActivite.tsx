@@ -82,17 +82,18 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
     const r = await publierActivite(a.id, publier); setMessage(r); if (r.ok) setPubliee(publier);
   });
   const traduire = (vers: "nl" | "en") => demarrer(async () => {
-    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, a.anime_par.fr, ...a.blocs.map((b) => b.textes.fr),
+    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, a.anime_par.fr, a.lieu ?? "", ...a.blocs.map((b) => b.textes.fr),
       ...a.blocs.flatMap((b) => (b.photos ?? []).map((p) => p.alt.fr ?? ""))];
     const r = await proposerTraductionPlanning(sources, vers);
     if (r.erreur || !r.textes) { setMessage({ erreur: r.erreur }); return; }
-    const [titre, description, publicVise, infosInscription, animePar, ...reste] = r.textes;
+    const [titre, description, publicVise, infosInscription, animePar, lieuTraduit, ...reste] = r.textes;
     const blocs = reste.slice(0, a.blocs.length);
     let k = a.blocs.length; // ensuite, les descriptions des photos, bloc par bloc
     const alts = a.blocs.map((b) => (b.photos ?? []).map(() => reste[k++] ?? ""));
     setA((x) => ({
       ...x,
       titre: { ...x.titre, [vers]: titre }, description: { ...x.description, [vers]: description }, public_vise: { ...x.public_vise, [vers]: publicVise }, infos_inscription: { ...x.infos_inscription, [vers]: infosInscription }, anime_par: { ...x.anime_par, [vers]: animePar },
+      lieu_langues: x.lieu ? { ...x.lieu_langues, [vers]: lieuTraduit } : x.lieu_langues,
       blocs: x.blocs.map((b, i) => ({
         ...b, textes: { ...b.textes, [vers]: blocs[i] ?? "" },
         ...(b.photos ? { photos: b.photos.map((p, j) => ({ ...p, alt: { ...p.alt, [vers]: alts[i]?.[j] || p.alt[vers] } })) } : {}),
@@ -224,9 +225,18 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                 <label style={enLigne}><input type="radio" name="lieu" checked={a.lieu_type === "mme"} disabled={fermer} onChange={() => changer({ lieu_type: "mme" })} /> À la MME</label>
                 <label style={enLigne}><input type="radio" name="lieu" checked={a.lieu_type === "ailleurs"} disabled={fermer} onChange={() => changer({ lieu_type: "ailleurs" })} /> Ailleurs (extérieur)</label>
               </div>
-              <input value={a.lieu ?? ""} maxLength={200} disabled={fermer} aria-label={a.lieu_type === "mme" ? "Salle (facultatif)" : "Adresse ou point de rendez-vous"}
-                placeholder={a.lieu_type === "mme" ? "Salle (facultatif), par exemple salle commune" : "Adresse ou point de rendez-vous, par exemple parc de la Jeunesse, entrée avenue…"}
-                onChange={(e) => changer({ lieu: e.target.value })} />
+              {langue === "fr" ? (
+                <input value={a.lieu ?? ""} maxLength={200} disabled={fermer} aria-label={a.lieu_type === "mme" ? "Salle (facultatif)" : "Adresse ou point de rendez-vous"}
+                  placeholder={a.lieu_type === "mme" ? "Salle (facultatif), par exemple salle commune" : "Adresse ou point de rendez-vous, par exemple parc de la Jeunesse, entrée avenue…"}
+                  onChange={(e) => changer({ lieu: e.target.value })} />
+              ) : (
+                <label className="admin-petit" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  {a.lieu_type === "mme" ? "Salle" : "Lieu"} ({langue.toUpperCase()}){a.lieu ? ` · en français : « ${a.lieu} »` : " · indiquez d'abord le lieu en français (onglet FR)"}
+                  <input value={a.lieu_langues?.[langue] ?? ""} maxLength={200} disabled={fermer || !a.lieu}
+                    placeholder={a.lieu ?? ""}
+                    onChange={(e) => changer({ lieu_langues: { ...a.lieu_langues, [langue]: e.target.value } })} />
+                </label>
+              )}
             </fieldset>
             <div style={ligne}>
               <label>Début<input type="time" value={a.heure_debut} disabled={fermer} onChange={(e) => changer({ heure_debut: e.target.value })} /></label>
