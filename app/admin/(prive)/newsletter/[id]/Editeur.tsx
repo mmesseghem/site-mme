@@ -57,7 +57,11 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
 
   // Visite guidée de l'administration : montrer l'onglet néerlandais (affichage seulement, rien n'est modifié).
   useEffect(() => {
-    const ouvrir = (ev: Event) => { if ((ev as CustomEvent<string>).detail === "nl") setLangue("nl"); };
+    const ouvrir = (ev: Event) => {
+      const d = (ev as CustomEvent<string>).detail;
+      if (d === "nl") setLangue("nl");
+      if (d === "apercu-site") { setLangue("fr"); setVue("site"); }
+    };
     window.addEventListener("visite-admin:ouvrir", ouvrir);
     return () => window.removeEventListener("visite-admin:ouvrir", ouvrir);
   }, []);
@@ -160,11 +164,12 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
         </aside>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "12px 0 0" }} data-visite="nl-apercu">
+      <div data-visite="nl-apercu" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "12px 0 0" }}>
         <h2 style={{ fontFamily: "var(--titres)", margin: 0 }}>Aperçu ({nomsLangues[langue]})</h2>
         <div role="group" aria-label="Type d'aperçu" style={{ display: "flex", gap: 6 }}>
           <button type="button" className={vue === "site" ? "admin-bouton" : "admin-bouton-contour"} aria-pressed={vue === "site"} onClick={() => setVue("site")}>Sur le site</button>
-          <button type="button" className={vue === "email" ? "admin-bouton" : "admin-bouton-contour"} aria-pressed={vue === "email"} disabled={enCours}
+          <button type="button" className={vue === "email" ? "admin-bouton" : "admin-bouton-contour"} aria-pressed={vue === "email"} disabled={enCours} data-visite-clic="nl-apercu-email"
             onClick={() => demarrer(async () => { const r = await apercuEmail(titre, blocs, langue, numero.numero); setHtmlEmail(r.html ?? null); setVue("email"); })}>
             Dans une boîte mail
           </button>
@@ -180,6 +185,7 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
           <iframe title="Aperçu de l'e-mail" srcDoc={htmlEmail ?? ""} sandbox="" style={{ width: "100%", maxWidth: 680, height: 900, border: "1px dashed var(--bordure)", borderRadius: 16, background: "#F6EEEE" }} />
         </>
       )}
+      </div>
     </>
   );
 }

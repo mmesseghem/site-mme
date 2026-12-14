@@ -48,7 +48,14 @@ export default function VisiteAdmin({ reperes }: { reperes: ReperesVisiteAdmin }
   const ouvrir = e?.ouvrir;
   useEffect(() => {
     if (!ouvrir || !surLaBonnePage) return;
-    const envoyer = () => window.dispatchEvent(new CustomEvent("visite-admin:ouvrir", { detail: ouvrir }));
+    // « clic:nom » : un seul clic sur le bouton marqué data-visite-clic="nom" (ex. l'aperçu dans une boîte mail).
+    let clique = false;
+    const envoyer = () => {
+      if (ouvrir.startsWith("clic:")) {
+        const b = document.querySelector<HTMLElement>(`[data-visite-clic="${ouvrir.slice(5)}"]`);
+        if (b && !clique) { clique = true; b.click(); }
+      } else window.dispatchEvent(new CustomEvent("visite-admin:ouvrir", { detail: ouvrir }));
+    };
     const minuteurs = [0, 300, 900, 1800].map((d) => window.setTimeout(envoyer, d));
     return () => minuteurs.forEach((m) => window.clearTimeout(m));
   }, [ouvrir, surLaBonnePage, etape]);
