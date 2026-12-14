@@ -4,7 +4,7 @@
 // Ouvert : annonce l'heure de fermeture (compte à rebours la dernière heure).
 // Fermé : annonce la prochaine ouverture et met en avant la garde (1733) et les urgences (112).
 // Avant le chargement du script (ou si le navigateur le bloque), elle affiche simplement les horaires.
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { statutOuverture } from "@/lib/horaires";
 import { deuxPoints, type Locale } from "@/lib/i18n";
 import { contact } from "@/lib/site";
@@ -31,10 +31,6 @@ function abonner(rappel: () => void) {
   return () => clearInterval(id);
 }
 
-// Instantané comparable (une chaîne), recalculé à chaque vérification.
-function instantane(): string {
-  return JSON.stringify(statutOuverture());
-}
 
 function formatHeure(lang: Locale, heure: number): string {
   if (lang === "en") return `${heure % 12 || 12} ${heure < 12 ? "am" : "pm"}`;
@@ -49,7 +45,10 @@ function remplir(modele: string, valeurs: Record<string, string>): string {
   return modele.replace(/\{(\w+)\}/g, (_, k: string) => valeurs[k] ?? "");
 }
 
-export default function StatutOuverture({ t, lang }: { t: TextesStatut; lang: Locale }) {
+/** fermetures : fermetures exceptionnelles (lib/site.ts et bandeaux publiés), « AAAA-MM-JJ » → heure ou « ferme ». */
+export default function StatutOuverture({ t, lang, fermetures }: { t: TextesStatut; lang: Locale; fermetures?: Readonly<Record<string, number | "ferme">> }) {
+  // Instantané comparable (une chaîne), recalculé à chaque vérification.
+  const instantane = useCallback(() => JSON.stringify(fermetures ? statutOuverture(new Date(), fermetures) : statutOuverture()), [fermetures]);
   const brut = useSyncExternalStore(abonner, instantane, () => "");
 
   if (!brut) {

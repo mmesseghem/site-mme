@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import IconeSoin, { IconeInfo } from "@/components/Icones";
 import MaisonAnimee from "@/components/MaisonAnimee";
 import StatutOuverture from "@/components/StatutOuverture";
+import StatutOuvertureServeur from "@/components/StatutOuvertureServeur";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, href } from "@/lib/i18n";
 import { contact, soins } from "@/lib/site";
@@ -66,7 +67,9 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
                   {a.boutonMedic}
                 </Link>
               </div>
-              <StatutOuverture t={a.statut} lang={lang} />
+              <Suspense fallback={<StatutOuverture t={a.statut} lang={lang} />}>
+                <StatutOuvertureServeur t={a.statut} lang={lang} />
+              </Suspense>
             </div>
           </div>
           <div className="hero-visuel">
