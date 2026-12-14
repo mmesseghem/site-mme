@@ -48,7 +48,7 @@ export function activiteDemo(aujourdhui: string): Activite {
     pauses: [], exceptions: [],
     premiere_date: premier, derniere_date: null,
     vitrine: false, temps_fort: true, annonce_des: null,
-    inscription_requise: true, infos_inscription: t("", "", ""), inscription_avant: null,
+    inscription_requise: true, inscription_souhaitee: false, infos_inscription: t("", "", ""), inscription_avant: null,
     places: 8, places_restantes: null,
     inscription_en_ligne: true, inscription_mode: "seance", liste_attente: true, inscriptions_fermees: false,
     compte_inscriptions: {},

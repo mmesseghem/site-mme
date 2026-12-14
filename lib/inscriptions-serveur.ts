@@ -7,7 +7,7 @@ import { lireActivite, type Activite } from "@/lib/planning";
 import { textesInscription } from "@/content/inscriptions";
 import type { Locale } from "@/lib/i18n";
 
-export const COLONNES_ACTIVITE = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, lieu_langues, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
+export const COLONNES_ACTIVITE = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, lieu_langues, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, inscription_souhaitee, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
 
 type LigneInscription = {
   id: string; activite_id: string; seance: string | null; prenom: string; nom: string; telephone: string;
@@ -33,18 +33,25 @@ export async function lireActiviteService(id: string): Promise<Activite | null> 
 export async function notifierOrganisateur(activiteId: string, sujet: string, lignes: string[]): Promise<void> {
   if (!serviceConfigure()) return;
   const base = clientService();
-  const { data: o } = await base.from("activites_organisation").select("organisateur_id, notifier")
-    .eq("activite_id", activiteId).maybeSingle<{ organisateur_id: string | null; notifier: boolean }>();
-  if (!o?.notifier || !o.organisateur_id) return;
-  const { data: u } = await base.auth.admin.getUserById(o.organisateur_id);
-  const email = u.user?.email;
+  const { data: o } = await base.from("activites_organisation").select("organisateur_id, organisateur_fiche, notifier")
+    .eq("activite_id", activiteId).maybeSingle<{ organisateur_id: string | null; organisateur_fiche: string | null; notifier: boolean }>();
+  if (!o?.notifier || (!o.organisateur_id && !o.organisateur_fiche)) return;
+  // Un compte de l'espace d'administration, ou un membre de l'équipe (adresse dans la partie interne de sa fiche).
+  let email: string | null | undefined;
+  if (o.organisateur_id) {
+    const { data: u } = await base.auth.admin.getUserById(o.organisateur_id);
+    email = u.user?.email;
+  } else {
+    const { data: f } = await base.from("fiches_equipe_interne").select("email").eq("id", o.organisateur_fiche!).maybeSingle<{ email: string | null }>();
+    email = f?.email;
+  }
   if (!email) return;
   await envoyerEmail({
     a: email,
     nomExpediteur: "Site MME – inscriptions",
     sujet,
-    texte: [...lignes, "", "Détail : espace d'administration > Planning > l'activité > Inscriptions.",
-      "(Pour ne plus recevoir ces e-mails : décochez « Me prévenir » dans l'éditeur de l'activité.)"].join("\n"),
+    texte: [...lignes, "", "Détail : espace d'administration > Planning > l'activité > Inscriptions (pour les personnes qui y ont accès).",
+      "(Pour ne plus recevoir ces e-mails : dans l'éditeur de l'activité, décocher « Prévenir l'organisateur·rice par e-mail ».)"].join("\n"),
   });
 }
 

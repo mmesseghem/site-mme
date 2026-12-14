@@ -56,7 +56,8 @@ export function Inscription({ a, lang, lienFiche, surLaFiche = false }: { a: Act
   const enLigne = a.inscription_en_ligne && !a.inscriptions_fermees;
   const avant = a.inscription_avant ? formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" }) : null;
   const morceaux = complet ? [] : [
-    enLigne ? (avant ? t.inscriptionEnLigneAvant(avant) : t.inscriptionEnLigne) : (avant ? t.inscriptionAvant(avant) : t.inscriptionObligatoire),
+    a.inscription_souhaitee ? t.inscriptionSouhaitee
+      : enLigne ? (avant ? t.inscriptionEnLigneAvant(avant) : t.inscriptionEnLigne) : (avant ? t.inscriptionAvant(avant) : t.inscriptionObligatoire),
     restantes !== null ? t.restantes(restantes, a.places) : a.places ? t.places(a.places) : null,
   ].filter(Boolean);
   const autre = a.infos_inscription[lang];

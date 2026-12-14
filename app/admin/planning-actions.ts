@@ -17,7 +17,7 @@ import { iconesCategories } from "@/components/IconesPlanning";
 const rolesEdition = ["administrateur", "contenu"] as const;
 export type Resultat = { ok?: string; erreur?: string };
 
-const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, lieu_langues, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
+const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, lieu_langues, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, inscription_souhaitee, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
 const texteCourt = (s: unknown, max: number) => (typeof s === "string" ? s.trim().slice(0, max) : "");
 const heure = (s: unknown) => (typeof s === "string" && estHeure(s.slice(0, 5)) ? s.slice(0, 5) : null);
 
@@ -92,6 +92,7 @@ function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivi
     temps_fort: Boolean(a.temps_fort),
     annonce_des: a.temps_fort && estDate(a.annonce_des) ? a.annonce_des : null,
     inscription_requise: Boolean(a.inscription_requise),
+    inscription_souhaitee: Boolean(a.inscription_requise && a.inscription_souhaitee),
     infos_inscription: a.inscription_requise ? nettoyerTextes(a.infos_inscription, 300) : nettoyerTextes({}, 0),
     inscription_avant: a.inscription_requise && estDate(a.inscription_avant) ? a.inscription_avant : null,
     places: a.inscription_requise && Number(a.places) >= 1 ? Math.min(10000, Math.round(Number(a.places))) : null,
@@ -165,12 +166,13 @@ export async function enregistrerActivite(id: string, donnees: Partial<DonneesAc
 }
 
 /** Organisateur·rice de l'activité (prévenu·e par e-mail des inscriptions) et option « me prévenir ». */
-export async function enregistrerOrganisation(activiteId: string, organisateurId: string | null, notifier: boolean): Promise<Resultat> {
+export async function enregistrerOrganisation(activiteId: string, organisateurId: string | null, notifier: boolean, organisateurFiche: string | null = null): Promise<Resultat> {
   const { supabase, refuse } = await exigerSession([...rolesEdition]);
   if (refuse) return { erreur: "Votre rôle ne permet pas de modifier le planning." };
-  if (!/^[0-9a-f-]{36}$/.test(activiteId) || (organisateurId !== null && !/^[0-9a-f-]{36}$/.test(organisateurId))) return { erreur: "Demande invalide." };
+  const id = (x: string | null) => x === null || /^[0-9a-f-]{36}$/.test(x);
+  if (!/^[0-9a-f-]{36}$/.test(activiteId) || !id(organisateurId) || !id(organisateurFiche) || (organisateurId && organisateurFiche)) return { erreur: "Demande invalide." };
   const { error } = await supabase.from("activites_organisation")
-    .upsert({ activite_id: activiteId, organisateur_id: organisateurId, notifier: Boolean(notifier) });
+    .upsert({ activite_id: activiteId, organisateur_id: organisateurId, organisateur_fiche: organisateurFiche, notifier: Boolean(notifier) });
   return error ? { erreur: "L'enregistrement de l'organisateur·rice a échoué." } : { ok: "Organisateur·rice enregistré·e." };
 }
 

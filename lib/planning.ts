@@ -60,6 +60,8 @@ export type Activite = {
   temps_fort: boolean;
   annonce_des: string | null;     // vide = 2 mois avant la séance
   inscription_requise: boolean;
+  /** Inscription conseillée mais pas obligatoire (0013) : « Inscription souhaitée » au lieu de « obligatoire ». */
+  inscription_souhaitee: boolean;
   infos_inscription: Textes;      // comment s'inscrire
   inscription_avant: string | null;
   places: number | null;
@@ -363,6 +365,7 @@ export function lireActivite(x: Activite): Activite {
     temps_fort: Boolean(x.temps_fort),
     annonce_des: x.annonce_des ?? null,
     inscription_requise: Boolean(x.inscription_requise),
+    inscription_souhaitee: Boolean(x.inscription_souhaitee),
     infos_inscription: { ...vide, ...x.infos_inscription },
     inscription_avant: x.inscription_avant ?? null,
     places: x.places ?? null,
