@@ -14,6 +14,10 @@ export type Bandeau = {
   fin: string;
   attirer_oeil: boolean;
   publie: boolean;
+  // Fermeture liée (0012, 14/12/2026) : jours « AAAA-MM-JJ » ; heure = fermeture anticipée, null = toute la journée.
+  fermeture_du?: string | null;
+  fermeture_au?: string | null;
+  fermeture_heure?: number | null;
 };
 
 /** Ce que le site public reçoit : le message dans une seule langue. */
@@ -42,4 +46,27 @@ export function etatBandeau(b: Pick<Bandeau, "publie" | "debut" | "fin">, mainte
   if (Date.parse(b.fin) <= maintenant) return "termine";
   if (Date.parse(b.debut) > maintenant) return "programme";
   return "affiche";
+}
+
+/** Fermetures exceptionnelles annoncées par des bandeaux publiés : { "AAAA-MM-JJ": heure de fermeture | "ferme" }. */
+export function fermeturesDesBandeaux(bandeaux: Pick<Bandeau, "publie" | "fermeture_du" | "fermeture_au" | "fermeture_heure">[]) {
+  const r: Record<string, number | "ferme"> = {};
+  for (const b of bandeaux) {
+    if (!b.publie || !b.fermeture_du || !b.fermeture_au) continue;
+    const debut = Date.parse(`${b.fermeture_du}T00:00:00Z`);
+    const fin = Date.parse(`${b.fermeture_au}T00:00:00Z`);
+    if (Number.isNaN(debut) || Number.isNaN(fin) || fin < debut || fin - debut > 62 * 86_400_000) continue;
+    for (let t = debut; t <= fin; t += 86_400_000) {
+      const jour = new Date(t).toISOString().slice(0, 10);
+      r[jour] = fusionnerFermeture(r[jour], b.fermeture_heure ?? "ferme");
+    }
+  }
+  return r;
+}
+
+/** Deux fermetures le même jour : la plus large l'emporte (journée entière, sinon l'heure la plus tôt). */
+export function fusionnerFermeture(a: number | "ferme" | undefined, b: number | "ferme"): number | "ferme" {
+  if (a === undefined) return b;
+  if (a === "ferme" || b === "ferme") return "ferme";
+  return Math.min(a, b);
 }
