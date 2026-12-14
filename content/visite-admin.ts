@@ -10,7 +10,8 @@
 // NUMERO = l'éditeur du dernier numéro publié ; ACTIVITE_ADMIN = l'éditeur d'une vraie activité publiée avec
 // inscription en ligne ouverte (temps forts d'abord). À défaut, la liste correspondante.
 // `ouvrir` : demande à la page d'ouvrir quelque chose pour la démonstration, SANS RIEN ENREGISTRER
-// (« nl » : onglet néerlandais de la newsletter ; « bandeau » : formulaire d'un nouveau bandeau, non enregistré).
+// (« nl » : onglet néerlandais de la newsletter ; « apercu-site » : aperçu sur le site, en français ;
+// « bandeau » : formulaire d'un nouveau bandeau, non enregistré ; « clic:nom » : un clic sur le bouton data-visite-clic="nom").
 export type EtapeAdmin = { page: string; cibles: string[]; chapitre: string; textes: [string, string]; fete?: boolean; ouvrir?: string };
 
 export const NUMERO = "@numero";
@@ -52,9 +53,13 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
     "Publier, puis envoyer",
     "Publier met le numéro sur le site. L'envoi par e-mail aux inscrits est une étape séparée, juste en dessous : d'abord un e-mail de test à soi-même, puis l'envoi à la liste choisie.",
   ] },
-  { page: NUMERO, cibles: [dv("nl-apercu")], chapitre: "Newsletter", textes: [
-    "L'aperçu",
-    "Le numéro tel qu'il apparaîtra, sur le site ou dans une boîte mail, dans la langue choisie.",
+  { page: NUMERO, cibles: [dv("nl-apercu")], chapitre: "Newsletter", ouvrir: "apercu-site", textes: [
+    "L'aperçu sur le site",
+    "Le numéro tel qu'il apparaîtra sur le site, dans la langue choisie.",
+  ] },
+  { page: NUMERO, cibles: [dv("nl-apercu")], chapitre: "Newsletter", ouvrir: "clic:nl-apercu-email", textes: [
+    "L'aperçu dans une boîte mail",
+    "Le même numéro, tel que les inscrits le recevront par e-mail. Un bouton permet de passer d'un aperçu à l'autre.",
   ] },
 
   // ---------- Planning ----------
@@ -86,7 +91,7 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   ] },
   { page: "/admin/bandeau", cibles: [dv("bandeau-editeur")], chapitre: "Bandeau et annonces", ouvrir: "bandeau", textes: [
     "Créer un bandeau",
-    "Le formulaire d'un nouveau bandeau, ouvert pour la démonstration (rien n'est enregistré tant qu'on ne clique pas sur « Enregistrer ») : le message, traduit avec DeepL, la couleur selon l'importance, un lien facultatif, les dates d'affichage et un aperçu.",
+    "Le formulaire d'un nouveau bandeau, ouvert pour la démonstration (rien n'est enregistré tant qu'on ne clique pas sur « Enregistrer ») : le message, traduit avec DeepL, la couleur selon l'importance, les dates d'affichage, un lien facultatif et un aperçu. Si le bandeau annonce une fermeture, « + Ce bandeau annonce une fermeture » permet d'indiquer les jours (journée entière ou à partir d'une heure) : le cadre « Ouvert / Fermé » de l'accueil suit tout seul.",
   ] },
   { page: "/admin/popup", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Bandeau et annonces", textes: [
     "Les annonces",
