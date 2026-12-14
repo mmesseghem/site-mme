@@ -247,7 +247,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
           </section>
 
           {/* ---------- Répétition ---------- */}
-          <section style={carte} aria-labelledby="t-repet">
+          <section style={carte} aria-labelledby="t-repet" data-visite="pl-repetition">
             <h2 id="t-repet" className="admin-surtitre">DATES ET RÉPÉTITION</h2>
             <div style={ligne}>
               <label>Premier jour
@@ -408,7 +408,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
           </section>
 
           {/* ---------- Mise en avant et inscription ---------- */}
-          <section style={carte} aria-labelledby="t-avant">
+          <section style={carte} aria-labelledby="t-avant" data-visite="pl-inscription">
             <h2 id="t-avant" className="admin-surtitre">MISE EN AVANT ET INSCRIPTION</h2>
             <label style={enLigne}>
               <input type="checkbox" checked={a.temps_fort} disabled={fermer} onChange={(e) => changer({ temps_fort: e.target.checked })} />
@@ -569,7 +569,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                 </>
               )}
               {activite.inscription_en_ligne && (
-                <a className="admin-bouton-contour" href={`/admin/planning/${activite.id}/inscriptions`} style={{ textAlign: "center" }}>
+                <a className="admin-bouton-contour" href={`/admin/planning/${activite.id}/inscriptions`} style={{ textAlign: "center" }} data-visite="pl-inscrits">
                   Inscriptions : {totalInscrits}{activite.places ? ` / ${activite.places}` : ""}{totalAttente ? ` + ${totalAttente} en attente` : ""}
                 </a>
               )}

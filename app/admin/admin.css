@@ -97,3 +97,8 @@
 /* Réglage facultatif replié (« + Date limite », « + Pour qui ? »…), 9/12/2026 */
 .admin-lien-plus { background: none; border: none; padding: 4px 0; color: var(--vert-texte); font: inherit; font-weight: 600; cursor: pointer; align-self: flex-start; text-align: left; }
 .admin-lien-plus:hover, .admin-lien-plus:focus-visible { text-decoration: underline; }
+
+/* Visite guidée de l'administration : sur grand écran, le contenu se resserre et la bulle prend la colonne de droite. */
+@media (min-width: 1100px) {
+  html.visite-admin-active .admin-contenu { padding-right: 456px; }
+}

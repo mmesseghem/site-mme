@@ -16,6 +16,8 @@ import type { Locale } from "@/lib/i18n";
 
 type Rect = { top: number; left: number; width: number; height: number };
 const MARGE = 8;
+/** Largeur d'écran à partir de laquelle la visite de l'administration range la bulle à droite (voir admin.css). */
+const LARGEUR_COLONNE_DROITE = 1100;
 const ATTENTE_MAX = 2500; // ms : le planning se calcule dans le navigateur, ses zones arrivent un peu après la page
 
 function cibleVisible(selecteurs: string[]): HTMLElement | null {
@@ -96,18 +98,25 @@ export default function VisiteGuidee({ lang }: { lang: Locale }) {
 
   if (!e) return null;
   if (!surLaBonnePage) return <div className="visite"><div className="visite-voile" /></div>;
-  return <Bulle key={`${etape}-${chemin}`} etape={etape} total={total} e={e} lang={lang} onAller={aller} onFermer={fermer} />;
+  return (
+    <Bulle key={`${etape}-${chemin}`} etape={etape} total={total} e={e} textes={e.textes[lang]} chapitre={chapitresVisite[e.chapitre][lang]}
+      boutons={boutonsVisite[lang]} onAller={aller} onFermer={fermer} />
+  );
 }
 
-function Bulle({ etape, total, e, lang, onAller, onFermer }: {
-  etape: number; total: number; e: EtapeVisite; lang: Locale; onAller: (n: number) => void; onFermer: () => void;
+/** Bulle et mise en évidence d'une étape ; partagée avec la visite de l'espace d'administration (components/admin/VisiteAdmin.tsx). */
+export function Bulle({ etape, total, e, textes, chapitre, boutons, onAller, onFermer, aDroite }: {
+  etape: number; total: number; e: Pick<EtapeVisite, "cibles" | "fete">; textes: [string, string]; chapitre: string;
+  boutons: (typeof boutonsVisite)[Locale]; onAller: (n: number) => void; onFermer: () => void;
+  /** Visite de l'administration : sur grand écran, bulle dans la colonne de droite (jamais devant le texte). */
+  aDroite?: boolean;
 }) {
   const [rect, setRect] = useState<Rect | null>(null);
   const [pret, setPret] = useState(e.cibles.length === 0);
   const bulleRef = useRef<HTMLDivElement>(null);
   const aUneZone = useRef(false); // une zone est mise en évidence : on peut s'en servir, la bulle ne retient plus le focus
-  const b = boutonsVisite[lang];
-  const [titre, texte] = e.textes[lang];
+  const b = boutons;
+  const [titre, texte] = textes;
   const premier = etape === 0;
   const dernier = etape === total - 1;
 
@@ -203,7 +212,10 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
 
   // Position de la bulle : sous la zone s'il y a la place, sinon au-dessus, sinon en bas de l'écran.
   const style: React.CSSProperties = {};
-  if (rect) {
+  const colonneDroite = aDroite && typeof window !== "undefined" && window.innerWidth >= LARGEUR_COLONNE_DROITE;
+  if (rect && colonneDroite) {
+    Object.assign(style, { top: Math.max(88, Math.min(rect.top, window.innerHeight - 340)), right: 24, width: 400 });
+  } else if (rect) {
     const largeur = Math.min(400, window.innerWidth - 32);
     const left = Math.max(16, Math.min(rect.left, window.innerWidth - largeur - 16));
     const dessous = window.innerHeight - (rect.top + rect.height);
@@ -245,7 +257,7 @@ function Bulle({ etape, total, e, lang, onAller, onFermer }: {
           <button type="button" className="visite-fermer" aria-label={b.fermer} onClick={onFermer}>×</button>
           {!premier && (
             <span className="visite-compteur">
-              {chapitresVisite[e.chapitre][lang]} · {etape} / {total - 1}
+              {chapitre} · {etape} / {total - 1}
             </span>
           )}
           {e.fete && <Image className="visite-logo" src="/images/logo-mme-symbole.png" alt="" width={570} height={350} sizes="96px" />}

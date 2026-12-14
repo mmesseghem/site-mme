@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { PARAM_VISITE_ADMIN, boutonsVisiteAdmin } from "@/content/visite-admin";
 import { exigerSession, gereEquipe } from "@/lib/admin/session";
 
 export const metadata = { title: "Accueil" };
@@ -18,6 +19,9 @@ async function Tableau() {
   return (
     <>
       <h1>Bonjour {profil.nom}</h1>
+      <p className="admin-aide">
+        <Link href={`/admin?${PARAM_VISITE_ADMIN}=0`}>{boutonsVisiteAdmin.lienPied}</Link> : un petit tour des différentes parties, sans rien modifier.
+      </p>
       <div className="admin-tuiles">
         <Link className="admin-tuile" href="/admin/newsletter">
           <span className="admin-surtitre">NEWSLETTER</span>
