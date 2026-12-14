@@ -80,3 +80,7 @@
 /* Reprise des fiches (transitoire) */
 .admin-tableau { width: 100%; border-collapse: collapse; font-size: 15px; }
 .admin-tableau th, .admin-tableau td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bordure); }
+/* Tableaux de l'équipe (adresses, demandes d'accord) */
+.admin-tableau { width: 100%; border-collapse: collapse; font-size: 15px; }
+.admin-tableau th, .admin-tableau td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bordure); vertical-align: middle; }
+.admin-tableau input[type="text"], .admin-tableau input[type="email"] { width: 100%; min-width: 12rem; padding: 6px 8px; font: inherit; }
