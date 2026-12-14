@@ -12,7 +12,6 @@ import "@fontsource/figtree/700.css";
 import "../globals.css";
 import EnTete from "@/components/EnTete";
 import VisiteGuidee from "@/components/VisiteGuidee";
-import VisiteAdminPublic from "@/components/admin/VisiteAdminPublic";
 import PopupAnnonce from "@/components/PopupAnnonce";
 import { popupsPublies } from "@/lib/popup-public";
 import { versPublic, type PopupPublic } from "@/lib/popup";
@@ -86,10 +85,6 @@ export default async function LayoutLangue({ children, params }: LayoutProps<"/[
         {/* Visite guidée : seulement avec « ?visite » dans l'adresse (content/visite.ts). */}
         <Suspense fallback={null}>
           <VisiteGuidee lang={lang} />
-        </Suspense>
-        {/* Visite de l'administration, étape « côté site » : seulement avec « ?visite-admin » dans l'adresse. */}
-        <Suspense fallback={null}>
-          <VisiteAdminPublic />
         </Suspense>
       </body>
     </html>

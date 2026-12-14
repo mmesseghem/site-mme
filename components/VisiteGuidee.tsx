@@ -16,6 +16,8 @@ import type { Locale } from "@/lib/i18n";
 
 type Rect = { top: number; left: number; width: number; height: number };
 const MARGE = 8;
+/** Largeur d'écran à partir de laquelle la visite de l'administration range la bulle à droite (voir admin.css). */
+const LARGEUR_COLONNE_DROITE = 1100;
 const ATTENTE_MAX = 2500; // ms : le planning se calcule dans le navigateur, ses zones arrivent un peu après la page
 
 function cibleVisible(selecteurs: string[]): HTMLElement | null {
@@ -103,9 +105,11 @@ export default function VisiteGuidee({ lang }: { lang: Locale }) {
 }
 
 /** Bulle et mise en évidence d'une étape ; partagée avec la visite de l'espace d'administration (components/admin/VisiteAdmin.tsx). */
-export function Bulle({ etape, total, e, textes, chapitre, boutons, onAller, onFermer }: {
+export function Bulle({ etape, total, e, textes, chapitre, boutons, onAller, onFermer, aDroite }: {
   etape: number; total: number; e: Pick<EtapeVisite, "cibles" | "fete">; textes: [string, string]; chapitre: string;
   boutons: (typeof boutonsVisite)[Locale]; onAller: (n: number) => void; onFermer: () => void;
+  /** Visite de l'administration : sur grand écran, bulle dans la colonne de droite (jamais devant le texte). */
+  aDroite?: boolean;
 }) {
   const [rect, setRect] = useState<Rect | null>(null);
   const [pret, setPret] = useState(e.cibles.length === 0);
@@ -208,7 +212,10 @@ export function Bulle({ etape, total, e, textes, chapitre, boutons, onAller, onF
 
   // Position de la bulle : sous la zone s'il y a la place, sinon au-dessus, sinon en bas de l'écran.
   const style: React.CSSProperties = {};
-  if (rect) {
+  const colonneDroite = aDroite && typeof window !== "undefined" && window.innerWidth >= LARGEUR_COLONNE_DROITE;
+  if (rect && colonneDroite) {
+    Object.assign(style, { top: Math.max(88, Math.min(rect.top, window.innerHeight - 340)), right: 24, width: 400 });
+  } else if (rect) {
     const largeur = Math.min(400, window.innerWidth - 32);
     const left = Math.max(16, Math.min(rect.left, window.innerWidth - largeur - 16));
     const dessous = window.innerHeight - (rect.top + rect.height);

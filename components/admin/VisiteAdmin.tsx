@@ -1,11 +1,11 @@
 "use client";
 // Visite guidée de l'espace d'administration (étapes dans content/visite-admin.ts), avec les bulles de la visite du site.
 // Lancement : lien sur l'accueil de l'administration, ou « /admin?visite-admin ». Rien n'est enregistré, rien n'est modifié.
-// Montée aussi sur le site public (une étape y montre une activité côté patients) : sans « ?visite-admin », rien ne s'affiche.
+// Sur grand écran, la bulle se range dans une colonne à droite et le contenu se resserre : elle ne cache jamais le texte.
 import { useCallback, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Bulle } from "@/components/VisiteGuidee";
-import { ACTIVITE_ADMIN, ACTIVITE_SITE, NUMERO, PARAM_VISITE_ADMIN, boutonsVisiteAdmin, etapesVisiteAdmin, type EtapeAdmin } from "@/content/visite-admin";
+import { ACTIVITE_ADMIN, NUMERO, PARAM_VISITE_ADMIN, boutonsVisiteAdmin, etapesVisiteAdmin, type EtapeAdmin } from "@/content/visite-admin";
 
 /** Repères résolus côté serveur : dernier numéro publié, vraie activité avec inscription en ligne. */
 export type ReperesVisiteAdmin = { numero: string | null; activite: string | null };
@@ -13,7 +13,6 @@ export type ReperesVisiteAdmin = { numero: string | null; activite: string | nul
 function pageDe(e: EtapeAdmin, r: ReperesVisiteAdmin): string {
   if (e.page === NUMERO) return r.numero ? `/admin/newsletter/${r.numero}` : "/admin/newsletter";
   if (e.page === ACTIVITE_ADMIN) return r.activite ? `/admin/planning/${r.activite}` : "/admin/planning";
-  if (e.page === ACTIVITE_SITE) return r.activite ? `/fr/actions/planning/${r.activite}` : "/fr/actions/planning";
   return e.page;
 }
 
@@ -54,10 +53,18 @@ export default function VisiteAdmin({ reperes }: { reperes: ReperesVisiteAdmin }
     return () => minuteurs.forEach((m) => window.clearTimeout(m));
   }, [ouvrir, surLaBonnePage, etape]);
 
+  // Colonne réservée à droite pour la bulle pendant la visite (voir admin.css).
+  const enVisite = Boolean(e);
+  useEffect(() => {
+    if (!enVisite) return;
+    document.documentElement.classList.add("visite-admin-active");
+    return () => document.documentElement.classList.remove("visite-admin-active");
+  }, [enVisite]);
+
   if (!e) return null;
   if (!surLaBonnePage) return <div className="visite"><div className="visite-voile" /></div>;
   return (
     <Bulle key={`${etape}-${chemin}`} etape={etape} total={total} e={e} textes={e.textes} chapitre={e.chapitre}
-      boutons={boutonsVisiteAdmin} onAller={aller} onFermer={fermer} />
+      boutons={boutonsVisiteAdmin} onAller={aller} onFermer={fermer} aDroite />
   );
 }

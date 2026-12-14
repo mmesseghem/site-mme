@@ -7,15 +7,14 @@
 // à chaque changement des fonctionnalités de l'espace d'administration.
 
 // `page` peut être un repère remplacé au moment de la visite (components/admin/VisiteAdmin.tsx) :
-// NUMERO = l'éditeur du dernier numéro publié ; ACTIVITE_ADMIN / ACTIVITE_SITE = une vraie activité publiée avec
-// inscription en ligne ouverte (temps forts d'abord), dans l'éditeur puis sur le site. À défaut, la liste correspondante.
+// NUMERO = l'éditeur du dernier numéro publié ; ACTIVITE_ADMIN = l'éditeur d'une vraie activité publiée avec
+// inscription en ligne ouverte (temps forts d'abord). À défaut, la liste correspondante.
 // `ouvrir` : demande à la page d'ouvrir quelque chose pour la démonstration, SANS RIEN ENREGISTRER
 // (« nl » : onglet néerlandais de la newsletter ; « bandeau » : formulaire d'un nouveau bandeau, non enregistré).
 export type EtapeAdmin = { page: string; cibles: string[]; chapitre: string; textes: [string, string]; fete?: boolean; ouvrir?: string };
 
 export const NUMERO = "@numero";
 export const ACTIVITE_ADMIN = "@activite-admin";
-export const ACTIVITE_SITE = "@activite-site";
 /** Paramètre d'adresse de cette visite (distinct de « ?visite », celle du site public). */
 export const PARAM_VISITE_ADMIN = "visite-admin";
 const dv = (nom: string) => `[data-visite="${nom}"]`;
@@ -71,13 +70,9 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
     "Le réglage de l'inscription",
     "Temps fort (mis en avant sur l'accueil), puis l'inscription : simple information, ou inscription en ligne avec un nombre de places, pour tout le cycle ou séance par séance, avec liste d'attente automatique.",
   ] },
-  { page: ACTIVITE_SITE, cibles: [".pl-inscrire", ".pl-fiche-infos"], chapitre: "Planning", textes: [
-    "Le même réglage, côté site",
-    "Voici ce que voient les patients : les places restantes et le formulaire. Ils reçoivent un e-mail de confirmation avec un lien d'annulation ; l'organisateur est prévenu par e-mail. (Ne pas envoyer le formulaire pendant la démonstration.)",
-  ] },
   { page: ACTIVITE_ADMIN, cibles: [dv("pl-inscrits")], chapitre: "Planning", textes: [
     "La liste des inscrits",
-    "De retour dans l'administration : ce bouton ouvre la liste des inscrits, à imprimer si besoin. Elle s'efface d'elle-même 30 jours après. Nous ne l'ouvrons pas ici : ce sont de vraies personnes.",
+    "Ce bouton ouvre la liste des inscrits, à imprimer si besoin. Elle s'efface d'elle-même 30 jours après. Nous ne l'ouvrons pas ici : ce sont de vraies personnes.",
   ] },
   { page: "/admin/planning/categories", cibles: [".admin-contenu"], chapitre: "Planning", textes: [
     "Les catégories",

@@ -40,8 +40,7 @@ export type TextesAnnonce = { fermer: string; fermerCroix: string };
 export default function PopupAnnonce({ popups, lang, t }: { popups: PopupPublic[]; lang: Locale; t: TextesAnnonce }) {
   const navigateur = useSyncExternalStore(abonner, () => true, () => false);
   const chemin = usePathname();
-  const recherche = useSearchParams();
-  const enVisite = recherche.has("visite") || recherche.has("visite-admin");
+  const enVisite = useSearchParams().has("visite");
   if (!navigateur || enVisite || !popups.length) return null;
   return <Choix key={chemin} popups={popups} lang={lang} t={t} chemin={chemin} />;
 }
