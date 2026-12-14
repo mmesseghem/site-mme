@@ -111,7 +111,9 @@ export async function inviter(_e: EtatSimple, form: FormData): Promise<EtatSimpl
   const { data, error } = await clientService().auth.admin.createUser({ email, email_confirm: true });
   if (error || !data.user) return { erreur: "Le compte n'a pas pu être créé (adresse déjà utilisée ?)." };
   // La fiche est créée au nom de l'administrateur : le journal note qui a invité.
-  const { error: e2 } = await supabase.from("profils").insert({ id: data.user.id, nom, role });
+  // Case « Gère l'équipe » : inutile pour un administrateur (il l'a toujours).
+  const gere_equipe = role !== "administrateur" && form.get("gere_equipe") === "on";
+  const { error: e2 } = await supabase.from("profils").insert({ id: data.user.id, nom, role, gere_equipe });
   if (e2) return { erreur: "Le compte est créé, mais la fiche n'a pas pu l'être. Prévenez Claude." };
   revalidatePath("/admin/comptes");
   return { message: `Compte créé pour ${email}. Prévenez la personne : elle va sur ${await adresseSite()}/admin/connexion, demande son lien de connexion, puis relie son téléphone (application de codes) à la première connexion.` };
@@ -125,5 +127,17 @@ export async function basculerActif(form: FormData) {
   const { data: cible } = await supabase.from("profils").select("actif").eq("id", id).maybeSingle<{ actif: boolean }>();
   if (!cible) return;
   await supabase.from("profils").update({ actif: !cible.actif }).eq("id", id);
+  revalidatePath("/admin/comptes");
+}
+
+/** Donne ou retire la case « Gère l'équipe » (fiches et photos de l'équipe). Administrateur seulement. */
+export async function basculerGereEquipe(form: FormData) {
+  const { supabase, refuse } = await exigerSession(["administrateur"]);
+  if (refuse) return;
+  const id = String(form.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/.test(id)) return;
+  const { data: cible } = await supabase.from("profils").select("role, gere_equipe").eq("id", id).maybeSingle<{ role: Role; gere_equipe: boolean }>();
+  if (!cible || cible.role === "administrateur") return;
+  await supabase.from("profils").update({ gere_equipe: !cible.gere_equipe }).eq("id", id);
   revalidatePath("/admin/comptes");
 }

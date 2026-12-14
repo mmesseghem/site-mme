@@ -93,6 +93,12 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
     "Une petite fenêtre qui s'ouvre une seule fois par visiteur, pendant une durée choisie : lancement du site, campagne, événement. Des modèles prêts à l'emploi aident à démarrer.",
   ] },
 
+  // ---------- Équipe ----------
+  { page: "/admin/equipe", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Équipe", textes: [
+    "Les fiches de l'équipe",
+    "Une fiche par personne : fonction, pôle, arrivée et départ, portrait. Elles alimentent le trombinoscope et les pages des pôles. Une photo n'est publiée qu'avec l'accord écrit de la personne, demandé par e-mail depuis sa fiche ; sinon, ses initiales.",
+  ] },
+
   // ---------- Parties réservées (jamais ouvertes pendant la visite) ----------
   { page: "/admin", cibles: [menu("/admin/medicaments")], chapitre: "Parties réservées", textes: [
     "Les demandes de médicaments",

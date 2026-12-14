@@ -1,7 +1,7 @@
 // Statut de l'accueil en temps réel, à l'heure de Bruxelles.
 // Fermé : en dehors de lundi–vendredi 8 h–19 h, et les jours fériés légaux belges.
-// Les fermetures exceptionnelles (congés, formation…) passent par le bandeau d'alerte.
-import { ouverture } from "@/lib/site";
+// Fermetures exceptionnelles (fermeture anticipée, journée fermée) : lib/site.ts, fermeturesExceptionnelles.
+import { fermeturesExceptionnelles, ouverture } from "@/lib/site";
 
 const JOUR_MS = 86_400_000;
 
@@ -47,10 +47,19 @@ function joursFeries(annee: number): Set<string> {
 }
 
 // Un jour du calendrier (sans heure), représenté à minuit UTC pour calculer sans souci de fuseau.
-function estJourOuvrable(jour: Date): boolean {
+function estJourOuvrable(jour: Date, exceptions: Readonly<Record<string, number | "ferme">>): boolean {
   const semaine = jour.getUTCDay() === 0 ? 7 : jour.getUTCDay();
   if (!(ouverture.jours as readonly number[]).includes(semaine)) return false;
+  if (exceptions[dateIso(jour)] === "ferme") return false;
   return !joursFeries(jour.getUTCFullYear()).has(cle(jour));
+}
+
+const dateIso = (d: Date) => `${d.getUTCFullYear()}-${cle(d)}`;
+
+/** Heure de fermeture de ce jour-là : l'heure habituelle, ou plus tôt en cas de fermeture anticipée. */
+function heureFermeture(jour: Date, exceptions: Readonly<Record<string, number | "ferme">>): number {
+  const x = exceptions[dateIso(jour)];
+  return typeof x === "number" ? Math.min(x, ouverture.fin) : ouverture.fin;
 }
 
 // Lit la date et l'heure à Bruxelles, quel que soit le fuseau de l'appareil du visiteur.
@@ -79,20 +88,21 @@ export type Statut =
       prochaine: { dansJours: number; jour: Date; heure: number } | null;
     };
 
-export function statutOuverture(date: Date = new Date()): Statut {
+export function statutOuverture(date: Date = new Date(), exceptions = fermeturesExceptionnelles): Statut {
   const { jour, minutes } = maintenantABruxelles(date);
   const debut = ouverture.debut * 60;
-  const fin = ouverture.fin * 60;
+  const fermeA = heureFermeture(jour, exceptions);
+  const fin = fermeA * 60;
 
-  if (estJourOuvrable(jour) && minutes >= debut && minutes < fin) {
-    return { ouvert: true, fermeA: ouverture.fin, minutesRestantes: fin - minutes };
+  if (estJourOuvrable(jour, exceptions) && minutes >= debut && minutes < fin) {
+    return { ouvert: true, fermeA, minutesRestantes: fin - minutes };
   }
 
   // Cherche le prochain jour ouvrable (aujourd'hui si on est avant l'ouverture).
   for (let k = 0; k <= 14; k++) {
     const candidat = new Date(jour.getTime() + k * JOUR_MS);
     if (k === 0 && minutes >= debut) continue;
-    if (estJourOuvrable(candidat)) {
+    if (estJourOuvrable(candidat, exceptions)) {
       return { ouvert: false, prochaine: { dansJours: k, jour: candidat, heure: ouverture.debut } };
     }
   }

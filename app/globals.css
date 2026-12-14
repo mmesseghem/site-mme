@@ -1352,9 +1352,46 @@ img {
 }
 .activites {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 24px;
   padding-bottom: 96px;
+}
+/* Bas de l'accueil (12/12/2026) : activités sur toute la largeur, puis petite enfance et newsletter. */
+.activite-large { grid-column: 1 / -1; }
+.activite-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 24px; flex-wrap: wrap; }
+.activite-tete > div { max-width: 40rem; }
+.activite-large .acc-pl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-bottom: 0; }
+.activite-pe, .activite-news { display: flex; flex-direction: column; }
+.activite-pe > a:last-child, .activite-news > a:last-child { margin-top: auto; }
+.acc-pe { list-style: none; margin: 4px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.acc-pe a { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--fond-vert); color: var(--encre); text-decoration: none; overflow: hidden; transition: transform 0.2s ease; }
+.acc-pe a:hover { transform: translateY(-2px); }
+.acc-pe a:hover strong { text-decoration: underline; }
+.acc-pe img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.acc-pe-texte { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+.acc-pe-texte strong { font-family: var(--titres); font-size: 17px; color: var(--bordeaux); }
+.acc-pe-texte span { font-size: 14px; color: var(--gris); line-height: 1.4; }
+.acc-news-date { font-weight: 600; color: var(--vert-texte); }
+.acc-news-couverture { display: block; align-self: center; width: min(100%, 220px); margin: 4px 0 16px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--bordure); background: var(--fond-rose); transition: transform 0.2s ease; }
+.acc-news-couverture:hover { transform: translateY(-2px); }
+.acc-news-couverture img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: top; }
+.acc-news-couverture span { display: block; padding: 32px 16px; text-align: center; color: var(--bordeaux); font-weight: 600; }
+.activite .acc-news-liens { margin: 0 0 8px; }
+.activite .acc-news-abonner { font-weight: 400; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .acc-pe a, .acc-news-couverture { transition: none; }
+  .acc-pe a:hover, .acc-news-couverture:hover { transform: none; }
+}
+@media (max-width: 1100px) {
+  .activites { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .acc-pe img { height: 90px; }
+}
+@media (max-width: 640px) {
+  .activite-large .acc-pl { grid-template-columns: minmax(0, 1fr); }
+  .acc-pe { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .acc-pe a { flex-direction: row; align-items: center; }
+  .acc-pe img { width: 96px; height: 80px; flex: none; }
+  .acc-pe-texte { padding: 10px 14px; }
 }
 .activite {
   padding: 36px;
@@ -1813,6 +1850,8 @@ img {
 .personne { display: flex; align-items: center; gap: 24px; margin: 18px 0; padding: 22px 24px; border-radius: 22px; background: var(--fond-rose); clear: both; }
 .personne-alt { flex-direction: row-reverse; background: var(--fond-vert); }
 .personne-photo { flex: none; width: 116px; height: 116px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--blanc, #fff); transition: transform 0.35s ease; }
+.personne-initiales { display: grid; place-items: center; background: var(--blanc, #fff); color: var(--bordeaux); font-family: var(--titres); font-weight: 600; font-size: 34px; }
+.personne-alt .personne-initiales { color: #137a39; }
 .personne-texte { flex: 1; min-width: 0; }
 .personne-texte h2 { margin: 0 0 6px; }
 .personne-texte p { margin: 0; }
@@ -1865,6 +1904,64 @@ img {
 .portraits.portraits-cote .portrait-initiales { font-size: 30px; }
 @media (max-width: 640px) {
   .portraits.portraits-cote { float: none; margin: 8px auto 24px; justify-content: center; }
+}
+
+/* ---------- Trombinoscope : sphère (ordinateur) et liste par pôle (4/12/2026) ---------- */
+.trombi-outils { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.trombi-vues { display: inline-flex; border: 1px solid var(--bordure); border-radius: 999px; padding: 3px; background: var(--blanc); }
+.trombi-vues button, .trombi-filtres button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--encre, #2a1a1b); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.trombi-vues button[aria-pressed="true"] { background: var(--bordeaux); color: #fff; }
+.trombi-aide { margin: 0; font-size: 14px; color: var(--gris); }
+.trombi-scene { position: relative; height: 560px; background: var(--fond-rose); border-radius: 24px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+.trombi-scene:active { cursor: grabbing; }
+.trombi-visage { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; will-change: transform; opacity: 0; }
+.trombi-visage-lien { cursor: pointer; }
+.trombi-visage .trombi-photo { width: 80px; height: 80px; }
+.trombi-visage .trombi-initiales { font-size: 24px; }
+.trombi-photo { display: block; border-radius: 50%; object-fit: cover; background: var(--blanc); }
+.trombi-initiales { display: grid; place-items: center; font-family: var(--titres); font-weight: 600; font-size: 17px; }
+.trombi-centre { position: absolute; left: 50%; top: 50%; z-index: 50; width: 104px; height: 104px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--bordeaux); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; font-family: var(--titres); font-weight: 600; font-size: 16px; line-height: 1.2; transition: width 0.5s, height 0.5s; }
+.trombi-centre-pole { width: 170px; height: 170px; font-size: 17px; }
+/* Centre de la sphère : le logo, sur un disque blanc légèrement bombé (lumière venant d'en haut à gauche). */
+.trombi-centre-logo {
+  width: 132px; height: 132px; padding: 0;
+  background: radial-gradient(circle at 36% 30%, #fff 0%, #fff 52%, #f8f1f1 72%, #ecdcdc 100%);
+  border: 1px solid rgba(108, 14, 15, 0.14);
+  box-shadow: 0 14px 30px rgba(78, 10, 11, 0.16), 0 3px 8px rgba(78, 10, 11, 0.08), inset 0 -8px 16px rgba(108, 14, 15, 0.07);
+  animation: trombi-flotte 6s ease-in-out infinite;
+}
+.trombi-centre-logo img { width: 86px; height: auto; display: block; }
+@keyframes trombi-flotte {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, calc(-50% - 4px)); }
+}
+@media (prefers-reduced-motion: reduce) { .trombi-centre-logo { animation: none; } }
+.trombi-centre a { color: #fff; font-family: var(--texte, inherit); font-weight: 400; font-size: 13px; margin-top: 8px; }
+.trombi-bulle { position: absolute; left: 16px; bottom: 16px; z-index: 100; margin: 0; background: var(--blanc); border-radius: 10px; padding: 6px 12px; font-size: 14px; border: 1px solid var(--bordure); }
+.trombi-filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.trombi-filtres button { border: 1px solid var(--bordure); background: var(--blanc); display: inline-flex; align-items: center; }
+.trombi-filtres button[aria-pressed="true"] { border-color: var(--bordeaux); background: var(--fond-rose); color: var(--bordeaux); font-weight: 600; }
+.trombi-pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; flex: none; }
+.trombi-liste-bloc { display: grid; gap: 20px; }
+.trombi-groupe { background: var(--blanc); border: 1px solid var(--bordure); border-radius: 20px; padding: 22px 26px; }
+.trombi-groupe h2 { display: flex; align-items: center; margin: 0 0 16px; font-size: 21px; color: var(--bordeaux); }
+.trombi-groupe h2 a { color: inherit; }
+.trombi-groupe ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 20px 14px; margin: 0; padding: 0; list-style: none; }
+.trombi-groupe li { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0; }
+.trombi-groupe li::before { content: none; }
+.trombi-groupe .trombi-photo { width: 96px; height: 96px; margin-bottom: 10px; }
+.trombi-groupe .trombi-initiales { font-size: 26px; }
+.portrait-nom a { color: inherit; }
+/* Sur ordinateur, vue « Sphère » : la liste reste lisible par les lecteurs d'écran, mais n'est pas affichée. */
+@media (min-width: 900px) {
+  .trombi-vue-sphere .trombi-liste-bloc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Sur téléphone et tablette : la liste seule. */
+@media (max-width: 899px) {
+  .trombi-outils, .trombi-sphere-bloc { display: none; }
+  .trombi-groupe { padding: 18px 16px; }
+  .trombi-groupe ul { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .trombi-groupe .trombi-photo { width: 80px; height: 80px; }
 }
 
 /* Inscription en ligne à une activité (9/12/2026) */
@@ -2155,3 +2252,23 @@ img {
   .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { width: 96px; height: 96px; }
   .portraits.portraits-cote:has(> li:nth-child(4)) .portrait-initiales { font-size: 26px; }
 }
+
+/* ---------- Page du lien d'accord (fiches de l'équipe, partie 2) ---------- */
+.accord-bloc { max-width: 46rem; }
+.accord-bloc h2 { margin-top: 32px; }
+.accord-nom input { width: 100%; max-width: 24rem; padding: 12px 14px; border: 1.5px solid var(--bordure); border-radius: 12px; font: inherit; font-size: 18px; }
+.accord-aide { font-size: 14px; color: var(--gris); margin: 6px 0 0; }
+.accord-apercu { display: flex; flex-direction: column; align-items: center; gap: 10px; width: max-content; margin: 20px 0 0; padding: 18px 26px; border-radius: 22px; background: var(--fond-rose); }
+.accord-apercu-titre { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); }
+.accord-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--blanc, #fff); }
+.accord-initiales { display: grid; place-items: center; background: var(--blanc, #fff); color: var(--bordeaux); font-family: var(--titres); font-weight: 600; font-size: 36px; }
+.accord-texte { padding: 16px 18px; border-left: 4px solid var(--vert); background: var(--fond-vert); border-radius: 10px; }
+.accord-case { display: flex; gap: 10px; align-items: center; margin: 14px 0; font-weight: 600; }
+.accord-case input { width: 20px; height: 20px; }
+.accord-boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+.accord-message { padding: 12px 16px; border-radius: 10px; background: var(--fond-vert); font-weight: 600; }
+.accord-etat { color: var(--gris); }
+.accord-retrait { margin-top: 32px; }
+.accord .encadre { margin-top: 20px; }
+.accord-nom { margin-top: 14px; }
+.accord-donnees { margin-top: 40px; font-size: 14px; color: var(--gris); }

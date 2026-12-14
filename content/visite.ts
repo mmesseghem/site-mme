@@ -66,9 +66,19 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["Our services", "Direct access to each care department."],
   } },
   { page: "", cibles: [dv("activites")], chapitre: "accueil", textes: {
-    fr: ["Activités santé et petite enfance", "Les prochaines activités s'affichent ici automatiquement, les temps forts en premier. À côté, la petite enfance. Nous allons voir les deux en détail."],
-    nl: ["Gezondheidsactiviteiten en jonge kinderen", "De volgende activiteiten verschijnen hier automatisch, de hoogtepunten eerst. Daarnaast het aanbod voor jonge kinderen. We bekijken beide straks in detail."],
-    en: ["Health activities and early childhood", "Upcoming activities appear here automatically, highlights first. Alongside: early childhood. We will look at both in detail."],
+    fr: ["Activités santé", "Les prochaines activités s'affichent ici automatiquement, sur toute la largeur : les temps forts en premier, puis les deux semaines à venir. Rien à mettre à jour à la main : tout vient du planning."],
+    nl: ["Gezondheidsactiviteiten", "De volgende activiteiten verschijnen hier automatisch, over de volle breedte: eerst de hoogtepunten, dan de komende twee weken. Niets met de hand bij te werken: alles komt uit de planning."],
+    en: ["Health activities", "Upcoming activities appear here automatically, across the full width: highlights first, then the next two weeks. Nothing to update by hand: it all comes from the schedule."],
+  } },
+  { page: "", cibles: [dv("petite-enfance")], chapitre: "accueil", textes: {
+    fr: ["Petite enfance", "Les trois activités pour les 0-3 ans en un coup d'œil, avec une photo et leur jour : la Récré, l'éveil musical et la psychomotricité. Un clic mène à chacune."],
+    nl: ["Jonge kinderen", "De drie activiteiten voor 0- tot 3-jarigen in één oogopslag, met een foto en hun dag: La Récré, muzikale ontdekking en psychomotoriek. Eén klik brengt u naar elk ervan."],
+    en: ["Early childhood", "The three activities for 0 to 3-year-olds at a glance, each with a photo and its day: La Récré, music discovery and the psychomotor workshop. One click takes you to each."],
+  } },
+  { page: "", cibles: [dv("newsletter")], chapitre: "accueil", textes: {
+    fr: ["La newsletter", "La couverture du dernier numéro, mise à jour automatiquement à chaque publication. Un clic pour le lire, un autre pour s'abonner. Nous la verrons en détail plus loin."],
+    nl: ["De nieuwsbrief", "De voorpagina van het laatste nummer, automatisch bijgewerkt bij elke publicatie. Eén klik om het te lezen, een andere om in te schrijven. We bekijken hem straks in detail."],
+    en: ["The newsletter", "The cover of the latest issue, updated automatically each time one is published. One click to read it, another to subscribe. We will look at it in detail later."],
   } },
 
   // ---------- L'équipe ----------

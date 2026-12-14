@@ -19,6 +19,14 @@ export const contact = {
 // Les jours fériés légaux belges sont considérés comme fermés (voir lib/horaires.ts).
 export const ouverture = { jours: [1, 2, 3, 4, 5], debut: 8, fin: 19 } as const;
 
+// Fermetures exceptionnelles connues (date à Bruxelles, "AAAA-MM-JJ") : heure de fermeture anticipée (ex. 16 = 16 h),
+// ou "ferme" pour toute la journée. Le statut d'ouverture de l'accueil en tient compte. À annoncer aussi dans le bandeau.
+// Solution rapide du 14/12/2026 ; plus tard, ces fermetures se régleront dans l'espace d'administration (formulaire du bandeau).
+export const fermeturesExceptionnelles: Readonly<Record<string, number | "ferme">> = {
+  "2026-12-24": 16, // fermeture à 16 h (bandeau de décembre 2026)
+  "2026-12-31": 16, // fermeture à 16 h (bandeau de décembre 2026)
+};
+
 // Inscriptions de nouveaux patients : fermées, sans liste d'attente (décision de l'équipe, 26/11/2026).
 // Si la situation change : passer à true, puis adapter la carte « S'inscrire » de l'accueil
 // (content/dictionnaires.ts, accueil.souhaits). La page S'inscrire change toute seule.

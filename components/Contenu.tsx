@@ -94,6 +94,8 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
               </ul>
             );
           case "photo":
+            // Une photo tirée d'une fiche de l'équipe sans accord (ou sans photo) n'a pas d'adresse : rien ne s'affiche.
+            if (!b.src) return null;
             return (
               <Image
                 key={i}
@@ -115,7 +117,13 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
                   "personne" + (blocs.slice(0, i).filter((x) => x.t === "personne").length % 2 ? " personne-alt" : "")
                 }
               >
-                <Image className="personne-photo" src={b.src} alt={b.alt} width={600} height={600} sizes="120px" />
+                {b.src ? (
+                  <Image className="personne-photo" src={b.src} alt={b.alt} width={600} height={600} sizes="120px" />
+                ) : (
+                  <span className="personne-photo personne-initiales" aria-hidden="true">
+                    {b.initiales}
+                  </span>
+                )}
                 <div className="personne-texte">
                   {b.titre && <h2>{b.titre}</h2>}
                   <p>{b.texte}</p>
