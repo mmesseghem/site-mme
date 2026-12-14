@@ -22,9 +22,10 @@ const actif = { background: "var(--bordeaux)", color: "var(--blanc)", borderColo
 
 type Organisation = { organisateur_id: string | null; organisateur_fiche: string | null; notifier: boolean };
 
-export default function EditeurActivite({ activite, categories, lectureSeule, equipe = [], fiches = [], moi, organisation: orgInitiale }: {
+export default function EditeurActivite({ activite, categories, lectureSeule, equipe = [], fiches = [], intentions = [], moi, organisation: orgInitiale }: {
   activite: Activite; categories: Categorie[]; lectureSeule: boolean;
-  equipe?: { id: string; nom: string }[]; fiches?: { id: string; nom: string; email: boolean }[]; moi?: string; organisation?: Organisation;
+  equipe?: { id: string; nom: string }[]; fiches?: { id: string; nom: string; email: boolean }[]; intentions?: { seance: string; prenom: string; contact: string | null }[];
+  moi?: string; organisation?: Organisation;
 }) {
   const [organisation, setOrganisation] = useState<Organisation>(orgInitiale ?? { organisateur_id: null, organisateur_fiche: null, notifier: true });
   const [messageOrg, setMessageOrg] = useState("");
@@ -561,6 +562,28 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                   </>
                 )}
               </div>
+            )}
+            {!(a.inscription_requise && a.inscription_en_ligne) && (
+              <label style={enLigne} data-visite="pl-intention">
+                <input type="checkbox" checked={a.intention_venue} disabled={fermer} onChange={(e) => changer({ intention_venue: e.target.checked })} />
+                <span><strong>« Je compte venir »</strong> : sur la page de l&apos;activité, le public peut signaler qu&apos;il compte venir à une séance, sans obligation (prénom et, s&apos;il le veut, un contact). Effacé 30 jours après la séance.</span>
+              </label>
+            )}
+            {intentions.length > 0 && (
+              <details>
+                <summary><strong>Je compte venir : {intentions.length} signalement{intentions.length > 1 ? "s" : ""}</strong></summary>
+                <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
+                  {[...new Set(intentions.map((x) => x.seance))].sort().map((d) => {
+                    const l = intentions.filter((x) => x.seance === d);
+                    return (
+                      <li key={d}>
+                        <strong>{formatDate(d, "fr", { weekday: "long", day: "numeric", month: "long" })}</strong> : {l.length} personne{l.length > 1 ? "s" : ""}
+                        {" "}<span className="admin-petit">({l.map((x) => x.prenom + (x.contact ? ` · ${x.contact}` : "")).join(", ")})</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
             )}
           </section>
         </div>
