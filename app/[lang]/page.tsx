@@ -12,7 +12,7 @@ import StatutOuverture from "@/components/StatutOuverture";
 import StatutOuvertureServeur from "@/components/StatutOuvertureServeur";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, href } from "@/lib/i18n";
-import { contact, soins } from "@/lib/site";
+import { contact, soins, inscriptionsOuvertes } from "@/lib/site";
 import { planningPublie } from "@/lib/planning-public";
 import AccueilActivites from "@/components/planning/AccueilActivites";
 import { AccueilNewsletter, AccueilPetiteEnfance } from "@/components/AccueilBas";
@@ -44,10 +44,12 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
   const dict = getDictionnaire(lang);
   const a = dict.accueil;
 
+  // 3e carte : « S'inscrire » si les inscriptions sont ouvertes, sinon « Trouver un numéro utile » (décision du 14/12/2026).
+  const souhaits = inscriptionsOuvertes ? a.souhaits : [a.souhaits[0], a.souhaits[1], a.souhaitNumeros];
   const liensSouhaits = [
     href(lang, "/pratique/demande-medicaments"),
     href(lang, "/pratique/faq"),
-    href(lang, "/pratique/inscription"),
+    href(lang, inscriptionsOuvertes ? "/pratique/inscription" : "/pratique/numeros-utiles"),
   ];
 
   return (
@@ -152,7 +154,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
           {a.souhaitTitre}
         </h2>
         <ul className="acces" data-visite="souhaite" style={{ paddingTop: 0 }}>
-          {a.souhaits.map((carte, i) => (
+          {souhaits.map((carte, i) => (
             <li key={carte.titre} className={i === 0 ? "acces-mis-en-avant" : undefined}>
               <Link href={liensSouhaits[i]}>
                 <span className="acces-numero">{String(i + 1).padStart(2, "0")}</span>
