@@ -73,7 +73,7 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   ] },
   { page: ACTIVITE_ADMIN, cibles: [dv("pl-inscription")], chapitre: "Planning", textes: [
     "Le réglage de l'inscription",
-    "Temps fort (mis en avant sur l'accueil), puis l'inscription : simple information, ou inscription en ligne avec un nombre de places, pour tout le cycle ou séance par séance, avec liste d'attente automatique.",
+    "Temps fort (mis en avant sur l'accueil), puis l'inscription : obligatoire ou seulement souhaitée ; en ligne (places, tout le cycle ou séance par séance, liste d'attente automatique) ou à l'accueil. Sans inscription en ligne, on peut proposer « Je compte venir » : le public signale sa venue sans obligation. « Organisé par » : n'importe quel membre de l'équipe, prévenu·e par e-mail.",
   ] },
   { page: ACTIVITE_ADMIN, cibles: [dv("pl-inscrits")], chapitre: "Planning", textes: [
     "La liste des inscrits",

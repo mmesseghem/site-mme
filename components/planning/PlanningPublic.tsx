@@ -16,7 +16,6 @@ import { useMaintenant } from "./useMaintenant";
 import type { DonneesPlanning } from "@/lib/planning-public";
 
 type Occurrence = { a: Activite; s: Seance };
-const SEMAINES_PAR_PAGE = 8;
 
 export default function PlanningPublic({ donnees: recues, lang }: { donnees: DonneesPlanning; lang: Locale }) {
   const t = textesPlanning[lang];
@@ -32,7 +31,6 @@ export default function PlanningPublic({ donnees: recues, lang }: { donnees: Don
   const [vue, setVue] = useState<"liste" | "calendrier">("liste");
   const [filtre, setFiltre] = useState<string>("toutes");
   const [publicChoisi, setPublicChoisi] = useState<PublicCible | null>(null);
-  const [semaines, setSemaines] = useState(SEMAINES_PAR_PAGE);
   const [mois, setMois] = useState<string | null>(null);
   const [jour, setJour] = useState<string | null>(null);
 
@@ -88,7 +86,6 @@ export default function PlanningPublic({ donnees: recues, lang }: { donnees: Don
 
       {vue === "liste" ? (
         <VueListe activites={donnees.activites.filter(garderActivite)} occurrences={aVenir}
-          limite={ajouterJours(aujourdhui, semaines * 7)} plus={() => setSemaines((n) => n + SEMAINES_PAR_PAGE)}
           maintenant={maintenant} categories={categories} lang={lang} vide={filtre !== "toutes" ? t.aucuneFiltre : publicChoisi ? t.aucunPublic : t.aucune} />
       ) : (
         <Calendrier occurrences={toutes.filter(garder)} mois={mois ?? aujourdhui.slice(0, 7)} setMois={(m) => { setMois(m); setJour(null); }}
@@ -124,6 +121,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
           <span><IconePlanning nom="horloge" taille={16} /> {formatPlage(o.s.heureDebut, o.s.heureFin, lang)}</span>
           <span><IconePlanning nom={o.a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {lieu}</span>
           {o.a.gratuit && <span>{t.gratuit}</span>}
+          {estHebdo(o.a) && <span className="pl-etiquette pl-etiquette-hebdo"><IconePlanning nom="repete" taille={14} /> {t.chaqueSemaine}</span>}
           {o.a.repetition.frequence === "mois" && <span><IconePlanning nom="repete" taille={16} /> {resumeRegle({ ...o.a.repetition, fin: { type: "nombre", n: 0 } }, lang).replace(/, 0 (fois|keer|times)$/, "")}</span>}
           {o.a.anime_par[lang] && <span>{t.avec(o.a.anime_par[lang])}</span>}
           {o.a.inscription_requise && <span className={`pl-etiquette${placesRestantes(o.a, o.s.dateOrigine) === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(o.a, t, o.s.dateOrigine)}</span>}
@@ -142,8 +140,8 @@ function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale], d
 
 const estHebdo = (a: Activite) => a.repetition.frequence === "semaine" && !a.temps_fort;
 
-function VueListe({ activites, occurrences, limite, plus, maintenant, categories, lang, vide }: {
-  activites: Activite[]; occurrences: Occurrence[]; limite: string; plus: () => void; maintenant: { date: string; heure: string };
+function VueListe({ activites, occurrences, maintenant, categories, lang, vide }: {
+  activites: Activite[]; occurrences: Occurrence[]; maintenant: { date: string; heure: string };
   categories: Map<string, Categorie>; lang: Locale; vide: string;
 }) {
   const t = textesPlanning[lang];
@@ -161,11 +159,6 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
   }).sort((x, y) => (jourSemaine(x.prochaine.date) * 10000 + Number(x.a.heure_debut.replace(":", ""))) - (jourSemaine(y.prochaine.date) * 10000 + Number(y.a.heure_debut.replace(":", ""))));
   // 3. Agenda : toutes les séances, par date, y compris celles des activités hebdomadaires
   //    (décision de Michaël du 14/12/2026 : l'agenda doit montrer tout ce qui a lieu chaque mois).
-  const agenda = occurrences;
-  const dansPeriode = agenda.filter((o) => o.s.date < limite);
-  const visibles = dansPeriode.length ? dansPeriode : agenda.slice(0, 5);
-  const parMois = new Map<string, Occurrence[]>();
-  for (const o of visibles) { const m = o.s.date.slice(0, 7); parMois.set(m, [...(parMois.get(m) ?? []), o]); }
   const court = (d: string) => formatDate(d, lang, { day: "numeric", month: "short" });
 
   return (
@@ -240,20 +233,72 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
         </section>
       )}
 
-      <section className="pl-partie" aria-labelledby="pl-agenda">
-        <h2 id="pl-agenda" className="pl-partie-titre"><IconePlanning nom="calendrier" taille={18} /> {t.agenda}</h2>
-        {!visibles.length && <p className="pl-petit">{t.agendaVide}</p>}
-        {[...parMois].map(([m, os]) => (
-          <div key={m} className="pl-mois">
-            <h3 className="pl-mois-titre">{formatDate(m + "-01", lang, { month: "long", year: "numeric" })}</h3>
-            <ul className="pl-liste">{os.map((o) => <Ligne key={o.a.id + o.s.dateOrigine} o={o} categories={categories} lang={lang} maintenant={maintenant} />)}</ul>
-          </div>
-        ))}
-        {agenda.length > visibles.length && (
-          <button type="button" className="bouton bouton-contour pl-plus" onClick={plus}>{t.voirSuite}</button>
-        )}
-      </section>
+      <Agenda occurrences={occurrences} maintenant={maintenant} categories={categories} lang={lang} />
     </>
+  );
+}
+
+// ---------- Agenda : un mois à la fois, tout le mois ou semaine par semaine (décision de Michaël du 14/12/2026) ----------
+// Par défaut : la semaine en cours ; si elle est vide (vacances…), la prochaine semaine qui a des activités.
+const lundiDe = (d: string) => ajouterJours(d, -jourSemaine(d));
+
+function Agenda({ occurrences, maintenant, categories, lang }: {
+  occurrences: Occurrence[]; maintenant: { date: string; heure: string }; categories: Map<string, Categorie>; lang: Locale;
+}) {
+  const t = textesPlanning[lang];
+  const auj = maintenant.date;
+  const premiere = occurrences[0]?.s.date ?? auj;
+  const [mode, setMode] = useState<"semaine" | "mois">("semaine");
+  const [lundi, setLundi] = useState(() => lundiDe(premiere < auj ? auj : premiere));
+  const [mois, setMois] = useState(() => (premiere < auj ? auj : premiere).slice(0, 7));
+  const moisDispo = [...new Set(occurrences.map((o) => o.s.date.slice(0, 7)))].slice(0, 12);
+  const derniere = occurrences.at(-1)?.s.date ?? auj;
+  const dimanche = ajouterJours(lundi, 6);
+  const visibles = mode === "semaine"
+    ? occurrences.filter((o) => o.s.date >= lundi && o.s.date <= dimanche)
+    : occurrences.filter((o) => o.s.date.startsWith(mois));
+  // Choisir un mois : en mode semaine, aller à la première semaine de ce mois qui a des activités.
+  const choisirMois = (m: string) => {
+    setMois(m);
+    const o = occurrences.find((x) => x.s.date.startsWith(m));
+    if (o) setLundi(lundiDe(o.s.date));
+  };
+  const changerSemaine = (n: number) => setLundi(ajouterJours(lundi, n * 7));
+  const moisAffiche = mode === "semaine" ? (lundi < auj ? auj : lundi).slice(0, 7) : mois;
+  const parJourVide = !visibles.length;
+  const fin = (d: string) => formatDate(d, lang, { day: "numeric", month: "long" });
+
+  return (
+    <section className="pl-partie" aria-labelledby="pl-agenda">
+      <h2 id="pl-agenda" className="pl-partie-titre"><IconePlanning nom="calendrier" taille={18} /> {t.agenda}</h2>
+      {moisDispo.length > 1 && (
+        <div className="pl-filtres pl-agenda-mois" role="group" aria-label={t.choisirMoisAgenda}>
+          {moisDispo.map((m) => (
+            <button key={m} type="button" aria-pressed={moisAffiche === m} onClick={() => choisirMois(m)}>
+              {formatDate(m + "-01", lang, { month: "long", ...(m.slice(0, 4) !== auj.slice(0, 4) ? { year: "numeric" } : {}) })}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="pl-agenda-barre">
+        <div className="pl-vues" role="group" aria-label={`${t.toutLeMois} / ${t.parSemaine}`}>
+          <button type="button" aria-pressed={mode === "mois"} onClick={() => { setMode("mois"); setMois(moisAffiche); }}>{t.toutLeMois}</button>
+          <button type="button" aria-pressed={mode === "semaine"} onClick={() => setMode("semaine")}>{t.parSemaine}</button>
+        </div>
+        {mode === "semaine" ? (
+          <div className="pl-agenda-nav">
+            <button type="button" onClick={() => changerSemaine(-1)} disabled={lundi <= lundiDe(auj)} aria-label={t.semainePrecedente}>‹</button>
+            <strong aria-live="polite">{t.semaineDu(formatDate(lundi, lang, { day: "numeric" }), fin(dimanche))}</strong>
+            <button type="button" onClick={() => changerSemaine(1)} disabled={dimanche >= derniere} aria-label={t.semaineSuivante}>›</button>
+          </div>
+        ) : (
+          <strong className="pl-agenda-nav" aria-live="polite">{formatDate(mois + "-01", lang, { month: "long", year: "numeric" })}</strong>
+        )}
+      </div>
+      {parJourVide ? <p className="pl-petit">{mode === "semaine" ? t.rienCetteSemaine : t.rienCeMois}</p> : (
+        <ul className="pl-liste">{visibles.map((o) => <Ligne key={o.a.id + o.s.dateOrigine} o={o} categories={categories} lang={lang} maintenant={maintenant} />)}</ul>
+      )}
+    </section>
   );
 }
 
