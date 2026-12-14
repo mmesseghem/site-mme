@@ -16,6 +16,33 @@ import type { Locale } from "@/lib/i18n";
 
 type Rect = { top: number; left: number; width: number; height: number };
 const MARGE = 8;
+/** Choisit où poser la bulle autour de la zone (coordonnées de l'écran). */
+function placerBulle(r: Rect, h: number): React.CSSProperties {
+  const vw = window.innerWidth, vh = window.innerHeight, marge = 16, ecart = 14;
+  const w = Math.min(380, vw - 2 * marge);
+  // Partie visible de la zone
+  const z = { top: Math.max(0, r.top), left: Math.max(0, r.left), bas: Math.min(vh, r.top + r.height), droite: Math.min(vw, r.left + r.width) };
+  const vertical = (t: number) => Math.max(marge, Math.min(t, vh - h - marge));
+  const horizontal = (l: number) => Math.max(marge, Math.min(l, vw - w - marge));
+  const candidats: { top: number; left: number }[] = [];
+  if (vw >= 700) {
+    if (vw - z.droite >= w + ecart + marge) candidats.push({ left: z.droite + ecart, top: vertical(z.top) });
+    if (z.left >= w + ecart + marge) candidats.push({ left: z.left - ecart - w, top: vertical(z.top) });
+  }
+  if (vh - z.bas >= h + ecart + marge) candidats.push({ top: z.bas + ecart, left: horizontal(z.left) });
+  if (z.top >= h + ecart + marge) candidats.push({ top: z.top - ecart - h, left: horizontal(z.left) });
+  if (candidats.length) return { ...candidats[0], width: w };
+  // Rien ne tient : le coin qui recouvre le moins la zone.
+  const coins = [
+    { top: vh - h - marge, left: vw - w - marge }, { top: marge, left: vw - w - marge },
+    { top: vh - h - marge, left: marge }, { top: marge, left: marge },
+  ];
+  const recouvre = (c: { top: number; left: number }) =>
+    Math.max(0, Math.min(c.left + w, z.droite) - Math.max(c.left, z.left)) * Math.max(0, Math.min(c.top + h, z.bas) - Math.max(c.top, z.top));
+  coins.sort((a, b) => recouvre(a) - recouvre(b));
+  return { ...coins[0], width: w };
+}
+
 /** Largeur d'écran à partir de laquelle la visite de l'administration range la bulle à droite (voir admin.css). */
 const LARGEUR_COLONNE_DROITE = 1100;
 const ATTENTE_MAX = 2500; // ms : le planning se calcule dans le navigateur, ses zones arrivent un peu après la page
@@ -210,18 +237,22 @@ export function Bulle({ etape, total, e, textes, chapitre, boutons, onAller, onF
     return () => window.removeEventListener("keydown", touche);
   }, [pret, etape, premier, dernier, onAller, onFermer]);
 
-  // Position de la bulle : sous la zone s'il y a la place, sinon au-dessus, sinon en bas de l'écran.
+  // Hauteur réelle de la bulle (pour la placer sans déborder).
+  const [hauteurBulle, setHauteurBulle] = useState(260);
+  useLayoutEffect(() => {
+    const h = bulleRef.current?.offsetHeight;
+    if (h && Math.abs(h - hauteurBulle) > 4) setHauteurBulle(h);
+  }, [pret, textes, rect, hauteurBulle]);
+
+  // Position de la bulle (14/12/2026) : jamais devant la zone mise en évidence si on peut l'éviter.
+  // On essaie, dans l'ordre : à droite de la zone, à gauche, dessous, dessus ; si rien ne tient (zone très grande),
+  // le coin de l'écran qui la recouvre le moins.
   const style: React.CSSProperties = {};
   const colonneDroite = aDroite && typeof window !== "undefined" && window.innerWidth >= LARGEUR_COLONNE_DROITE;
   if (rect && colonneDroite) {
     Object.assign(style, { top: Math.max(88, Math.min(rect.top, window.innerHeight - 340)), right: 24, width: 400 });
   } else if (rect) {
-    const largeur = Math.min(400, window.innerWidth - 32);
-    const left = Math.max(16, Math.min(rect.left, window.innerWidth - largeur - 16));
-    const dessous = window.innerHeight - (rect.top + rect.height);
-    if (dessous > 250) Object.assign(style, { top: rect.top + rect.height + 12, left, width: largeur });
-    else if (rect.top > 250) Object.assign(style, { bottom: window.innerHeight - rect.top + 12, left, width: largeur });
-    else Object.assign(style, { bottom: 16, left, width: largeur });
+    Object.assign(style, placerBulle(rect, hauteurBulle));
   }
 
   // La zone entourée reste utilisable (dérouler une question, ouvrir une liste…) : seul le reste de la page est bloqué,
