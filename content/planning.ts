@@ -17,6 +17,8 @@ export type TextesPlanning = {
   inscriptionEnLigne: string; inscriptionEnLigneAvant: (d: string) => string; sInscrireEnLigne: string; autrePossibilite: string;
   prochaine: (d: string) => string; pasDeSeance: (d: string) => string; changementLe: (d: string) => string;
   derniere: (d: string) => string; agendaVide: string; voirSuite: string;
+  toutLeMois: string; parSemaine: string; semainePrecedente: string; semaineSuivante: string; semaineDu: (debut: string, fin: string) => string;
+  choisirMoisAgenda: string; rienCetteSemaine: string; rienCeMois: string;
   publics: Record<PublicCible, string>; tousPublics: string; filtrerPublic: string; aucunPublic: string;
   animePar: string; avec: (x: string) => string; restantes: (n: number, total: number | null) => string; complet: string; completAttente: string;
 };
@@ -47,6 +49,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     animePar: "Animé par", avec: (x) => `Avec ${x}`, complet: "Complet", completAttente: "Complet · liste d'attente",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}${total ? ` sur ${total}` : ""}`,
     derniere: (d) => `Dernière séance : ${d}`, agendaVide: "Pas d'activité prévue pour ces semaines.", voirSuite: "Voir les semaines suivantes",
+    toutLeMois: "Tout le mois", parSemaine: "Par semaine", semainePrecedente: "Semaine précédente", semaineSuivante: "Semaine suivante",
+    semaineDu: (d, f) => `Semaine du ${d} au ${f}`, choisirMoisAgenda: "Choisir un mois", rienCetteSemaine: "Pas d'activité prévue cette semaine.", rienCeMois: "Pas d'activité prévue ce mois-ci.",
     infoPratique: "Infos pratiques", chargement: "Chargement du planning…",
   },
   nl: {
@@ -74,6 +78,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     animePar: "Begeleid door", avec: (x) => `Met ${x}`, complet: "Volzet", completAttente: "Volzet · wachtlijst",
     restantes: (n, total) => `Nog ${n} ${n > 1 ? "plaatsen" : "plaats"} vrij${total ? ` van de ${total}` : ""}`,
     derniere: (d) => `Laatste sessie: ${d}`, agendaVide: "Geen activiteiten gepland voor deze weken.", voirSuite: "Volgende weken bekijken",
+    toutLeMois: "Hele maand", parSemaine: "Per week", semainePrecedente: "Vorige week", semaineSuivante: "Volgende week",
+    semaineDu: (d, f) => `Week van ${d} tot ${f}`, choisirMoisAgenda: "Een maand kiezen", rienCetteSemaine: "Geen activiteiten gepland deze week.", rienCeMois: "Geen activiteiten gepland deze maand.",
     infoPratique: "Praktische info", chargement: "Planning wordt geladen…",
   },
   en: {
@@ -101,6 +107,8 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     animePar: "Led by", avec: (x) => `With ${x}`, complet: "Full", completAttente: "Full · waiting list",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} left${total ? ` out of ${total}` : ""}`,
     derniere: (d) => `Last session: ${d}`, agendaVide: "No activities planned for these weeks.", voirSuite: "See the following weeks",
+    toutLeMois: "Whole month", parSemaine: "By week", semainePrecedente: "Previous week", semaineSuivante: "Next week",
+    semaineDu: (d, f) => `Week of ${d} to ${f}`, choisirMoisAgenda: "Choose a month", rienCetteSemaine: "No activities planned this week.", rienCeMois: "No activities planned this month.",
     infoPratique: "Practical information", chargement: "Loading the schedule…",
   },
 };
