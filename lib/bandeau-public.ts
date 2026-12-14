@@ -21,7 +21,8 @@ export async function bandeauxPublies(): Promise<Bandeau[] | null> {
   const lire = (colonnes: string) =>
     client.from("bandeaux").select(colonnes).eq("publie", true).order("debut", { ascending: false }).limit(20).returns<Bandeau[]>();
   // Avec la fermeture liée (0012) ; si la base ne la connaît pas encore, sans elle (le bandeau reste affiché).
-  let { data, error } = await lire("id, message, lien, couleur, debut, fin, attirer_oeil, publie, fermeture_du, fermeture_au, fermeture_heure");
+  let { data, error } = await lire("id, message, lien, couleur, debut, fin, attirer_oeil, publie, fermeture_du, fermeture_au, fermeture_heure, fermetures");
+  if (error) ({ data, error } = await lire("id, message, lien, couleur, debut, fin, attirer_oeil, publie, fermeture_du, fermeture_au, fermeture_heure"));
   if (error) ({ data, error } = await lire("id, message, lien, couleur, debut, fin, attirer_oeil, publie"));
   if (error) return null;
   return (data ?? []).filter((b) => estCouleurBandeau(b.couleur));

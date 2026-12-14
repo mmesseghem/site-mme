@@ -17,7 +17,7 @@ async function Contenu() {
   const { supabase, refuse } = await exigerSession(["administrateur", "contenu"]);
   const { data, error } = await supabase
     .from("bandeaux")
-    .select("id, message, lien, couleur, debut, fin, attirer_oeil, publie, fermeture_du, fermeture_au, fermeture_heure")
+    .select("id, message, lien, couleur, debut, fin, attirer_oeil, publie, fermeture_du, fermeture_au, fermeture_heure, fermetures")
     .order("debut", { ascending: false })
     .limit(100)
     .returns<Bandeau[]>();

@@ -3,7 +3,7 @@
 import { updateTag } from "next/cache";
 import { exigerSession } from "@/lib/admin/session";
 import { traduire as traduireDeepL } from "@/lib/traduction";
-import { MAX_MESSAGE, estCouleurBandeau, lienValide, type Bandeau } from "@/lib/bandeau";
+import { MAX_FERMETURES, MAX_MESSAGE, estCouleurBandeau, lienValide, periodesFermeture, type Bandeau, type PeriodeFermeture } from "@/lib/bandeau";
 
 const rolesEdition = ["administrateur", "contenu"] as const;
 type Resultat = { ok?: string; erreur?: string };
@@ -26,21 +26,26 @@ export async function enregistrerBandeau(b: Partial<Bandeau>, publier: boolean):
   if (lien && (!lienValide(lien) || lien.length > 500)) {
     return { erreur: "Lien non valable : une page du site (ex. /fr/pratique/faq) ou une adresse commençant par https://." };
   }
-  // Fermeture liée (facultative) : le statut d'ouverture de l'accueil en tient compte.
-  const estJour = (s: unknown): s is string => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
-  let fermeture = { fermeture_du: null as string | null, fermeture_au: null as string | null, fermeture_heure: null as number | null };
-  if (b.fermeture_du || b.fermeture_au) {
-    if (!estJour(b.fermeture_du) || !estJour(b.fermeture_au)) return { erreur: "Fermeture : indiquez le premier et le dernier jour." };
-    if (b.fermeture_au < b.fermeture_du) return { erreur: "Fermeture : le dernier jour doit être après le premier." };
-    if (Date.parse(b.fermeture_au) - Date.parse(b.fermeture_du) > 62 * 86_400_000) return { erreur: "Fermeture : deux mois au maximum." };
-    const heure = b.fermeture_heure ?? null;
+  // Fermetures liées (facultatives, 10 au plus) : le cadre « Ouvert / Fermé » de l'accueil en tient compte.
+  const estJour = (x: unknown): x is string => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x));
+  const brutes = Array.isArray(b.fermetures) ? b.fermetures : periodesFermeture(b);
+  if (brutes.length > MAX_FERMETURES) return { erreur: `Fermetures : ${MAX_FERMETURES} au maximum par bandeau.` };
+  const fermetures: PeriodeFermeture[] = [];
+  for (const p of brutes) {
+    if (p && !p.du && !p.au) continue; // ligne laissée vide : ignorée
+    if (!p || !estJour(p.du) || !estJour(p.au)) return { erreur: "Fermeture : indiquez le premier et le dernier jour de chaque fermeture." };
+    if (p.au < p.du) return { erreur: "Fermeture : le dernier jour doit être après le premier." };
+    if (Date.parse(p.au) - Date.parse(p.du) > 62 * 86_400_000) return { erreur: "Fermeture : deux mois au maximum." };
+    const heure = p.heure ?? null;
     if (heure !== null && !(Number.isInteger(heure) && heure >= 9 && heure <= 18)) return { erreur: "Fermeture : heure entre 9 h et 18 h." };
-    // Le site ne lit que les bandeaux encore affichés : le bandeau doit durer jusqu'au soir du dernier jour fermé.
-    if (Date.parse(b.fin) < Date.parse(`${b.fermeture_au}T18:00:00Z`)) {
-      return { erreur: "Fermeture : le bandeau doit rester affiché au moins jusqu'au dernier jour de fermeture à 19 h (champ « Jusqu'au »)." };
-    }
-    fermeture = { fermeture_du: b.fermeture_du, fermeture_au: b.fermeture_au, fermeture_heure: heure };
+    fermetures.push({ du: p.du, au: p.au, heure });
   }
+  // Le site ne lit que les bandeaux encore affichés : le bandeau doit durer jusqu'au soir du dernier jour fermé.
+  const dernierJour = fermetures.map((p) => p.au).sort().at(-1);
+  if (dernierJour && Date.parse(b.fin) < Date.parse(`${dernierJour}T18:00:00Z`)) {
+    return { erreur: "Fermeture : le bandeau doit rester affiché au moins jusqu'au dernier jour de fermeture à 19 h (champ « Jusqu'au »)." };
+  }
+  const fermeture = { fermetures, fermeture_du: null, fermeture_au: null, fermeture_heure: null };
   if (publier) {
     const manquantes = langues.filter((l) => !message[l]);
     if (manquantes.length) return { erreur: `Publication bloquée : message à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")}.` };
