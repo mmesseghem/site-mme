@@ -125,7 +125,7 @@ const fr = {
       "Une maison médicale, c'est une équipe qui soigne, qui prévient et qui s'appuie sur les ressources des",
     philoMisEnAvant: "habitants du quartier",
     philoFin: ".",
-    philoLien: "En savoir plus sur notre philosophie et notre histoire",
+    philoLien: "En savoir plus",
   },
   pied: {
     garde: "En dehors des heures d'ouverture : garde bruxelloise au 1733",
@@ -276,7 +276,7 @@ const nl: Dictionnaire = {
       "Een wijkgezondheidscentrum is een team dat zorgt, voorkomt en steunt op de krachten van de",
     philoMisEnAvant: "buurtbewoners",
     philoFin: ".",
-    philoLien: "Meer over onze visie en ons verhaal",
+    philoLien: "Meer weten",
   },
   pied: {
     garde: "Buiten de openingsuren: Brusselse wachtdienst via 1733",
@@ -425,7 +425,7 @@ const en: Dictionnaire = {
       "A neighbourhood health centre is a team that provides care, prevents illness and draws on the strengths of",
     philoMisEnAvant: "local residents",
     philoFin: ".",
-    philoLien: "Learn more about our philosophy and our history",
+    philoLien: "Learn more",
   },
   pied: {
     garde: "Outside opening hours: Brussels on-call service on 1733",
