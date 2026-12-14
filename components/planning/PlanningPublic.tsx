@@ -137,7 +137,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
 function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale], date?: string) {
   const n = placesRestantes(a, date);
   if (n === 0) return a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet;
-  return n !== null ? t.restantes(n, a.places) : a.inscription_en_ligne && !a.inscriptions_fermees ? t.inscriptionEnLigne : t.inscriptionObligatoire;
+  return n !== null ? t.restantes(n, a.places) : a.inscription_souhaitee ? t.inscriptionSouhaitee : a.inscription_en_ligne && !a.inscriptions_fermees ? t.inscriptionEnLigne : t.inscriptionObligatoire;
 }
 
 const estHebdo = (a: Activite) => a.repetition.frequence === "semaine" && !a.temps_fort;

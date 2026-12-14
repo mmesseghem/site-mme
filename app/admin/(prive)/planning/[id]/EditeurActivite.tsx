@@ -20,18 +20,18 @@ const ligne = { display: "flex", flexWrap: "wrap" as const, gap: 12, alignItems:
 const enLigne = { flexDirection: "row" as const, alignItems: "center", gap: 8, fontWeight: 400 };
 const actif = { background: "var(--bordeaux)", color: "var(--blanc)", borderColor: "var(--bordeaux)" };
 
-type Organisation = { organisateur_id: string | null; notifier: boolean };
+type Organisation = { organisateur_id: string | null; organisateur_fiche: string | null; notifier: boolean };
 
-export default function EditeurActivite({ activite, categories, lectureSeule, equipe = [], moi, organisation: orgInitiale }: {
+export default function EditeurActivite({ activite, categories, lectureSeule, equipe = [], fiches = [], moi, organisation: orgInitiale }: {
   activite: Activite; categories: Categorie[]; lectureSeule: boolean;
-  equipe?: { id: string; nom: string }[]; moi?: string; organisation?: Organisation;
+  equipe?: { id: string; nom: string }[]; fiches?: { id: string; nom: string; email: boolean }[]; moi?: string; organisation?: Organisation;
 }) {
-  const [organisation, setOrganisation] = useState<Organisation>(orgInitiale ?? { organisateur_id: null, notifier: true });
+  const [organisation, setOrganisation] = useState<Organisation>(orgInitiale ?? { organisateur_id: null, organisateur_fiche: null, notifier: true });
   const [messageOrg, setMessageOrg] = useState("");
   const changerOrganisation = (o: Organisation) => {
     setOrganisation(o);
     demarrer(async () => {
-      const r = await enregistrerOrganisation(activite.id, o.organisateur_id, o.notifier);
+      const r = await enregistrerOrganisation(activite.id, o.organisateur_id, o.notifier, o.organisateur_fiche);
       setMessageOrg(r.ok ?? r.erreur ?? "");
     });
   };
@@ -434,6 +434,18 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
               <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingLeft: 26 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
                   <label style={enLigne}>
+                    <input type="radio" name="obligation-inscription" checked={!a.inscription_souhaitee} disabled={fermer}
+                      onChange={() => changer({ inscription_souhaitee: false })} />
+                    Obligatoire
+                  </label>
+                  <label style={enLigne}>
+                    <input type="radio" name="obligation-inscription" checked={a.inscription_souhaitee} disabled={fermer}
+                      onChange={() => changer({ inscription_souhaitee: true })} />
+                    Souhaitée, pas obligatoire
+                  </label>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+                  <label style={enLigne}>
                     <input type="radio" name="facon-inscription" checked={a.inscription_en_ligne} disabled={fermer}
                       onChange={() => changer({ inscription_en_ligne: true, ...(!a.places ? { places: 12 } : {}) })} />
                     En ligne, sur le site
@@ -462,10 +474,23 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                         </label>
                       )}
                       <label>Organisé par
-                        <select value={organisation.organisateur_id ?? ""} disabled={fermer}
-                          onChange={(e) => changerOrganisation({ ...organisation, organisateur_id: e.target.value || null })}>
+                        {/* « c:… » = un compte de l'espace d'administration ; « f:… » = un membre de l'équipe (sa fiche). */}
+                        <select value={organisation.organisateur_id ? `c:${organisation.organisateur_id}` : organisation.organisateur_fiche ? `f:${organisation.organisateur_fiche}` : ""} disabled={fermer}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            changerOrganisation({ ...organisation,
+                              organisateur_id: v.startsWith("c:") ? v.slice(2) : null,
+                              organisateur_fiche: v.startsWith("f:") ? v.slice(2) : null });
+                          }}>
                           <option value="">— personne —</option>
-                          {equipe.map((p) => <option key={p.id} value={p.id}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
+                          <optgroup label="Comptes de l'espace d'administration">
+                            {equipe.map((p) => <option key={p.id} value={`c:${p.id}`}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
+                          </optgroup>
+                          {fiches.length > 0 && (
+                            <optgroup label="Autres membres de l'équipe">
+                              {fiches.map((f) => <option key={f.id} value={`f:${f.id}`}>{f.nom}{f.email ? "" : " (pas d'e-mail dans sa fiche)"}</option>)}
+                            </optgroup>
+                          )}
                         </select>
                       </label>
                     </div>
@@ -474,7 +499,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                       <input type="checkbox" checked={a.liste_attente} disabled={fermer} onChange={(e) => changer({ liste_attente: e.target.checked })} />
                       Liste d&apos;attente quand c&apos;est complet
                     </label>
-                    {organisation.organisateur_id && (
+                    {(organisation.organisateur_id || organisation.organisateur_fiche) && (
                       <label style={enLigne}>
                         <input type="checkbox" checked={organisation.notifier} disabled={fermer}
                           onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
