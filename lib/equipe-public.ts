@@ -5,7 +5,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import type { Bloc } from "@/content/pages/types";
-import { groupesTrombi, membresTrombi } from "@/content/trombinoscope";
 import { initiales, urlPhoto } from "@/lib/equipe";
 import type { Locale } from "@/lib/i18n";
 import type { Textes } from "@/lib/newsletter";
@@ -20,28 +19,11 @@ export type MembrePublic = {
   // Le premier pôle est le pôle principal (place sur la sphère) ; « ordre » range la personne dans le pôle.
   poles: { slug: string; ordre: number }[];
 };
-export type EquipePublique = { poles: PolePublic[]; membres: MembrePublic[]; exemple: boolean };
+export type EquipePublique = { poles: PolePublic[]; membres: MembrePublic[] };
 
 const configure = () => Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
-// TRANSITOIRE (jusqu'à la reprise des fiches dans Supabase) : sur les liens de prévisualisation et en local,
-// tant que la base n'a encore aucune fiche, on montre l'ancienne liste écrite dans le code.
-// Jamais sur le site en ligne. À retirer avec content/trombinoscope.ts (membres) et les portraits du dépôt.
-const exemplesPermis = () => process.env.VERCEL_ENV !== "production";
-const slugsPoles = ["accueil", "medecine-generale", "kinesitherapie", "pole-infirmier", "psychosocial", "actrices-en-sante", "pole-administratif"];
-function exemple(): EquipePublique {
-  const poles = groupesTrombi.map((g, i) => ({ slug: slugsPoles[i], nom: g.nom, couleur: g.couleur, page: g.page ?? null, ordre: i + 1 }));
-  const membres = membresTrombi.map((m, i) => ({
-    id: `exemple-${i}`,
-    nom: m.nom,
-    fonction: m.role,
-    page: m.page ?? null,
-    photo: m.photo ?? null,
-    poles: m.groupes.map((g) => ({ slug: slugsPoles[g], ordre: i })),
-  }));
-  return { poles, membres, exemple: true };
-}
-const vide = (): EquipePublique => (exemplesPermis() ? exemple() : { poles: [], membres: [], exemple: false });
+const vide = (): EquipePublique => ({ poles: [], membres: [] });
 
 type LigneFiche = { id: string; nom_affiche: string; fonction: Textes; page: string | null; photo_publique: string | null };
 type LignePole = { fiche_id: string; pole: string; principal: boolean; ordre: number };
@@ -60,8 +42,7 @@ export async function equipePublique(): Promise<EquipePublique> {
     client.from("fiches_equipe").select("id, nom_affiche, fonction, page, photo_publique").order("nom_affiche").returns<LigneFiche[]>(),
     client.from("fiches_poles").select("fiche_id, pole, principal, ordre").returns<LignePole[]>(),
   ]);
-  if (p.error || f.error || l.error) return vide();
-  if (!f.data?.length) return vide();
+  if (p.error || f.error || l.error || !f.data) return vide();
 
   const ordrePole = new Map((p.data ?? []).map((x) => [x.slug, x.ordre]));
   const membres: MembrePublic[] = f.data.map((x) => {
@@ -77,7 +58,7 @@ export async function equipePublique(): Promise<EquipePublique> {
       poles: liens.map((y) => ({ slug: y.pole, ordre: y.ordre })),
     };
   });
-  return { poles: p.data ?? [], membres: membres.filter((m) => m.poles.length), exemple: false };
+  return { poles: p.data ?? [], membres: membres.filter((m) => m.poles.length) };
 }
 
 /** Membres d'un pôle, dans l'ordre choisi dans l'espace d'administration. */
