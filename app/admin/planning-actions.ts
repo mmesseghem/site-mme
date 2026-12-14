@@ -17,7 +17,7 @@ import { iconesCategories } from "@/components/IconesPlanning";
 const rolesEdition = ["administrateur", "contenu"] as const;
 export type Resultat = { ok?: string; erreur?: string };
 
-const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, lieu_langues, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, inscription_souhaitee, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
+const COLONNES = "id, titre, description, blocs, categorie_id, public_vise, publics, lieu_type, lieu, lieu_langues, gratuit, prix, heure_debut, heure_fin, repetition, pauses, exceptions, premiere_date, derniere_date, vitrine, temps_fort, annonce_des, inscription_requise, inscription_souhaitee, intention_venue, infos_inscription, inscription_avant, places, places_restantes, anime_par, publiee, modifiee_le, inscription_en_ligne, inscription_mode, liste_attente, inscriptions_fermees, compte_inscriptions";
 const texteCourt = (s: unknown, max: number) => (typeof s === "string" ? s.trim().slice(0, max) : "");
 const heure = (s: unknown) => (typeof s === "string" && estHeure(s.slice(0, 5)) ? s.slice(0, 5) : null);
 
@@ -93,6 +93,7 @@ function nettoyerActivite(a: Partial<DonneesActivite>): { propre?: DonneesActivi
     annonce_des: a.temps_fort && estDate(a.annonce_des) ? a.annonce_des : null,
     inscription_requise: Boolean(a.inscription_requise),
     inscription_souhaitee: Boolean(a.inscription_requise && a.inscription_souhaitee),
+    intention_venue: Boolean(a.intention_venue && !(a.inscription_requise && a.inscription_en_ligne)),
     infos_inscription: a.inscription_requise ? nettoyerTextes(a.infos_inscription, 300) : nettoyerTextes({}, 0),
     inscription_avant: a.inscription_requise && estDate(a.inscription_avant) ? a.inscription_avant : null,
     places: a.inscription_requise && Number(a.places) >= 1 ? Math.min(10000, Math.round(Number(a.places))) : null,

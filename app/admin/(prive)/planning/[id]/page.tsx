@@ -45,11 +45,14 @@ async function Chargement({ params }: { params: Promise<{ id: string }> }) {
         return { id: f.id, nom: i?.nom_complet?.trim() || f.nom_affiche, email: Boolean(i?.email) };
       })
     : [];
+  // « Je compte venir » (0014) : signalements des séances à venir et du mois écoulé (effacés ensuite automatiquement).
+  const { data: intentions } = await supabase.from("intentions_venue").select("seance, prenom, contact").eq("activite_id", id)
+    .order("seance").order("cree_le").returns<{ seance: string; prenom: string; contact: string | null }[]>();
   return (
     <>
       <Link href="/admin/planning" className="admin-petit">← Planning</Link>
       <EditeurActivite activite={lireActivite(data)} categories={categories ?? []} lectureSeule={refuse}
-        equipe={equipe ?? []} fiches={fiches} moi={profil.id}
+        equipe={equipe ?? []} fiches={fiches} intentions={intentions ?? []} moi={profil.id}
         organisation={organisation ?? { organisateur_id: null, organisateur_fiche: null, notifier: true }} />
     </>
   );

@@ -62,6 +62,8 @@ export type Activite = {
   inscription_requise: boolean;
   /** Inscription conseillée mais pas obligatoire (0013) : « Inscription souhaitée » au lieu de « obligatoire ». */
   inscription_souhaitee: boolean;
+  /** « Je compte venir » proposé au public (0014), seulement sans inscription en ligne. */
+  intention_venue: boolean;
   infos_inscription: Textes;      // comment s'inscrire
   inscription_avant: string | null;
   places: number | null;
@@ -366,6 +368,7 @@ export function lireActivite(x: Activite): Activite {
     annonce_des: x.annonce_des ?? null,
     inscription_requise: Boolean(x.inscription_requise),
     inscription_souhaitee: Boolean(x.inscription_souhaitee),
+    intention_venue: Boolean(x.intention_venue),
     infos_inscription: { ...vide, ...x.infos_inscription },
     inscription_avant: x.inscription_avant ?? null,
     places: x.places ?? null,
