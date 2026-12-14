@@ -235,7 +235,11 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
             {a.philoDebut} <em>{a.philoMisEnAvant}</em>
             {a.philoFin}
           </p>
-          <Link href={href(lang, "/philosophie")} className="philosophie-lien">
+          <Link
+            href={href(lang, "/philosophie")}
+            className="philosophie-lien"
+            aria-describedby="titre-philosophie"
+          >
             {a.philoLien}
           </Link>
         </div>
