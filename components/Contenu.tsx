@@ -27,7 +27,7 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
               </p>
             );
           case "h2":
-            return <h2 key={i}>{b.texte}</h2>;
+            return <h2 key={i} id={b.id} className={b.grand ? "contenu-partie" : undefined}>{b.texte}</h2>;
           case "liste":
             return (
               <div key={i}>
@@ -49,7 +49,7 @@ export default function Contenu({ blocs, lang }: { blocs: Bloc[]; lang: Locale }
             );
           case "encadre":
             return (
-              <div key={i} className="encadre">
+              <div key={i} className={b.important ? "encadre encadre-important" : "encadre"} role={b.important ? "note" : undefined}>
                 {b.titre && <strong>{b.titre}</strong>}
                 <p>
                   {b.texte}

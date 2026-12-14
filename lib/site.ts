@@ -77,8 +77,7 @@ export const actions = [
 
 // Pages de la maison médicale accessibles depuis l'accueil et le pied de page.
 export const maison = [
-  "philosophie",
-  "historique",
+  "philosophie", // « Notre philosophie et notre histoire » (l'ancienne page « historique » y est réunie, 14/12/2026)
   "offres-emploi",
   "confidentialite",
 ] as const;

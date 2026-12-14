@@ -6,10 +6,12 @@ import type { Locale } from "@/lib/i18n";
 
 export type Bloc =
   | { t: "p"; texte: string; verifier?: true }
-  | { t: "h2"; texte: string }
+  // grand : titre de partie (filet au-dessus, plus d'espace) ; id : ancre (ex. « histoire »).
+  | { t: "h2"; texte: string; id?: string; grand?: true }
   | { t: "liste"; items: string[]; verifier?: true }
   | { t: "etapes"; items: string[] }
-  | { t: "encadre"; titre?: string; texte: string; verifier?: true }
+  // important : encadré très visible (fond bordeaux), pour une information à ne pas manquer.
+  | { t: "encadre"; titre?: string; texte: string; verifier?: true; important?: true }
   | { t: "aCompleter"; texte: string }
   | { t: "lien"; texte: string; href: string }
   // Photo : par défaut moyenne, à droite du texte sur grand écran (le texte l'entoure).

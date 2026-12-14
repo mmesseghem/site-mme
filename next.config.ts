@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
         destination: "/:lang/actions/petite-enfance/psychomotricite",
         permanent: true,
       },
+      // « Notre histoire » est réunie avec « Notre philosophie » (14/12/2026).
+      { source: "/:lang(fr|nl|en)/historique", destination: "/:lang/philosophie#histoire", permanent: true },
       ...redirectionsAncienSite,
     ];
   },

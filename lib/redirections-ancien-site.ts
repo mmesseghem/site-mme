@@ -18,6 +18,7 @@ const pages: Record<string, string> = {
   news: "/pratique/newsletter",
   newsletter: "/pratique/newsletter",
   "notre-philosophie": "/philosophie",
+  historique: "/philosophie#histoire",
   "offre-demploi": "/offres-emploi",
   privacy: "/confidentialite",
   "equipe-medecine-generale": "/equipe/medecine-generale",
