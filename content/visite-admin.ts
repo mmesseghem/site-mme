@@ -91,7 +91,11 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   ] },
   { page: "/admin/bandeau", cibles: [dv("bandeau-editeur")], chapitre: "Bandeau et annonces", ouvrir: "bandeau", textes: [
     "Créer un bandeau",
-    "Le formulaire d'un nouveau bandeau, ouvert pour la démonstration (rien n'est enregistré tant qu'on ne clique pas sur « Enregistrer ») : le message, traduit avec DeepL, la couleur selon l'importance, les dates d'affichage, un lien facultatif et un aperçu. Si le bandeau annonce une fermeture, « + Ce bandeau annonce une fermeture » permet d'indiquer les jours (journée entière ou à partir d'une heure) : le cadre « Ouvert / Fermé » de l'accueil suit tout seul.",
+    "Le formulaire d'un nouveau bandeau, ouvert pour la démonstration (rien n'est enregistré tant qu'on ne clique pas sur « Enregistrer ») : le message, traduit avec DeepL, la couleur selon l'importance, les dates d'affichage, un lien facultatif et un aperçu.",
+  ] },
+  { page: "/admin/bandeau", cibles: [dv("bandeau-fermeture")], chapitre: "Bandeau et annonces", ouvrir: "bandeau-fermeture", textes: [
+    "Annoncer une fermeture : le site suit tout seul",
+    "Si le bandeau annonce une fermeture, on indique ici les jours concernés, une ou plusieurs dates (par exemple le 24 et le 31 décembre), toute la journée ou à partir d'une heure. Le site se met alors à jour automatiquement : ces jours-là, le cadre « Ouvert / Fermé » de la page d'accueil affiche la fermeture et la prochaine ouverture.",
   ] },
   { page: "/admin/popup", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Bandeau et annonces", textes: [
     "Les annonces",

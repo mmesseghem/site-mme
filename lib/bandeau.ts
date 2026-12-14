@@ -18,7 +18,19 @@ export type Bandeau = {
   fermeture_du?: string | null;
   fermeture_au?: string | null;
   fermeture_heure?: number | null;
+  // Plusieurs fermetures (0015) : remplace les trois champs ci-dessus.
+  fermetures?: PeriodeFermeture[];
 };
+
+/** Une fermeture : du … au … (inclus), toute la journée (heure = null) ou à partir de cette heure. */
+export type PeriodeFermeture = { du: string; au: string; heure: number | null };
+export const MAX_FERMETURES = 10;
+
+/** Fermetures d'un bandeau : la liste (0015), ou l'ancienne fermeture unique (0012). */
+export function periodesFermeture(b: Pick<Bandeau, "fermetures" | "fermeture_du" | "fermeture_au" | "fermeture_heure">): PeriodeFermeture[] {
+  if (Array.isArray(b.fermetures) && b.fermetures.length) return b.fermetures;
+  return b.fermeture_du && b.fermeture_au ? [{ du: b.fermeture_du, au: b.fermeture_au, heure: b.fermeture_heure ?? null }] : [];
+}
 
 /** Ce que le site public reçoit : le message dans une seule langue. */
 export type BandeauPublic = Pick<Bandeau, "id" | "lien" | "couleur" | "debut" | "fin" | "attirer_oeil"> & { texte: string };
@@ -49,16 +61,18 @@ export function etatBandeau(b: Pick<Bandeau, "publie" | "debut" | "fin">, mainte
 }
 
 /** Fermetures exceptionnelles annoncées par des bandeaux publiés : { "AAAA-MM-JJ": heure de fermeture | "ferme" }. */
-export function fermeturesDesBandeaux(bandeaux: Pick<Bandeau, "publie" | "fermeture_du" | "fermeture_au" | "fermeture_heure">[]) {
+export function fermeturesDesBandeaux(bandeaux: Pick<Bandeau, "publie" | "fermetures" | "fermeture_du" | "fermeture_au" | "fermeture_heure">[]) {
   const r: Record<string, number | "ferme"> = {};
   for (const b of bandeaux) {
-    if (!b.publie || !b.fermeture_du || !b.fermeture_au) continue;
-    const debut = Date.parse(`${b.fermeture_du}T00:00:00Z`);
-    const fin = Date.parse(`${b.fermeture_au}T00:00:00Z`);
-    if (Number.isNaN(debut) || Number.isNaN(fin) || fin < debut || fin - debut > 62 * 86_400_000) continue;
-    for (let t = debut; t <= fin; t += 86_400_000) {
-      const jour = new Date(t).toISOString().slice(0, 10);
-      r[jour] = fusionnerFermeture(r[jour], b.fermeture_heure ?? "ferme");
+    if (!b.publie) continue;
+    for (const p of periodesFermeture(b)) {
+      const debut = Date.parse(`${p.du}T00:00:00Z`);
+      const fin = Date.parse(`${p.au}T00:00:00Z`);
+      if (Number.isNaN(debut) || Number.isNaN(fin) || fin < debut || fin - debut > 62 * 86_400_000) continue;
+      for (let t = debut; t <= fin; t += 86_400_000) {
+        const jour = new Date(t).toISOString().slice(0, 10);
+        r[jour] = fusionnerFermeture(r[jour], typeof p.heure === "number" ? p.heure : "ferme");
+      }
     }
   }
   return r;

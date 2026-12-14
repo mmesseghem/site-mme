@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   MAX_MESSAGE, couleursBandeau, etatBandeau, type Bandeau, type CouleurBandeau, type EtatBandeau,
+  MAX_FERMETURES, periodesFermeture, type PeriodeFermeture,
 } from "@/lib/bandeau";
 import { enregistrerBandeau, retirerBandeau, supprimerBandeau, traduireBandeau } from "../../bandeau-actions";
 
@@ -38,7 +39,7 @@ export default function GestionBandeaux({ bandeaux, lectureSeule }: { bandeaux: 
   const [edition, setEdition] = useState<Bandeau | null>(null);
   // Visite guidée de l'administration : ouvrir le formulaire d'un nouveau bandeau (rien n'est enregistré).
   useEffect(() => {
-    const ouvrir = (ev: Event) => { if ((ev as CustomEvent<string>).detail === "bandeau") setEdition((x) => x ?? nouveau()); };
+    const ouvrir = (ev: Event) => { const d = (ev as CustomEvent<string>).detail; if (d === "bandeau" || d === "bandeau-fermeture") setEdition((x) => x ?? nouveau()); };
     window.addEventListener("visite-admin:ouvrir", ouvrir);
     return () => window.removeEventListener("visite-admin:ouvrir", ouvrir);
   }, []);
@@ -111,10 +112,24 @@ export default function GestionBandeaux({ bandeaux, lectureSeule }: { bandeaux: 
 }
 
 function Editeur({ initial, onFini, onAnnuler }: { initial: Bandeau; onFini: (r: { ok?: string; erreur?: string }) => void; onAnnuler: () => void }) {
-  const [b, setB] = useState<Bandeau>(initial);
+  // Les fermetures sont toujours éditées en liste (l'ancienne fermeture unique de 0012 y est reprise).
+  const [b, setB] = useState<Bandeau>({ ...initial, fermetures: periodesFermeture(initial), fermeture_du: null, fermeture_au: null, fermeture_heure: null });
+  const fermetures = b.fermetures ?? [];
+  const changerFermeture = (n: number, x: Partial<PeriodeFermeture>) =>
+    setB((v) => ({ ...v, fermetures: (v.fermetures ?? []).map((p, k) => (k === n ? { ...p, ...x } : p)) }));
   const [lienOuvert, setLienOuvert] = useState(Boolean(initial.lien));
-  const [fermetureOuverte, setFermetureOuverte] = useState(Boolean(initial.fermeture_du));
+  const [fermetureOuverte, setFermetureOuverte] = useState(periodesFermeture(initial).length > 0);
   const [rejouer, setRejouer] = useState(0);
+  // Visite guidée de l'administration : montrer la partie « fermetures » (une ligne vide, rien n'est enregistré).
+  useEffect(() => {
+    const ouvrir = (ev: Event) => {
+      if ((ev as CustomEvent<string>).detail !== "bandeau-fermeture") return;
+      setFermetureOuverte(true);
+      setB((v) => ((v.fermetures ?? []).length ? v : { ...v, fermetures: [{ du: "", au: "", heure: null }] }));
+    };
+    window.addEventListener("visite-admin:ouvrir", ouvrir);
+    return () => window.removeEventListener("visite-admin:ouvrir", ouvrir);
+  }, []);
   const [info, setInfo] = useState<string | null>(null);
   const [enCours, demarrer] = useTransition();
   const k = couleursBandeau[b.couleur];
@@ -184,28 +199,39 @@ function Editeur({ initial, onFini, onAnnuler }: { initial: Bandeau; onFini: (r:
 
       {fermetureOuverte ? (
         <fieldset data-visite="bandeau-fermeture" style={{ border: "1px solid var(--bordure)", borderRadius: 12, padding: 14, display: "flex", flexDirection: "column", gap: 10, margin: 0 }}>
-          <legend style={{ fontWeight: 600, padding: "0 6px" }}>Fermeture de la maison médicale</legend>
-          <span className="admin-petit">Le cadre « Ouvert / Fermé » de la page d&apos;accueil en tiendra compte ces jours-là (le bandeau doit être publié et rester affiché jusqu&apos;au soir du dernier jour).</span>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <label>Du
-              <input type="date" value={b.fermeture_du ?? ""} onChange={(e) => setB({ ...b, fermeture_du: e.target.value || null, fermeture_au: b.fermeture_au && e.target.value && b.fermeture_au >= e.target.value ? b.fermeture_au : e.target.value || null })} />
-            </label>
-            <label>Au (inclus)
-              <input type="date" value={b.fermeture_au ?? ""} min={b.fermeture_du ?? undefined} onChange={(e) => setB({ ...b, fermeture_au: e.target.value || null })} />
-            </label>
-            <label>Quand ?
-              <select value={b.fermeture_heure ?? ""} onChange={(e) => setB({ ...b, fermeture_heure: e.target.value ? Number(e.target.value) : null })}>
-                <option value="">Toute la journée</option>
-                {[9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((h) => <option key={h} value={h}>À partir de {h} h</option>)}
-              </select>
-            </label>
-          </div>
-          <button type="button" className="admin-lien-plus" onClick={() => { setFermetureOuverte(false); setB({ ...b, fermeture_du: null, fermeture_au: null, fermeture_heure: null }); }}>
-            Retirer la fermeture
-          </button>
+          <legend style={{ fontWeight: 600, padding: "0 6px" }}>Fermetures de la maison médicale</legend>
+          <span className="admin-petit">Le site se met à jour tout seul : ces jours-là, le cadre « Ouvert / Fermé » de la page d&apos;accueil affiche la fermeture et la prochaine ouverture. Le bandeau doit être publié et rester affiché jusqu&apos;au soir du dernier jour fermé.</span>
+          {fermetures.map((p, n) => (
+            <div key={n} style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end" }}>
+              <label>Du
+                <input type="date" value={p.du} onChange={(e) => changerFermeture(n, { du: e.target.value, au: p.au && e.target.value && p.au >= e.target.value ? p.au : e.target.value })} />
+              </label>
+              <label>Au (inclus)
+                <input type="date" value={p.au} min={p.du || undefined} onChange={(e) => changerFermeture(n, { au: e.target.value })} />
+              </label>
+              <label>Quand ?
+                <select value={p.heure ?? ""} onChange={(e) => changerFermeture(n, { heure: e.target.value ? Number(e.target.value) : null })}>
+                  <option value="">Toute la journée</option>
+                  {[9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((h) => <option key={h} value={h}>À partir de {h} h</option>)}
+                </select>
+              </label>
+              <button type="button" className="admin-lien-plus" onClick={() => {
+                const reste = fermetures.filter((_, k) => k !== n);
+                setB({ ...b, fermetures: reste });
+                if (!reste.length) setFermetureOuverte(false);
+              }}>Retirer</button>
+            </div>
+          ))}
+          {fermetures.length < MAX_FERMETURES && (
+            <button type="button" className="admin-lien-plus" onClick={() => setB({ ...b, fermetures: [...fermetures, { du: "", au: "", heure: fermetures.at(-1)?.heure ?? null }] })}>
+              + Ajouter une autre date de fermeture
+            </button>
+          )}
         </fieldset>
       ) : (
-        <button type="button" className="admin-lien-plus" onClick={() => setFermetureOuverte(true)}>+ Ce bandeau annonce une fermeture (adapter le cadre « Ouvert / Fermé » de l&apos;accueil)</button>
+        <button type="button" className="admin-lien-plus" onClick={() => { setFermetureOuverte(true); if (!fermetures.length) setB({ ...b, fermetures: [{ du: "", au: "", heure: null }] }); }}>
+          + Ce bandeau annonce une fermeture (le site se met à jour tout seul)
+        </button>
       )}
 
       {lienOuvert ? (
