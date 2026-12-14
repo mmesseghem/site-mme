@@ -281,9 +281,9 @@ function Agenda({ occurrences, maintenant, categories, lang }: {
         </div>
       )}
       <div className="pl-agenda-barre">
-        <div className="pl-vues" role="group" aria-label={`${t.toutLeMois} / ${t.parSemaine}`}>
-          <button type="button" aria-pressed={mode === "mois"} onClick={() => { setMode("mois"); setMois(moisAffiche); }}>{t.toutLeMois}</button>
+        <div className="pl-vues" role="group" aria-label={`${t.parSemaine} / ${t.toutLeMois}`}>
           <button type="button" aria-pressed={mode === "semaine"} onClick={() => setMode("semaine")}>{t.parSemaine}</button>
+          <button type="button" aria-pressed={mode === "mois"} onClick={() => { setMode("mois"); setMois(moisAffiche); }}>{t.toutLeMois}</button>
         </div>
         {mode === "semaine" ? (
           <div className="pl-agenda-nav">
