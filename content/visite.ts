@@ -194,10 +194,15 @@ export const etapesVisite: EtapeVisite[] = [
   } },
 
   // ---------- La maison médicale ----------
-  { page: "/historique", cibles: [".frise"], chapitre: "maison", textes: {
-    fr: ["Notre histoire", "L'histoire de la maison médicale, en frise chronologique. Notre philosophie a aussi sa page."],
-    nl: ["Onze geschiedenis", "De geschiedenis van het wijkgezondheidscentrum, als tijdlijn. Ook onze visie heeft een eigen pagina."],
-    en: ["Our history", "The health centre's history, as a timeline. Our philosophy also has its own page."],
+  { page: "/philosophie", cibles: [".page-entete .titre-page"], chapitre: "maison", textes: {
+    fr: ["Notre philosophie et notre histoire", "Une seule page : d'abord pourquoi nous avons choisi le forfait (financer la santé plutôt que la maladie), puis notre histoire depuis 1981. On y arrive depuis le bas de l'accueil et le pied de chaque page."],
+    nl: ["Onze visie en ons verhaal", "Eén pagina: eerst waarom we voor het forfait kozen (gezondheid financieren in plaats van ziekte), daarna ons verhaal sinds 1981. Bereikbaar onderaan de startpagina en via de voettekst van elke pagina."],
+    en: ["Our philosophy and our history", "A single page: first why we chose the flat fee (funding health rather than illness), then our story since 1981. You can reach it from the bottom of the home page and the footer of every page."],
+  } },
+  { page: "/philosophie", cibles: [".frise"], chapitre: "maison", textes: {
+    fr: ["Notre histoire", "Plus de 40 ans en frise chronologique : des débuts en 1981 aux locaux agrandis en 2022."],
+    nl: ["Ons verhaal", "Meer dan 40 jaar als tijdlijn: van het begin in 1981 tot de vergrote lokalen in 2022."],
+    en: ["Our history", "More than 40 years as a timeline: from the beginning in 1981 to the enlarged premises in 2022."],
   } },
   { page: "/contact", cibles: [".cartes-contact"], chapitre: "maison", textes: {
     fr: ["Contacts", "Adresse, téléphone, e-mail et horaires."],
@@ -205,9 +210,9 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["Contact", "Address, phone, e-mail and opening hours."],
   } },
   { page: "/contact", cibles: [dv("pied")], chapitre: "maison", textes: {
-    fr: ["En bas de chaque page", "Nos coordonnées et les liens utiles (FAQ, contact, notre philosophie, politique de confidentialité), et le lien pour relancer cette visite."],
-    nl: ["Onderaan elke pagina", "Onze contactgegevens en nuttige links (FAQ, contact, onze visie, privacybeleid), en de link om deze rondleiding opnieuw te starten."],
-    en: ["At the bottom of every page", "Our contact details and useful links (FAQ, contact, our philosophy, privacy policy), and the link to restart this tour."],
+    fr: ["En bas de chaque page", "Nos coordonnées et les liens utiles (FAQ, contact, notre philosophie et notre histoire, politique de confidentialité), et le lien pour relancer cette visite."],
+    nl: ["Onderaan elke pagina", "Onze contactgegevens en nuttige links (FAQ, contact, onze visie en ons verhaal, privacybeleid), en de link om deze rondleiding opnieuw te starten."],
+    en: ["At the bottom of every page", "Our contact details and useful links (FAQ, contact, our philosophy and our history, privacy policy), and the link to restart this tour."],
   } },
   { page: "/contact", cibles: [], chapitre: "maison", textes: {
     fr: ["Bonne visite !", "C'est la fin du tour. Le site fonctionne aussi bien sur téléphone que sur ordinateur."],

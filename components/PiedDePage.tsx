@@ -42,9 +42,6 @@ export default function PiedDePage({ lang, dict }: Props) {
               <Link href={href(lang, "/philosophie")}>{dict.maison.philosophie}</Link>
             </li>
             <li>
-              <Link href={href(lang, "/historique")}>{dict.maison.historique}</Link>
-            </li>
-            <li>
               <Link href={href(lang, "/offres-emploi")}>{dict.maison["offres-emploi"]}</Link>
             </li>
           </ul>

@@ -792,6 +792,19 @@ img {
 .encadre p {
   margin: 0 0 12px;
 }
+/* Encadré à ne pas manquer (ex. « Nous n'inscrivons pas de nouveaux patients », 14/12/2026). */
+.encadre.encadre-important {
+  max-width: 48rem; background: var(--bordeaux); color: var(--blanc); padding: 28px 32px 22px;
+  border-left: 8px solid var(--vert); border-radius: 0 16px 16px 0; box-shadow: 0 10px 30px rgba(108, 14, 15, 0.18);
+}
+.encadre.encadre-important strong {
+  display: flex; align-items: center; gap: 10px; font-family: var(--titres); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; margin-bottom: 10px;
+}
+.encadre.encadre-important strong::before {
+  content: "!"; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--blanc); color: var(--bordeaux);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 20px; margin-right: 6px;
+}
+.encadre.encadre-important p { font-size: 17px; }
 .cartes-contact {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2280,3 +2293,10 @@ img {
 .accord .encadre { margin-top: 20px; }
 .accord-nom { margin-top: 14px; }
 .accord-donnees { margin-top: 40px; font-size: 14px; color: var(--gris); }
+
+/* Page « Notre philosophie et notre histoire » : titres de partie, avec un filet et plus d'air (14/12/2026). */
+.contenu h2.contenu-partie {
+  font-size: clamp(26px, 3vw, 34px); margin-top: 56px; padding-top: 32px; border-top: 2px solid var(--fond-rose);
+  color: var(--bordeaux); scroll-margin-top: 110px;
+}
+.contenu h2.contenu-partie:first-of-type { margin-top: 24px; }
