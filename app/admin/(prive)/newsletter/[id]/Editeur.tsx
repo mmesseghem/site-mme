@@ -1,6 +1,6 @@
 "use client";
 // Éditeur de newsletter : des blocs simples, toujours mis en page aux couleurs de la MME.
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import { langues, languesManquantes, libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Numero, type Textes, type TypeBloc } from "@/lib/newsletter";
 import { apercuEmail, enregistrer, proposerTraduction, publier, supprimerBrouillon } from "../../../newsletter-actions";
@@ -55,11 +55,18 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
     const r = await publier(numero.id); setMessage(r); if (r.ok) setStatut("publiee");
   });
 
+  // Visite guidée de l'administration : montrer l'onglet néerlandais (affichage seulement, rien n'est modifié).
+  useEffect(() => {
+    const ouvrir = (ev: Event) => { if ((ev as CustomEvent<string>).detail === "nl") setLangue("nl"); };
+    window.addEventListener("visite-admin:ouvrir", ouvrir);
+    return () => window.removeEventListener("visite-admin:ouvrir", ouvrir);
+  }, []);
+
   return (
     <>
       <h1>{numero.numero ? `Numéro ${numero.numero}` : "Nouveau numéro"} {statut === "publiee" ? "· publié" : "· brouillon"}</h1>
       {lectureSeule && <p className="admin-message">Lecture seule : votre rôle ne permet pas de modifier la newsletter.</p>}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} data-visite="nl-langues">
         {langues.map((l) => (
           <button key={l} type="button" onClick={() => setLangue(l)} className="admin-bouton-contour"
             style={langue === l ? { background: "var(--bordeaux)", color: "var(--blanc)", borderColor: "var(--bordeaux)" } : undefined}>
@@ -69,7 +76,7 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "flex-start" }}>
-        <div style={{ flex: "999 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ flex: "999 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: 12 }} data-visite="nl-blocs">
           {langue !== "fr" && !lectureSeule && (
             <button type="button" className="admin-bouton-contour" disabled={enCours} onClick={() => traduire(langue)}
               style={{ alignSelf: "flex-start", borderColor: "var(--vert)", color: "var(--vert-texte)", background: "var(--fond-vert)" }}>
@@ -123,7 +130,7 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
           )}
         </div>
 
-        <aside style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 12, padding: 18, border: "1px solid var(--bordure)", borderRadius: 16, background: "var(--blanc)" }}>
+        <aside data-visite="nl-actions" style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 12, padding: 18, border: "1px solid var(--bordure)", borderRadius: 16, background: "var(--blanc)" }}>
           {message.ok && <p className="admin-message" role="status" style={{ margin: 0 }}>{message.ok}</p>}
           {message.erreur && <p className="admin-erreur" role="alert" style={{ margin: 0 }}>{message.erreur}</p>}
           {!lectureSeule && (
@@ -153,7 +160,7 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
         </aside>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "12px 0 0" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "12px 0 0" }} data-visite="nl-apercu">
         <h2 style={{ fontFamily: "var(--titres)", margin: 0 }}>Aperçu ({nomsLangues[langue]})</h2>
         <div role="group" aria-label="Type d'aperçu" style={{ display: "flex", gap: 6 }}>
           <button type="button" className={vue === "site" ? "admin-bouton" : "admin-bouton-contour"} aria-pressed={vue === "site"} onClick={() => setVue("site")}>Sur le site</button>

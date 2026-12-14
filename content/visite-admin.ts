@@ -6,7 +6,19 @@
 // Une version « utilisation », complète, suivra après la mise en ligne. RÈGLE : mettre ces textes à jour
 // à chaque changement des fonctionnalités de l'espace d'administration.
 
-export type EtapeAdmin = { page: string; cibles: string[]; chapitre: string; textes: [string, string]; fete?: boolean };
+// `page` peut être un repère remplacé au moment de la visite (components/admin/VisiteAdmin.tsx) :
+// NUMERO = l'éditeur du dernier numéro publié ; ACTIVITE_ADMIN / ACTIVITE_SITE = une vraie activité publiée avec
+// inscription en ligne ouverte (temps forts d'abord), dans l'éditeur puis sur le site. À défaut, la liste correspondante.
+// `ouvrir` : demande à la page d'ouvrir quelque chose pour la démonstration, SANS RIEN ENREGISTRER
+// (« nl » : onglet néerlandais de la newsletter ; « bandeau » : formulaire d'un nouveau bandeau, non enregistré).
+export type EtapeAdmin = { page: string; cibles: string[]; chapitre: string; textes: [string, string]; fete?: boolean; ouvrir?: string };
+
+export const NUMERO = "@numero";
+export const ACTIVITE_ADMIN = "@activite-admin";
+export const ACTIVITE_SITE = "@activite-site";
+/** Paramètre d'adresse de cette visite (distinct de « ?visite », celle du site public). */
+export const PARAM_VISITE_ADMIN = "visite-admin";
+const dv = (nom: string) => `[data-visite="${nom}"]`;
 
 const menu = (lien: string) => `.admin-menu a[href="${lien}"]`;
 
@@ -27,15 +39,23 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   // ---------- Newsletter ----------
   { page: "/admin/newsletter", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Newsletter", textes: [
     "La newsletter",
-    "Les numéros, du brouillon à la publication. On compose un numéro avec des blocs : titres, textes, encadrés « À noter », boutons, photos et galeries.",
+    "Les numéros, du brouillon à la publication. Ouvrons le dernier numéro paru.",
   ] },
-  { page: "/admin/newsletter", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Newsletter", textes: [
+  { page: NUMERO, cibles: [dv("nl-blocs")], chapitre: "Newsletter", textes: [
+    "Un numéro se construit en blocs",
+    "Titres, textes, encadrés « À noter », boutons, photos et galeries : on les ajoute, on les déplace avec les flèches, on les retire. Tout s'enregistre en brouillon tant qu'on ne publie pas.",
+  ] },
+  { page: NUMERO, cibles: [dv("nl-langues")], chapitre: "Newsletter", ouvrir: "nl", textes: [
     "Trois langues, un bouton",
-    "On écrit en français ; le bouton DeepL propose le néerlandais et l'anglais, qu'on relit. La publication reste bloquée tant qu'une langue manque. Conseil : mettre les informations dans des blocs texte, pas seulement sur une affiche, pour qu'elles soient traduites.",
+    "On écrit en français. Dans l'onglet néerlandais ou anglais, le bouton DeepL propose la traduction, qu'on relit. La publication reste bloquée tant qu'une langue manque. Conseil : mettre les informations dans des blocs texte, pas seulement sur une affiche, pour qu'elles soient traduites.",
   ] },
-  { page: "/admin/newsletter", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Newsletter", textes: [
+  { page: NUMERO, cibles: [dv("nl-actions")], chapitre: "Newsletter", textes: [
     "Publier, puis envoyer",
-    "Publier met le numéro sur le site. L'envoi par e-mail aux inscrits est une étape séparée, avec d'abord un e-mail de test à soi-même. Les inscriptions à la newsletter se font sur le site, avec double confirmation.",
+    "Publier met le numéro sur le site. L'envoi par e-mail aux inscrits est une étape séparée, juste en dessous : d'abord un e-mail de test à soi-même, puis l'envoi à la liste choisie.",
+  ] },
+  { page: NUMERO, cibles: [dv("nl-apercu")], chapitre: "Newsletter", textes: [
+    "L'aperçu",
+    "Le numéro tel qu'il apparaîtra, sur le site ou dans une boîte mail, dans la langue choisie.",
   ] },
 
   // ---------- Planning ----------
@@ -43,13 +63,21 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
     "Le planning des activités",
     "Toutes les activités, en cours et à venir, puis celles qui sont terminées. Une activité se décrit une fois, avec sa règle de répétition : chaque semaine, chaque mois, une seule fois, avec ou sans date de fin. Les séances apparaissent alors toutes seules sur le site.",
   ] },
-  { page: "/admin/planning", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Planning", textes: [
-    "Les petits imprévus",
-    "On peut annuler ou déplacer une séance, ajouter une pause (vacances), traduire avec DeepL, et marquer un « temps fort » : il est alors mis en avant sur l'accueil du site.",
+  { page: ACTIVITE_ADMIN, cibles: [dv("pl-repetition"), ".admin-contenu"], chapitre: "Planning", textes: [
+    "Une activité, de l'intérieur",
+    "Voici une vraie activité. Ses dates viennent de la règle de répétition ; on peut annuler ou déplacer une séance, ajouter une pause, et traduire tous les textes avec DeepL.",
   ] },
-  { page: "/admin/planning", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Planning", textes: [
-    "Les inscriptions en ligne",
-    "Pour chaque activité : simple information, ou inscription en ligne avec un nombre de places. Liste d'attente automatique, e-mail de confirmation avec un lien d'annulation, organisateur prévenu par e-mail. La liste des inscrits se consulte ici, et s'efface d'elle-même 30 jours après.",
+  { page: ACTIVITE_ADMIN, cibles: [dv("pl-inscription")], chapitre: "Planning", textes: [
+    "Le réglage de l'inscription",
+    "Temps fort (mis en avant sur l'accueil), puis l'inscription : simple information, ou inscription en ligne avec un nombre de places, pour tout le cycle ou séance par séance, avec liste d'attente automatique.",
+  ] },
+  { page: ACTIVITE_SITE, cibles: [".pl-inscrire", ".pl-fiche-infos"], chapitre: "Planning", textes: [
+    "Le même réglage, côté site",
+    "Voici ce que voient les patients : les places restantes et le formulaire. Ils reçoivent un e-mail de confirmation avec un lien d'annulation ; l'organisateur est prévenu par e-mail. (Ne pas envoyer le formulaire pendant la démonstration.)",
+  ] },
+  { page: ACTIVITE_ADMIN, cibles: [dv("pl-inscrits")], chapitre: "Planning", textes: [
+    "La liste des inscrits",
+    "De retour dans l'administration : ce bouton ouvre la liste des inscrits, à imprimer si besoin. Elle s'efface d'elle-même 30 jours après. Nous ne l'ouvrons pas ici : ce sont de vraies personnes.",
   ] },
   { page: "/admin/planning/categories", cibles: [".admin-contenu"], chapitre: "Planning", textes: [
     "Les catégories",
@@ -59,7 +87,11 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   // ---------- Bandeau et annonces ----------
   { page: "/admin/bandeau", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Bandeau et annonces", textes: [
     "Le bandeau d'alerte",
-    "Un message court tout en haut de chaque page du site : fermeture exceptionnelle, congés, information urgente. Écrit en français, traduit avec DeepL.",
+    "Un message court tout en haut de chaque page du site : fermeture exceptionnelle, congés, information urgente.",
+  ] },
+  { page: "/admin/bandeau", cibles: [dv("bandeau-editeur")], chapitre: "Bandeau et annonces", ouvrir: "bandeau", textes: [
+    "Créer un bandeau",
+    "Le formulaire d'un nouveau bandeau, ouvert pour la démonstration (rien n'est enregistré tant qu'on ne clique pas sur « Enregistrer ») : le message, traduit avec DeepL, la couleur selon l'importance, un lien facultatif, les dates d'affichage et un aperçu.",
   ] },
   { page: "/admin/popup", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Bandeau et annonces", textes: [
     "Les annonces",

@@ -1,7 +1,7 @@
 "use client";
 // Bandeau d'alerte : liste (affiché maintenant / programmé / brouillon / terminé) et éditeur.
 // Éditeur épuré : message, couleur, période ; le lien est replié derrière « + Ajouter un lien ».
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   MAX_MESSAGE, couleursBandeau, etatBandeau, type Bandeau, type CouleurBandeau, type EtatBandeau,
@@ -36,6 +36,12 @@ function nouveau(): Bandeau {
 
 export default function GestionBandeaux({ bandeaux, lectureSeule }: { bandeaux: Bandeau[]; lectureSeule: boolean }) {
   const [edition, setEdition] = useState<Bandeau | null>(null);
+  // Visite guidée de l'administration : ouvrir le formulaire d'un nouveau bandeau (rien n'est enregistré).
+  useEffect(() => {
+    const ouvrir = (ev: Event) => { if ((ev as CustomEvent<string>).detail === "bandeau") setEdition((x) => x ?? nouveau()); };
+    window.addEventListener("visite-admin:ouvrir", ouvrir);
+    return () => window.removeEventListener("visite-admin:ouvrir", ouvrir);
+  }, []);
   const [message, setMessage] = useState<{ ok?: string; erreur?: string }>({});
   const [enCours, demarrer] = useTransition();
   const [maintenant] = useState(() => Date.now());
@@ -125,7 +131,7 @@ function Editeur({ initial, onFini, onAnnuler }: { initial: Bandeau; onFini: (r:
   });
 
   return (
-    <div style={{ border: "1px solid var(--bordure)", borderRadius: 16, padding: 18, background: "var(--blanc)", display: "flex", flexDirection: "column", gap: 14, maxWidth: 720 }}>
+    <div data-visite="bandeau-editeur" style={{ border: "1px solid var(--bordure)", borderRadius: 16, padding: 18, background: "var(--blanc)", display: "flex", flexDirection: "column", gap: 14, maxWidth: 720 }}>
       <strong style={{ fontFamily: "var(--titres)", fontSize: 18 }}>{b.id ? "Modifier le bandeau" : "Nouveau bandeau"}</strong>
 
       <label>Message (FR)
