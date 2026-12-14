@@ -86,7 +86,7 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   ] },
   { page: "/admin/bandeau", cibles: [dv("bandeau-editeur")], chapitre: "Bandeau et annonces", ouvrir: "bandeau", textes: [
     "Créer un bandeau",
-    "Le formulaire d'un nouveau bandeau, ouvert pour la démonstration (rien n'est enregistré tant qu'on ne clique pas sur « Enregistrer ») : le message, traduit avec DeepL, la couleur selon l'importance, un lien facultatif, les dates d'affichage et un aperçu.",
+    "Le formulaire d'un nouveau bandeau, ouvert pour la démonstration (rien n'est enregistré tant qu'on ne clique pas sur « Enregistrer ») : le message, traduit avec DeepL, la couleur selon l'importance, les dates d'affichage, un lien facultatif et un aperçu. Si le bandeau annonce une fermeture, « + Ce bandeau annonce une fermeture » permet d'indiquer les jours (journée entière ou à partir d'une heure) : le cadre « Ouvert / Fermé » de l'accueil suit tout seul.",
   ] },
   { page: "/admin/popup", cibles: [".admin-liste", ".admin-contenu"], chapitre: "Bandeau et annonces", textes: [
     "Les annonces",
