@@ -2,9 +2,37 @@
 import type { Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
-import { couleurs, formatDate, formatPlage, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
+import { BlocPhotoAffiche, estBlocPhoto } from "@/components/ApercuNumero";
+import { couleurs, lieuEn, formatDate, formatPlage, placesRestantes, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
 
 const aNoter: Record<Locale, string> = { fr: "À NOTER", nl: "OM TE ONTHOUDEN", en: "PLEASE NOTE" };
+const sujetInscription: Record<Locale, string> = { fr: "Inscription", nl: "Inschrijving", en: "Registration" };
+
+// Adresses e-mail et numéros de téléphone belges (02 424 25 40, 0470 12 34 56, +32 2 …) d'un texte libre.
+const RE_CONTACT = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:\+32 ?|0)\d(?:[ ./]?\d){7,8})/g; // 9 ou 10 chiffres : une date (01/01/2026) n'en a que 8
+
+/**
+ * Texte des infos d'inscription, avec les adresses e-mail et les numéros de téléphone cliquables.
+ * L'e-mail s'ouvre dans la messagerie de la personne, avec le sujet « Inscription : titre de l'activité ».
+ * Rien ne passe par le site : aucune donnée n'est recueillie ici.
+ */
+export function TexteContact({ texte, titre, lang }: { texte: string; titre: string; lang: Locale }) {
+  const morceaux: React.ReactNode[] = [];
+  let dernier = 0;
+  for (const m of texte.matchAll(RE_CONTACT)) {
+    const i = m.index ?? 0;
+    if (i > dernier) morceaux.push(texte.slice(dernier, i));
+    if (m[1]) {
+      const sujet = encodeURIComponent(`${sujetInscription[lang]} : ${titre}`);
+      morceaux.push(<a key={i} href={`mailto:${m[1]}?subject=${sujet}`}>{m[1]}</a>);
+    } else {
+      morceaux.push(<a key={i} href={`tel:${m[2].replace(/[ ./]/g, "").replace(/^0/, "+32")}`}>{m[2]}</a>);
+    }
+    dernier = i + m[0].length;
+  }
+  if (dernier < texte.length) morceaux.push(texte.slice(dernier));
+  return <>{morceaux}</>;
+}
 
 export function PastilleCategorie({ c, lang }: { c: Pick<Categorie, "nom" | "couleur" | "icone">; lang: Locale }) {
   const k = couleurs[c.couleur];
@@ -15,18 +43,35 @@ export function PastilleCategorie({ c, lang }: { c: Pick<Categorie, "nom" | "cou
   );
 }
 
-export function Inscription({ a, lang }: { a: Activite; lang: Locale }) {
+/**
+ * Mention « inscription » d'une activité.
+ * Inscription en ligne : « Inscription en ligne » + lien vers le formulaire ; l'autre façon de s'inscrire (texte libre,
+ * souvent un e-mail) n'apparaît que sur la page de l'activité, en second (« Autre possibilité »), pour que les gens
+ * utilisent le formulaire plutôt que d'écrire. Sinon : « Inscription obligatoire » + comment s'inscrire.
+ */
+export function Inscription({ a, lang, lienFiche, surLaFiche = false }: { a: Activite; lang: Locale; lienFiche?: string; surLaFiche?: boolean }) {
   const t = textesPlanning[lang];
-  const complet = a.places_restantes === 0;
+  const restantes = placesRestantes(a); // séance par séance : null (le détail est dans le formulaire)
+  const complet = restantes === 0;
+  const enLigne = a.inscription_en_ligne && !a.inscriptions_fermees;
+  const avant = a.inscription_avant ? formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" }) : null;
   const morceaux = complet ? [] : [
-    a.inscription_avant ? t.inscriptionAvant(formatDate(a.inscription_avant, lang, { day: "numeric", month: "long" })) : t.inscriptionObligatoire,
-    a.places_restantes !== null ? t.restantes(a.places_restantes, a.places) : a.places ? t.places(a.places) : null,
+    enLigne ? (avant ? t.inscriptionEnLigneAvant(avant) : t.inscriptionEnLigne) : (avant ? t.inscriptionAvant(avant) : t.inscriptionObligatoire),
+    restantes !== null ? t.restantes(restantes, a.places) : a.places ? t.places(a.places) : null,
   ].filter(Boolean);
-  if (complet) return <span className="pl-inscription pl-complet"><strong>{t.complet}</strong></span>;
+  const autre = a.infos_inscription[lang];
+  if (complet) return <span className="pl-inscription pl-complet"><strong>{a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet}</strong></span>;
   return (
     <span className="pl-inscription">
       <IconePlanning nom="creatif" taille={16} /> <strong>{morceaux.join(" · ")}</strong>
-      {a.infos_inscription[lang] && <span>{a.infos_inscription[lang]}</span>}
+      {enLigne ? (
+        <>
+          {lienFiche && <span><a href={lienFiche} className="pl-lien-inscrire">{t.sInscrireEnLigne} →</a></span>}
+          {surLaFiche && autre && <span className="pl-petit">{t.autrePossibilite} <TexteContact texte={autre} titre={a.titre[lang]} lang={lang} /></span>}
+        </>
+      ) : (
+        autre && <span><TexteContact texte={autre} titre={a.titre[lang]} lang={lang} /></span>
+      )}
     </span>
   );
 }
@@ -52,6 +97,7 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
         <div className="pl-fiche-texte">
           {a.blocs.map((b) => {
             const x = b.textes[lang];
+            if (estBlocPhoto(b)) return <BlocPhotoAffiche key={b.id} b={b} langue={lang} />;
             if (b.type === "titre") return <h2 key={b.id} className="numero-intertitre">{x}</h2>;
             if (b.type === "encadre") return <div key={b.id} className="numero-encadre"><span>{aNoter[lang]}</span><p>{x}</p></div>;
             if (b.type === "bouton") return (
@@ -67,11 +113,14 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
           <dl>
             <div><dt><IconePlanning nom="repete" /> {t.quand}</dt><dd>{resumeRegle(a.repetition, lang)}<br />{formatPlage(a.heure_debut, a.heure_fin, lang)}</dd></div>
             <div><dt><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} /> {t.ou}</dt>
-              <dd>{a.lieu_type === "mme" ? <>{t.aLaMme}<br />Rue Esseghem 24, 1090 Jette{a.lieu ? <><br />{a.lieu}</> : null}</> : a.lieu}</dd></div>
+              <dd>{a.lieu_type === "mme" ? <>{t.aLaMme}<br />Rue Esseghem 24, 1090 Jette{a.lieu ? <><br />{lieuEn(a, lang)}</> : null}</> : lieuEn(a, lang)}</dd></div>
             {a.anime_par[lang] && <div><dt><IconePlanning nom="discussion" /> {t.animePar}</dt><dd>{a.anime_par[lang]}</dd></div>}
-            {a.public_vise[lang] && <div><dt><IconePlanning nom="public" /> {t.pourQui}</dt><dd>{a.public_vise[lang]}</dd></div>}
+            {(a.publics.length > 0 || a.public_vise[lang]) && (
+              <div><dt><IconePlanning nom="public" /> {t.pourQui}</dt>
+                <dd>{a.publics.map((p) => t.publics[p]).join(" · ")}{a.publics.length > 0 && a.public_vise[lang] ? <br /> : null}{a.public_vise[lang]}</dd></div>
+            )}
             <div><dt><IconePlanning nom="info" /> {t.prix}</dt><dd>{a.gratuit ? t.gratuit : a.prix}</dd></div>
-            {a.inscription_requise && <div><dt><IconePlanning nom="creatif" /> {t.inscription}</dt><dd><Inscription a={a} lang={lang} /></dd></div>}
+            {a.inscription_requise && <div><dt><IconePlanning nom="creatif" /> {t.inscription}</dt><dd><Inscription a={a} lang={lang} lienFiche="#titre-inscription" surLaFiche /></dd></div>}
           </dl>
           {montrees.length > 0 && (
             <>

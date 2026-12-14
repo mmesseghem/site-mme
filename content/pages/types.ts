@@ -13,9 +13,9 @@ export type Bloc =
   | { t: "aCompleter"; texte: string }
   | { t: "lien"; texte: string; href: string }
   // Photo : par défaut moyenne, à droite du texte sur grand écran (le texte l'entoure).
-  // petite : plus réduite (portraits) ; grande : toute la largeur du texte.
+  // petite : plus réduite (portraits) ; mini : encore plus petite (portrait discret) ; grande : toute la largeur du texte.
   // fiche : page de la personne (ex. « logopedie ») ; la photo vient alors de sa fiche (Supabase), et seulement avec son accord.
-  | { t: "photo"; src?: string; fiche?: string; alt: string; largeur: number; hauteur: number; petite?: true; grande?: true }
+  | { t: "photo"; src?: string; fiche?: string; alt: string; largeur: number; hauteur: number; petite?: true; mini?: true; grande?: true }
   | { t: "dates"; items: { date: string; titre?: string; texte: string }[] }
   // Portraits : petite grille de photos avec nom et fonction (accord de chaque personne requis).
   // Sans photo (pas encore de photo ou pas d'accord) : un rond avec les initiales.

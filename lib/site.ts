@@ -35,7 +35,8 @@ export const medecins: string[] = [
 ];
 
 // Bandeau d'alerte en haut de toutes les pages (fermeture exceptionnelle, congés…).
-// Mettre null pour le masquer. Plus tard, Séverine pourra le gérer depuis l'espace d'administration.
+// Le bandeau se gère maintenant depuis l'espace d'administration (/admin/bandeau, table « bandeaux », 0008).
+// Ce réglage ne sert plus que de secours, tant que la table n'existe pas encore dans la base. null = rien.
 export const alerte: Record<Locale, string> | null = null;
 
 // Structure du menu (version 1 de la maquette).

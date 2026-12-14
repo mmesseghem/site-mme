@@ -3,13 +3,14 @@
 // filtres par catégorie, puis la vitrine « Déjà réalisé » (activités terminées depuis moins de 12 mois).
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { avecDemonstration, demonstrationUtile } from "@/lib/planning-demo";
 import { href, type Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
 import {
   ajouterJours, couleurs, formatDate, formatPlage, jourSemaine, resumeHebdo, resumeRegle, seances, tempsFortAnnonce,
-  type Activite, type Categorie, type Seance,
-} from "@/lib/planning";
+  type Activite, type Categorie, type Seance, type PublicCible, lieuEn, placesRestantes, publicsCibles } from "@/lib/planning";
 import { Inscription, PastilleCategorie } from "./FicheActivite";
 import { useMaintenant } from "./useMaintenant";
 import type { DonneesPlanning } from "@/lib/planning-public";
@@ -17,11 +18,20 @@ import type { DonneesPlanning } from "@/lib/planning-public";
 type Occurrence = { a: Activite; s: Seance };
 const SEMAINES_PAR_PAGE = 8;
 
-export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlanning; lang: Locale }) {
+export default function PlanningPublic({ donnees: recues, lang }: { donnees: DonneesPlanning; lang: Locale }) {
   const t = textesPlanning[lang];
   const maintenant = useMaintenant();
+  // Visite guidée : on montre les vraies activités ; l'activité de démonstration (temps fort avec inscription en ligne)
+  // ne s'ajoute que s'il n'y a pas encore de vrai temps fort ou de vraie activité avec inscription en ligne ouverte.
+  const enVisite = useSearchParams().has("visite");
+  const jourDemo = enVisite ? maintenant?.date ?? null : null;
+  const donnees = useMemo(
+    () => (jourDemo && demonstrationUtile(recues.activites, jourDemo) ? avecDemonstration(recues, jourDemo) : recues),
+    [recues, jourDemo],
+  );
   const [vue, setVue] = useState<"liste" | "calendrier">("liste");
   const [filtre, setFiltre] = useState<string>("toutes");
+  const [publicChoisi, setPublicChoisi] = useState<PublicCible | null>(null);
   const [semaines, setSemaines] = useState(SEMAINES_PAR_PAGE);
   const [mois, setMois] = useState<string | null>(null);
   const [jour, setJour] = useState<string | null>(null);
@@ -34,7 +44,11 @@ export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlan
 
   if (!maintenant) return <p className="pl-petit">{t.chargement}</p>;
   const aujourdhui = maintenant.date;
-  const garder = (o: Occurrence) => filtre === "toutes" || o.a.categorie_id === filtre;
+  // Une activité sans public coché est « tout public » : elle reste visible quel que soit le public choisi.
+  const pourPublic = (a: Activite) => !publicChoisi || !a.publics.length || a.publics.includes(publicChoisi);
+  const garderActivite = (a: Activite) => (filtre === "toutes" || a.categorie_id === filtre) && pourPublic(a);
+  const garder = (o: Occurrence) => garderActivite(o.a);
+  const publicsUtilises = publicsCibles.filter((p) => toutes.some((o) => o.a.publics.includes(p) && o.s.date >= aujourdhui));
   const aVenir = toutes.filter((o) => o.s.date >= aujourdhui && garder(o));
   const utilisees = donnees.categories.filter((c) => !c.masquee && toutes.some((o) => o.a.categorie_id === c.id && o.s.date >= aujourdhui));
 
@@ -61,12 +75,21 @@ export default function PlanningPublic({ donnees, lang }: { donnees: DonneesPlan
             ))}
           </div>
         )}
+        {publicsUtilises.length > 0 && (
+          <div className="pl-filtres pl-filtres-public" role="group" aria-label={t.filtrerPublic}>
+            <span className="pl-filtres-titre">{t.filtrerPublic}</span>
+            <button type="button" aria-pressed={publicChoisi === null} onClick={() => setPublicChoisi(null)}>{t.tousPublics}</button>
+            {publicsUtilises.map((p) => (
+              <button key={p} type="button" aria-pressed={publicChoisi === p} onClick={() => setPublicChoisi(p)}>{t.publics[p]}</button>
+            ))}
+          </div>
+        )}
       </div>
 
       {vue === "liste" ? (
-        <VueListe activites={donnees.activites.filter((a) => filtre === "toutes" || a.categorie_id === filtre)} occurrences={aVenir}
+        <VueListe activites={donnees.activites.filter(garderActivite)} occurrences={aVenir}
           limite={ajouterJours(aujourdhui, semaines * 7)} plus={() => setSemaines((n) => n + SEMAINES_PAR_PAGE)}
-          maintenant={maintenant} categories={categories} lang={lang} vide={filtre === "toutes" ? t.aucune : t.aucuneFiltre} />
+          maintenant={maintenant} categories={categories} lang={lang} vide={filtre !== "toutes" ? t.aucuneFiltre : publicChoisi ? t.aucunPublic : t.aucune} />
       ) : (
         <Calendrier occurrences={toutes.filter(garder)} mois={mois ?? aujourdhui.slice(0, 7)} setMois={(m) => { setMois(m); setJour(null); }}
           jour={jour ?? (mois === null ? aujourdhui : null)} setJour={setJour} aujourdhui={aujourdhui} categories={categories} lang={lang} />
@@ -81,9 +104,9 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
   const t = textesPlanning[lang];
   const c = o.a.categorie_id ? categories.get(o.a.categorie_id) : undefined;
   const enCours = !o.s.annulee && o.s.date === maintenant.date && o.s.heureDebut <= maintenant.heure && (o.s.heureFin ?? o.s.heureDebut) > maintenant.heure;
-  const lieu = o.a.lieu_type === "mme" ? (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : t.aLaMme) : (o.s.lieu ?? o.a.lieu);
+  const lieu = o.a.lieu_type === "mme" ? (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : t.aLaMme) : (o.s.lieu && o.s.lieu !== o.a.lieu ? o.s.lieu : lieuEn(o.a, lang));
   return (
-    <li className={`pl-ligne${o.s.annulee ? " pl-annulee" : ""}${o.a.temps_fort ? " pl-ligne-fort" : ""}`}>
+    <li data-visite={o.a.inscription_en_ligne ? "en-ligne" : undefined} className={`pl-ligne${o.s.annulee ? " pl-annulee" : ""}${o.a.temps_fort ? " pl-ligne-fort" : ""}`}>
       <span className="pl-tuile" style={c ? { background: couleurs[c.couleur].fond, color: couleurs[c.couleur].texte } : undefined}>
         <small>{formatDate(o.s.date, lang, { weekday: "short" })}</small>
         <b>{formatDate(o.s.date, lang, { day: "numeric" })}</b>
@@ -103,7 +126,7 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
           {o.a.gratuit && <span>{t.gratuit}</span>}
           {o.a.repetition.frequence === "mois" && <span><IconePlanning nom="repete" taille={16} /> {resumeRegle({ ...o.a.repetition, fin: { type: "nombre", n: 0 } }, lang).replace(/, 0 (fois|keer|times)$/, "")}</span>}
           {o.a.anime_par[lang] && <span>{t.avec(o.a.anime_par[lang])}</span>}
-          {o.a.inscription_requise && <span className={`pl-etiquette${o.a.places_restantes === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(o.a, t)}</span>}
+          {o.a.inscription_requise && <span className={`pl-etiquette${placesRestantes(o.a, o.s.dateOrigine) === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(o.a, t, o.s.dateOrigine)}</span>}
         </span>
       </span>
     </li>
@@ -111,9 +134,10 @@ function Ligne({ o, categories, lang, maintenant }: { o: Occurrence; categories:
 }
 
 /** « Inscription obligatoire », « 4 places restantes sur 30 » ou « Complet ». */
-function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale]) {
-  if (a.places_restantes === 0) return t.complet;
-  return a.places_restantes !== null ? t.restantes(a.places_restantes, a.places) : t.inscriptionObligatoire;
+function etiquetteInscription(a: Activite, t: (typeof textesPlanning)[Locale], date?: string) {
+  const n = placesRestantes(a, date);
+  if (n === 0) return a.inscription_en_ligne && a.liste_attente && !a.inscriptions_fermees ? t.completAttente : t.complet;
+  return n !== null ? t.restantes(n, a.places) : a.inscription_en_ligne && !a.inscriptions_fermees ? t.inscriptionEnLigne : t.inscriptionObligatoire;
 }
 
 const estHebdo = (a: Activite) => a.repetition.frequence === "semaine" && !a.temps_fort;
@@ -150,7 +174,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
           <h2 id="pl-forts" className="pl-partie-titre pl-partie-fort"><IconePlanning nom="etoile" taille={18} /> {t.neManquer}</h2>
           <ul className="pl-forts">
             {forts.map(({ a, s }) => (
-              <li key={a.id} className="pl-fort">
+              <li key={a.id} className="pl-fort" data-visite={a.inscription_en_ligne ? "en-ligne" : undefined}>
                 <span className="pl-tuile pl-tuile-fort">
                   <small>{formatDate(s.date, lang, { weekday: "short" })}</small>
                   <b>{formatDate(s.date, lang, { day: "numeric" })}</b>
@@ -161,10 +185,10 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                   {a.description[lang] && <span className="pl-fort-resume">{a.description[lang]}</span>}
                   <span className="pl-meta">
                     <span><IconePlanning nom="horloge" taille={16} /> {formatPlage(s.heureDebut, s.heureFin, lang)}</span>
-                    <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : s.lieu ?? a.lieu}</span>
+                    <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : s.lieu && s.lieu !== a.lieu ? s.lieu : lieuEn(a, lang)}</span>
                   </span>
                   {a.anime_par[lang] && <span className="pl-petit">{t.avec(a.anime_par[lang])}</span>}
-                  {a.inscription_requise && <Inscription a={a} lang={lang} />}
+                  {a.inscription_requise && <Inscription a={a} lang={lang} lienFiche={`${href(lang, `/actions/planning/${a.id}`)}#titre-inscription`} />}
                 </span>
               </li>
             ))}
@@ -183,7 +207,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
               const derniere = s.at(-1)?.date;
               const enCours = prochaine.date === auj && prochaine.heureDebut <= maintenant.heure && (prochaine.heureFin ?? prochaine.heureDebut) > maintenant.heure;
               return (
-                <li key={a.id} className="pl-ligne">
+                <li key={a.id} className="pl-ligne" data-visite={a.inscription_en_ligne ? "en-ligne" : undefined}>
                   <span className="pl-icone-ronde" style={c ? { background: couleurs[c.couleur].fond, color: couleurs[c.couleur].texte } : undefined}>
                     <IconePlanning nom={c?.icone ?? "repete"} />
                   </span>
@@ -194,7 +218,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                     </span>
                     <span className="pl-meta">
                       <span><IconePlanning nom="horloge" taille={16} /> {resumeHebdo(a.repetition, lang)}, {formatPlage(a.heure_debut, a.heure_fin, lang)}</span>
-                      <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : a.lieu}</span>
+                      <span><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} taille={16} /> {a.lieu_type === "mme" ? t.aLaMme : lieuEn(a, lang)}</span>
                       {a.anime_par[lang] && <span>{t.avec(a.anime_par[lang])}</span>}
                     </span>
                     <span className="pl-meta">
@@ -205,7 +229,7 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
                         </span>
                       ))}
                       {derniere && derniere < fenetre && <span>{t.derniere(court(derniere))}</span>}
-                      {a.inscription_requise && <span className={`pl-etiquette${a.places_restantes === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(a, t)}</span>}
+                      {a.inscription_requise && <span className={`pl-etiquette${placesRestantes(a, prochaine.dateOrigine) === 0 ? " pl-etiquette-annule" : ""}`}>{etiquetteInscription(a, t, prochaine.dateOrigine)}</span>}
                     </span>
                   </span>
                 </li>

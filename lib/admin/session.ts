@@ -13,7 +13,7 @@ export const gereEquipe = (p: Pick<Profil, "role" | "gere_equipe">) => p.role ==
 export const libellesRoles: Record<Role, string> = {
   administrateur: "Administrateur",
   contenu: "Contenu (newsletter, planning, inscriptions)",
-  accueil: "Accueil (réservé pour plus tard)",
+  accueil: "Accueil (inscriptions aux activités)",
   lecture: "Lecture seule",
 };
 

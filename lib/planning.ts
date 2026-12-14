@@ -4,12 +4,16 @@
 // Les dates sont des chaînes « AAAA-MM-JJ » (heure de Bruxelles implicite) et les heures des chaînes « HH:MM ».
 // On calcule en UTC pur pour éviter les décalages d'heure d'été.
 import type { Locale } from "@/lib/i18n";
-import type { Bloc, Textes } from "@/lib/newsletter";
+import { libellesBlocs, texteFacultatif, type Bloc, type Textes } from "@/lib/newsletter";
 
-export type Couleur = "bordeaux" | "vert" | "gris";
+export type Couleur = "bordeaux" | "vert" | "gris" | "bleu" | "turquoise" | "jaune" | "orange" | "rose" | "violet" | "brun";
 export type Categorie = { id: string; nom: Textes; couleur: Couleur; icone: string; ordre: number; masquee: boolean };
 
-export type Fin = { type: "date"; date: string } | { type: "nombre"; n: number };
+// « aucune » (sans date de fin, 12/12/2026) : les séances sont calculées sur une fenêtre glissante,
+// d'environ un an en arrière à un an en avant, et l'activité n'est jamais considérée comme terminée.
+export type Fin = { type: "date"; date: string } | { type: "nombre"; n: number } | { type: "aucune" };
+/** Sans date de fin : nombre de jours calculés à l'avance (et gardés en arrière, pour « Déjà réalisé »). */
+export const FENETRE_SANS_FIN = 366;
 export type Repetition = {
   premier: string;
   frequence: "une" | "semaine" | "mois";
@@ -28,15 +32,21 @@ export type Exception = {
   lieu?: string;
 };
 
+/** Publics d'une activité (0010, décision du 10/12/2026). Aucun coché = tout public. */
+export type PublicCible = "0-3" | "enfants" | "adultes";
+export const publicsCibles: PublicCible[] = ["0-3", "enfants", "adultes"];
+
 export type Activite = {
   id: string;
   titre: Textes;
   description: Textes;         // résumé d'une ligne (listes et accueil)
   blocs: Bloc[];
   categorie_id: string | null;
-  public_vise: Textes;
+  public_vise: Textes;          // précision libre sur le public (facultatif)
+  publics: PublicCible[];
   lieu_type: "mme" | "ailleurs";
-  lieu: string | null;
+  lieu: string | null;           // en français (et la langue par défaut)
+  lieu_langues: { nl?: string; en?: string }; // traductions du lieu (0011, 12/12/2026)
   gratuit: boolean;
   prix: string | null;
   heure_debut: string;
@@ -53,7 +63,13 @@ export type Activite = {
   infos_inscription: Textes;      // comment s'inscrire
   inscription_avant: string | null;
   places: number | null;
-  places_restantes: number | null; // tenu à la main en attendant l'inscription en ligne ; 0 = complet
+  places_restantes: number | null; // tenu à la main si pas d'inscription en ligne ; 0 = complet
+  // Inscription en ligne (0007, 9/12/2026)
+  inscription_en_ligne: boolean;
+  inscription_mode: "cycle" | "seance";   // au cycle entier, ou séance par séance
+  liste_attente: boolean;
+  inscriptions_fermees: boolean;          // fermées à la main
+  compte_inscriptions: Record<string, { inscrits: number; attente: number }>; // « cycle » ou date de séance ; tenu par la base
   anime_par: Textes;               // « Marie, kinésithérapeute » (facultatif)
   publiee: boolean;
   modifiee_le?: string;
@@ -121,12 +137,18 @@ function dateMensuelle(annee: number, mois: number, r: Repetition): string | nul
 /** Dates prévues par la règle (avant exceptions), pauses déjà retirées. Les pauses ne comptent pas dans « après N séances ». */
 export function datesDeLaRegle(r: Repetition, pauses: Pause[] = []): string[] {
   if (!estDate(r.premier)) return [];
-  const limite = ajouterJours(r.premier, 366 * MAX_ANNEES);
+  const sansFin = r.fin.type === "aucune";
+  const aujourdhui = maintenantBruxelles().date;
+  // Sans fin : de un an avant aujourd'hui (au plus tôt le premier jour) à un an après (au plus tôt après le premier jour).
+  const depuis = sansFin ? [r.premier, ajouterJours(aujourdhui, -FENETRE_SANS_FIN)].sort()[1] : r.premier;
+  const limite = sansFin
+    ? ajouterJours([r.premier, aujourdhui].sort()[1], FENETRE_SANS_FIN)
+    : ajouterJours(r.premier, 366 * MAX_ANNEES);
   const finDate = r.fin.type === "date" && estDate(r.fin.date) ? (r.fin.date < limite ? r.fin.date : limite) : limite;
   const maxN = r.fin.type === "nombre" ? Math.max(1, Math.min(MAX_SEANCES, Math.round(r.fin.n) || 1)) : MAX_SEANCES;
   const pas = Math.max(1, Math.min(12, Math.round(r.intervalle) || 1));
   const out: string[] = [];
-  const garder = (d: string) => { if (d >= r.premier && !enPause(d, pauses)) out.push(d); };
+  const garder = (d: string) => { if (d >= depuis && !enPause(d, pauses)) out.push(d); };
 
   if (r.frequence === "une") {
     if (!enPause(r.premier, pauses)) out.push(r.premier);
@@ -218,7 +240,9 @@ export function resumeRegle(r: Repetition, lang: Locale): string {
     const et = { fr: " et ", nl: " en ", en: " and " }[lang];
     return xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + et + xs[xs.length - 1];
   };
-  const fin = r.fin.type === "date"
+  const fin = r.fin.type === "aucune"
+    ? ""
+    : r.fin.type === "date"
     ? { fr: `, jusqu'au ${formatDate(r.fin.date, "fr", { day: "numeric", month: "long", year: "numeric" })}`, nl: `, tot ${formatDate(r.fin.date, "nl", { day: "numeric", month: "long", year: "numeric" })}`, en: `, until ${formatDate(r.fin.date, "en", { day: "numeric", month: "long", year: "numeric" })}` }[lang]
     : { fr: `, ${r.fin.n} fois`, nl: `, ${r.fin.n} keer`, en: `, ${r.fin.n} times` }[lang];
   if (r.frequence === "une") return { fr: "Une seule fois", nl: "Eenmalig", en: "Once" }[lang];
@@ -243,13 +267,38 @@ export function resumeRegle(r: Repetition, lang: Locale): string {
 }
 
 /** Langues encore incomplètes (titre, résumé, un bloc vide, ou les infos d'inscription si elle est obligatoire). */
-export function languesManquantesActivite(a: Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "infos_inscription" | "anime_par">>): Locale[] {
+type ChampsLangues = Pick<Activite, "titre" | "description" | "blocs"> & Partial<Pick<Activite, "inscription_requise" | "inscription_en_ligne" | "infos_inscription" | "anime_par">>;
+
+/**
+ * Ce qui manque dans une langue pour pouvoir publier, en clair (« Animé par », « bloc 2 (Texte) »…).
+ * La légende d'une photo ou d'une galerie est facultative ; la description de chaque photo est obligatoire.
+ */
+export function champsManquantsActivite(a: ChampsLangues, l: Locale): string[] {
   const animateurs = a.anime_par && Object.values(a.anime_par).some((x) => x?.trim());
-  return (["fr", "nl", "en"] as Locale[]).filter(
-    (l) => !a.titre[l]?.trim() || !a.description[l]?.trim() || a.blocs.some((b) => !b.textes[l]?.trim())
-      || Boolean(a.inscription_requise && !a.infos_inscription?.[l]?.trim())
-      || Boolean(animateurs && !a.anime_par?.[l]?.trim()),
-  );
+  const manque: string[] = [];
+  if (!a.titre[l]?.trim()) manque.push("titre");
+  if (!a.description[l]?.trim()) manque.push("résumé d'une ligne");
+  a.blocs.forEach((b, i) => {
+    if (!texteFacultatif(b.type) && !b.textes[l]?.trim()) manque.push(`bloc ${i + 1} (${libellesBlocs[b.type]})`);
+    if ((b.photos ?? []).some((p) => !p.alt[l]?.trim())) manque.push(`description de la photo, bloc ${i + 1}`);
+  });
+  // Avec l'inscription en ligne, « Comment s'inscrire ? » devient facultatif (le formulaire est sur la fiche).
+  if (a.inscription_requise && !a.inscription_en_ligne && !a.infos_inscription?.[l]?.trim()) manque.push("infos d'inscription");
+  if (animateurs && !a.anime_par?.[l]?.trim()) manque.push("« Animé par »");
+  return manque;
+}
+
+export function languesManquantesActivite(a: ChampsLangues): Locale[] {
+  return (["fr", "nl", "en"] as Locale[]).filter((l) => champsManquantsActivite(a, l).length > 0);
+}
+
+/** Message de blocage détaillé : « NL : titre, bloc 2 (Texte) · EN : … ». */
+export function detailManquants(a: ChampsLangues): string {
+  return (["fr", "nl", "en"] as Locale[])
+    .map((l) => [l, champsManquantsActivite(a, l)] as const)
+    .filter(([, m]) => m.length)
+    .map(([l, m]) => `${l.toUpperCase()} : ${m.join(", ")}`)
+    .join(" · ");
 }
 
 // ---------- Temps forts ----------
@@ -286,6 +335,15 @@ export const couleurs: Record<Couleur, { nom: string; fond: string; texte: strin
   bordeaux: { nom: "Bordeaux", fond: "var(--fond-rose)", texte: "var(--bordeaux)", point: "var(--bordeaux)" },
   vert: { nom: "Vert", fond: "var(--fond-vert)", texte: "var(--vert-texte)", point: "var(--vert)" },
   gris: { nom: "Gris", fond: "#f1efe8", texte: "#444441", point: "var(--gris)" },
+  // Ajoutées le 9/12/2026 (décision de Michaël) : hors charte, réservées aux catégories du planning.
+  // Texte foncé sur fond clair, contraste d'au moins 6,5 pour 1 (lisible par tous).
+  bleu: { nom: "Bleu", fond: "#e6eef8", texte: "#1f4e79", point: "#2f6db5" },
+  turquoise: { nom: "Turquoise", fond: "#e0f2f1", texte: "#0f5e59", point: "#1a8a83" },
+  jaune: { nom: "Jaune", fond: "#fbf3d5", texte: "#6b5000", point: "#d4a514" },
+  orange: { nom: "Orange", fond: "#fcebdd", texte: "#8a3b00", point: "#e07a1f" },
+  rose: { nom: "Rose", fond: "#fbe7ef", texte: "#8c1d4f", point: "#d2558b" },
+  violet: { nom: "Violet", fond: "#efe8f7", texte: "#4e2a84", point: "#7b52b9" },
+  brun: { nom: "Brun", fond: "#f1e8e0", texte: "#5c3a1e", point: "#8b5e3c" },
 };
 
 /** Remet une ligne de la base dans la forme attendue (heures « HH:MM », champs JSON toujours présents). */
@@ -295,11 +353,13 @@ export function lireActivite(x: Activite): Activite {
     ...x,
     titre: { ...vide, ...x.titre }, description: { ...vide, ...x.description }, public_vise: { ...vide, ...x.public_vise },
     blocs: Array.isArray(x.blocs) ? x.blocs : [],
+    publics: Array.isArray(x.publics) ? publicsCibles.filter((p) => x.publics.includes(p)) : [],
     heure_debut: (x.heure_debut ?? "10:00").slice(0, 5),
     heure_fin: x.heure_fin ? x.heure_fin.slice(0, 5) : null,
     repetition: estDate(x.repetition?.premier) ? { ...regleParDefaut(x.repetition.premier), ...x.repetition } : regleParDefaut(x.premiere_date ?? "2026-01-01"),
     pauses: Array.isArray(x.pauses) ? x.pauses : [],
     exceptions: Array.isArray(x.exceptions) ? x.exceptions : [],
+    lieu_langues: x.lieu_langues && typeof x.lieu_langues === "object" ? x.lieu_langues : {},
     temps_fort: Boolean(x.temps_fort),
     annonce_des: x.annonce_des ?? null,
     inscription_requise: Boolean(x.inscription_requise),
@@ -307,6 +367,42 @@ export function lireActivite(x: Activite): Activite {
     inscription_avant: x.inscription_avant ?? null,
     places: x.places ?? null,
     places_restantes: x.places_restantes ?? null,
+    inscription_en_ligne: Boolean(x.inscription_en_ligne),
+    inscription_mode: x.inscription_mode === "seance" ? "seance" : "cycle",
+    liste_attente: Boolean(x.liste_attente),
+    inscriptions_fermees: Boolean(x.inscriptions_fermees),
+    compte_inscriptions: x.compte_inscriptions && typeof x.compte_inscriptions === "object" ? x.compte_inscriptions : {},
     anime_par: { ...vide, ...x.anime_par },
   };
+}
+
+// ---------- Inscription en ligne ----------
+
+/** Clé du décompte : « cycle », ou la date PRÉVUE de la séance (`dateOrigine` : ne change pas si la séance est déplacée). */
+export const cleInscription = (a: Pick<Activite, "inscription_mode">, date?: string | null) =>
+  a.inscription_mode === "seance" ? date ?? null : "cycle";
+
+/**
+ * Places restantes à afficher. Avec l'inscription en ligne, calculées à partir du décompte de la base ;
+ * sinon, le nombre tenu à la main. `null` = on ne sait pas (n'afficher que « places limitées »).
+ */
+export function placesRestantes(a: Activite, date?: string | null): number | null {
+  if (!a.inscription_en_ligne) return a.places_restantes;
+  const cle = cleInscription(a, date);
+  if (a.places === null || !cle) return null;
+  return Math.max(0, a.places - (a.compte_inscriptions[cle]?.inscrits ?? 0));
+}
+
+/** Les inscriptions en ligne sont-elles ouvertes (indépendamment des places) ? `aujourdhui` au format AAAA-MM-JJ. */
+export function inscriptionsOuvertes(a: Activite, aujourdhui: string): boolean {
+  if (!a.inscription_en_ligne || a.inscriptions_fermees || !a.publiee) return false;
+  if (a.inscription_avant && aujourdhui > a.inscription_avant) return false;
+  if (a.derniere_date && aujourdhui > a.derniere_date) return false;
+  return true;
+}
+
+/** Lieu dans la langue du visiteur (traduction si elle existe, sinon le lieu en français). */
+export function lieuEn(a: Pick<Activite, "lieu" | "lieu_langues">, lang: Locale): string | null {
+  const t = lang === "fr" ? "" : (a.lieu_langues?.[lang] ?? "").trim();
+  return t || a.lieu;
 }

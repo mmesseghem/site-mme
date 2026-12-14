@@ -1,5 +1,6 @@
 // Page de détail d'une activité « Petite enfance » : texte complet et grand diaporama avec vignettes.
 import type { Metadata } from "next";
+import { alternatesPour } from "@/lib/referencement";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/actions/petite-enfance/[activite]">): Promise<Metadata> {
   const { lang, activite } = await params;
   const a = trouverActivite(activite);
-  return hasLocale(lang) && a ? { title: a.textes[lang].titre } : {};
+  return hasLocale(lang) && a
+    ? { title: a.textes[lang].titre, alternates: alternatesPour(lang, `/actions/petite-enfance/${a.slug}`) }
+    : {};
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/actions/petite-enfance/[activite]">) {

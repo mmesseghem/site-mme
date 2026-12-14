@@ -1,6 +1,7 @@
 // Page publique « Planning des activités ». Les activités viennent de l'espace d'administration (Supabase) ;
 // l'affichage (liste, calendrier, « en ce moment ») se calcule dans le navigateur, à l'heure de Bruxelles.
 import type { Metadata } from "next";
+import { alternatesPour } from "@/lib/referencement";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/actions/planning">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDictionnaire(lang).actions.planning } : {};
+  return hasLocale(lang)
+    ? { title: getDictionnaire(lang).actions.planning, alternates: alternatesPour(lang, "/actions/planning") }
+    : {};
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/actions/planning">) {

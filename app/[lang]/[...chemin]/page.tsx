@@ -1,11 +1,13 @@
 // Pages intérieures : le contenu vient de content/pages/ s'il existe ;
 // sinon, une page provisoire « en préparation » s'affiche, pour qu'aucun lien du menu ne soit cassé.
 import type { Metadata } from "next";
+import { alternatesPour } from "@/lib/referencement";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Contenu from "@/components/Contenu";
 import FormulaireMedicaments from "@/components/FormulaireMedicaments";
 import ArchiveNewsletter from "@/components/ArchiveNewsletter";
+import FormulaireNewsletter from "@/components/FormulaireNewsletter";
 import { getTextesFormulaire } from "@/content/formulaires";
 import { getDictionnaire, type Dictionnaire } from "@/content/dictionnaires";
 import { pagesContenu } from "@/content/pages";
@@ -52,7 +54,14 @@ function lire(lang: string, chemin: string[]) {
 export async function generateMetadata({ params }: PageProps<"/[lang]/[...chemin]">): Promise<Metadata> {
   const { lang, chemin } = await params;
   const page = lire(lang, chemin);
-  return page ? { title: page.infos.titre } : {};
+  if (!page) return {};
+  // Une page encore « en préparation » n'a rien à faire dans Google.
+  const prete = Boolean(pagesContenu[chemin.join("/")]?.[page.lang]);
+  return {
+    title: page.infos.titre,
+    alternates: alternatesPour(page.lang, `/${chemin.join("/")}`),
+    ...(prete ? {} : { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function PageProvisoire({ params }: PageProps<"/[lang]/[...chemin]">) {
@@ -87,6 +96,7 @@ export default async function PageProvisoire({ params }: PageProps<"/[lang]/[...
           {chemin.join("/") === "pratique/demande-medicaments" && (
             <FormulaireMedicaments t={getTextesFormulaire(page.lang)} lang={page.lang} />
           )}
+          {chemin.join("/") === "pratique/newsletter" && <FormulaireNewsletter lang={page.lang} />}
           {chemin.join("/") === "pratique/newsletter" && <ArchiveNewsletter lang={page.lang} />}
         </section>
       ) : (

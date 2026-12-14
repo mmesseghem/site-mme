@@ -1,7 +1,8 @@
 // Page d'accueil — version B : menu de la version A ; haut de page avec les boutons empilés
 // et le statut d'ouverture à côté ; bloc d'infos pratiques ; urgences ; « Je souhaite… » ;
-// nos soins ; soins au forfait ; activités et La Récré ; « Notre philosophie » en version courte.
+// nos soins ; soins au forfait ; activités (toute la largeur), petite enfance (3 mini-cadres) et newsletter ; « Notre philosophie » en version courte.
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,9 @@ import { deuxPoints, hasLocale, href } from "@/lib/i18n";
 import { contact, soins } from "@/lib/site";
 import { planningPublie } from "@/lib/planning-public";
 import AccueilActivites from "@/components/planning/AccueilActivites";
+import { AccueilNewsletter, AccueilPetiteEnfance } from "@/components/AccueilBas";
 import type { Locale } from "@/lib/i18n";
+import { alternatesPour } from "@/lib/referencement";
 
 function Fleche() {
   return (
@@ -27,6 +30,11 @@ function Fleche() {
 async function ProchainesActivites({ lang }: { lang: Locale }) {
   const { activites, categories } = await planningPublie();
   return <AccueilActivites activites={activites} categories={categories} lang={lang} />;
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  return hasLocale(lang) ? { alternates: alternatesPour(lang) } : {};
 }
 
 export default async function Accueil({ params }: PageProps<"/[lang]">) {
@@ -49,7 +57,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
             <span className="surtitre">{a.surtitre}</span>
             <h1>{a.titre}</h1>
             <p>{a.texte}</p>
-            <div className="hero-actions">
+            <div className="hero-actions" data-visite="contact">
               <div className="boutons">
                 <a href={contact.telephoneLien} className="bouton bouton-plein">
                   {a.boutonAppeler}
@@ -115,7 +123,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="wrap" aria-labelledby="titre-urgence" style={{ paddingTop: 24 }}>
-        <div className="urgence">
+        <div className="urgence" data-visite="urgence">
           <div>
             <h2 id="titre-urgence">{a.urgenceTitre}</h2>
             <p>{a.urgenceTexte}</p>
@@ -140,7 +148,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         <h2 id="titre-souhaite" className="titre-section">
           {a.souhaitTitre}
         </h2>
-        <ul className="acces" style={{ paddingTop: 0 }}>
+        <ul className="acces" data-visite="souhaite" style={{ paddingTop: 0 }}>
           {a.souhaits.map((carte, i) => (
             <li key={carte.titre} className={i === 0 ? "acces-mis-en-avant" : undefined}>
               <Link href={liensSouhaits[i]}>
@@ -157,7 +165,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         <h2 id="titre-soins" className="titre-section">
           {a.soinsTitre}
         </h2>
-        <ul className="grille-soins">
+        <ul className="grille-soins" data-visite="soins">
           {soins.map((s) => (
             <li key={s}>
               <Link href={href(lang, `/equipe/${s}`)}>
@@ -184,19 +192,31 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="wrap activites" aria-label={`${a.activitesTitre} · ${a.recreTitre}`}>
-        <div className="activite">
-          <h2>{a.activitesTitre}</h2>
-          <p>{a.activitesTexte}</p>
+      <section className="wrap activites" aria-label={`${a.activitesTitre} · ${a.recreTitre} · ${a.newsTitre}`}>
+        <div className="activite activite-large" data-visite="activites">
+          <div className="activite-tete">
+            <div>
+              <h2>{a.activitesTitre}</h2>
+              <p>{a.activitesTexte}</p>
+            </div>
+            <Link href={href(lang, "/actions/planning")}>{a.activitesLien} →</Link>
+          </div>
           <Suspense fallback={<p className="activite-date">{a.prochaineDate}</p>}>
             <ProchainesActivites lang={lang} />
           </Suspense>
-          <Link href={href(lang, "/actions/planning")}>{a.activitesLien}</Link>
         </div>
-        <div className="activite">
+        <div className="activite activite-pe" data-visite="petite-enfance">
           <h2>{a.recreTitre}</h2>
           <p>{a.recreTexte}</p>
-          <Link href={href(lang, "/actions/petite-enfance")}>{a.recreLien}</Link>
+          <AccueilPetiteEnfance lang={lang} />
+          <Link href={href(lang, "/actions/petite-enfance")}>{a.recreLien} →</Link>
+        </div>
+        <div className="activite activite-news" data-visite="newsletter">
+          <h2>{a.newsTitre}</h2>
+          <Suspense fallback={null}>
+            <AccueilNewsletter lang={lang} a={a} />
+          </Suspense>
+          <Link className="acc-news-abonner" href={href(lang, "/pratique/newsletter")}>{a.newsAbonner}</Link>
         </div>
       </section>
 

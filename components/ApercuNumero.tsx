@@ -1,7 +1,53 @@
 // Affichage d'un numéro de newsletter, aux couleurs de la MME.
 // Sert à la fois pour l'aperçu de l'éditeur et pour la page publique du numéro.
 import type { Locale } from "@/lib/i18n";
-import type { Bloc } from "@/lib/newsletter";
+import type { CSSProperties } from "react";
+import { urlImage, type Bloc, type PhotoBloc } from "@/lib/newsletter";
+
+// Simple <img> : la même mise en page servira à l'e-mail, où l'optimisation d'images du site n'existe pas.
+function Img({ p, langue }: { p: PhotoBloc; langue: Locale }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={urlImage(p.chemin)} alt={p.alt[langue] ?? ""} loading="lazy" decoding="async" />;
+}
+const taille = (b: Bloc) => ({ "--taille": `${b.taille ?? 100}%` }) as CSSProperties;
+
+
+/** Blocs « photo », « photo + texte » et « galerie » (newsletter et fiches du planning). */
+export const estBlocPhoto = (b: Bloc) => b.type === "photo" || b.type === "photo-texte" || b.type === "galerie";
+export function BlocPhotoAffiche({ b, langue }: { b: Bloc; langue: Locale }) {
+  const t = b.textes[langue];
+  if (b.type === "photo") {
+    const p = b.photos?.[0];
+    if (!p) return <p className="numero-photo-vide">Photo à ajouter</p>;
+    return (
+      <figure className={`numero-photo numero-pos-${b.position ?? "centre"}`} style={taille(b)}>
+        <Img p={p} langue={langue} />
+        {t && <figcaption>{t}</figcaption>}
+      </figure>
+    );
+  }
+  if (b.type === "photo-texte") {
+    const p = b.photos?.[0];
+    return (
+      <div className={`numero-photo-texte numero-pos-${b.position ?? "gauche"}`} style={taille(b)}>
+        {p ? <Img p={p} langue={langue} /> : <span className="numero-photo-vide">Photo à ajouter</span>}
+        <p className="numero-texte">{t}</p>
+      </div>
+    );
+  }
+  if (b.type === "galerie") {
+    const ps = b.photos ?? [];
+    return (
+      <figure className="numero-galerie">
+        <div style={{ gridTemplateColumns: `repeat(${Math.max(ps.length, 1)}, 1fr)` }}>
+          {ps.length ? ps.map((p) => <Img key={p.chemin} p={p} langue={langue} />) : <span className="numero-photo-vide">Photos à ajouter</span>}
+        </div>
+        {t && <figcaption>{t}</figcaption>}
+      </figure>
+    );
+  }
+  return null;
+}
 
 const surtitres: Record<Locale, string> = { fr: "NEWSLETTER", nl: "NIEUWSBRIEF", en: "NEWSLETTER" };
 const aNoter: Record<Locale, string> = { fr: "À NOTER", nl: "OM TE ONTHOUDEN", en: "PLEASE NOTE" };
@@ -35,6 +81,7 @@ export default function ApercuNumero({ titre, blocs, langue, numero, date }: {
               </a>
             </p>
           );
+        if (estBlocPhoto(b)) return <BlocPhotoAffiche key={b.id} b={b} langue={langue} />;
         return <p key={b.id} className="numero-texte">{t}</p>;
       })}
     </article>

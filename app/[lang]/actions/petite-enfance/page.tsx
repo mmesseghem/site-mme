@@ -1,6 +1,7 @@
 // Page « Petite enfance et parentalité » : les trois activités pour les 0-3 ans, chacune avec un petit diaporama
 // et un lien vers sa page de détail. Contenu : content/petite-enfance.ts.
 import type { Metadata } from "next";
+import { alternatesPour } from "@/lib/referencement";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/actions/petite-enfance">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: textesPE[lang].titre } : {};
+  return hasLocale(lang) ? { title: textesPE[lang].titre, alternates: alternatesPour(lang, "/actions/petite-enfance") } : {};
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/actions/petite-enfance">) {

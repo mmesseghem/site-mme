@@ -1,5 +1,6 @@
 // Textes fixes du planning (page publique, fiche d'une activité, bloc de l'accueil), dans les trois langues.
 import type { Locale } from "@/lib/i18n";
+import type { PublicCible } from "@/lib/planning";
 
 export type TextesPlanning = {
   liste: string; calendrier: string; toutes: string; filtrer: string;
@@ -13,14 +14,18 @@ export type TextesPlanning = {
   infoPratique: string; chargement: string;
   neManquer: string; chaqueSemaine: string; agenda: string; tempsFort: string; inscription: string;
   inscriptionObligatoire: string; inscriptionAvant: (d: string) => string; places: (n: number) => string;
+  inscriptionEnLigne: string; inscriptionEnLigneAvant: (d: string) => string; sInscrireEnLigne: string; autrePossibilite: string;
   prochaine: (d: string) => string; pasDeSeance: (d: string) => string; changementLe: (d: string) => string;
   derniere: (d: string) => string; agendaVide: string; voirSuite: string;
-  animePar: string; avec: (x: string) => string; restantes: (n: number, total: number | null) => string; complet: string;
+  publics: Record<PublicCible, string>; tousPublics: string; filtrerPublic: string; aucunPublic: string;
+  animePar: string; avec: (x: string) => string; restantes: (n: number, total: number | null) => string; complet: string; completAttente: string;
 };
 
 export const textesPlanning: Record<Locale, TextesPlanning> = {
   fr: {
     liste: "Liste", calendrier: "Calendrier", toutes: "Toutes", filtrer: "Filtrer par catégorie",
+    publics: { "0-3": "0–3 ans", enfants: "Enfants (3 ans et +)", adultes: "Adultes et seniors" }, tousPublics: "Tous", filtrerPublic: "Pour qui ?",
+    aucunPublic: "Aucune activité à venir pour ce public.",
     aVenir: "Activités à venir", aucune: "Aucune activité programmée pour l'instant. Renseignez-vous à l'accueil.",
     aucuneFiltre: "Aucune activité à venir dans cette catégorie.", annule: "Annulé", deplace: "Changement",
     aLaMme: "À la maison médicale", gratuit: "Gratuit", quand: "Quand", ou: "Où", pourQui: "Pour qui", prix: "Prix",
@@ -37,13 +42,16 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     accueilVide: "Le programme des prochaines activités arrive bientôt.",
     neManquer: "À ne pas manquer", chaqueSemaine: "Chaque semaine", agenda: "Agenda", tempsFort: "Temps fort", inscription: "Inscription",
     inscriptionObligatoire: "Inscription obligatoire", inscriptionAvant: (d) => `Inscription avant le ${d}`, places: (n) => `${n} places`,
+    inscriptionEnLigne: "Inscription en ligne", inscriptionEnLigneAvant: (d) => `Inscription en ligne avant le ${d}`, sInscrireEnLigne: "S'inscrire en ligne", autrePossibilite: "Autre possibilité :",
     prochaine: (d) => `Prochaine : ${d}`, pasDeSeance: (d) => `Pas de séance le ${d}`, changementLe: (d) => `Changement le ${d}`,
-    animePar: "Animé par", avec: (x) => `Avec ${x}`, complet: "Complet",
+    animePar: "Animé par", avec: (x) => `Avec ${x}`, complet: "Complet", completAttente: "Complet · liste d'attente",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}${total ? ` sur ${total}` : ""}`,
     derniere: (d) => `Dernière séance : ${d}`, agendaVide: "Pas d'autre activité prévue pour ces semaines.", voirSuite: "Voir les semaines suivantes",
     infoPratique: "Infos pratiques", chargement: "Chargement du planning…",
   },
   nl: {
+    publics: { "0-3": "0–3 jaar", enfants: "Kinderen (vanaf 3 jaar)", adultes: "Volwassenen en senioren" }, tousPublics: "Iedereen", filtrerPublic: "Voor wie?",
+    aucunPublic: "Geen komende activiteiten voor deze doelgroep.",
     liste: "Lijst", calendrier: "Kalender", toutes: "Alle", filtrer: "Filteren op categorie",
     aVenir: "Komende activiteiten", aucune: "Momenteel zijn er geen activiteiten gepland. Vraag ernaar aan het onthaal.",
     aucuneFiltre: "Geen komende activiteiten in deze categorie.", annule: "Geannuleerd", deplace: "Wijziging",
@@ -61,13 +69,16 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     accueilVide: "Het programma van de volgende activiteiten volgt binnenkort.",
     neManquer: "Niet te missen", chaqueSemaine: "Elke week", agenda: "Agenda", tempsFort: "Hoogtepunt", inscription: "Inschrijving",
     inscriptionObligatoire: "Inschrijving verplicht", inscriptionAvant: (d) => `Inschrijven vóór ${d}`, places: (n) => `${n} plaatsen`,
+    inscriptionEnLigne: "Online inschrijven", inscriptionEnLigneAvant: (d) => `Online inschrijven vóór ${d}`, sInscrireEnLigne: "Online inschrijven", autrePossibilite: "Andere mogelijkheid:",
     prochaine: (d) => `Volgende: ${d}`, pasDeSeance: (d) => `Geen sessie op ${d}`, changementLe: (d) => `Wijziging op ${d}`,
-    animePar: "Begeleid door", avec: (x) => `Met ${x}`, complet: "Volzet",
+    animePar: "Begeleid door", avec: (x) => `Met ${x}`, complet: "Volzet", completAttente: "Volzet · wachtlijst",
     restantes: (n, total) => `Nog ${n} ${n > 1 ? "plaatsen" : "plaats"} vrij${total ? ` van de ${total}` : ""}`,
     derniere: (d) => `Laatste sessie: ${d}`, agendaVide: "Geen andere activiteiten gepland voor deze weken.", voirSuite: "Volgende weken bekijken",
     infoPratique: "Praktische info", chargement: "Planning wordt geladen…",
   },
   en: {
+    publics: { "0-3": "Ages 0–3", enfants: "Children (3+)", adultes: "Adults and seniors" }, tousPublics: "Everyone", filtrerPublic: "Who for?",
+    aucunPublic: "No upcoming activities for this group.",
     liste: "List", calendrier: "Calendar", toutes: "All", filtrer: "Filter by category",
     aVenir: "Upcoming activities", aucune: "No activities are scheduled at the moment. Ask at reception.",
     aucuneFiltre: "No upcoming activities in this category.", annule: "Cancelled", deplace: "Change",
@@ -85,8 +96,9 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     accueilVide: "The programme of upcoming activities is coming soon.",
     neManquer: "Don't miss", chaqueSemaine: "Every week", agenda: "Diary", tempsFort: "Highlight", inscription: "Registration",
     inscriptionObligatoire: "Registration required", inscriptionAvant: (d) => `Register by ${d}`, places: (n) => `${n} places`,
+    inscriptionEnLigne: "Online registration", inscriptionEnLigneAvant: (d) => `Online registration by ${d}`, sInscrireEnLigne: "Register online", autrePossibilite: "Other option:",
     prochaine: (d) => `Next: ${d}`, pasDeSeance: (d) => `No session on ${d}`, changementLe: (d) => `Change on ${d}`,
-    animePar: "Led by", avec: (x) => `With ${x}`, complet: "Full",
+    animePar: "Led by", avec: (x) => `With ${x}`, complet: "Full", completAttente: "Full · waiting list",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} left${total ? ` out of ${total}` : ""}`,
     derniere: (d) => `Last session: ${d}`, agendaVide: "No other activities planned for these weeks.", voirSuite: "See the following weeks",
     infoPratique: "Practical information", chargement: "Loading the schedule…",

@@ -8,7 +8,7 @@ const photoKine = { src: "/images/photos/kine-plateau.jpg", largeur: 1024, haute
 
 const photoLogopedie = { fiche: "logopedie", largeur: 600, hauteur: 600, petite: true as const };
 const photoPsychologue = { fiche: "psychologue", largeur: 600, hauteur: 600, petite: true as const };
-const photoErgotherapie = { fiche: "ergotherapie", largeur: 600, hauteur: 600, petite: true as const };
+const photoErgotherapie = { fiche: "ergotherapie", largeur: 600, hauteur: 600, petite: true as const, mini: true as const }; // un peu plus petite (demande de Séverine, 7/12)
 
 export const pagesEquipe: Record<string, PageTraduite> = {
   "equipe/accueil": {
@@ -20,7 +20,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "L'accueillant(e) est souvent la première personne que vous rencontrez en poussant la porte de notre maison médicale." },
         { t: "p", texte: "Nous assurons la gestion des rendez-vous, et nous facilitons la communication avec les différents membres de l'équipe." },
         { t: "p", texte: "À votre écoute, nous vous accueillons avec bienveillance, répondons à vos questions et vous orientons dans vos démarches afin de faciliter votre parcours de soins." },
-        { t: "p", texte: "L'accueil et la centrale téléphonique sont joignables du lundi au vendredi, de 8 h à 19 h, au 02 424 25 40." },
+        { t: "p", texte: "L'accueil est joignable du lundi au vendredi, de 8 h à 19 h, au 02 424 25 40." },
         { t: "p", texte: "Pour toute demande de renseignement ou d'accompagnement, n'hésitez pas à nous contacter. Nous sommes là pour vous aider." },
         { t: "lien", texte: "Nous contacter", href: "/contact" },
       ],
@@ -33,7 +33,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "De onthaalmedewerker is vaak de eerste persoon die u ontmoet wanneer u de deur van ons wijkgezondheidscentrum binnenstapt." },
         { t: "p", texte: "Wij beheren de afspraken en vergemakkelijken de communicatie met de verschillende teamleden." },
         { t: "p", texte: "Wij luisteren naar u, ontvangen u met zorg, beantwoorden uw vragen en wijzen u de weg in uw stappen, om uw zorgtraject te vergemakkelijken." },
-        { t: "p", texte: "Het onthaal en de telefooncentrale zijn bereikbaar van maandag tot vrijdag, van 8 tot 19 uur, op 02 424 25 40." },
+        { t: "p", texte: "Het onthaal is bereikbaar van maandag tot vrijdag, van 8 tot 19 uur, op 02 424 25 40." },
         { t: "p", texte: "Voor elke vraag om informatie of begeleiding kunt u gerust contact met ons opnemen. Wij zijn er om u te helpen." },
         { t: "lien", texte: "Contacteer ons", href: "/contact" },
       ],
@@ -46,7 +46,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
         { t: "p", texte: "The receptionist is often the first person you meet when you walk through the door of our health centre." },
         { t: "p", texte: "We manage appointments and make communication with the different members of the team easier." },
         { t: "p", texte: "We listen to you, welcome you with kindness, answer your questions and guide you through your formalities to make your care pathway easier." },
-        { t: "p", texte: "Reception and the switchboard are open Monday to Friday, from 8 am to 7 pm, on 02 424 25 40." },
+        { t: "p", texte: "Reception is open Monday to Friday, from 8 am to 7 pm, on 02 424 25 40." },
         { t: "p", texte: "For any request for information or support, do not hesitate to contact us. We are here to help." },
         { t: "lien", texte: "Contact us", href: "/contact" },
       ],
@@ -220,7 +220,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Vendredi : 14 h – 15 h 30",
           ],
         },
-        { t: "encadre", titre: "À apporter", texte: "Pour une prise de sang : la demande du médecin et une vignette de mutuelle. Pour des soins de plaie : votre propre matériel de soins (crèmes…) et de fixation (sparadrap, bandes…)." },
+        { t: "encadre", titre: "À apporter", texte: "Pour chaque demande de soins au dispensaire (injection, soins de plaie, retrait d'un bouchon d'oreille…) : une prescription médicale. Pour une prise de sang : la demande du médecin et une vignette de mutuelle. Pour des soins de plaie : votre propre matériel de soins (crèmes…) et de fixation (sparadrap, bandes…)." },
         { t: "h2", texte: "Soins à domicile" },
         { t: "p", texte: "Les soins à domicile doivent être prescrits par un médecin. Les infirmières prennent contact avec la personne concernée ou un proche pour fixer un premier rendez-vous et évaluer la situation." },
         { t: "p", texte: "La fréquence et les horaires de passage sont fixés par les infirmières selon le planning et les besoins du soin : jusqu'à deux ou trois passages par jour si nécessaire." },
@@ -244,7 +244,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Vrijdag: 14 – 15.30 uur",
           ],
         },
-        { t: "encadre", titre: "Mee te brengen", texte: "Voor een bloedafname: het aanvraagformulier van de arts en een klever van het ziekenfonds. Voor wondzorg: uw eigen verzorgingsmateriaal (zalven…) en bevestigingsmateriaal (pleister, verband…)." },
+        { t: "encadre", titre: "Mee te brengen", texte: "Voor elke zorgaanvraag in de verpleegpost (inspuiting, wondzorg, verwijderen van een oorprop…): een medisch voorschrift. Voor een bloedafname: het aanvraagformulier van de arts en een klever van het ziekenfonds. Voor wondzorg: uw eigen verzorgingsmateriaal (zalven…) en bevestigingsmateriaal (pleister, verband…)." },
         { t: "h2", texte: "Thuiszorg" },
         { t: "p", texte: "Thuiszorg moet door een arts worden voorgeschreven. De verpleegkundigen nemen contact op met de patiënt of een naaste voor een eerste afspraak om de situatie te bekijken." },
         { t: "p", texte: "Hoe vaak en wanneer ze langskomen, bepalen de verpleegkundigen volgens de planning en de nodige zorg: indien nodig tot twee à drie keer per dag." },
@@ -268,7 +268,7 @@ export const pagesEquipe: Record<string, PageTraduite> = {
             "Friday: 2 – 3.30 pm",
           ],
         },
-        { t: "encadre", titre: "What to bring", texte: "For a blood test: the doctor's request form and a health insurance sticker. For wound care: your own care products (creams…) and dressings (tape, bandages…)." },
+        { t: "encadre", titre: "What to bring", texte: "For every care request at the nursing clinic (injection, wound care, earwax removal…): a medical prescription. For a blood test: the doctor's request form and a health insurance sticker. For wound care: your own care products (creams…) and dressings (tape, bandages…)." },
         { t: "h2", texte: "Home care" },
         { t: "p", texte: "Home care must be prescribed by a doctor. The nurses contact the patient or a relative to set up a first appointment and assess the situation." },
         { t: "p", texte: "The nurses decide how often and when they visit, depending on their schedule and the care needed: up to two or three visits a day if necessary." },

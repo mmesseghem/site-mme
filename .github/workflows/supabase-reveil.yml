@@ -1,0 +1,43 @@
+# Garder Supabase éveillé.
+# La formule gratuite de Supabase met le projet en pause après environ 7 jours sans activité
+# (la connexion à /admin, le planning et les fiches de l'équipe ne marcheraient plus).
+# Tous les 3 jours, cette tâche fait UNE lecture, sans rien modifier, dans une table déjà publique
+# (les catégories du planning, lisibles par n'importe quel visiteur du site).
+# Elle utilise seulement la clé publique (la même que celle envoyée aux navigateurs), jamais la clé de service.
+# Les deux valeurs sont rangées dans les secrets GitHub du dépôt (Settings > Secrets and variables > Actions) :
+#   SUPABASE_URL       = adresse du projet Supabase
+#   SUPABASE_ANON_KEY  = clé publique (anon)
+# Si la lecture échoue, la tâche passe au rouge et GitHub envoie un e-mail.
+# Pour la lancer à la main : onglet Actions > « Supabase : réveil » > Run workflow.
+name: "Supabase : réveil"
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *" # tous les 3 jours vers 7 h 17 (heure de Bruxelles en hiver)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lecture dans Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Les secrets SUPABASE_URL et SUPABASE_ANON_KEY ne sont pas encore enregistrés dans GitHub."
+            exit 1
+          fi
+          code=$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" \
+            --retry 3 --retry-delay 20 --retry-all-errors --max-time 30 \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/categories_activites?select=id&limit=1")
+          echo "Réponse de Supabase : $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase a répondu $code au lieu de 200. Le projet est peut-être en pause : vérifier le tableau de bord Supabase."
+            exit 1
+          fi

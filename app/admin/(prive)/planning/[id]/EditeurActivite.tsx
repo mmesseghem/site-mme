@@ -3,13 +3,15 @@
 // règle de répétition avec la liste des séances (annuler, déplacer), pauses, publication.
 import { useMemo, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
-import { libellesBlocs, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
+import { libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
 import {
-  dateAnnonce, datesDeLaRegle, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
+  champsManquantsActivite, dateAnnonce, datesDeLaRegle, publicsCibles, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
   type Activite, type Categorie, type Exception, type Repetition,
 } from "@/lib/planning";
+import { textesPlanning } from "@/content/planning";
 import FicheActivite from "@/components/planning/FicheActivite";
-import { enregistrerActivite, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
+import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
+import { enregistrerActivite, enregistrerOrganisation, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
 
 const nomsLangues: Record<Locale, string> = { fr: "Français", nl: "Nederlands", en: "English" };
 const langues: Locale[] = ["fr", "nl", "en"];
@@ -18,8 +20,28 @@ const ligne = { display: "flex", flexWrap: "wrap" as const, gap: 12, alignItems:
 const enLigne = { flexDirection: "row" as const, alignItems: "center", gap: 8, fontWeight: 400 };
 const actif = { background: "var(--bordeaux)", color: "var(--blanc)", borderColor: "var(--bordeaux)" };
 
-export default function EditeurActivite({ activite, categories, lectureSeule }: { activite: Activite; categories: Categorie[]; lectureSeule: boolean }) {
+type Organisation = { organisateur_id: string | null; notifier: boolean };
+
+export default function EditeurActivite({ activite, categories, lectureSeule, equipe = [], moi, organisation: orgInitiale }: {
+  activite: Activite; categories: Categorie[]; lectureSeule: boolean;
+  equipe?: { id: string; nom: string }[]; moi?: string; organisation?: Organisation;
+}) {
+  const [organisation, setOrganisation] = useState<Organisation>(orgInitiale ?? { organisateur_id: null, notifier: true });
+  const [messageOrg, setMessageOrg] = useState("");
+  const changerOrganisation = (o: Organisation) => {
+    setOrganisation(o);
+    demarrer(async () => {
+      const r = await enregistrerOrganisation(activite.id, o.organisateur_id, o.notifier);
+      setMessageOrg(r.ok ?? r.erreur ?? "");
+    });
+  };
   const [a, setA] = useState<Activite>(activite);
+  const nbModifiees = a.exceptions.length;
+  // Décompte au moment de l'ouverture de la page (tenu par la base).
+  const comptes = Object.values(activite.compte_inscriptions ?? {});
+  const totalInscrits = comptes.reduce((n, c) => n + (c.inscrits ?? 0), 0);
+  const totalAttente = comptes.reduce((n, c) => n + (c.attente ?? 0), 0);
+  const dejaInscrits = comptes.length > 0;
   const [langue, setLangue] = useState<Locale>("fr");
   const [publiee, setPubliee] = useState(activite.publiee);
   const [message, setMessage] = useState<{ ok?: string; erreur?: string }>({});
@@ -31,6 +53,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
   const [enCours, demarrer] = useTransition();
 
   const manquantes = languesManquantesActivite(a);
+  const sansPhoto = photosManquantes(a);
   const liste = useMemo(() => seances(a), [a]);
   const nbPrevues = useMemo(() => datesDeLaRegle(a.repetition).length, [a.repetition]);
   const aujourdhui = useMemo(() => maintenantBruxelles().date, []);
@@ -43,7 +66,13 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
   const deplacerBloc = (i: number, d: number) => {
     const ys = [...a.blocs]; const j = i + d; if (j < 0 || j >= ys.length) return; [ys[i], ys[j]] = [ys[j], ys[i]]; changer({ blocs: ys });
   };
-  const ajouterBloc = (type: TypeBloc) => changer({ blocs: [...a.blocs, { id: crypto.randomUUID(), type, textes: textesVides(), ...(type === "bouton" ? { lien: "/fr" } : {}) }] });
+  const ajouterBloc = (type: TypeBloc) => changer({ blocs: [...a.blocs, {
+    id: crypto.randomUUID(), type, textes: textesVides(),
+    ...(type === "bouton" ? { lien: "/fr" } : {}),
+    ...(type === "photo" ? { photos: [], taille: 100, position: "centre" as const } : {}),
+    ...(type === "photo-texte" ? { photos: [], taille: 40, position: "gauche" as const } : {}),
+    ...(type === "galerie" ? { photos: [] } : {}),
+  }] });
   const exception = (date: string, e: Exception | null) =>
     changer({ exceptions: [...a.exceptions.filter((x) => x.date !== date), ...(e ? [e] : [])] });
 
@@ -53,14 +82,22 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
     const r = await publierActivite(a.id, publier); setMessage(r); if (r.ok) setPubliee(publier);
   });
   const traduire = (vers: "nl" | "en") => demarrer(async () => {
-    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, a.anime_par.fr, ...a.blocs.map((b) => b.textes.fr)];
+    const sources = [a.titre.fr, a.description.fr, a.public_vise.fr, a.infos_inscription.fr, a.anime_par.fr, a.lieu ?? "", ...a.blocs.map((b) => b.textes.fr),
+      ...a.blocs.flatMap((b) => (b.photos ?? []).map((p) => p.alt.fr ?? ""))];
     const r = await proposerTraductionPlanning(sources, vers);
     if (r.erreur || !r.textes) { setMessage({ erreur: r.erreur }); return; }
-    const [titre, description, publicVise, infosInscription, animePar, ...blocs] = r.textes;
+    const [titre, description, publicVise, infosInscription, animePar, lieuTraduit, ...reste] = r.textes;
+    const blocs = reste.slice(0, a.blocs.length);
+    let k = a.blocs.length; // ensuite, les descriptions des photos, bloc par bloc
+    const alts = a.blocs.map((b) => (b.photos ?? []).map(() => reste[k++] ?? ""));
     setA((x) => ({
       ...x,
       titre: { ...x.titre, [vers]: titre }, description: { ...x.description, [vers]: description }, public_vise: { ...x.public_vise, [vers]: publicVise }, infos_inscription: { ...x.infos_inscription, [vers]: infosInscription }, anime_par: { ...x.anime_par, [vers]: animePar },
-      blocs: x.blocs.map((b, i) => ({ ...b, textes: { ...b.textes, [vers]: blocs[i] ?? "" } })),
+      lieu_langues: x.lieu ? { ...x.lieu_langues, [vers]: lieuTraduit } : x.lieu_langues,
+      blocs: x.blocs.map((b, i) => ({
+        ...b, textes: { ...b.textes, [vers]: blocs[i] ?? "" },
+        ...(b.photos ? { photos: b.photos.map((p, j) => ({ ...p, alt: { ...p.alt, [vers]: alts[i]?.[j] || p.alt[vers] } })) } : {}),
+      })),
     }));
     setARelire((l) => [...new Set([...l, vers])]); setModifie(true);
     setMessage({ ok: "Traduction proposée : relisez-la, corrigez si besoin, puis enregistrez." });
@@ -88,6 +125,11 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 </button>
               ))}
             </div>
+            {manquantes.includes(langue) && (
+              <p className="admin-petit" style={{ margin: 0 }}>
+                À compléter en {langue.toUpperCase()} : {champsManquantsActivite(a, langue).join(", ")}.
+              </p>
+            )}
             {langue !== "fr" && !fermer && (
               <button type="button" className="admin-bouton-contour" disabled={enCours} onClick={() => traduire(langue)}
                 style={{ alignSelf: "flex-start", borderColor: "var(--vert)", color: "var(--vert-texte)", background: "var(--fond-vert)" }}>
@@ -118,8 +160,10 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                     </span>
                   )}
                 </div>
-                <textarea rows={b.type === "texte" ? 5 : 2} value={b.textes[langue]} disabled={fermer} maxLength={4000}
-                  aria-label={`${libellesBlocs[b.type]} (${langue.toUpperCase()})`}
+                {b.photos && <BlocPhotos bloc={b} langue={langue} lectureSeule={fermer} onChange={(m) => majBloc(i, m)} />}
+                {texteFacultatif(b.type) && <span className="admin-petit">Légende ({langue.toUpperCase()}, facultative)</span>}
+                <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 5 : 2} value={b.textes[langue]} disabled={fermer} maxLength={4000}
+                  aria-label={`${texteFacultatif(b.type) ? "Légende" : libellesBlocs[b.type]} (${langue.toUpperCase()})`}
                   onChange={(e) => majBloc(i, { textes: { ...b.textes, [langue]: e.target.value } })} />
                 {b.type === "bouton" && (
                   <label className="admin-petit">Lien du bouton (page du site, par exemple /fr/pratique/faq, ou adresse https://…)
@@ -129,12 +173,13 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
               </div>
             ))}
             {!fermer && (
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                {(Object.keys(libellesBlocs) as TypeBloc[]).map((t) => (
-                  <button key={t} type="button" className="admin-bouton-contour" style={{ borderStyle: "dashed" }} onClick={() => ajouterBloc(t)}>+ {libellesBlocs[t]}</button>
-                ))}
-                <span className="admin-petit" style={{ alignSelf: "center" }}>Photos : bientôt (en même temps que pour la newsletter).</span>
-              </div>
+              <Facultatif libelle="Ajouter un bloc (texte, photo, intertitre, bouton…)" rempli={false}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {(Object.keys(libellesBlocs) as TypeBloc[]).map((t) => (
+                    <button key={t} type="button" className="admin-bouton-contour" style={{ borderStyle: "dashed" }} onClick={() => ajouterBloc(t)}>+ {libellesBlocs[t]}</button>
+                  ))}
+                </div>
+              </Facultatif>
             )}
           </section>
 
@@ -148,12 +193,31 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                   {categories.filter((c) => !c.masquee || c.id === a.categorie_id).map((c) => <option key={c.id} value={c.id}>{c.nom.fr}</option>)}
                 </select>
               </label>
-              <label style={{ flex: "2 1 260px" }}>Pour qui ? ({langue.toUpperCase()}, facultatif)
-                <input value={a.public_vise[langue]} maxLength={120} placeholder="Parents et bébés (0–3 ans)" disabled={fermer} onChange={(e) => texte("public_vise", e.target.value)} />
-              </label>
-              <label style={{ flex: "2 1 260px" }}>Animé par ({langue.toUpperCase()}, facultatif)
-                <input value={a.anime_par[langue]} maxLength={150} placeholder="Marie, kinésithérapeute" disabled={fermer} onChange={(e) => texte("anime_par", e.target.value)} />
-              </label>
+              {/* Public (0010, choix de Séverine du 10/12/2026) : rien de coché = tout public. */}
+              <fieldset style={{ flex: "2 1 300px", border: 0, padding: 0, margin: 0 }}>
+                <legend style={{ padding: 0 }}>Pour qui ? <span style={{ fontWeight: 400, color: "#5E5F62" }}>(rien de coché = tout public)</span></legend>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 6 }}>
+                  {publicsCibles.map((p) => (
+                    <label key={p} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 400 }}>
+                      <input type="checkbox" checked={a.publics.includes(p)} disabled={fermer}
+                        onChange={(e) => changer({ publics: publicsCibles.filter((x) => (x === p ? e.target.checked : a.publics.includes(x))) })} />
+                      {textesPlanning.fr.publics[p]}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+            <div style={{ ...ligne, alignItems: "center" }}>
+              <Facultatif libelle="Préciser le public" rempli={Object.values(a.public_vise).some((x) => x?.trim())}>
+                <label style={{ flex: "2 1 260px" }}>Précision sur le public ({langue.toUpperCase()})
+                  <input value={a.public_vise[langue]} maxLength={120} placeholder="Parents et bébés, futures mamans…" disabled={fermer} onChange={(e) => texte("public_vise", e.target.value)} />
+                </label>
+              </Facultatif>
+              <Facultatif libelle="Animé par" rempli={Object.values(a.anime_par).some((x) => x?.trim())}>
+                <label style={{ flex: "2 1 260px" }}>Animé par ({langue.toUpperCase()})
+                  <input value={a.anime_par[langue]} maxLength={150} placeholder="Marie, kinésithérapeute" disabled={fermer} onChange={(e) => texte("anime_par", e.target.value)} />
+                </label>
+              </Facultatif>
             </div>
             <fieldset style={{ border: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
               <legend style={{ fontWeight: 600, marginBottom: 6 }}>Lieu</legend>
@@ -161,9 +225,18 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 <label style={enLigne}><input type="radio" name="lieu" checked={a.lieu_type === "mme"} disabled={fermer} onChange={() => changer({ lieu_type: "mme" })} /> À la MME</label>
                 <label style={enLigne}><input type="radio" name="lieu" checked={a.lieu_type === "ailleurs"} disabled={fermer} onChange={() => changer({ lieu_type: "ailleurs" })} /> Ailleurs (extérieur)</label>
               </div>
-              <input value={a.lieu ?? ""} maxLength={200} disabled={fermer} aria-label={a.lieu_type === "mme" ? "Salle (facultatif)" : "Adresse ou point de rendez-vous"}
-                placeholder={a.lieu_type === "mme" ? "Salle (facultatif), par exemple salle commune" : "Adresse ou point de rendez-vous, par exemple parc de la Jeunesse, entrée avenue…"}
-                onChange={(e) => changer({ lieu: e.target.value })} />
+              {langue === "fr" ? (
+                <input value={a.lieu ?? ""} maxLength={200} disabled={fermer} aria-label={a.lieu_type === "mme" ? "Salle (facultatif)" : "Adresse ou point de rendez-vous"}
+                  placeholder={a.lieu_type === "mme" ? "Salle (facultatif), par exemple salle commune" : "Adresse ou point de rendez-vous, par exemple parc de la Jeunesse, entrée avenue…"}
+                  onChange={(e) => changer({ lieu: e.target.value })} />
+              ) : (
+                <label className="admin-petit" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  {a.lieu_type === "mme" ? "Salle" : "Lieu"} ({langue.toUpperCase()}){a.lieu ? ` · en français : « ${a.lieu} »` : " · indiquez d'abord le lieu en français (onglet FR)"}
+                  <input value={a.lieu_langues?.[langue] ?? ""} maxLength={200} disabled={fermer || !a.lieu}
+                    placeholder={a.lieu ?? ""}
+                    onChange={(e) => changer({ lieu_langues: { ...a.lieu_langues, [langue]: e.target.value } })} />
+                </label>
+              )}
             </fieldset>
             <div style={ligne}>
               <label>Début<input type="time" value={a.heure_debut} disabled={fermer} onChange={(e) => changer({ heure_debut: e.target.value })} /></label>
@@ -235,18 +308,21 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 <input type="number" aria-label="Nombre de séances" min={1} max={300} step={1} style={{ width: 80 }} disabled={fermer || r.fin.type !== "nombre"}
                   value={r.fin.type === "nombre" ? r.fin.n : ""} onChange={(e) => regle({ fin: { type: "nombre", n: Math.max(1, Math.min(300, Math.round(Number(e.target.value)) || 1)) } })} />
                 <span>séances</span>
+                <label style={enLigne}><input type="radio" name="fin" checked={r.fin.type === "aucune"} disabled={fermer}
+                  onChange={() => regle({ fin: { type: "aucune" } })} /> pas de fin</label>
               </div>
             )}
             <p className="admin-message" style={{ margin: 0 }}>
               {resumeRegle(r, "fr")} · {formatPlage(a.heure_debut, a.heure_fin, "fr")} · <strong>{liste.filter((s) => !s.annulee).length} séance{liste.filter((s) => !s.annulee).length > 1 ? "s" : ""}</strong>
               {nbPrevues !== liste.length ? ` (pauses déduites)` : ""}
+              {r.fin.type === "aucune" ? " sur l'année à venir (sans fin : la suite s'ajoute toute seule)" : ""}
             </p>
             {r.frequence === "semaine" && !r.jours.length && <p className="admin-erreur" style={{ margin: 0 }}>Cochez au moins un jour.</p>}
 
             {/* Pauses */}
             {r.frequence !== "une" && (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                <span style={{ fontWeight: 600 }}>Pauses (vacances…)</span>
+                {a.pauses.length > 0 && <span style={{ fontWeight: 600 }}>Pauses (vacances…)</span>}
                 {a.pauses.map((p, i) => (
                   <div key={p.du + p.au} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                     <span>Du {formatDate(p.du, "fr")} au {formatDate(p.au, "fr", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
@@ -254,6 +330,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                   </div>
                 ))}
                 {!fermer && (
+                  <Facultatif libelle="Ajouter une pause (vacances…)" rempli={false}>
                   <div style={ligne}>
                     <label>Du<input type="date" value={pause.du} onChange={(e) => setPause({ ...pause, du: e.target.value })} /></label>
                     <label>Au<input type="date" value={pause.au} min={pause.du} onChange={(e) => setPause({ ...pause, au: e.target.value })} /></label>
@@ -263,13 +340,16 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                         changer({ pauses: [...a.pauses, pause] }); setPause({ du: "", au: "" });
                       }}>Ajouter la pause</button>
                   </div>
+                  </Facultatif>
                 )}
               </div>
             )}
 
-            {/* Séances */}
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontWeight: 600, marginBottom: 4 }}>Séances</span>
+            {/* Séances : repliées, le résumé au-dessus suffit le plus souvent */}
+            <details open={Boolean(deplacement) || undefined} style={{ display: "flex", flexDirection: "column" }}>
+              <summary style={{ fontWeight: 600, cursor: "pointer" }}>
+                Voir les séances (annuler ou déplacer une date){nbModifiees ? ` · ${nbModifiees} modifiée${nbModifiees > 1 ? "s" : ""}` : ""}
+              </summary>
               {liste.length === 0 && <span className="admin-petit">Aucune séance avec ces réglages.</span>}
               {montrees.map((s) => (
                 <div key={s.dateOrigine} style={{ borderBottom: "1px solid var(--bordure)", padding: "8px 0", display: "flex", flexDirection: "column", gap: 8 }}>
@@ -324,7 +404,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                   {toutVoir ? "Voir moins" : `Voir les ${liste.length} séances`}
                 </button>
               )}
-            </div>
+            </details>
           </section>
 
           {/* ---------- Mise en avant et inscription ---------- */}
@@ -348,33 +428,114 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
             )}
             <label style={enLigne}>
               <input type="checkbox" checked={a.inscription_requise} disabled={fermer} onChange={(e) => changer({ inscription_requise: e.target.checked })} />
-              <strong>Inscription obligatoire</strong>
+              <strong>Sur inscription</strong>
             </label>
             {a.inscription_requise && (
-              <>
-                <label>Comment s&apos;inscrire ? ({langue.toUpperCase()})
-                  <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder="À l'accueil ou au 02 424 25 40"
-                    onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
-                </label>
-                <div style={ligne}>
-                  <label>Date limite (facultatif)
-                    <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+              <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingLeft: 26 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+                  <label style={enLigne}>
+                    <input type="radio" name="facon-inscription" checked={a.inscription_en_ligne} disabled={fermer}
+                      onChange={() => changer({ inscription_en_ligne: true, ...(!a.places ? { places: 12 } : {}) })} />
+                    En ligne, sur le site
                   </label>
-                  <label>Nombre de places (facultatif)
-                    <input type="number" min={1} max={10000} step={1} style={{ width: 110 }} value={a.places ?? ""} disabled={fermer}
-                      onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
+                  <label style={enLigne}>
+                    <input type="radio" name="facon-inscription" checked={!a.inscription_en_ligne} disabled={fermer || dejaInscrits}
+                      onChange={() => changer({ inscription_en_ligne: false })} />
+                    À l&apos;accueil ou par téléphone
                   </label>
-                  <label>Places restantes (à mettre à jour)
-                    <input type="number" min={0} max={a.places ?? 10000} step={1} style={{ width: 110 }} value={a.places_restantes ?? ""} disabled={fermer}
-                      onChange={(e) => changer({ places_restantes: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) })} />
-                  </label>
-                  <button type="button" className="admin-bouton-contour" disabled={fermer} style={{ marginBottom: 6, ...(a.places_restantes === 0 ? actif : {}) }}
-                    onClick={() => changer({ places_restantes: a.places_restantes === 0 ? null : 0 })}>
-                    {a.places_restantes === 0 ? "Complet ✓" : "Marquer complet"}
-                  </button>
                 </div>
-                <span className="admin-petit">Places restantes : à mettre à jour à la main pour l&apos;instant (laisser vide pour n&apos;afficher que le total). L&apos;inscription en ligne les calculera elle-même plus tard.</span>
-              </>
+
+                {a.inscription_en_ligne ? (
+                  <>
+                    <div style={ligne}>
+                      <label>Places{a.inscription_mode === "seance" ? " par séance" : ""}
+                        <input type="number" min={1} max={10000} step={1} style={{ width: 100 }} value={a.places ?? ""} disabled={fermer}
+                          onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
+                      </label>
+                      {r.frequence !== "une" && (
+                        <label>On s&apos;inscrit
+                          <select value={a.inscription_mode} disabled={fermer || dejaInscrits}
+                            onChange={(e) => changer({ inscription_mode: e.target.value === "seance" ? "seance" : "cycle" })}>
+                            <option value="cycle">pour toutes les séances</option>
+                            <option value="seance">séance par séance</option>
+                          </select>
+                        </label>
+                      )}
+                      <label>Organisé par
+                        <select value={organisation.organisateur_id ?? ""} disabled={fermer}
+                          onChange={(e) => changerOrganisation({ ...organisation, organisateur_id: e.target.value || null })}>
+                          <option value="">— personne —</option>
+                          {equipe.map((p) => <option key={p.id} value={p.id}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
+                        </select>
+                      </label>
+                    </div>
+                    {messageOrg && <span className="admin-petit" role="status">{messageOrg}</span>}
+                    <label style={enLigne}>
+                      <input type="checkbox" checked={a.liste_attente} disabled={fermer} onChange={(e) => changer({ liste_attente: e.target.checked })} />
+                      Liste d&apos;attente quand c&apos;est complet
+                    </label>
+                    {organisation.organisateur_id && (
+                      <label style={enLigne}>
+                        <input type="checkbox" checked={organisation.notifier} disabled={fermer}
+                          onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
+                        Prévenir l&apos;organisateur·rice par e-mail à chaque changement
+                      </label>
+                    )}
+                    <div style={{ ...ligne, alignItems: "center" }}>
+                      <Facultatif libelle="Date limite" rempli={Boolean(a.inscription_avant)}>
+                        <label>Date limite
+                          <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+                        </label>
+                      </Facultatif>
+                      <Facultatif libelle="Autre façon de s'inscrire (accueil…)" rempli={Object.values(a.infos_inscription).some((x) => x?.trim())}>
+                        <label style={{ flex: "1 1 280px" }}>Autre façon de s&apos;inscrire ({langue.toUpperCase()})
+                          <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder="Aussi à l'accueil, au 02 424 25 40"
+                            onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
+                        </label>
+                      </Facultatif>
+                    </div>
+                    {(dejaInscrits || a.inscriptions_fermees) && (
+                      <label style={enLigne}>
+                        <input type="checkbox" checked={a.inscriptions_fermees} disabled={fermer} onChange={(e) => changer({ inscriptions_fermees: e.target.checked })} />
+                        Fermer les inscriptions en ligne (même s&apos;il reste des places)
+                      </label>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <label>Comment s&apos;inscrire ? ({langue.toUpperCase()})
+                      <input value={a.infos_inscription[langue]} maxLength={300} disabled={fermer} placeholder="À l'accueil ou au 02 424 25 40"
+                        onChange={(e) => changer({ infos_inscription: { ...a.infos_inscription, [langue]: e.target.value } })} />
+                      <span className="admin-petit" style={{ fontWeight: 400 }}>Une adresse e-mail ou un numéro écrit ici devient cliquable sur le site.</span>
+                    </label>
+                    <div style={{ ...ligne, alignItems: "center" }}>
+                      <Facultatif libelle="Date limite" rempli={Boolean(a.inscription_avant)}>
+                        <label>Date limite
+                          <input type="date" value={a.inscription_avant ?? ""} disabled={fermer} onChange={(e) => changer({ inscription_avant: e.target.value || null })} />
+                        </label>
+                      </Facultatif>
+                      <Facultatif libelle="Nombre de places limité" rempli={a.places !== null}>
+                        <label>Places
+                          <input type="number" min={1} max={10000} step={1} style={{ width: 100 }} value={a.places ?? ""} disabled={fermer}
+                            onChange={(e) => changer({ places: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : null })} />
+                        </label>
+                        {a.places !== null && (
+                          <>
+                            <label>Restantes
+                              <input type="number" min={0} max={a.places ?? 10000} step={1} style={{ width: 100 }} value={a.places_restantes ?? ""} disabled={fermer}
+                                onChange={(e) => changer({ places_restantes: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) })} />
+                            </label>
+                            <button type="button" className="admin-bouton-contour" disabled={fermer} style={{ marginBottom: 6, ...(a.places_restantes === 0 ? actif : {}) }}
+                              onClick={() => changer({ places_restantes: a.places_restantes === 0 ? null : 0 })}>
+                              {a.places_restantes === 0 ? "Complet ✓" : "Marquer complet"}
+                            </button>
+                          </>
+                        )}
+                      </Facultatif>
+                    </div>
+                  </>
+                )}
+              </div>
             )}
           </section>
         </div>
@@ -395,16 +556,22 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
                 </>
               ) : (
                 <>
-                  <button type="button" className="admin-bouton" disabled={enCours || manquantes.length > 0 || aRelire.length > 0 || liste.length === 0}
-                    onClick={() => basculerPublication(true)} style={manquantes.length || aRelire.length || !liste.length ? { background: "#b9aeac" } : undefined}>
+                  <button type="button" className="admin-bouton" disabled={enCours || manquantes.length > 0 || sansPhoto > 0 || aRelire.length > 0 || liste.length === 0}
+                    onClick={() => basculerPublication(true)} style={manquantes.length || sansPhoto || aRelire.length || !liste.length ? { background: "#b9aeac" } : undefined}>
                     Publier sur le site
                   </button>
                   <span className="admin-petit">
-                    {manquantes.length ? `Bloqué : à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")}.`
+                    {manquantes.length ? `Bloqué, à compléter : ${manquantes.map((l) => `${l.toUpperCase()} (${champsManquantsActivite(a, l).join(", ")})`).join(" · ")}.`
+                      : sansPhoto ? "Bloqué : un bloc photo n'a pas encore de photo."
                       : aRelire.length ? "Bloqué : une traduction automatique reste à relire."
                       : !liste.length ? "Bloqué : aucune séance." : "Tout est prêt."}
                   </span>
                 </>
+              )}
+              {activite.inscription_en_ligne && (
+                <a className="admin-bouton-contour" href={`/admin/planning/${activite.id}/inscriptions`} style={{ textAlign: "center" }}>
+                  Inscriptions : {totalInscrits}{activite.places ? ` / ${activite.places}` : ""}{totalAttente ? ` + ${totalAttente} en attente` : ""}
+                </a>
               )}
               <label style={enLigne}>
                 <input type="checkbox" checked={a.vitrine} onChange={(e) => changer({ vitrine: e.target.checked })} />
@@ -426,4 +593,14 @@ export default function EditeurActivite({ activite, categories, lectureSeule }: 
       </div>
     </>
   );
+}
+
+/**
+ * Réglage facultatif replié : un simple lien « + … » tant qu'il est vide, pour garder l'éditeur épuré.
+ * S'ouvre d'office quand le réglage a déjà une valeur.
+ */
+function Facultatif({ libelle, rempli, children }: { libelle: string; rempli: boolean; children: React.ReactNode }) {
+  const [ouvert, setOuvert] = useState(false);
+  if (rempli || ouvert) return <>{children}</>;
+  return <button type="button" className="admin-lien-plus" onClick={() => setOuvert(true)}>+ {libelle}</button>;
 }
