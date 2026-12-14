@@ -46,7 +46,7 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     prochaine: (d) => `Prochaine : ${d}`, pasDeSeance: (d) => `Pas de séance le ${d}`, changementLe: (d) => `Changement le ${d}`,
     animePar: "Animé par", avec: (x) => `Avec ${x}`, complet: "Complet", completAttente: "Complet · liste d'attente",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}${total ? ` sur ${total}` : ""}`,
-    derniere: (d) => `Dernière séance : ${d}`, agendaVide: "Pas d'autre activité prévue pour ces semaines.", voirSuite: "Voir les semaines suivantes",
+    derniere: (d) => `Dernière séance : ${d}`, agendaVide: "Pas d'activité prévue pour ces semaines.", voirSuite: "Voir les semaines suivantes",
     infoPratique: "Infos pratiques", chargement: "Chargement du planning…",
   },
   nl: {
@@ -73,7 +73,7 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     prochaine: (d) => `Volgende: ${d}`, pasDeSeance: (d) => `Geen sessie op ${d}`, changementLe: (d) => `Wijziging op ${d}`,
     animePar: "Begeleid door", avec: (x) => `Met ${x}`, complet: "Volzet", completAttente: "Volzet · wachtlijst",
     restantes: (n, total) => `Nog ${n} ${n > 1 ? "plaatsen" : "plaats"} vrij${total ? ` van de ${total}` : ""}`,
-    derniere: (d) => `Laatste sessie: ${d}`, agendaVide: "Geen andere activiteiten gepland voor deze weken.", voirSuite: "Volgende weken bekijken",
+    derniere: (d) => `Laatste sessie: ${d}`, agendaVide: "Geen activiteiten gepland voor deze weken.", voirSuite: "Volgende weken bekijken",
     infoPratique: "Praktische info", chargement: "Planning wordt geladen…",
   },
   en: {
@@ -100,7 +100,7 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     prochaine: (d) => `Next: ${d}`, pasDeSeance: (d) => `No session on ${d}`, changementLe: (d) => `Change on ${d}`,
     animePar: "Led by", avec: (x) => `With ${x}`, complet: "Full", completAttente: "Full · waiting list",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} left${total ? ` out of ${total}` : ""}`,
-    derniere: (d) => `Last session: ${d}`, agendaVide: "No other activities planned for these weeks.", voirSuite: "See the following weeks",
+    derniere: (d) => `Last session: ${d}`, agendaVide: "No activities planned for these weeks.", voirSuite: "See the following weeks",
     infoPratique: "Practical information", chargement: "Loading the schedule…",
   },
 };

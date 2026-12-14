@@ -159,8 +159,9 @@ function VueListe({ activites, occurrences, limite, plus, maintenant, categories
     const prochaine = s.find((x) => !x.annulee);
     return prochaine ? [{ a, s, prochaine }] : [];
   }).sort((x, y) => (jourSemaine(x.prochaine.date) * 10000 + Number(x.a.heure_debut.replace(":", ""))) - (jourSemaine(y.prochaine.date) * 10000 + Number(y.a.heure_debut.replace(":", ""))));
-  // 3. Agenda : tout le reste, par date
-  const agenda = occurrences.filter((o) => !estHebdo(o.a));
+  // 3. Agenda : toutes les séances, par date, y compris celles des activités hebdomadaires
+  //    (décision de Michaël du 14/12/2026 : l'agenda doit montrer tout ce qui a lieu chaque mois).
+  const agenda = occurrences;
   const dansPeriode = agenda.filter((o) => o.s.date < limite);
   const visibles = dansPeriode.length ? dansPeriode : agenda.slice(0, 5);
   const parMois = new Map<string, Occurrence[]>();
