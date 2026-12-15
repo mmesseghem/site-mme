@@ -105,9 +105,9 @@ export const etapesVisite: EtapeVisite[] = [
 
   // ---------- En pratique ----------
   { page: "/pratique/demande-medicaments", cibles: [".formulaire"], chapitre: "pratique", textes: {
-    fr: ["Demander un médicament en ligne", "La demande arrive directement à l'accueil par e-mail ; réponse en 72 heures maximum. Si le patient donne son e-mail, il reçoit un accusé de réception. Le formulaire est protégé contre les envois automatiques (spam)."],
-    nl: ["Online een geneesmiddel aanvragen", "De aanvraag komt rechtstreeks per e-mail bij het onthaal; antwoord binnen maximaal 72 uur. Wie zijn e-mailadres geeft, krijgt een ontvangstbevestiging. Het formulier is beveiligd tegen automatische berichten (spam)."],
-    en: ["Requesting medication online", "The request goes straight to reception by e-mail; reply within 72 hours at most. Patients who give their e-mail receive an acknowledgement. The form is protected against automated messages (spam)."],
+    fr: ["Demander un médicament en ligne", "La demande arrive directement à l'accueil par e-mail ; réponse en 72 heures ouvrables maximum. Si le patient donne son e-mail, il reçoit un accusé de réception. Le formulaire est protégé contre les envois automatiques (spam)."],
+    nl: ["Online een geneesmiddel aanvragen", "De aanvraag komt rechtstreeks per e-mail bij het onthaal; antwoord binnen maximaal 72 werkuren. Wie zijn e-mailadres geeft, krijgt een ontvangstbevestiging. Het formulier is beveiligd tegen automatische berichten (spam)."],
+    en: ["Requesting medication online", "The request goes straight to reception by e-mail; reply within 72 working hours at most. Patients who give their e-mail receive an acknowledgement. The form is protected against automated messages (spam)."],
   } },
   { page: "/pratique/faq", cibles: [".questions"], chapitre: "pratique", textes: {
     fr: ["Questions fréquentes", "Les réponses aux questions que l'on nous pose le plus souvent. On clique sur une question pour lire la réponse."],
