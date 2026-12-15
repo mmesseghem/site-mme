@@ -103,7 +103,7 @@ const fr = {
     urgenceTexte: "Hors des heures d'ouverture, le week-end et les jours fériés.",
     libGarde: "Médecin de garde",
     libUrgences: "Urgences",
-    soinsTitre: "Nos soins",
+    soinsTitre: "Nos services",
     forfaitTitre: "Soins au forfait",
     forfaitTexte:
       "Inscrit(e), vous ne payez plus vos consultations de médecine générale, de kiné générale ni vos soins infirmiers : votre mutuelle verse un forfait mensuel à la maison médicale.",
@@ -254,7 +254,7 @@ const nl: Dictionnaire = {
     urgenceTexte: "Buiten de openingsuren, in het weekend en op feestdagen.",
     libGarde: "Huisarts van wacht",
     libUrgences: "Noodgevallen",
-    soinsTitre: "Ons zorgaanbod",
+    soinsTitre: "Onze diensten",
     forfaitTitre: "Zorg via het forfait",
     forfaitTexte:
       "Bent u ingeschreven, dan betaalt u niet meer voor uw consultaties huisartsgeneeskunde, algemene kinesitherapie en verpleegkundige zorg: uw ziekenfonds betaalt een maandelijks forfait aan het wijkgezondheidscentrum.",

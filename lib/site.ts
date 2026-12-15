@@ -87,7 +87,7 @@ export type PratiqueSlug = (typeof pratique)[number];
 export type ActionSlug = (typeof actions)[number];
 export type MaisonSlug = (typeof maison)[number];
 
-// « Nos soins » sur l'accueil : chaque soin mène à la page du pôle correspondant.
+// « Nos services » sur l'accueil : chaque soin mène à la page du pôle correspondant.
 export const soins = [
   "medecine-generale",
   "pole-infirmier",
