@@ -61,9 +61,9 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["I would like to…", "Shortcuts to what people look for most often."],
   } },
   { page: "", cibles: [dv("soins")], chapitre: "accueil", textes: {
-    fr: ["Nos soins", "Un accès direct à chaque pôle de soins."],
-    nl: ["Ons zorgaanbod", "Rechtstreekse toegang tot elke zorgdiscipline."],
-    en: ["Our services", "Direct access to each care department."],
+    fr: ["Nos services", "Un accès direct à chaque pôle : les soins, mais aussi l'accompagnement social."],
+    nl: ["Onze diensten", "Rechtstreekse toegang tot elke discipline: de zorg, maar ook de sociale begeleiding."],
+    en: ["Our services", "Direct access to each department: care, but also social support."],
   } },
   { page: "", cibles: [dv("activites")], chapitre: "accueil", textes: {
     fr: ["Activités santé", "Les prochaines activités s'affichent ici automatiquement, sur toute la largeur : les temps forts en premier, puis les deux semaines à venir. Rien à mettre à jour à la main : tout vient du planning."],
