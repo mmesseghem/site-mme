@@ -126,6 +126,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
               r: [
                 "Oui, dans certaines situations : lorsque vous êtes éloigné de la maison médicale (par exemple pendant un week-end ou des vacances), lorsque vous consultez un médecin de garde, ou avec l'accord de l'équipe, par exemple pour une kinésithérapie qui n'est pas proposée à la maison médicale ou en cas de surcharge.",
                 "Dans ces situations exceptionnelles, remettez votre attestation de soins à la maison médicale, et non directement à votre mutuelle. La maison médicale vous remboursera selon les modalités prévues.",
+                "En dehors de ces situations, ces consultations ne sont pas remboursées par votre mutuelle, puisque vous êtes inscrit au forfait chez nous.",
               ],
             },
             {
@@ -191,6 +192,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
               r: [
                 "Ja, in bepaalde situaties: als u ver van het wijkgezondheidscentrum bent (bijvoorbeeld tijdens een weekend of op vakantie), als u een wachtarts raadpleegt, of met het akkoord van het team, bijvoorbeeld voor kinesitherapie die het centrum niet aanbiedt of bij overbelasting.",
                 "Geef in die uitzonderlijke situaties uw getuigschrift voor verstrekte hulp af aan het wijkgezondheidscentrum, en niet rechtstreeks aan uw ziekenfonds. Het wijkgezondheidscentrum betaalt u terug volgens de geldende regels.",
+                "Buiten die situaties worden die consultaties niet terugbetaald door uw ziekenfonds, omdat u bij ons via het forfait ingeschreven bent.",
               ],
             },
             {
@@ -256,6 +258,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
               r: [
                 "Yes, in some situations: when you are away from the health centre (for example at the weekend or on holiday), when you see an on-call doctor, or with the team's agreement, for example for a type of physiotherapy we do not offer or when we are overloaded.",
                 "In these exceptional situations, give your certificate of care to the health centre, not directly to your health insurance fund. The health centre will reimburse you according to the applicable rules.",
+                "Outside these situations, these consultations are not reimbursed by your health insurance fund, since you are registered with us under the flat-fee system.",
               ],
             },
             {
