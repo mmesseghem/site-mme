@@ -44,7 +44,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
           ? { t: "encadre", titre: "Les inscriptions sont ouvertes", texte: "L'inscription se fait sur rendez-vous : contactez l'accueil au 02 424 25 40. Elle prend cours le premier jour du mois qui suit la signature du contrat." }
           : { t: "encadre", important: true, titre: "Nous n'inscrivons pas de nouveaux patients pour le moment", texte: "La maison médicale n'accepte plus de nouvelles inscriptions et n'a plus de liste d'attente pour l'instant. Si la situation change, nous l'annoncerons ici." },
         { t: "h2", texte: "Ce que signifie l'inscription au forfait" },
-        { t: "p", texte: "Être inscrit à une maison médicale au forfait signifie que vous ne payez plus vos consultations de médecine générale, de kinésithérapie générale et vos soins infirmiers. Votre mutuelle verse chaque mois une somme forfaitaire à la maison médicale pour couvrir votre prise en charge. En contrepartie, vous venez à la maison médicale pour ces soins." },
+        { t: "p", texte: "Être inscrit à une maison médicale au forfait signifie que vous ne payez plus vos consultations de médecine générale, de kinésithérapie générale et vos soins infirmiers. Votre mutuelle verse chaque mois une somme forfaitaire à la maison médicale pour couvrir votre prise en charge. En contrepartie, vous devez venir à la maison médicale pour ces soins." },
         { t: "p", texte: "Un contrat individuel est signé entre vous, votre mutuelle et la maison médicale." },
         { t: "h2", texte: "Les conditions" },
         {
@@ -65,7 +65,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
           ? { t: "encadre", titre: "De inschrijvingen zijn open", texte: "De inschrijving gebeurt op afspraak: neem contact op met het onthaal op 02 424 25 40. Ze gaat in op de eerste dag van de maand na de ondertekening van het contract." }
           : { t: "encadre", important: true, titre: "We schrijven momenteel geen nieuwe patiënten in", texte: "Het wijkgezondheidscentrum aanvaardt momenteel geen nieuwe inschrijvingen en heeft geen wachtlijst meer. Als dat verandert, melden we het hier." },
         { t: "h2", texte: "Wat inschrijving met forfait betekent" },
-        { t: "p", texte: "Ingeschreven zijn in een wijkgezondheidscentrum met forfait betekent dat u niet meer betaalt voor uw consultaties huisartsgeneeskunde, algemene kinesitherapie en verpleegkundige zorg. Uw ziekenfonds betaalt het wijkgezondheidscentrum elke maand een vast bedrag om uw zorg te dekken. In ruil komt u voor die zorg naar het wijkgezondheidscentrum." },
+        { t: "p", texte: "Ingeschreven zijn in een wijkgezondheidscentrum met forfait betekent dat u niet meer betaalt voor uw consultaties huisartsgeneeskunde, algemene kinesitherapie en verpleegkundige zorg. Uw ziekenfonds betaalt het wijkgezondheidscentrum elke maand een vast bedrag om uw zorg te dekken. In ruil moet u voor die zorg naar het wijkgezondheidscentrum komen." },
         { t: "p", texte: "Er wordt een individueel contract ondertekend tussen u, uw ziekenfonds en het wijkgezondheidscentrum." },
         { t: "h2", texte: "De voorwaarden" },
         {
@@ -86,7 +86,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
           ? { t: "encadre", titre: "Registrations are open", texte: "Registration is by appointment: contact reception on 02 424 25 40. It starts on the first day of the month after the contract is signed." }
           : { t: "encadre", important: true, titre: "We are not registering new patients at the moment", texte: "The health centre is not accepting new registrations and no longer has a waiting list for now. If this changes, we will announce it here." },
         { t: "h2", texte: "What flat-fee registration means" },
-        { t: "p", texte: "Registering with a flat-fee health centre means you no longer pay for general practice consultations, general physiotherapy or nursing care. Your health insurance fund pays the health centre a fixed monthly amount to cover your care. In return, you come to the health centre for this care." },
+        { t: "p", texte: "Registering with a flat-fee health centre means you no longer pay for general practice consultations, general physiotherapy or nursing care. Your health insurance fund pays the health centre a fixed monthly amount to cover your care. In return, you must come to the health centre for this care." },
         { t: "p", texte: "An individual contract is signed between you, your health insurance fund and the health centre." },
         { t: "h2", texte: "Conditions" },
         {
