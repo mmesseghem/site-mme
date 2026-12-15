@@ -88,7 +88,7 @@ const fr = {
     },
     souhaitTitre: "Je souhaite…",
     souhaits: [
-      { titre: "Demander un médicament", texte: "Pour vos traitements chroniques. Prescription sous 72 h." },
+      { titre: "Demander un médicament", texte: "Pour vos traitements chroniques. Prescription sous 72 h ouvrables." },
       { titre: "Lire les questions fréquentes", texte: "Les réponses aux questions les plus courantes." },
       { titre: "S'inscrire à la maison médicale", texte: "Les inscriptions sont fermées pour le moment : tous les détails ici." },
     ],
@@ -240,7 +240,7 @@ const nl: Dictionnaire = {
     },
     souhaitTitre: "Ik wil…",
     souhaits: [
-      { titre: "Een geneesmiddel aanvragen", texte: "Voor uw chronische behandelingen. Voorschrift binnen 72 uur." },
+      { titre: "Een geneesmiddel aanvragen", texte: "Voor uw chronische behandelingen. Voorschrift binnen 72 werkuren." },
       { titre: "De veelgestelde vragen lezen", texte: "Antwoorden op de meest gestelde vragen." },
       { titre: "Me inschrijven in het wijkgezondheidscentrum", texte: "De inschrijvingen zijn momenteel gesloten: alle details hier." },
     ],
@@ -389,7 +389,7 @@ const en: Dictionnaire = {
     },
     souhaitTitre: "I would like to…",
     souhaits: [
-      { titre: "Request medication", texte: "For your ongoing treatments. Prescription within 72 hours." },
+      { titre: "Request medication", texte: "For your ongoing treatments. Prescription within 72 working hours." },
       { titre: "Read the frequently asked questions", texte: "Answers to the most common questions." },
       { titre: "Register with the health centre", texte: "Registrations are currently closed: all the details here." },
     ],

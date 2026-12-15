@@ -146,7 +146,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
               r: [
                 "Faites votre demande à l'accueil, par téléphone ou via le formulaire en ligne de notre site.",
                 "Indiquez le nom du médicament, le dosage, le fabricant ou le laboratoire si nécessaire, et le nombre de comprimés ou le format de la boîte.",
-                "72 heures après votre demande, votre prescription sera disponible sur votre carte d'identité.",
+                "72 heures ouvrables après votre demande, votre prescription sera disponible sur votre carte d'identité.",
               ],
             },
             {
@@ -212,7 +212,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
               r: [
                 "Vraag het aan bij het onthaal, telefonisch of via het onlineformulier op onze website.",
                 "Vermeld de naam van het geneesmiddel, de dosis, indien nodig de fabrikant of het labo, en het aantal tabletten of het formaat van de verpakking.",
-                "72 uur na uw aanvraag staat uw voorschrift op uw identiteitskaart.",
+                "72 werkuren na uw aanvraag staat uw voorschrift op uw identiteitskaart.",
               ],
             },
             {
@@ -278,7 +278,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
               r: [
                 "Ask at reception, by phone or using the online form on our website.",
                 "Give the name of the medicine, the dose, the manufacturer or laboratory if needed, and the number of tablets or the box size.",
-                "72 hours after your request, your prescription will be available on your identity card.",
+                "72 working hours after your request, your prescription will be available on your identity card.",
               ],
             },
             {
