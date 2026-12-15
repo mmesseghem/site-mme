@@ -27,7 +27,7 @@ export const fermeturesExceptionnelles: Readonly<Record<string, number | "ferme"
   "2026-12-31": 16, // fermeture à 16 h (bandeau de décembre 2026)
 };
 
-// Inscriptions de nouveaux patients : fermées, sans liste d'attente (décision de l'équipe, 26/11/2026).
+// Inscriptions de nouveaux patients : fermées (26/11/2026). Plus aucune mention de liste d'attente sur le site (15/12/2026) ; formulaire d'inscription éventuel à voir avec l'équipe.
 // Si la situation change : passer à true, puis adapter la carte « S'inscrire » de l'accueil
 // (content/dictionnaires.ts, accueil.souhaits). La page S'inscrire change toute seule.
 export const inscriptionsOuvertes = false;
