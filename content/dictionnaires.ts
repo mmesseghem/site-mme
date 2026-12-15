@@ -106,7 +106,7 @@ const fr = {
     soinsTitre: "Nos services",
     forfaitTitre: "Soins au forfait",
     forfaitTexte:
-      "Inscrit(e), vous ne payez plus vos consultations de médecine générale, de kiné générale ni vos soins infirmiers : votre mutuelle verse un forfait mensuel à la maison médicale.",
+      "Inscrit(e), vous ne payez plus vos consultations de médecine générale, de kiné générale ni vos soins infirmiers : votre mutuelle verse un forfait mensuel à la maison médicale. En contrepartie, vous venez à la maison médicale pour ces soins.",
     forfaitBouton: "Comment s'inscrire ?",
     activitesTitre: "Activités santé",
     activitesTexte: "Ateliers, conférences et actions de prévention pour tous.",
@@ -257,7 +257,7 @@ const nl: Dictionnaire = {
     soinsTitre: "Onze diensten",
     forfaitTitre: "Zorg via het forfait",
     forfaitTexte:
-      "Bent u ingeschreven, dan betaalt u niet meer voor uw consultaties huisartsgeneeskunde, algemene kinesitherapie en verpleegkundige zorg: uw ziekenfonds betaalt een maandelijks forfait aan het wijkgezondheidscentrum.",
+      "Bent u ingeschreven, dan betaalt u niet meer voor uw consultaties huisartsgeneeskunde, algemene kinesitherapie en verpleegkundige zorg: uw ziekenfonds betaalt een maandelijks forfait aan het wijkgezondheidscentrum. In ruil komt u voor die zorg naar het wijkgezondheidscentrum.",
     forfaitBouton: "Hoe inschrijven?",
     activitesTitre: "Gezondheidsactiviteiten",
     activitesTexte: "Workshops, lezingen en preventieacties voor iedereen.",
@@ -406,7 +406,7 @@ const en: Dictionnaire = {
     soinsTitre: "Our services",
     forfaitTitre: "Care under the flat-fee system",
     forfaitTexte:
-      "Once registered, you no longer pay for general practice consultations, general physiotherapy or nursing care: your health insurance fund pays the health centre a monthly flat fee.",
+      "Once registered, you no longer pay for general practice consultations, general physiotherapy or nursing care: your health insurance fund pays the health centre a monthly flat fee. In return, you come to the health centre for this care.",
     forfaitBouton: "How to register?",
     activitesTitre: "Health activities",
     activitesTexte: "Workshops, talks and prevention activities for everyone.",

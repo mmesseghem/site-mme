@@ -4,7 +4,7 @@
 import { inscriptionsOuvertes } from "@/lib/site";
 import type { PageTraduite } from "./types";
 
-const CARTE_OSM = "https://www.openstreetmap.org/search?query=Rue%20Esseghem%2024%2C%201090%20Jette";
+const CARTE = "https://www.google.com/maps/search/?api=1&query=Rue%20Esseghem%2024%2C%201090%20Jette";
 
 export const pagesPratique: Record<string, PageTraduite> = {
   // Complément de la page Contacts : accès (affiché sous les coordonnées).
@@ -14,7 +14,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
         { t: "h2", texte: "Venir à la maison médicale" },
         { t: "liste", items: ["Tram : lignes 19, 51, 62 et 93 (arrêt Cimetière de Jette).", "Bus : lignes 53 et 88.", "Métro : Pannenhuis (environ 750 m).", "Train : gare de Jette, SNCB (environ 600 m)."] },
         { t: "p", texte: "Le stationnement est payant dans le quartier. Deux places de parking réservées aux personnes à mobilité réduite se trouvent devant la maison médicale." },
-        { t: "lien", texte: "Voir sur la carte (OpenStreetMap)", href: CARTE_OSM },
+        { t: "lien", texte: "Voir sur la carte (Google Maps)", href: CARTE },
       ],
     },
     nl: {
@@ -22,7 +22,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
         { t: "h2", texte: "Naar het wijkgezondheidscentrum komen" },
         { t: "liste", items: ["Tram: lijnen 19, 51, 62 en 93 (halte Jette Kerkhof).", "Bus: lijnen 53 en 88.", "Metro: Pannenhuis (ongeveer 750 m).", "Trein: station Jette, NMBS (ongeveer 600 m)."] },
         { t: "p", texte: "Parkeren is betalend in de wijk. Voor het wijkgezondheidscentrum zijn er twee parkeerplaatsen voorbehouden voor personen met een beperking." },
-        { t: "lien", texte: "Bekijk op de kaart (OpenStreetMap)", href: CARTE_OSM },
+        { t: "lien", texte: "Bekijk op de kaart (Google Maps)", href: CARTE },
       ],
     },
     en: {
@@ -30,7 +30,7 @@ export const pagesPratique: Record<string, PageTraduite> = {
         { t: "h2", texte: "Getting here" },
         { t: "liste", items: ["Tram: lines 19, 51, 62 and 93 (Cimetière de Jette stop).", "Bus: lines 53 and 88.", "Metro: Pannenhuis (about 750 m).", "Train: Jette station, SNCB (about 600 m)."] },
         { t: "p", texte: "Parking is paid in the area. There are two disabled parking spaces in front of the health centre." },
-        { t: "lien", texte: "View on the map (OpenStreetMap)", href: CARTE_OSM },
+        { t: "lien", texte: "View on the map (Google Maps)", href: CARTE },
       ],
     },
   },
