@@ -65,6 +65,11 @@ export const etapesVisite: EtapeVisite[] = [
     nl: ["Onze diensten", "Rechtstreekse toegang tot elke discipline: de zorg, maar ook de sociale begeleiding."],
     en: ["Our services", "Direct access to each department: care, but also social support."],
   } },
+  { page: "", cibles: [dv("forfait")], chapitre: "accueil", textes: {
+    fr: ["Soins au forfait", "Un bref rappel : une fois inscrit, le patient ne paie plus la médecine générale, la kiné générale ni les soins infirmiers ; sa mutuelle verse un forfait mensuel. Le bouton mène à la page d'inscription, qui annonce que les inscriptions sont fermées pour le moment."],
+    nl: ["Zorg via het forfait", "Een korte herinnering: wie ingeschreven is, betaalt niet meer voor huisartsgeneeskunde, algemene kinesitherapie en verpleegkundige zorg; het ziekenfonds betaalt een maandelijks forfait. De knop leidt naar de inschrijvingspagina, die meldt dat de inschrijvingen momenteel gesloten zijn."],
+    en: ["Care under the flat-fee system", "A short reminder: once registered, patients no longer pay for general practice, general physiotherapy or nursing care; their health insurance fund pays a monthly flat fee. The button leads to the registration page, which states that registrations are closed for now."],
+  } },
   { page: "", cibles: [dv("activites")], chapitre: "accueil", textes: {
     fr: ["Activités santé", "Les prochaines activités s'affichent ici automatiquement, sur toute la largeur : les temps forts en premier, puis les deux semaines à venir. Rien à mettre à jour à la main : tout vient du planning."],
     nl: ["Gezondheidsactiviteiten", "De volgende activiteiten verschijnen hier automatisch, over de volle breedte: eerst de hoogtepunten, dan de komende twee weken. Niets met de hand bij te werken: alles komt uit de planning."],

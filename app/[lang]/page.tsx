@@ -186,7 +186,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="wrap" aria-labelledby="titre-forfait" style={{ paddingBottom: 72 }}>
-        <div className="forfait">
+        <div className="forfait" data-visite="forfait">
           <div>
             <h2 id="titre-forfait">{a.forfaitTitre}</h2>
             <p>{a.forfaitTexte}</p>
