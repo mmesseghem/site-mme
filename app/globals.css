@@ -1644,6 +1644,9 @@ img {
 .numero-surtitre { margin: 0; font-size: 12px; letter-spacing: .18em; font-weight: 600; color: var(--vert-texte); }
 .numero-titre { margin: 0; font-family: var(--titres); font-size: 30px; color: var(--bordeaux); }
 .numero-intertitre { margin: 8px 0 0; font-family: var(--titres); font-size: 21px; }
+/* Bloc « Séparation » (16/12/2026) : ligne fine ou simple espace entre deux articles. */
+.numero-separateur { width: 100%; margin: 10px 0; border: 0; border-top: 1px solid #E2D3D3; }
+.numero-espace { height: 18px; }
 .numero-texte { margin: 0; white-space: pre-line; line-height: 1.6; }
 .numero-encadre { padding: 16px 18px; border-radius: 14px; background: var(--bordeaux); color: var(--blanc); }
 .numero-encadre span { font-size: 12px; letter-spacing: .14em; font-weight: 600; }

@@ -8,13 +8,14 @@ import { FenetreAnnonce } from "@/components/PopupAnnonce";
 import type { Locale } from "@/lib/i18n";
 import { etatBandeau } from "@/lib/bandeau";
 import {
-  langues, languesManquantes, TEXTE_BLOC_MAX, libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc,
+  langues, languesManquantes, libellesBlocs, photosManquantes, nouveauBloc, type Bloc, type Textes, type TypeBloc,
 } from "@/lib/newsletter";
 import {
   MAX_BOUTON, MAX_TITRE, boutonParDefaut, libellesBouton, libellesPages, pagesPopup, versPublic, type BoutonPopup, type PagePopup, type Popup,
 } from "@/lib/popup";
 import { proposerTraduction } from "../../../newsletter-actions";
 import { enregistrerAnnonce, remontrerAnnonce, supprimerAnnonce } from "../../../popup-actions";
+import ChampTexteBloc from "@/components/admin/ChampTexteBloc";
 import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
 
 const nomsLangues: Record<Locale, string> = { fr: "Français", nl: "Nederlands", en: "English" };
@@ -46,13 +47,7 @@ export default function EditeurAnnonce({ annonce, activites, lectureSeule }: { a
     const ys = [...a.blocs]; const j = i + d; if (j < 0 || j >= ys.length) return;
     [ys[i], ys[j]] = [ys[j], ys[i]]; changer({ blocs: ys });
   };
-  const ajouter = (type: TypeBloc) => changer({ blocs: [...a.blocs, {
-    id: crypto.randomUUID(), type, textes: textesVides(),
-    ...(type === "bouton" ? { lien: "/fr" } : {}),
-    ...(type === "photo" ? { photos: [], taille: 100, position: "centre" as const } : {}),
-    ...(type === "photo-texte" ? { photos: [], taille: 40, position: "gauche" as const } : {}),
-    ...(type === "galerie" ? { photos: [] } : {}),
-  }] });
+  const ajouter = (type: TypeBloc) => changer({ blocs: [...a.blocs, nouveauBloc(type)] });
   const basculerPage = (p: PagePopup) => {
     if (p === "toutes") return changer({ pages: a.pages.includes("toutes") ? ["accueil"] : ["toutes"] });
     const sans = a.pages.filter((x) => x !== "toutes");
@@ -141,10 +136,7 @@ export default function EditeurAnnonce({ annonce, activites, lectureSeule }: { a
                 )}
               </div>
               {b.photos && <BlocPhotos bloc={b} langue={langue} lectureSeule={lectureSeule} onChange={(m) => majBloc(i, m)} />}
-              {texteFacultatif(b.type) && <span className="admin-petit">Légende ({langue.toUpperCase()}, facultative)</span>}
-              <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 4 : 2} value={b.textes[langue]} disabled={lectureSeule} maxLength={TEXTE_BLOC_MAX}
-                aria-label={`${texteFacultatif(b.type) ? "Légende" : libellesBlocs[b.type]} (${langue.toUpperCase()})`}
-                onChange={(e) => majBloc(i, { textes: { ...b.textes, [langue]: e.target.value } })} />
+              <ChampTexteBloc bloc={b} langue={langue} desactive={lectureSeule} lignes={b.type === "texte" || b.type === "photo-texte" ? 4 : 2} onChange={(m) => majBloc(i, m)} />
               {b.type === "bouton" && (
                 <label className="admin-petit">
                   Lien du bouton (page du site, par exemple /fr/actions/planning, ou adresse https://…)

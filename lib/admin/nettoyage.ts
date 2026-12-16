@@ -2,7 +2,7 @@
 // On ne fait jamais confiance au navigateur : longueurs limitées, types vérifiés, liens filtrés.
 import { estCheminImage, langues, TEXTE_BLOC_MAX, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
 
-const types: TypeBloc[] = ["titre", "texte", "encadre", "bouton", "photo", "photo-texte", "galerie"];
+const types: TypeBloc[] = ["titre", "texte", "encadre", "bouton", "photo", "photo-texte", "galerie", "separateur"];
 
 export function nettoyerTextes(t: unknown, max: number): Textes {
   const src = (t ?? {}) as Record<string, unknown>;
@@ -19,6 +19,7 @@ export function nettoyerBlocs(blocs: unknown): Bloc[] {
     const bloc: Bloc = { id: String(x.id ?? crypto.randomUUID()).slice(0, 40), type: x.type as TypeBloc, textes: nettoyerTextes(x.textes, TEXTE_BLOC_MAX) };
     // Liens : uniquement vers une page du site (/…) ou une adresse https sûre.
     if (x.type === "bouton" && typeof x.lien === "string" && /^(\/[^\s]*|https:\/\/[^\s]+)$/.test(x.lien)) bloc.lien = x.lien.slice(0, 300);
+    if (x.type === "separateur") { bloc.textes = { fr: "", nl: "", en: "" }; bloc.separation = x.separation === "espace" ? "espace" : "ligne"; }
     // Photos : seulement des fichiers de notre rangement (nom tiré au hasard), avec leur description.
     if (x.type === "photo" || x.type === "photo-texte" || x.type === "galerie") {
       const max = x.type === "galerie" ? 3 : 1;

@@ -49,6 +49,11 @@ export function BlocPhotoAffiche({ b, langue }: { b: Bloc; langue: Locale }) {
   return null;
 }
 
+/** Bloc « Séparation » : une ligne fine ou un simple espace entre deux articles. */
+export function BlocSeparation({ b }: { b: Bloc }) {
+  return b.separation === "espace" ? <div className="numero-espace" aria-hidden="true" /> : <hr className="numero-separateur" />;
+}
+
 const surtitres: Record<Locale, string> = { fr: "NEWSLETTER", nl: "NIEUWSBRIEF", en: "NEWSLETTER" };
 const aNoter: Record<Locale, string> = { fr: "À NOTER", nl: "OM TE ONTHOUDEN", en: "PLEASE NOTE" };
 
@@ -82,6 +87,7 @@ export default function ApercuNumero({ titre, blocs, langue, numero, date }: {
             </p>
           );
         if (estBlocPhoto(b)) return <BlocPhotoAffiche key={b.id} b={b} langue={langue} />;
+        if (b.type === "separateur") return <BlocSeparation key={b.id} b={b} />;
         return <p key={b.id} className="numero-texte">{t}</p>;
       })}
     </article>
