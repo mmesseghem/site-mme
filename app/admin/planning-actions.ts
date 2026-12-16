@@ -7,7 +7,7 @@ import { traiterEtPrevenir } from "@/lib/inscriptions-serveur";
 import { exigerSession } from "@/lib/admin/session";
 import { nettoyerBlocs, nettoyerTextes } from "@/lib/admin/nettoyage";
 import { traduire as traduireDeepL } from "@/lib/traduction";
-import { langues, photosManquantes, type Textes } from "@/lib/newsletter";
+import { langues, photosManquantes, TEXTE_BLOC_MAX, type Textes } from "@/lib/newsletter";
 import {
   bornes, couleurs, detailManquants, publicsCibles, estDate, estHeure, languesManquantesActivite, maintenantBruxelles, regleParDefaut, seances, MAX_SEANCES,
   type Activite, type Categorie, type Couleur, type Exception, type Pause, type Repetition,
@@ -206,7 +206,7 @@ export async function proposerTraductionPlanning(sources: string[], vers: "nl" |
   // L'éditeur envoie à la suite : champs de l'activité, texte de chaque bloc, puis descriptions des photos.
   const { refuse } = await exigerSession([...rolesEdition]);
   if (refuse) return { erreur: "Votre rôle ne permet pas de modifier le planning." };
-  const propres = sources.slice(0, 200).map((t) => (typeof t === "string" ? t.slice(0, 4000) : ""));
+  const propres = sources.slice(0, 200).map((t) => (typeof t === "string" ? t.slice(0, TEXTE_BLOC_MAX) : ""));
   if (!propres.some((t) => t.trim())) return { erreur: "Écrivez d'abord la version française." };
   try {
     const r = await traduireDeepL(propres.map((t) => t || " "), vers);

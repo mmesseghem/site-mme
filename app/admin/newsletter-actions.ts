@@ -6,7 +6,7 @@ import { exigerSession } from "@/lib/admin/session";
 import { traduire as traduireDeepL } from "@/lib/traduction";
 import { nettoyerBlocs, nettoyerTextes } from "@/lib/admin/nettoyage";
 import { retirerMetadonnees } from "@/lib/admin/jpeg";
-import { langues, languesManquantes, photosManquantes, RANGEMENT_IMAGES, type Bloc, type Numero, type Textes } from "@/lib/newsletter";
+import { langues, languesManquantes, photosManquantes, RANGEMENT_IMAGES, TEXTE_BLOC_MAX, type Bloc, type Numero, type Textes } from "@/lib/newsletter";
 import { emailNewsletter } from "@/lib/newsletter-email";
 import { envoyerEmail, mailjetConfigure } from "@/lib/mailjet";
 import { campagnesConfigurees, envoyerCampagne, listesMailjet, type Liste } from "@/lib/mailjet-campagnes";
@@ -48,7 +48,7 @@ export async function proposerTraduction(titre: Textes, blocs: Bloc[], vers: "nl
   if (refuse) return { erreur: "Votre rôle ne permet pas de modifier la newsletter." };
   // Ordre : titre, puis chaque bloc (son texte, puis la description de chacune de ses photos).
   const sources = [titre.fr ?? "", ...blocs.flatMap((b) => [b.textes.fr ?? "", ...(b.photos ?? []).map((p) => p.alt.fr ?? "")])]
-    .map((t) => t.slice(0, 4000));
+    .map((t) => t.slice(0, TEXTE_BLOC_MAX));
   if (!sources.some((t) => t.trim())) return { erreur: "Écrivez d'abord la version française." };
   try {
     const resultat = await traduireDeepL(sources.map((t) => t || " "), vers);

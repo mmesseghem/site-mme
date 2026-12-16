@@ -25,6 +25,9 @@ export const libellesBlocs: Record<TypeBloc, string> = {
   photo: "Photo", "photo-texte": "Photo + texte", galerie: "Galerie (2 ou 3 photos)",
 };
 
+/** Longueur maximale du texte d'un bloc, par langue (environ 5 pages A4). Avant le 16/12/2026 : 4 000. */
+export const TEXTE_BLOC_MAX = 20000;
+
 export const RANGEMENT_IMAGES = "images-newsletter";
 export const estCheminImage = (c: unknown): c is string => typeof c === "string" && /^[0-9a-f-]{36}\.jpg$/.test(c);
 export const urlImage = (chemin: string) =>

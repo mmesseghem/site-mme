@@ -3,7 +3,7 @@
 // règle de répétition avec la liste des séances (annuler, déplacer), pauses, publication.
 import { useMemo, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
-import { libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
+import { libellesBlocs, TEXTE_BLOC_MAX, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
 import {
   champsManquantsActivite, dateAnnonce, datesDeLaRegle, publicsCibles, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
   type Activite, type Categorie, type Exception, type Repetition,
@@ -163,7 +163,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                 </div>
                 {b.photos && <BlocPhotos bloc={b} langue={langue} lectureSeule={fermer} onChange={(m) => majBloc(i, m)} />}
                 {texteFacultatif(b.type) && <span className="admin-petit">Légende ({langue.toUpperCase()}, facultative)</span>}
-                <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 5 : 2} value={b.textes[langue]} disabled={fermer} maxLength={4000}
+                <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 5 : 2} value={b.textes[langue]} disabled={fermer} maxLength={TEXTE_BLOC_MAX}
                   aria-label={`${texteFacultatif(b.type) ? "Légende" : libellesBlocs[b.type]} (${langue.toUpperCase()})`}
                   onChange={(e) => majBloc(i, { textes: { ...b.textes, [langue]: e.target.value } })} />
                 {b.type === "bouton" && (
