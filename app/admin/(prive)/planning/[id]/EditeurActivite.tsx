@@ -3,13 +3,14 @@
 // règle de répétition avec la liste des séances (annuler, déplacer), pauses, publication.
 import { useMemo, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
-import { libellesBlocs, TEXTE_BLOC_MAX, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
+import { libellesBlocs, photosManquantes, nouveauBloc, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
 import {
   champsManquantsActivite, dateAnnonce, datesDeLaRegle, publicsCibles, formatDate, formatPlage, jourSemaine, languesManquantesActivite, maintenantBruxelles, nomsJours, resumeRegle, seances,
   type Activite, type Categorie, type Exception, type Repetition,
 } from "@/lib/planning";
 import { textesPlanning } from "@/content/planning";
 import FicheActivite from "@/components/planning/FicheActivite";
+import ChampTexteBloc from "@/components/admin/ChampTexteBloc";
 import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
 import { enregistrerActivite, enregistrerOrganisation, proposerTraductionPlanning, publierActivite, supprimerActivite } from "../../../planning-actions";
 
@@ -67,13 +68,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
   const deplacerBloc = (i: number, d: number) => {
     const ys = [...a.blocs]; const j = i + d; if (j < 0 || j >= ys.length) return; [ys[i], ys[j]] = [ys[j], ys[i]]; changer({ blocs: ys });
   };
-  const ajouterBloc = (type: TypeBloc) => changer({ blocs: [...a.blocs, {
-    id: crypto.randomUUID(), type, textes: textesVides(),
-    ...(type === "bouton" ? { lien: "/fr" } : {}),
-    ...(type === "photo" ? { photos: [], taille: 100, position: "centre" as const } : {}),
-    ...(type === "photo-texte" ? { photos: [], taille: 40, position: "gauche" as const } : {}),
-    ...(type === "galerie" ? { photos: [] } : {}),
-  }] });
+  const ajouterBloc = (type: TypeBloc) => changer({ blocs: [...a.blocs, nouveauBloc(type)] });
   const exception = (date: string, e: Exception | null) =>
     changer({ exceptions: [...a.exceptions.filter((x) => x.date !== date), ...(e ? [e] : [])] });
 
@@ -162,10 +157,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                   )}
                 </div>
                 {b.photos && <BlocPhotos bloc={b} langue={langue} lectureSeule={fermer} onChange={(m) => majBloc(i, m)} />}
-                {texteFacultatif(b.type) && <span className="admin-petit">Légende ({langue.toUpperCase()}, facultative)</span>}
-                <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 5 : 2} value={b.textes[langue]} disabled={fermer} maxLength={TEXTE_BLOC_MAX}
-                  aria-label={`${texteFacultatif(b.type) ? "Légende" : libellesBlocs[b.type]} (${langue.toUpperCase()})`}
-                  onChange={(e) => majBloc(i, { textes: { ...b.textes, [langue]: e.target.value } })} />
+                <ChampTexteBloc bloc={b} langue={langue} desactive={fermer} lignes={b.type === "texte" || b.type === "photo-texte" ? 5 : 2} onChange={(m) => majBloc(i, m)} />
                 {b.type === "bouton" && (
                   <label className="admin-petit">Lien du bouton (page du site, par exemple /fr/pratique/faq, ou adresse https://…)
                     <input value={b.lien ?? ""} disabled={fermer} onChange={(e) => majBloc(i, { lien: e.target.value })} />

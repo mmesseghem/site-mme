@@ -43,7 +43,7 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   ] },
   { page: NUMERO, cibles: [dv("nl-blocs")], chapitre: "Newsletter", textes: [
     "Un numéro se construit en blocs",
-    "Titres, textes, encadrés « À noter », boutons, photos et galeries : on les ajoute, on les déplace avec les flèches, on les retire. Tout s'enregistre en brouillon tant qu'on ne publie pas.",
+    "Titres, textes, encadrés « À noter », boutons, photos, galeries et séparations (une ligne fine ou un espace entre deux articles) : on les ajoute, on les déplace avec les flèches, on les retire. Tout s'enregistre en brouillon tant qu'on ne publie pas.",
   ] },
   { page: NUMERO, cibles: [dv("nl-langues")], chapitre: "Newsletter", ouvrir: "nl", textes: [
     "Trois langues, un bouton",

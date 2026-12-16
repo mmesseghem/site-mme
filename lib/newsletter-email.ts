@@ -91,6 +91,10 @@ function blocHtml(b: Bloc, l: Locale, site: string): string {
       const cellules = ps.map((p, i) => `<td valign="top" width="${lp}" style="width:${lp}px;${i ? `padding-left:${ecart}px;` : ""}">${image(p.chemin, p.alt[l] ?? "", lp)}</td>`).join("");
       return ligne(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cellules}</tr></table>${legende(t)}`);
     }
+    case "separateur":
+      return b.separation === "espace"
+        ? `<tr><td style="height:18px;font-size:0;line-height:0;">&nbsp;</td></tr>`
+        : ligne(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:6px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #E2D3D3;font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table></td></tr></table>`, 18);
     default:
       return "";
   }
@@ -174,6 +178,7 @@ ${blocs.map((b) => blocHtml(b, l, site)).join("\n")}
 
   const texteBloc = (b: Bloc): string => {
     const t = (b.textes[l] ?? "").trim();
+    if (b.type === "separateur") return b.separation === "espace" ? "" : "────────────";
     if (b.type === "titre") return t.toUpperCase();
     if (b.type === "encadre") return `${tx.aNoter} : ${t}`;
     if (b.type === "bouton") { const h = lienAbsolu(b.lien, site); return h && t ? `${t} : ${h}` : ""; }

@@ -2,7 +2,7 @@
 import type { Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
-import { BlocPhotoAffiche, estBlocPhoto } from "@/components/ApercuNumero";
+import { BlocPhotoAffiche, BlocSeparation, estBlocPhoto } from "@/components/ApercuNumero";
 import { couleurs, lieuEn, formatDate, formatPlage, placesRestantes, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
 
 const aNoter: Record<Locale, string> = { fr: "À NOTER", nl: "OM TE ONTHOUDEN", en: "PLEASE NOTE" };
@@ -99,6 +99,7 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
           {a.blocs.map((b) => {
             const x = b.textes[lang];
             if (estBlocPhoto(b)) return <BlocPhotoAffiche key={b.id} b={b} langue={lang} />;
+            if (b.type === "separateur") return <BlocSeparation key={b.id} b={b} />;
             if (b.type === "titre") return <h2 key={b.id} className="numero-intertitre">{x}</h2>;
             if (b.type === "encadre") return <div key={b.id} className="numero-encadre"><span>{aNoter[lang]}</span><p>{x}</p></div>;
             if (b.type === "bouton") return (
