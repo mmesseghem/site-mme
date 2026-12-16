@@ -51,7 +51,7 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   ] },
   { page: NUMERO, cibles: [dv("nl-actions")], chapitre: "Newsletter", textes: [
     "Publier, puis envoyer",
-    "Publier met le numéro sur le site. L'envoi par e-mail aux inscrits est une étape séparée, juste en dessous : d'abord un e-mail de test à soi-même, puis l'envoi à la liste choisie.",
+    "Publier met le numéro sur le site. L'envoi par e-mail aux inscrits est une étape séparée, juste en dessous : d'abord un e-mail de test à soi-même, puis, une fois le numéro publié, le bouton « Envoyer aux inscrits » apparaît : on choisit la langue et la liste (d'abord « Equipe » pour vérifier), puis on confirme.",
   ] },
   { page: NUMERO, cibles: [dv("nl-apercu")], chapitre: "Newsletter", ouvrir: "apercu-site", textes: [
     "L'aperçu sur le site",

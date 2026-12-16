@@ -47,7 +47,16 @@ export default function EnvoiEmail({ id, publie, modifie, langueDepart }: { id: 
 
       <hr style={{ border: 0, borderTop: "1px solid var(--bordure)", margin: "4px 0", width: "100%" }} />
       {!publie ? (
-        <span className="admin-petit">Envoi aux inscrits : publiez d&apos;abord le numéro sur le site (l&apos;e-mail renvoie vers sa page).</span>
+        // Message bien visible (16/12/2026) : le bouton d'envoi n'apparaît qu'après la publication.
+        <div role="note" style={{ padding: "12px 14px", borderRadius: 12, background: "#EAF5ED", borderLeft: "4px solid var(--vert)", display: "flex", flexDirection: "column", gap: 6 }}>
+          <strong style={{ fontFamily: "var(--titres)", fontSize: 16 }}>Étape suivante : publier sur le site</strong>
+          <span>Le bouton <strong>« Envoyer aux inscrits »</strong> apparaîtra ici dès que le numéro sera publié, car l&apos;e-mail renvoie vers sa page.</span>
+          <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 2 }}>
+            <li>M&apos;envoyer un e-mail de test (ci-dessus) et vérifier ;</li>
+            <li><strong>Publier sur le site</strong> (bouton plus haut dans cette colonne) ;</li>
+            <li>Envoyer aux inscrits : d&apos;abord la liste « Equipe », puis celle des patients.</li>
+          </ol>
+        </div>
       ) : listes === undefined ? (
         <button type="button" className="admin-bouton-contour" disabled={enCours} onClick={charger}>Envoyer aux inscrits…</button>
       ) : !configure ? (
