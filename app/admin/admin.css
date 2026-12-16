@@ -102,3 +102,38 @@
 @media (min-width: 1100px) {
   html.visite-admin-active .admin-contenu { padding-right: 456px; }
 }
+
+/* Éditeur de texte mis en forme (16/12/2026) : barre de boutons et zone de frappe. */
+.ed-riche { display: flex; flex-direction: column; gap: 6px; }
+.ed-barre { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px; border: 1px solid var(--bordure); border-radius: 10px; background: var(--fond, #FBF9F8); }
+.ed-bouton { min-width: 34px; height: 32px; padding: 0 8px; border: 1px solid var(--bordure); border-radius: 8px; background: var(--blanc); color: var(--encre); font: inherit; font-size: 14px; cursor: pointer; }
+.ed-bouton:hover:not(:disabled) { border-color: var(--bordeaux); }
+.ed-bouton:disabled { opacity: .5; cursor: default; }
+.ed-sep { width: 1px; height: 22px; background: var(--bordure); margin: 0 2px; }
+.ed-palette { position: absolute; z-index: 20; top: 38px; left: 0; display: grid; grid-template-columns: repeat(4, 30px); gap: 6px; padding: 10px; border: 1px solid var(--bordure); border-radius: 12px; background: var(--blanc); box-shadow: 0 8px 24px rgba(42, 26, 27, .15); }
+.ed-pastille { width: 30px; height: 30px; border: 2px solid var(--blanc); border-radius: 50%; box-shadow: 0 0 0 1px var(--bordure); cursor: pointer; }
+.ed-pastille:hover, .ed-pastille:focus-visible { box-shadow: 0 0 0 2px var(--encre); }
+.ed-zone { padding: 10px 12px; border: 1.5px solid var(--bordure); border-radius: 10px; background: var(--blanc); line-height: 1.6; overflow-y: auto; max-height: 70vh; resize: vertical; }
+.ed-zone:focus { outline: 2px solid var(--vert); outline-offset: 1px; }
+.ed-zone p { margin: 0 0 .7em; }
+.ed-zone ul, .ed-zone ol { margin: 0 0 .7em; padding-left: 1.4em; }
+.ed-zone > :last-child { margin-bottom: 0; }
+.ed-zone [data-taille="petit"] { font-size: 14px; }
+.ed-zone [data-taille="grand"] { font-size: 20px; }
+.ed-zone [data-taille="tres-grand"] { font-size: 24px; }
+.ed-zone [data-couleur="bordeaux"] { color: #6C0E0F; }
+.ed-zone [data-couleur="rouge"] { color: #B42318; }
+.ed-zone [data-couleur="framboise"] { color: #A3195B; }
+.ed-zone [data-couleur="rose"] { color: #B0306A; }
+.ed-zone [data-couleur="violet"] { color: #5B2A86; }
+.ed-zone [data-couleur="prune"] { color: #7B2D6E; }
+.ed-zone [data-couleur="bleu"] { color: #1F4E79; }
+.ed-zone [data-couleur="azur"] { color: #0B5CAD; }
+.ed-zone [data-couleur="turquoise"] { color: #0E6E6E; }
+.ed-zone [data-couleur="vert"] { color: #137A39; }
+.ed-zone [data-couleur="sapin"] { color: #1D5C3A; }
+.ed-zone [data-couleur="olive"] { color: #5A6312; }
+.ed-zone [data-couleur="moutarde"] { color: #7D5A00; }
+.ed-zone [data-couleur="orange"] { color: #A33F00; }
+.ed-zone [data-couleur="brun"] { color: #7A4A1E; }
+.ed-zone [data-couleur="gris"] { color: #5E5F62; }

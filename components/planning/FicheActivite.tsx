@@ -2,6 +2,7 @@
 import type { Locale } from "@/lib/i18n";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
+import TexteBloc from "@/components/TexteRiche";
 import { BlocPhotoAffiche, BlocSeparation, estBlocPhoto } from "@/components/ApercuNumero";
 import { couleurs, lieuEn, formatDate, formatPlage, placesRestantes, resumeRegle, type Activite, type Categorie, type Seance } from "@/lib/planning";
 
@@ -101,13 +102,13 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
             if (estBlocPhoto(b)) return <BlocPhotoAffiche key={b.id} b={b} langue={lang} />;
             if (b.type === "separateur") return <BlocSeparation key={b.id} b={b} />;
             if (b.type === "titre") return <h2 key={b.id} className="numero-intertitre">{x}</h2>;
-            if (b.type === "encadre") return <div key={b.id} className="numero-encadre"><span>{aNoter[lang]}</span><p>{x}</p></div>;
+            if (b.type === "encadre") return <div key={b.id} className="numero-encadre"><span>{aNoter[lang]}</span><TexteBloc valeur={x} encadre /></div>;
             if (b.type === "bouton") return (
               <p key={b.id}>
                 <a className="bouton bouton-plein" href={b.lien || "#"} {...(b.lien?.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x || "…"}</a>
               </p>
             );
-            return <p key={b.id} className="numero-texte">{x}</p>;
+            return <TexteBloc key={b.id} valeur={x} />;
           })}
         </div>
 
