@@ -271,7 +271,9 @@ export function versHtmlEmail(s: string, o: { police: string; couleur: string; t
   const blocs = analyser(s);
   return blocs.map((b, i) => {
     const marge = i === blocs.length - 1 ? 0 : 12;
-    if (b.type === "p") return `<p style="margin:0 0 ${marge}px 0;${base}">${enligne(b.morceaux, rendre) || "&nbsp;"}</p>`;
+    // Ligne vide : petit espace en plus (6 px), pas une ligne entière.
+    if (b.type === "p" && !b.morceaux.some((m) => m.texte.trim())) return `<div style="height:6px;line-height:6px;font-size:6px;">&nbsp;</div>`;
+    if (b.type === "p") return `<p style="margin:0 0 ${marge}px 0;${base}">${enligne(b.morceaux, rendre)}</p>`;
     return `<${b.type} style="margin:0 0 ${marge}px 0;padding:0 0 0 24px;${base}">${b.items.map((it) => `<li style="margin:0 0 4px 0;">${enligne(it, rendre)}</li>`).join("")}</${b.type}>`;
   }).join("");
 }

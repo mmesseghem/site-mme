@@ -1653,6 +1653,7 @@ img {
 .texte-riche ul, .texte-riche ol { margin: 0 0 .7em; padding-left: 1.4em; }
 .texte-riche li { margin: 0 0 .25em; }
 .texte-riche > :last-child { margin-bottom: 0; }
+.texte-riche .tr-vide { display: block; height: .4em; }
 .texte-riche-encadre { margin-top: 6px; }
 .tr-petit { font-size: 14px; }
 .tr-grand { font-size: 20px; line-height: 1.4; }
