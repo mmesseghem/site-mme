@@ -8,7 +8,7 @@ import { FenetreAnnonce } from "@/components/PopupAnnonce";
 import type { Locale } from "@/lib/i18n";
 import { etatBandeau } from "@/lib/bandeau";
 import {
-  langues, languesManquantes, libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc,
+  langues, languesManquantes, TEXTE_BLOC_MAX, libellesBlocs, photosManquantes, texteFacultatif, textesVides, type Bloc, type Textes, type TypeBloc,
 } from "@/lib/newsletter";
 import {
   MAX_BOUTON, MAX_TITRE, boutonParDefaut, libellesBouton, libellesPages, pagesPopup, versPublic, type BoutonPopup, type PagePopup, type Popup,
@@ -142,7 +142,7 @@ export default function EditeurAnnonce({ annonce, activites, lectureSeule }: { a
               </div>
               {b.photos && <BlocPhotos bloc={b} langue={langue} lectureSeule={lectureSeule} onChange={(m) => majBloc(i, m)} />}
               {texteFacultatif(b.type) && <span className="admin-petit">Légende ({langue.toUpperCase()}, facultative)</span>}
-              <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 4 : 2} value={b.textes[langue]} disabled={lectureSeule} maxLength={4000}
+              <textarea rows={b.type === "texte" || b.type === "photo-texte" ? 4 : 2} value={b.textes[langue]} disabled={lectureSeule} maxLength={TEXTE_BLOC_MAX}
                 aria-label={`${texteFacultatif(b.type) ? "Légende" : libellesBlocs[b.type]} (${langue.toUpperCase()})`}
                 onChange={(e) => majBloc(i, { textes: { ...b.textes, [langue]: e.target.value } })} />
               {b.type === "bouton" && (

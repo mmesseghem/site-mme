@@ -1,6 +1,6 @@
 // Nettoyage des données envoyées par l'éditeur (newsletter, planning) avant de les écrire dans la base.
 // On ne fait jamais confiance au navigateur : longueurs limitées, types vérifiés, liens filtrés.
-import { estCheminImage, langues, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
+import { estCheminImage, langues, TEXTE_BLOC_MAX, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
 
 const types: TypeBloc[] = ["titre", "texte", "encadre", "bouton", "photo", "photo-texte", "galerie"];
 
@@ -16,7 +16,7 @@ export function nettoyerBlocs(blocs: unknown): Bloc[] {
   return blocs.slice(0, 40).flatMap((b) => {
     const x = b as Partial<Bloc>;
     if (!x || !types.includes(x.type as TypeBloc)) return [];
-    const bloc: Bloc = { id: String(x.id ?? crypto.randomUUID()).slice(0, 40), type: x.type as TypeBloc, textes: nettoyerTextes(x.textes, 4000) };
+    const bloc: Bloc = { id: String(x.id ?? crypto.randomUUID()).slice(0, 40), type: x.type as TypeBloc, textes: nettoyerTextes(x.textes, TEXTE_BLOC_MAX) };
     // Liens : uniquement vers une page du site (/…) ou une adresse https sûre.
     if (x.type === "bouton" && typeof x.lien === "string" && /^(\/[^\s]*|https:\/\/[^\s]+)$/.test(x.lien)) bloc.lien = x.lien.slice(0, 300);
     // Photos : seulement des fichiers de notre rangement (nom tiré au hasard), avec leur description.
