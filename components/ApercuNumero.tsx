@@ -2,6 +2,7 @@
 // Sert à la fois pour l'aperçu de l'éditeur et pour la page publique du numéro.
 import type { Locale } from "@/lib/i18n";
 import type { CSSProperties } from "react";
+import TexteBloc from "@/components/TexteRiche";
 import { urlImage, type Bloc, type PhotoBloc } from "@/lib/newsletter";
 
 // Simple <img> : la même mise en page servira à l'e-mail, où l'optimisation d'images du site n'existe pas.
@@ -31,7 +32,7 @@ export function BlocPhotoAffiche({ b, langue }: { b: Bloc; langue: Locale }) {
     return (
       <div className={`numero-photo-texte numero-pos-${b.position ?? "gauche"}`} style={taille(b)}>
         {p ? <Img p={p} langue={langue} /> : <span className="numero-photo-vide">Photo à ajouter</span>}
-        <p className="numero-texte">{t}</p>
+        <TexteBloc valeur={t} />
       </div>
     );
   }
@@ -75,7 +76,7 @@ export default function ApercuNumero({ titre, blocs, langue, numero, date }: {
           return (
             <div key={b.id} className="numero-encadre">
               <span>{aNoter[langue]}</span>
-              <p>{t}</p>
+              <TexteBloc valeur={t} encadre />
             </div>
           );
         if (b.type === "bouton")
@@ -88,7 +89,7 @@ export default function ApercuNumero({ titre, blocs, langue, numero, date }: {
           );
         if (estBlocPhoto(b)) return <BlocPhotoAffiche key={b.id} b={b} langue={langue} />;
         if (b.type === "separateur") return <BlocSeparation key={b.id} b={b} />;
-        return <p key={b.id} className="numero-texte">{t}</p>;
+        return <TexteBloc key={b.id} valeur={t} />;
       })}
     </article>
   );

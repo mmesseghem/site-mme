@@ -4,6 +4,7 @@
 import type { Locale } from "@/lib/i18n";
 import { contact } from "@/lib/site";
 import { urlImage, type Bloc } from "@/lib/newsletter";
+import { estRiche, texteBrut, versHtmlEmail } from "@/lib/texte-riche";
 
 /** Adresse publique du site, pour les liens et le logo de l'e-mail (jamais un aperçu Vercel, protégé). */
 export function adressePubliqueEmail(): string {
@@ -49,7 +50,9 @@ function image(chemin: string, alt: string, largeur: number, style = ""): string
 function blocHtml(b: Bloc, l: Locale, site: string): string {
   const t = (b.textes[l] ?? "").trim();
   const ligne = (contenu: string, haut = 18) => `<tr><td style="padding:${haut}px 0 0 0;">${contenu}</td></tr>`;
-  const texte = (s: string) => `<p style="margin:0;font-family:${POLICE};font-size:16px;line-height:1.6;color:${C.encre};">${paragraphes(s)}</p>`;
+  const texte = (s: string) => estRiche(s)
+    ? versHtmlEmail(s, { police: POLICE, couleur: C.encre })
+    : `<p style="margin:0;font-family:${POLICE};font-size:16px;line-height:1.6;color:${C.encre};">${paragraphes(s)}</p>`;
   const legende = (s: string) => s ? `<p style="margin:8px 0 0 0;font-family:${POLICE};font-size:14px;line-height:1.5;color:${C.gris};text-align:center;">${paragraphes(s)}</p>` : "";
 
   switch (b.type) {
@@ -60,7 +63,7 @@ function blocHtml(b: Bloc, l: Locale, site: string): string {
     case "encadre":
       return ligne(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:16px 18px;background:${C.bordeaux};border-radius:14px;">
 <p style="margin:0;font-family:${POLICE};font-size:12px;letter-spacing:2px;font-weight:bold;color:#FFFFFF;">${textes[l].aNoter}</p>
-<p style="margin:6px 0 0 0;font-family:${POLICE};font-size:16px;line-height:1.6;color:#FFFFFF;">${paragraphes(t)}</p></td></tr></table>`);
+${estRiche(t) ? `<div style="margin:6px 0 0 0;">${versHtmlEmail(t, { police: POLICE, couleur: "#FFFFFF", sansCouleur: true })}</div>` : `<p style="margin:6px 0 0 0;font-family:${POLICE};font-size:16px;line-height:1.6;color:#FFFFFF;">${paragraphes(t)}</p>`}</td></tr></table>`);
     case "bouton": {
       const href = lienAbsolu(b.lien, site);
       if (!href || !t) return "";
@@ -177,7 +180,7 @@ ${blocs.map((b) => blocHtml(b, l, site)).join("\n")}
 </html>`;
 
   const texteBloc = (b: Bloc): string => {
-    const t = (b.textes[l] ?? "").trim();
+    const t = texteBrut(b.textes[l] ?? "").trim();
     if (b.type === "separateur") return b.separation === "espace" ? "" : "────────────";
     if (b.type === "titre") return t.toUpperCase();
     if (b.type === "encadre") return `${tx.aNoter} : ${t}`;
