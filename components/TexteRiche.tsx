@@ -28,7 +28,8 @@ export default function TexteBloc({ valeur, encadre }: { valeur: string; encadre
     <div className={`texte-riche${encadre ? " texte-riche-encadre" : " numero-texte"}`}>
       {analyser(valeur).map((b, i) =>
         b.type === "p" ? (
-          <p key={i}>{b.morceaux.length ? <Enligne morceaux={b.morceaux} sansCouleur={encadre} /> : <br />}</p>
+          // Ligne vide (souvent dans un texte collé) : petit espace en plus, pas une ligne entière.
+          b.morceaux.some((m) => m.texte.trim()) ? <p key={i}><Enligne morceaux={b.morceaux} sansCouleur={encadre} /></p> : <span key={i} className="tr-vide" aria-hidden="true" />
         ) : b.type === "ul" ? (
           <ul key={i}>{b.items.map((it, k) => <li key={k}><Enligne morceaux={it} sansCouleur={encadre} /></li>)}</ul>
         ) : (
