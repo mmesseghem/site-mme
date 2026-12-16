@@ -79,7 +79,8 @@ const anciennes = redirectionsAncienSite.filter((r) => !r.source.includes(":lang
 const redirKo: string[] = [];
 await parPaquets(anciennes, async (r) => {
   const p = await visiter(`${base}${r.source}/`);
-  if ("erreur" in p || p.status !== 200 || new URL(p.url).pathname.replace(/\/$/, "") !== r.destination) redirKo.push(r.source);
+  if ("erreur" in p || p.status !== 200 || new URL(p.url).pathname.replace(/\/$/, "") !== r.destination.split("#")[0]) redirKo.push(r.source);
+  // Le repère « #… » (ex. /fr/philosophie#histoire) reste dans le navigateur : il n'apparaît jamais dans l'adresse vue par le contrôle.
 });
 note(!redirKo.length, `Anciennes adresses : ${anciennes.length - redirKo.length}/${anciennes.length} mènent à la bonne page${redirKo.length ? ` (à revoir : ${redirKo.slice(0, 10).join(", ")}${redirKo.length > 10 ? "…" : ""})` : ""}`);
 
