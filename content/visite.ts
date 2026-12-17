@@ -61,9 +61,9 @@ export const etapesVisite: EtapeVisite[] = [
     en: ["I would like to…", "Shortcuts to what people look for most often."],
   } },
   { page: "", cibles: [dv("soins")], chapitre: "accueil", textes: {
-    fr: ["Nos services", "Un accès direct à chaque pôle : les soins, mais aussi l'accompagnement social."],
-    nl: ["Onze diensten", "Rechtstreekse toegang tot elke discipline: de zorg, maar ook de sociale begeleiding."],
-    en: ["Our services", "Direct access to each department: care, but also social support."],
+    fr: ["Nos services", "Un accès direct à chaque pôle : les soins, mais aussi l'accompagnement social et la promotion de la santé."],
+    nl: ["Onze diensten", "Rechtstreekse toegang tot elke discipline: de zorg, maar ook de sociale begeleiding en de gezondheidspromotie."],
+    en: ["Our services", "Direct access to each department: care, but also social support and health promotion."],
   } },
   { page: "", cibles: [dv("forfait")], chapitre: "accueil", textes: {
     fr: ["Soins au forfait", "Un bref rappel : une fois inscrit, le patient ne paie plus la médecine générale, la kiné générale ni les soins infirmiers ; sa mutuelle verse un forfait mensuel. En contrepartie, il doit venir à la maison médicale pour ces soins. Le bouton mène à la page d'inscription, qui annonce que les inscriptions sont fermées pour le moment."],

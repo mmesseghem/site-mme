@@ -96,6 +96,7 @@ export const soins = [
   "logopedie",
   "ergotherapie",
   "assistante-sociale",
+  "actrices-en-sante",
 ] as const satisfies readonly PoleSlug[];
 export type SoinSlug = (typeof soins)[number];
 
