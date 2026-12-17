@@ -26,6 +26,15 @@ const traces: Record<SoinSlug, React.ReactNode> = {
       <path d="M3.5 19a5 5 0 0 1 10 0M14 14a4 4 0 0 1 6.5 3.2" />
     </>
   ),
+  // Une jeune pousse : la promotion de la santé.
+  "actrices-en-sante": (
+    <>
+      <path d="M12 20v-8" />
+      <path d="M12 12c0-3.5-2.5-6-6.5-6 0 3.5 2.5 6 6.5 6z" />
+      <path d="M12 14.5c0-3.3 2.3-5.5 6-5.5 0 3.3-2.3 5.5-6 5.5z" />
+      <path d="M8 20h8" />
+    </>
+  ),
 };
 
 export default function IconeSoin({ soin }: { soin: SoinSlug }) {
