@@ -1,8 +1,10 @@
 "use client";
 // Formulaire de la page du lien : (1) nom affiché, avec aperçu immédiat ; (2) photo : case « J'ai lu » puis J'accepte / Je refuse.
 // Les deux réponses sont indépendantes : refuser la photo enregistre quand même le nom.
+// Après une réponse (ou si la personne rouvre son lien après avoir répondu), un encadré « C'est enregistré » remplace le formulaire,
+// en haut de la page, et l'écran y remonte : avant (17/12/2026), le message s'affichait hors de l'écran et rien ne semblait se passer.
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { repondreAccord, retirerAccord, type ReponseAccord } from "@/app/actions/accord";
 import { initiales } from "@/lib/equipe";
 import { textesAccord } from "@/lib/equipe-accord";
@@ -14,7 +16,7 @@ export type DemandeLue = {
   photoAChange: boolean;
   expiree: boolean;
   remplacee: boolean;
-  reponse: { nom: string; photo: "acceptee" | "refusee" | null } | null;
+  reponse: { nom: string; photo: "acceptee" | "refusee" | null; le: string | null } | null;
   retire: boolean;
 };
 
@@ -30,6 +32,21 @@ export default function FormulaireAccord({ lang, jeton, demande }: { lang: Local
   const photo = demande.photo && !demande.photoAChange ? demande.photo : null;
   const nomPropre = nom.trim();
   const accepte = reponse?.photo === "acceptee" && !retire;
+  // Encadré de confirmation : d'office si la personne a déjà répondu (ou retiré son accord).
+  const [confirmation, setConfirmation] = useState(peutRepondre && (Boolean(demande.reponse) || demande.retire));
+  const [remonter, setRemonter] = useState(false);
+  const encadre = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!remonter || !encadre.current) return;
+    const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    encadre.current.scrollIntoView({ behavior: doux ? "smooth" : "auto", block: "center" });
+    encadre.current.focus({ preventScroll: true });
+    setRemonter(false);
+  }, [remonter, confirmation]);
+  const quand = (iso: string) =>
+    new Intl.DateTimeFormat(lang === "nl" ? "nl-BE" : lang === "en" ? "en-GB" : "fr-BE", {
+      timeZone: "Europe/Brussels", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
+    }).format(new Date(iso));
 
   const messages: Record<ReponseAccord["etat"], string> = {
     ok: t.merci,
@@ -46,11 +63,13 @@ export default function FormulaireAccord({ lang, jeton, demande }: { lang: Local
     setEnvoi(true);
     const r = await repondreAccord(jeton, nomPropre, photoAcceptee);
     setEnvoi(false);
-    setMessage(messages[r.etat]);
     if (r.etat === "ok") {
-      setReponse({ nom: nomPropre, photo: photo ? (photoAcceptee ? "acceptee" : "refusee") : null });
+      setReponse({ nom: nomPropre, photo: photo ? (photoAcceptee ? "acceptee" : "refusee") : null, le: new Date().toISOString() });
       setRetire(false);
-    }
+      setMessage(null);
+      setConfirmation(true);
+      setRemonter(true);
+    } else setMessage(messages[r.etat]);
   }
 
   async function retirer() {
@@ -59,8 +78,12 @@ export default function FormulaireAccord({ lang, jeton, demande }: { lang: Local
     setEnvoi(false);
     if (r.etat === "ok") {
       setRetire(true);
-      setReponse((x) => (x ? { ...x, photo: "refusee" } : x));
-      setMessage(t.retire);
+      setReponse((x) => (x ? { ...x, photo: "refusee", le: new Date().toISOString() } : x));
+      if (peutRepondre) {
+        setMessage(null);
+        setConfirmation(true);
+        setRemonter(true);
+      } else setMessage(t.retire);
     } else setMessage(messages[r.etat]);
   }
 
@@ -72,10 +95,33 @@ export default function FormulaireAccord({ lang, jeton, demande }: { lang: Local
       ) : (
         <p className="page-soustitre">{t.intro}</p>
       )}
-      {reponse && peutRepondre && <p className="accord-etat">{t.reponseActuelle(reponse.photo === null ? null : accepte, reponse.nom)}</p>}
       {message && <p className="accord-message" role="status">{message}</p>}
 
-      {peutRepondre && (
+      {peutRepondre && confirmation && reponse && (
+        <div className="accord-confirme" ref={encadre} tabIndex={-1} role="status" aria-live="polite">
+          <h2>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M7.5 12.5l3 3 6-6.5" />
+            </svg>
+            {t.confirmeTitre}
+          </h2>
+          <ul>
+            <li>{t.confirmeNom(reponse.nom)}</li>
+            <li>{t.confirmePhoto(reponse.photo, retire)}</li>
+          </ul>
+          {reponse.le && <p className="accord-confirme-le">{t.confirmeLe(quand(reponse.le))}</p>}
+          <p>{t.confirmeSuite}</p>
+          <div className="accord-boutons">
+            <button type="button" className="bouton bouton-contour" disabled={envoi} onClick={() => { setConfirmation(false); setLu(false); }}>{t.modifier}</button>
+            {accepte && <button type="button" className="bouton bouton-contour" disabled={envoi} onClick={retirer}>{t.retirer}</button>}
+          </div>
+        </div>
+      )}
+
+      {peutRepondre && !confirmation && reponse && <p className="accord-etat">{t.reponseActuelle(reponse.photo === null ? null : accepte, reponse.nom)}</p>}
+
+      {peutRepondre && !confirmation && (
         <>
           <h2>{t.questionNom}</h2>
           <div className="accord-nom">
@@ -120,7 +166,7 @@ export default function FormulaireAccord({ lang, jeton, demande }: { lang: Local
 
       <p className="accord-donnees">{t.donnees}</p>
 
-      {(accepte || !peutRepondre) && !retire && (
+      {((accepte && !confirmation) || !peutRepondre) && !retire && (
         <p className="accord-retrait">
           <button type="button" className="bouton bouton-contour" disabled={envoi} onClick={retirer}>{t.retirer}</button>
         </p>

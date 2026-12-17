@@ -27,6 +27,12 @@ type TextesAccord = {
   enregistrer: string;
   merci: string;
   reponseActuelle: (accepte: boolean | null, nom: string) => string;
+  confirmeTitre: string;
+  confirmeNom: (nom: string) => string;
+  confirmePhoto: (photo: "acceptee" | "refusee" | null, retire: boolean) => string;
+  confirmeLe: (quand: string) => string;
+  confirmeSuite: string;
+  modifier: string;
   retirer: string;
   retire: string;
   expiree: string;
@@ -47,9 +53,9 @@ Le site internet de la Maison Médicale Esseghem présente l'équipe (trombinosc
 Cliquez sur ce lien pour voir la proposition et répondre (2 minutes) :
 ${lien}
 
-Ce lien est personnel : ne le transférez pas. Vous pouvez répondre pendant 30 jours. Ouvrir le lien n'enregistre rien : seule votre réponse compte. Sans réponse, le site affiche vos initiales.
+Ce lien est personnel : ne le transférez pas. Ouvrir le lien n'enregistre rien : seule votre réponse compte. Sans réponse, le site affiche vos initiales.
 
-Vous pourrez retirer votre accord à tout moment avec ce même lien : gardez cet e-mail.
+Ce lien reste valable sans limite de durée : vous pourrez y revenir à tout moment pour modifier votre réponse ou retirer votre accord. Gardez cet e-mail.
 
 Merci !
 L'équipe de la Maison Médicale Esseghem`,
@@ -71,6 +77,13 @@ L'équipe de la Maison Médicale Esseghem`,
     merci: "Merci, votre réponse est enregistrée.",
     reponseActuelle: (accepte, nom) =>
       `Votre réponse actuelle : « ${nom} »${accepte === null ? "" : accepte ? ", photo acceptée" : ", photo refusée (initiales)"}. Vous pouvez encore la modifier ci-dessous.`,
+    confirmeTitre: "C'est enregistré",
+    confirmeNom: (nom) => `Nom affiché sur le site : «\u00a0${nom}\u00a0»`,
+    confirmePhoto: (photo, retire) =>
+      retire ? "Photo : accord retiré, le site affiche vos initiales" : photo === "acceptee" ? "Photo : acceptée, elle apparaît sur le site" : photo === "refusee" ? "Photo : refusée, le site affiche vos initiales" : "Photo : pas encore de photo, le site affiche vos initiales",
+    confirmeLe: (quand) => `Réponse enregistrée le ${quand}.`,
+    confirmeSuite: "Le site se met à jour tout seul, il n'y a rien d'autre à faire. Vous pouvez modifier votre réponse ou retirer votre accord à tout moment avec ce même lien : gardez l'e-mail.",
+    modifier: "Modifier ma réponse",
     retirer: "Retirer mon accord pour la photo",
     retire: "Votre accord est retiré : la photo n'apparaît plus sur le site.",
     expiree: "Ce lien a dépassé ses 30 jours : vous ne pouvez plus répondre. Vous pouvez toujours retirer votre accord ci-dessous, ou demander un nouveau lien à la maison médicale.",
@@ -89,9 +102,9 @@ De website van Maison Médicale Esseghem stelt het team voor (teamoverzicht en p
 Klik op deze link om het voorstel te bekijken en te antwoorden (2 minuten):
 ${lien}
 
-Deze link is persoonlijk: stuur hem niet door. U kunt 30 dagen lang antwoorden. Het openen van de link registreert niets: alleen uw antwoord telt. Zonder antwoord toont de website uw initialen.
+Deze link is persoonlijk: stuur hem niet door. Het openen van de link registreert niets: alleen uw antwoord telt. Zonder antwoord toont de website uw initialen.
 
-U kunt uw toestemming op elk moment intrekken via dezelfde link: bewaar deze e-mail.
+Deze link blijft onbeperkt geldig: u kunt er op elk moment naar terugkeren om uw antwoord te wijzigen of uw toestemming in te trekken. Bewaar deze e-mail.
 
 Bedankt!
 Het team van Maison Médicale Esseghem`,
@@ -113,6 +126,13 @@ Het team van Maison Médicale Esseghem`,
     merci: "Bedankt, uw antwoord is opgeslagen.",
     reponseActuelle: (accepte, nom) =>
       `Uw huidige antwoord: « ${nom} »${accepte === null ? "" : accepte ? ", foto aanvaard" : ", foto geweigerd (initialen)"}. U kunt het hieronder nog wijzigen.`,
+    confirmeTitre: "Uw antwoord is opgeslagen",
+    confirmeNom: (nom) => `Naam op de website: « ${nom} »`,
+    confirmePhoto: (photo, retire) =>
+      retire ? "Foto: toestemming ingetrokken, de website toont uw initialen" : photo === "acceptee" ? "Foto: aanvaard, hij verschijnt op de website" : photo === "refusee" ? "Foto: geweigerd, de website toont uw initialen" : "Foto: nog geen foto, de website toont uw initialen",
+    confirmeLe: (quand) => `Antwoord opgeslagen op ${quand}.`,
+    confirmeSuite: "De website wordt vanzelf bijgewerkt, u hoeft niets anders te doen. Via dezelfde link kunt u uw antwoord op elk moment wijzigen of uw toestemming intrekken: bewaar de e-mail.",
+    modifier: "Mijn antwoord wijzigen",
     retirer: "Mijn toestemming voor de foto intrekken",
     retire: "Uw toestemming is ingetrokken: de foto verschijnt niet meer op de website.",
     expiree: "Deze link is ouder dan 30 dagen: u kunt niet meer antwoorden. U kunt uw toestemming hieronder nog altijd intrekken, of een nieuwe link vragen aan het wijkgezondheidscentrum.",
@@ -131,9 +151,9 @@ The Maison Médicale Esseghem website introduces the team (team page and team-sp
 Click this link to see the proposal and reply (2 minutes):
 ${lien}
 
-This link is personal: please do not forward it. You can reply for 30 days. Opening the link does not record anything: only your answer counts. Without an answer, the website shows your initials.
+This link is personal: please do not forward it. Opening the link does not record anything: only your answer counts. Without an answer, the website shows your initials.
 
-You can withdraw your consent at any time with the same link: please keep this email.
+This link remains valid with no time limit: you can come back to it at any time to change your answer or withdraw your consent. Please keep this email.
 
 Thank you!
 The Maison Médicale Esseghem team`,
@@ -155,6 +175,13 @@ The Maison Médicale Esseghem team`,
     merci: "Thank you, your answer has been recorded.",
     reponseActuelle: (accepte, nom) =>
       `Your current answer: « ${nom} »${accepte === null ? "" : accepte ? ", photo accepted" : ", photo refused (initials)"}. You can still change it below.`,
+    confirmeTitre: "Your answer has been saved",
+    confirmeNom: (nom) => `Name shown on the website: « ${nom} »`,
+    confirmePhoto: (photo, retire) =>
+      retire ? "Photo: consent withdrawn, the website shows your initials" : photo === "acceptee" ? "Photo: accepted, it appears on the website" : photo === "refusee" ? "Photo: refused, the website shows your initials" : "Photo: no photo yet, the website shows your initials",
+    confirmeLe: (quand) => `Answer saved on ${quand}.`,
+    confirmeSuite: "The website updates itself, there is nothing else to do. With this same link, you can change your answer or withdraw your consent at any time: keep the email.",
+    modifier: "Change my answer",
     retirer: "Withdraw my consent for the photo",
     retire: "Your consent has been withdrawn: the photo no longer appears on the website.",
     expiree: "This link is more than 30 days old: you can no longer reply. You can still withdraw your consent below, or ask the health centre for a new link.",

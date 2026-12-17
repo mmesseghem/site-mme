@@ -49,7 +49,7 @@ async function Chargement({ params }: { params: PageProps<"/[lang]/accord/[jeton
     photoAChange: data.photo_a_change,
     expiree: data.expiree,
     remplacee: data.remplacee,
-    reponse: data.repondu_le ? { nom: data.nom_choisi ?? data.nom_actuel, photo: data.photo_reponse } : null,
+    reponse: data.repondu_le ? { nom: data.nom_choisi ?? data.nom_actuel, photo: data.photo_reponse, le: data.retire_le ?? data.repondu_le } : null,
     retire: Boolean(data.retire_le),
   };
   return <FormulaireAccord lang={lang as Locale} jeton={jeton} demande={demande} />;

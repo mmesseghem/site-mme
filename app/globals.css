@@ -2276,7 +2276,7 @@ img {
 .pl-filtres-titre { font-family: var(--titres); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--gris, #5E5F62); margin-right: 4px; }
 
 /* Lien « S'inscrire en ligne » sous la mention d'inscription (11/12/2026) */
-.pl-lien-inscrire { font-weight: 600; color: var(--vert-texte, #137A39); }
+.pl-lien-inscrire { font-weight: 600; color: var(--vert-texte); }
 
 /* Grand écran : une page avec des portraits sur le côté utilise toute la largeur.
    Le texte garde une largeur confortable à lire ; les portraits (et la photo) vont dans l'espace à droite,
@@ -2305,6 +2305,13 @@ img {
 .accord-boutons { display: flex; flex-wrap: wrap; gap: 12px; }
 .accord-message { padding: 12px 16px; border-radius: 10px; background: var(--fond-vert); font-weight: 600; }
 .accord-etat { color: var(--gris); }
+/* Encadré « C'est enregistré » après une réponse (17/12/2026). */
+.accord-confirme { margin-top: 24px; padding: 22px 24px; border: 2px solid var(--vert); border-radius: 18px; background: var(--fond-vert); outline: none; }
+.accord-confirme h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--vert-texte); }
+.accord-confirme h2 svg { flex: none; }
+.accord-confirme ul { margin: 0 0 12px; padding-left: 20px; font-weight: 600; }
+.accord-confirme-le { color: var(--gris); font-size: 15px; }
+.accord-confirme .accord-boutons { margin-top: 16px; }
 .accord-retrait { margin-top: 32px; }
 .accord .encadre { margin-top: 20px; }
 .accord-nom { margin-top: 14px; }

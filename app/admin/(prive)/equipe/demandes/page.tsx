@@ -42,7 +42,7 @@ async function Chargement() {
       <h1>Demandes d&apos;accord par e-mail</h1>
       <p className="admin-aide">
         Sont cochées d&apos;office les personnes qui n&apos;ont jamais répondu et n&apos;ont pas de demande en cours (jamais demandé, ou lien expiré).
-        Chaque personne reçoit un lien personnel, valable 30 jours, pour choisir son nom affiché et accepter ou refuser sa photo.
+        Chaque personne reçoit un lien personnel, valable sans limite de durée, pour choisir son nom affiché et accepter ou refuser sa photo.
       </p>
       <Envoi lignes={lignes} />
     </>
@@ -61,7 +61,7 @@ function classer(
     let etat: LigneEnvoi["etat"] = "jamais";
     if (d?.retire_le) etat = "retire";
     else if (d?.repondu_le) etat = d.photo_reponse === "acceptee" ? "accepte" : d.photo_reponse === "refusee" ? "refuse" : "repondu";
-    else if (d && !d.remplacee && Date.parse(d.expire_le) >= maintenant) etat = "attente";
+    else if (d && !d.remplacee && !(Date.parse(d.expire_le) < maintenant)) etat = "attente"; // « infinity » (0016) : jamais expiré
     else if (d) etat = "expire";
     return { id: f.id, nom: f.nom_affiche, email: email.get(f.id) ?? null, photo: Boolean(f.photo_chemin), etat, langue: d?.langue ?? "fr" };
   });
