@@ -24,8 +24,11 @@ function etat(d: DerniereDemande): string {
     return `Réponse le ${quand(d.repondu_le)} : « ${d.nom_choisi} », ${photo}.`;
   }
   if (d.remplacee) return `Dernière demande (${quand(d.envoyee_le)}) annulée : l'e-mail n'est pas parti.`;
-  if (Date.parse(d.expire_le) < Date.now()) return `Demande envoyée le ${quand(d.envoyee_le)}, sans réponse ; le lien a expiré.`;
-  return `Demande envoyée le ${quand(d.envoyee_le)}, en attente de réponse (lien valable jusqu'au ${quand(d.expire_le)}).`;
+  // Depuis 0016 (17/12/2026), les liens n'expirent plus (« infinity » dans la base) ; les anciennes dates restent comprises.
+  const fin = Date.parse(d.expire_le);
+  const sansLimite = !Number.isFinite(fin);
+  if (!sansLimite && fin < Date.now()) return `Demande envoyée le ${quand(d.envoyee_le)}, sans réponse ; le lien a expiré.`;
+  return `Demande envoyée le ${quand(d.envoyee_le)}, en attente de réponse${sansLimite ? "" : ` (lien valable jusqu'au ${quand(d.expire_le)})`}.`;
 }
 
 export default function AccordEmail({ ficheId, email, derniere }: { ficheId: string; email: string | null; derniere: DerniereDemande | null }) {
@@ -44,7 +47,7 @@ export default function AccordEmail({ ficheId, email, derniere }: { ficheId: str
     <section style={{ marginTop: 40, paddingTop: 24, borderTop: "1px solid var(--bordure)" }}>
       <h2>Accord par e-mail</h2>
       <p className="admin-aide">
-        La personne reçoit un lien personnel (valable 30 jours) : elle choisit son nom affiché et accepte ou refuse la photo
+        La personne reçoit un lien personnel, valable sans limite de durée : elle choisit son nom affiché et accepte ou refuse la photo
         actuelle de la fiche. Sa réponse met la fiche à jour toute seule. Elle peut retirer son accord plus tard avec le même lien.
       </p>
       {derniere && <p>{etat(derniere)}</p>}
