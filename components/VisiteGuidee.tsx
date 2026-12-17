@@ -1,5 +1,6 @@
 "use client";
-// Visite guidée complète du site, de page en page (étapes dans content/visite.ts).
+// Visite guidée du site, de page en page. Deux versions : la COURTE pour les patients (content/visite-courte.ts),
+// lancée par défaut, et la COMPLÈTE pour l'équipe (content/visite.ts), avec « &complete » dans l'adresse.
 // L'étape en cours est dans l'adresse : « ?visite=12 ». Sans « ?visite », rien ne s'affiche.
 // Lancement : lien « Visite guidée du site » en bas de chaque page, ou une adresse avec « ?visite » (réunion, bandeau…).
 // Chaque étape met une zone en évidence (assombrit le reste) avec une bulle d'explication. Si la zone n'existe pas
@@ -12,6 +13,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Confettis from "@/components/Confettis";
 import { boutonsVisite, chapitresVisite, etapesVisite, PAGE_ACTIVITE, PAGE_DEMONSTRATION, type EtapeVisite } from "@/content/visite";
+import { etapesVisiteCourte } from "@/content/visite-courte";
 import type { Locale } from "@/lib/i18n";
 
 type Rect = { top: number; left: number; width: number; height: number };
@@ -74,13 +76,18 @@ export default function VisiteGuidee({ lang }: { lang: Locale }) {
   const router = useRouter();
   const chemin = usePathname();
   const brut = params.get("visite");
-  const total = etapesVisite.length;
+  // « &complete » : la visite complète (équipe) ; sinon la visite courte (patients).
+  const complete = params.has("complete");
+  const etapes = complete ? etapesVisite : etapesVisiteCourte;
+  const suffixe = complete ? "&complete" : "";
+  const total = etapes.length;
   const etape = brut === null ? -1 : Math.max(0, Math.min(total - 1, Number.parseInt(brut, 10) || 0));
-  const brute: EtapeVisite | undefined = etapesVisite[etape];
+  const brute: EtapeVisite | undefined = etapes[etape];
 
   // Vraie activité à montrer pour l'inscription en ligne : undefined = pas encore demandée, null = aucune (démonstration).
   const [activite, setActivite] = useState<string | null | undefined>(undefined);
-  const enVisite = brut !== null;
+  // Seule la visite complète montre une vraie activité.
+  const enVisite = brut !== null && complete;
   useEffect(() => {
     if (!enVisite || activite !== undefined) return;
     let annule = false;
@@ -106,13 +113,13 @@ export default function VisiteGuidee({ lang }: { lang: Locale }) {
   // Aller à une étape : même page → on change seulement le numéro ; autre page → on y va.
   const aller = useCallback(
     (n: number) => {
-      const cible = etapesVisite[n];
+      const cible = etapes[n];
       if (!cible) return fermer();
       const adresse = `/${lang}${pageDe(cible) ?? PAGE_DEMONSTRATION}`;
-      if (adresse === chemin) router.replace(`${chemin}?visite=${n}`, { scroll: false });
-      else router.push(`${adresse}?visite=${n}`);
+      if (adresse === chemin) router.replace(`${chemin}?visite=${n}${suffixe}`, { scroll: false });
+      else router.push(`${adresse}?visite=${n}${suffixe}`);
     },
-    [chemin, lang, router, fermer, pageDe],
+    [chemin, lang, router, fermer, pageDe, etapes, suffixe],
   );
 
   // Bonne page ? Sinon (lien partagé, page changée à la main), on s'y rend.
@@ -120,8 +127,8 @@ export default function VisiteGuidee({ lang }: { lang: Locale }) {
   const attendue = page !== null ? `/${lang}${page}` : null;
   const surLaBonnePage = attendue === chemin;
   useEffect(() => {
-    if (attendue && !surLaBonnePage) router.replace(`${attendue}?visite=${etape}`);
-  }, [attendue, surLaBonnePage, etape, router]);
+    if (attendue && !surLaBonnePage) router.replace(`${attendue}?visite=${etape}${suffixe}`);
+  }, [attendue, surLaBonnePage, etape, router, suffixe]);
 
   if (!e) return null;
   if (!surLaBonnePage) return <div className="visite"><div className="visite-voile" /></div>;

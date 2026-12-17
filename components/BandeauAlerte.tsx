@@ -22,7 +22,9 @@ type Props = { bandeaux: BandeauPublic[]; libelle: string; libelleLien: string; 
 export default function BandeauAlerte({ bandeaux, libelle, libelleLien, lang }: Props) {
   const m = useSyncExternalStore(abonner, minute, () => null);
   // Visite guidée, étape « bandeau » : l'animation se rejoue (nouvel affichage) ; sans bandeau en cours, un exemple s'affiche.
-  const enVisite = useSearchParams().get("visite") === String(ETAPE_BANDEAU);
+  const params = useSearchParams();
+  // Étape du bandeau : seulement dans la visite complète (la visite courte ne montre pas le bandeau).
+  const enVisite = params.has("complete") && params.get("visite") === String(ETAPE_BANDEAU);
   if (m === null) return null; // l'heure réelle n'est connue que dans le navigateur
   const maintenant = m * 60_000;
   let actifs = bandeaux.filter((b) => Date.parse(b.debut) <= maintenant + 59_999 && Date.parse(b.fin) > maintenant);
