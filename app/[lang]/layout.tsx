@@ -16,6 +16,7 @@ import PopupAnnonce from "@/components/PopupAnnonce";
 import { popupsPublies } from "@/lib/popup-public";
 import { versPublic, type PopupPublic } from "@/lib/popup";
 import PiedDePage from "@/components/PiedDePage";
+import Statistiques from "@/components/Statistiques";
 import { getDictionnaire } from "@/content/dictionnaires";
 import { deuxPoints, hasLocale, locales, type Locale } from "@/lib/i18n";
 import { alerte } from "@/lib/site";
@@ -86,6 +87,8 @@ export default async function LayoutLangue({ children, params }: LayoutProps<"/[
         <Suspense fallback={null}>
           <VisiteGuidee lang={lang} />
         </Suspense>
+        {/* Statistiques de visite sans cookie (Vercel Web Analytics) : components/Statistiques.tsx. */}
+        <Statistiques />
       </body>
     </html>
   );
