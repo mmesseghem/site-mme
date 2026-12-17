@@ -120,7 +120,8 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "p", texte: "Contact pour la protection des données : rgpd@mmesseghem.be. Vous pouvez aussi écrire à l'adresse postale ci-dessus ou appeler l'accueil au 02 424 25 40." },
         { t: "h2", texte: "Un site qui ne vous suit pas" },
         { t: "liste", items: [
-          "Aucun outil de mesure d'audience, aucune publicité, aucun bouton de réseau social qui vous suivrait.",
+          "Aucune publicité, aucun bouton de réseau social qui vous suivrait.",
+          "Une mesure d'audience anonyme et sans cookie (Vercel Web Analytics) compte les pages vues, le pays, le type d'appareil et le site d'où vous venez, pour savoir quelles pages sont utiles. Elle ne vous reconnaît pas d'une visite à l'autre et ne garde aucune donnée qui permette de vous identifier ; l'adresse des liens personnels (accord, inscription) n'est jamais transmise.",
           "Pas de cookie pour les visiteurs. Seuls les membres de l'équipe qui se connectent à l'espace d'administration reçoivent des cookies, indispensables à leur connexion.",
           "Une seule petite note technique peut être gardée dans votre navigateur : le fait que vous avez déjà vu une fenêtre d'annonce (par exemple celle du lancement du site), pour ne pas vous la remontrer. Elle ne contient aucune donnée personnelle, n'est jamais envoyée à personne, et disparaît si vous effacez les données du site dans votre navigateur.",
           "Les polices de caractères sont hébergées avec le site : votre navigateur ne contacte pas Google ni un autre service pour les afficher.",
@@ -161,7 +162,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "h2", texte: "Nos prestataires" },
         { t: "p", texte: "Pour faire fonctionner le site, nous faisons appel à des prestataires qui traitent les données pour notre compte, selon nos instructions, et ne peuvent pas les utiliser pour eux-mêmes :" },
         { t: "liste", items: [
-          "Vercel : hébergement du site (serveurs à Francfort, Allemagne) ;",
+          "Vercel : hébergement du site (serveurs à Francfort, Allemagne) et mesure d'audience anonyme ;",
           "Supabase : base de données de l'espace d'administration, inscriptions aux activités, photos de l'équipe et copie de secours (serveurs en Europe) ;",
           "GitHub : code du site et sauvegardes chiffrées ;",
           "Mailjet : envoi des e-mails du site et de la newsletter (serveurs en Europe) ;",
@@ -184,7 +185,8 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "p", texte: "Contact voor gegevensbescherming: rgpd@mmesseghem.be. U kunt ook schrijven naar het postadres hierboven of het onthaal bellen op 02 424 25 40." },
         { t: "h2", texte: "Een website die u niet volgt" },
         { t: "liste", items: [
-          "Geen bezoekersstatistieken, geen reclame, geen knoppen van sociale netwerken die u zouden volgen.",
+          "Geen reclame, geen knoppen van sociale netwerken die u zouden volgen.",
+          "Een anonieme bezoekersmeting zonder cookies (Vercel Web Analytics) telt de bekeken pagina's, het land, het type toestel en de website waarvan u komt, om te weten welke pagina's nuttig zijn. Ze herkent u niet van het ene bezoek tot het andere en bewaart geen gegevens waarmee u geïdentificeerd kunt worden; het adres van persoonlijke links (toestemming, inschrijving) wordt nooit doorgegeven.",
           "Geen cookies voor bezoekers. Alleen teamleden die inloggen op de beheeromgeving krijgen cookies, die nodig zijn om in te loggen.",
           "Uw browser kan één kleine technische notitie bewaren: dat u een aankondigingsvenster al gezien hebt (bijvoorbeeld dat van de lancering van de website), zodat het niet opnieuw verschijnt. Ze bevat geen persoonsgegevens, wordt nooit naar iemand verstuurd en verdwijnt als u de websitegegevens in uw browser wist.",
           "De lettertypes worden samen met de website gehost: uw browser neemt geen contact op met Google of een andere dienst om ze te tonen.",
@@ -225,7 +227,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "h2", texte: "Onze dienstverleners" },
         { t: "p", texte: "Om de website te laten werken, doen we een beroep op dienstverleners die de gegevens voor ons verwerken, volgens onze instructies, en ze niet voor zichzelf mogen gebruiken:" },
         { t: "liste", items: [
-          "Vercel: hosting van de website (servers in Frankfurt, Duitsland);",
+          "Vercel: hosting van de website (servers in Frankfurt, Duitsland) en anonieme bezoekersmeting;",
           "Supabase: databank van de beheeromgeving, inschrijvingen voor activiteiten, foto's van het team en reservekopie (servers in Europa);",
           "GitHub: code van de website en versleutelde back-ups;",
           "Mailjet: verzending van de e-mails van de website en van de nieuwsbrief (servers in Europa);",
@@ -248,7 +250,8 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "p", texte: "Data protection contact: rgpd@mmesseghem.be. You can also write to the postal address above or call reception on 02 424 25 40." },
         { t: "h2", texte: "A website that does not track you" },
         { t: "liste", items: [
-          "No audience measurement, no advertising, no social media buttons that would track you.",
+          "No advertising, no social media buttons that would track you.",
+          "Anonymous, cookie-free audience measurement (Vercel Web Analytics) counts the pages viewed, the country, the type of device and the website you came from, so that we know which pages are useful. It does not recognise you from one visit to the next and keeps no data that could identify you; the address of personal links (consent, registration) is never sent.",
           "No cookies for visitors. Only team members who log in to the administration area receive cookies, which are needed for them to log in.",
           "Your browser may keep one small technical note: that you have already seen an announcement window (for example the one for the website launch), so that it is not shown again. It contains no personal data, is never sent to anyone, and disappears if you clear the site's data in your browser.",
           "Fonts are hosted with the website: your browser does not contact Google or any other service to display them.",
@@ -289,7 +292,7 @@ export const pagesDivers: Record<string, PageTraduite> = {
         { t: "h2", texte: "Our service providers" },
         { t: "p", texte: "To run the website, we use service providers who process data on our behalf, following our instructions, and may not use it for their own purposes:" },
         { t: "liste", items: [
-          "Vercel: website hosting (servers in Frankfurt, Germany);",
+          "Vercel: website hosting (servers in Frankfurt, Germany) and anonymous audience measurement;",
           "Supabase: database for the administration area, activity registrations, team photos and the backup copy (servers in Europe);",
           "GitHub: the website's code and encrypted backups;",
           "Mailjet: sending the website's emails and the newsletter (servers in Europe);",
