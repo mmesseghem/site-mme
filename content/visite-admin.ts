@@ -69,7 +69,7 @@ export const etapesVisiteAdmin: EtapeAdmin[] = [
   ] },
   { page: ACTIVITE_ADMIN, cibles: [dv("pl-repetition"), ".admin-contenu"], chapitre: "Planning", textes: [
     "Une activité, de l'intérieur",
-    "Voici une vraie activité. Ses dates viennent de la règle de répétition ; on peut annuler ou déplacer une séance, ajouter une pause, et traduire tous les textes avec DeepL.",
+    "Voici une vraie activité. Ses dates viennent de la règle de répétition ; on peut annuler ou déplacer une séance, ajouter une pause, et traduire tous les textes avec DeepL. Avec « Pôles concernés », l'activité s'affiche aussi en bas de la page de ces pôles.",
   ] },
   { page: ACTIVITE_ADMIN, cibles: [dv("pl-inscription")], chapitre: "Planning", textes: [
     "Le réglage de l'inscription",

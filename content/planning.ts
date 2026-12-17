@@ -20,7 +20,8 @@ export type TextesPlanning = {
   toutLeMois: string; parSemaine: string; semainePrecedente: string; semaineSuivante: string; semaineDu: (debut: string, fin: string) => string;
   choisirMoisAgenda: string; rienCetteSemaine: string; rienCeMois: string;
   publics: Record<PublicCible, string>; tousPublics: string; filtrerPublic: string; aucunPublic: string;
-  animePar: string; avec: (x: string) => string; restantes: (n: number, total: number | null) => string; complet: string; completAttente: string;
+  animePar: string; proposePar: string; poleTitre: string; poleIntro: string; poleVoir: string; poleTout: string; poleProchaine: string;
+  avec: (x: string) => string; restantes: (n: number, total: number | null) => string; complet: string; completAttente: string;
 };
 
 export const textesPlanning: Record<Locale, TextesPlanning> = {
@@ -46,7 +47,10 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     inscriptionObligatoire: "Inscription obligatoire", inscriptionSouhaitee: "Inscription souhaitée (pas obligatoire)", inscriptionAvant: (d) => `Inscription avant le ${d}`, places: (n) => `${n} places`,
     inscriptionEnLigne: "Inscription en ligne", inscriptionEnLigneAvant: (d) => `Inscription en ligne avant le ${d}`, sInscrireEnLigne: "S'inscrire en ligne", autrePossibilite: "Autre possibilité :",
     prochaine: (d) => `Prochaine : ${d}`, pasDeSeance: (d) => `Pas de séance le ${d}`, changementLe: (d) => `Changement le ${d}`,
-    animePar: "Animé par", avec: (x) => `Avec ${x}`, complet: "Complet", completAttente: "Complet · liste d'attente",
+    animePar: "Animé par", proposePar: "Proposé par",
+    poleTitre: "Nos activités collectives", poleIntro: "En plus des séances individuelles, l'équipe anime des activités de groupe.",
+    poleVoir: "Voir l'activité", poleTout: "Tout le planning des activités", poleProchaine: "Prochaine séance",
+    avec: (x) => `Avec ${x}`, complet: "Complet", completAttente: "Complet · liste d'attente",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}${total ? ` sur ${total}` : ""}`,
     derniere: (d) => `Dernière séance : ${d}`, agendaVide: "Pas d'activité prévue pour ces semaines.", voirSuite: "Voir les semaines suivantes",
     toutLeMois: "Tout le mois", parSemaine: "Par semaine", semainePrecedente: "Semaine précédente", semaineSuivante: "Semaine suivante",
@@ -75,7 +79,10 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     inscriptionObligatoire: "Inschrijving verplicht", inscriptionSouhaitee: "Inschrijving gewenst (niet verplicht)", inscriptionAvant: (d) => `Inschrijven vóór ${d}`, places: (n) => `${n} plaatsen`,
     inscriptionEnLigne: "Online inschrijven", inscriptionEnLigneAvant: (d) => `Online inschrijven vóór ${d}`, sInscrireEnLigne: "Online inschrijven", autrePossibilite: "Andere mogelijkheid:",
     prochaine: (d) => `Volgende: ${d}`, pasDeSeance: (d) => `Geen sessie op ${d}`, changementLe: (d) => `Wijziging op ${d}`,
-    animePar: "Begeleid door", avec: (x) => `Met ${x}`, complet: "Volzet", completAttente: "Volzet · wachtlijst",
+    animePar: "Begeleid door", proposePar: "Aangeboden door",
+    poleTitre: "Onze groepsactiviteiten", poleIntro: "Naast de individuele sessies begeleidt het team ook groepsactiviteiten.",
+    poleVoir: "Bekijk de activiteit", poleTout: "Volledige activiteitenplanning", poleProchaine: "Volgende sessie",
+    avec: (x) => `Met ${x}`, complet: "Volzet", completAttente: "Volzet · wachtlijst",
     restantes: (n, total) => `Nog ${n} ${n > 1 ? "plaatsen" : "plaats"} vrij${total ? ` van de ${total}` : ""}`,
     derniere: (d) => `Laatste sessie: ${d}`, agendaVide: "Geen activiteiten gepland voor deze weken.", voirSuite: "Volgende weken bekijken",
     toutLeMois: "Hele maand", parSemaine: "Per week", semainePrecedente: "Vorige week", semaineSuivante: "Volgende week",
@@ -104,7 +111,10 @@ export const textesPlanning: Record<Locale, TextesPlanning> = {
     inscriptionObligatoire: "Registration required", inscriptionSouhaitee: "Registration recommended (not required)", inscriptionAvant: (d) => `Register by ${d}`, places: (n) => `${n} places`,
     inscriptionEnLigne: "Online registration", inscriptionEnLigneAvant: (d) => `Online registration by ${d}`, sInscrireEnLigne: "Register online", autrePossibilite: "Other option:",
     prochaine: (d) => `Next: ${d}`, pasDeSeance: (d) => `No session on ${d}`, changementLe: (d) => `Change on ${d}`,
-    animePar: "Led by", avec: (x) => `With ${x}`, complet: "Full", completAttente: "Full · waiting list",
+    animePar: "Led by", proposePar: "Offered by",
+    poleTitre: "Our group activities", poleIntro: "Alongside individual sessions, the team also runs group activities.",
+    poleVoir: "See the activity", poleTout: "Full activities calendar", poleProchaine: "Next session",
+    avec: (x) => `With ${x}`, complet: "Full", completAttente: "Full · waiting list",
     restantes: (n, total) => `${n} place${n > 1 ? "s" : ""} left${total ? ` out of ${total}` : ""}`,
     derniere: (d) => `Last session: ${d}`, agendaVide: "No activities planned for these weeks.", voirSuite: "See the following weeks",
     toutLeMois: "Whole month", parSemaine: "By week", semainePrecedente: "Previous week", semaineSuivante: "Next week",

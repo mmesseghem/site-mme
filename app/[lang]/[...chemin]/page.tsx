@@ -12,6 +12,8 @@ import { getTextesFormulaire } from "@/content/formulaires";
 import { getDictionnaire, type Dictionnaire } from "@/content/dictionnaires";
 import { pagesContenu } from "@/content/pages";
 import { remplirBlocsEquipe } from "@/lib/equipe-public";
+import { planningPublie } from "@/lib/planning-public";
+import ActivitesDuPole from "@/components/planning/ActivitesDuPole";
 import { hasLocale, href, locales, type Locale } from "@/lib/i18n";
 import {
   actions,
@@ -72,6 +74,10 @@ export default async function PageProvisoire({ params }: PageProps<"/[lang]/[...
   const brut = pagesContenu[chemin.join("/")]?.[page.lang];
   // Les portraits des pages de l'équipe viennent des fiches (Supabase) : photo seulement avec l'accord de la personne.
   const contenu = brut && { ...brut, blocs: await remplirBlocsEquipe(brut.blocs, page.lang) };
+  // Pages de pôle : les activités collectives cochées pour ce pôle dans le planning (« Pôles concernés », 0017).
+  const pole = chemin.length === 2 && chemin[0] === "equipe" ? (chemin[1] as PoleSlug) : null;
+  const planning = pole ? await planningPublie() : null;
+  const activitesPole = planning ? planning.activites.filter((a) => a.poles.includes(pole!)) : [];
 
   return (
     <>
@@ -93,6 +99,7 @@ export default async function PageProvisoire({ params }: PageProps<"/[lang]/[...
       {contenu ? (
         <section className="wrap section">
           <Contenu blocs={contenu.blocs} lang={page.lang} />
+          {activitesPole.length > 0 && <ActivitesDuPole activites={activitesPole} categories={planning!.categories} lang={page.lang} />}
           {chemin.join("/") === "pratique/demande-medicaments" && (
             <FormulaireMedicaments t={getTextesFormulaire(page.lang)} lang={page.lang} />
           )}

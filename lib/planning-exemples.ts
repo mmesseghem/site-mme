@@ -12,7 +12,7 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
     { id: "00000000-0000-4000-8000-000000000002", nom: t("Ateliers et rencontres", "Workshops en ontmoetingen", "Workshops and meetings"), couleur: "bordeaux", icone: "discussion", ordre: 2, masquee: false },
     { id: "00000000-0000-4000-8000-000000000003", nom: t("Parents-enfants", "Ouders en kinderen", "Parents and children"), couleur: "gris", icone: "enfants", ordre: 3, masquee: false },
   ];
-  const base = { blocs: [], lieu_langues: {} as Activite["lieu_langues"], public_vise: vide, publics: [] as Activite["publics"], gratuit: true, prix: null, pauses: [], exceptions: [], premiere_date: null, derniere_date: null, vitrine: true, publiee: true,
+  const base = { blocs: [], lieu_langues: {} as Activite["lieu_langues"], public_vise: vide, publics: [] as Activite["publics"], poles: [] as Activite["poles"], gratuit: true, prix: null, pauses: [], exceptions: [], premiere_date: null, derniere_date: null, vitrine: true, publiee: true,
     temps_fort: false, annonce_des: null, inscription_requise: false, inscription_souhaitee: false, intention_venue: false, infos_inscription: vide, inscription_avant: null, places: null, places_restantes: null, anime_par: vide,
     inscription_en_ligne: false, inscription_mode: "cycle" as const, liste_attente: false, inscriptions_fermees: false, compte_inscriptions: {} };
   const texte = (fr: string, nl: string, en: string) => [{ id: "b1", type: "texte" as const, textes: t(fr, nl, en) }];
@@ -35,6 +35,7 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
       blocs: texte("Texte d'exemple.", "Voorbeeldtekst.", "Example text."),
       lieu_type: "ailleurs", lieu: "Départ devant la maison médicale", lieu_langues: { nl: "Vertrek voor het wijkgezondheidscentrum", en: "Departure in front of the health centre" }, heure_debut: "14:00", heure_fin: "15:30",
       repetition: { premier: "2026-11-04", frequence: "semaine", intervalle: 2, jours: [2], mensuel: "rang", fin: { type: "nombre", n: 14 } },
+      poles: ["kinesitherapie", "actrices-en-sante"],
     },
     {
       ...base, id: "00000000-0000-4000-9000-000000000003", categorie_id: categories[1].id,
@@ -51,6 +52,7 @@ export function exemplesPlanning(): { activites: Activite[]; categories: Categor
       blocs: texte("Texte d'exemple.", "Voorbeeldtekst.", "Example text."),
       lieu_type: "mme", lieu: null, lieu_langues: {}, heure_debut: "19:00", heure_fin: "20:30",
       repetition: { premier: "2027-01-14", frequence: "une", intervalle: 1, jours: [3], mensuel: "rang", fin: { type: "nombre", n: 1 } },
+      poles: ["medecine-generale", "kinesitherapie"],
       temps_fort: true, annonce_des: "2026-11-15", inscription_requise: true, places: 30, places_restantes: 4, inscription_avant: "2027-01-08",
       anime_par: t("Dr Exemple, médecin généraliste (exemple)", "Dr Voorbeeld, huisarts (voorbeeld)", "Dr Example, GP (example)"),
       infos_inscription: t("À l'accueil (exemple).", "Aan het onthaal (voorbeeld).", "At reception (example)."),

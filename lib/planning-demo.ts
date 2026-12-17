@@ -53,7 +53,7 @@ export function activiteDemo(aujourdhui: string): Activite {
     inscription_en_ligne: true, inscription_mode: "seance", liste_attente: true, inscriptions_fermees: false,
     compte_inscriptions: {},
     anime_par: t("L'équipe (exemple)", "Het team (voorbeeld)", "The team (example)"),
-    publiee: true,
+    poles: [], publiee: true,
   };
   const dates = seances(a).map((s) => s.dateOrigine);
   a.derniere_date = dates[dates.length - 1] ?? null;
