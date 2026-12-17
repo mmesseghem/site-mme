@@ -3,7 +3,7 @@
 // - S'affiche pendant sa période, sur les pages choisies, une seule fois par visiteur : le navigateur retient
 //   « déjà vu » (une simple préférence, aucune donnée personnelle ; voir la politique de confidentialité).
 //   Après une modification importante, l'équipe peut la « remontrer à tout le monde » (nouvelle version).
-// - Jamais pendant la visite guidée, jamais sur le formulaire de médicaments, une seule annonce à la fois.
+// - Jamais pendant la visite guidée (ni après, si elle propose la visite), jamais sur le formulaire de médicaments, une seule annonce à la fois.
 // - Option « festif » : confettis et serpentins. Bouton principal : visite guidée, activité, lien, ou aucun.
 // - Se ferme avec la croix, « Fermer », la touche Échap ou un clic à côté.
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -41,6 +41,11 @@ export default function PopupAnnonce({ popups, lang, t }: { popups: PopupPublic[
   const navigateur = useSyncExternalStore(abonner, () => true, () => false);
   const chemin = usePathname();
   const enVisite = useSearchParams().has("visite");
+  // Pendant la visite guidée, les annonces qui la proposent sont notées « déjà vues » : elles ne s'ouvrent pas
+  // à la fin de la visite (la personne vient de la faire).
+  useEffect(() => {
+    if (enVisite) popups.filter((p) => p.bouton === "visite").forEach(noterVu);
+  }, [enVisite, popups]);
   if (!navigateur || enVisite || !popups.length) return null;
   return <Choix key={chemin} popups={popups} lang={lang} t={t} chemin={chemin} />;
 }
