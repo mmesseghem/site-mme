@@ -1,3 +1,4 @@
+import Aide from "@/components/admin/Aide";
 import { Suspense } from "react";
 import Link from "next/link";
 import { exigerSession } from "@/lib/admin/session";
@@ -33,7 +34,7 @@ async function Contenu() {
   const tries = [...(data ?? [])].sort((a, b) => ordreEtat.indexOf(etatBandeau(a, maintenant)) - ordreEtat.indexOf(etatBandeau(b, maintenant)));
   return (
     <>
-      <h1>Annonces</h1>
+      <h1>Annonces <Aide cle="annonces" /></h1>
       <p className="admin-aide">
         Un petit article qui s&apos;ouvre au-dessus du site pour annoncer quelque chose : lancement, campagne de santé,
         événement, recrutement, changement pratique… Il s&apos;ouvre pendant la période choisie, sur les pages choisies,

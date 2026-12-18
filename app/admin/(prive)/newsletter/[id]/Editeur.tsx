@@ -1,5 +1,6 @@
 "use client";
 // Éditeur de newsletter : des blocs simples, toujours mis en page aux couleurs de la MME.
+import Aide from "@/components/admin/Aide";
 import { useEffect, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import { langues, languesManquantes, libellesBlocs, photosManquantes, nouveauBloc, type Bloc, type Numero, type Textes, type TypeBloc } from "@/lib/newsletter";
@@ -93,6 +94,8 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
             <input value={titre[langue]} maxLength={200} disabled={lectureSeule}
               onChange={(e) => changer(() => setTitre((t) => ({ ...t, [langue]: e.target.value })))} />
           </label>
+          {langue !== "fr" && !lectureSeule && <Aide cle="nl-traduction" />}
+          <div className="admin-surtitre">CONTENU DU NUMÉRO <Aide cle="nl-blocs" /></div>
           {blocs.map((b, i) => (
             <div key={b.id} style={{ border: "1px solid var(--bordure)", borderRadius: 12, padding: 12, background: "var(--blanc)", display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", justifyContent: "space-between" }}>
@@ -140,6 +143,7 @@ export default function Editeur({ numero, lectureSeule }: { numero: Numero; lect
                     style={manquantes.length || aRelire.length || sansPhoto ? { background: "#b9aeac" } : undefined}>
                     Publier sur le site
                   </button>
+                  <Aide cle="nl-publier" />
                   <span className="admin-petit">
                     {sansPhoto ? "Bloqué : un bloc photo n'a pas encore sa photo."
                       : manquantes.length ? `Bloqué : à compléter en ${manquantes.map((l) => l.toUpperCase()).join(", ")} (textes ou descriptions des photos).`

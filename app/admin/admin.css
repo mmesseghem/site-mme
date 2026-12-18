@@ -137,3 +137,17 @@
 .ed-zone [data-couleur="orange"] { color: #A33F00; }
 .ed-zone [data-couleur="brun"] { color: #7A4A1E; }
 .ed-zone [data-couleur="gris"] { color: #5E5F62; }
+
+/* Aide contextuelle « ? » (components/admin/Aide.tsx, content/aide-admin.ts, 18/12/2026).
+   La bulle s'ouvre dans le flux, sous le titre : elle ne cache jamais le champ expliqué. */
+.aide-admin { display: inline; }
+.aide-admin-bouton { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 8px; padding: 0;
+  border-radius: 50%; border: 1.5px solid var(--bordeaux); background: #fff; color: var(--bordeaux); font: 700 13px/1 var(--texte, inherit);
+  letter-spacing: 0; text-transform: none; vertical-align: middle; cursor: pointer; }
+.aide-admin-bouton:hover, .aide-admin-bouton[aria-expanded="true"] { background: var(--bordeaux); color: #fff; }
+.aide-admin-bouton:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+.aide-admin-bulle { display: flex; flex-direction: column; gap: 6px; max-width: 34rem; margin: 8px 0 4px; padding: 12px 14px;
+  border: 1px solid var(--bordure); border-left: 4px solid var(--bordeaux); border-radius: 0 12px 12px 0; background: #FBF9F8;
+  color: var(--encre, #2A1A1B); font: 400 14px/1.55 var(--texte, inherit); letter-spacing: 0; text-transform: none; text-align: left; white-space: normal; }
+.aide-admin-bulle strong { font-weight: 700; color: var(--bordeaux); }
+.aide-admin-bulle a { color: var(--bordeaux); font-weight: 600; }

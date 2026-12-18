@@ -1,5 +1,6 @@
 "use client";
 // Fiche de l'équipe : demander par e-mail le nom affiché et l'accord pour la photo (partie 2).
+import Aide from "@/components/admin/Aide";
 import { useState } from "react";
 import { demanderAccord } from "../../../equipe-accord-actions";
 
@@ -45,7 +46,7 @@ export default function AccordEmail({ ficheId, email, derniere }: { ficheId: str
 
   return (
     <section style={{ marginTop: 40, paddingTop: 24, borderTop: "1px solid var(--bordure)" }}>
-      <h2>Accord par e-mail</h2>
+      <h2>Accord par e-mail <Aide cle="equipe-accord" /></h2>
       <p className="admin-aide">
         La personne reçoit un lien personnel, valable sans limite de durée : elle choisit son nom affiché et accepte ou refuse la photo
         actuelle de la fiche. Sa réponse met la fiche à jour toute seule. Elle peut retirer son accord plus tard avec le même lien.

@@ -25,7 +25,7 @@ const menu = (lien: string) => `.admin-menu a[href="${lien}"]`;
 export const etapesVisiteAdmin: EtapeAdmin[] = [
   { page: "/admin", cibles: [], chapitre: "Bienvenue", textes: [
     "L'espace d'administration",
-    "C'est ici que l'équipe fait vivre le site, sans passer par un informaticien : newsletter, planning des activités, inscriptions, bandeau d'alerte et annonces. Petit tour des différentes parties.",
+    "C'est ici que l'équipe fait vivre le site, sans passer par un informaticien : newsletter, planning des activités, inscriptions, bandeau d'alerte et annonces. Petit tour des différentes parties. Partout, un petit « ? » ouvre une aide sur la fonction qu'il accompagne.",
   ] },
   { page: "/admin", cibles: [".admin-menu"], chapitre: "Accueil", textes: [
     "Le menu",
