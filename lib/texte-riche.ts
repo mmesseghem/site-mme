@@ -210,8 +210,25 @@ function fusionner(ms: Morceau[]): Morceau[] {
 }
 export const morceauxFusionnes = fusionner;
 
-function enligne(ms: Morceau[], rendre: (m: Morceau) => string): string {
-  return fusionner(ms).map((m) => (m.texte === "\n" ? "<br>" : rendre(m))).join("");
+// Typographie : l'espace devant ! ? ; : » % et après « devient insécable, pour que le signe
+// ne parte jamais seul à la ligne (e-mail, téléphone, petit écran). Appliqué à l'affichage seulement :
+// le texte enregistré ne change pas.
+const PONCT = /[ \t]+(?=[!?;:»%])/g;
+export function insecables(s: string): string {
+  return s.replace(PONCT, "\u00a0").replace(/«[ \t]+/g, "«\u00a0");
+}
+/** Même chose pour une ligne en morceaux : gère aussi l'espace restée à la fin du morceau précédent (ex. « **Bravo** ! »). */
+export function morceauxInsecables(ms: Morceau[]): Morceau[] {
+  const r = fusionner(ms).map((m) => (m.texte === "\n" ? m : { ...m, texte: insecables(m.texte) }));
+  for (let i = 1; i < r.length; i++) {
+    const a = r[i - 1], b = r[i];
+    if (a.texte !== "\n" && /^[!?;:»%]/.test(b.texte)) a.texte = a.texte.replace(/[ \t]+$/, "\u00a0");
+  }
+  return r;
+}
+
+function enligne(ms: Morceau[], rendre: (m: Morceau) => string, typo = false): string {
+  return (typo ? morceauxInsecables(ms) : fusionner(ms)).map((m) => (m.texte === "\n" ? "<br>" : rendre(m))).join("");
 }
 
 /** Forme rangée dans la base : uniquement <p>, <ul>, <ol>, <li>, <br>, <strong>, <em>, <u> et <span data-…>. */
@@ -273,7 +290,7 @@ export function versHtmlEmail(s: string, o: { police: string; couleur: string; t
     const marge = i === blocs.length - 1 ? 0 : 12;
     // Ligne vide : petit espace en plus (6 px), pas une ligne entière.
     if (b.type === "p" && !b.morceaux.some((m) => m.texte.trim())) return `<div style="height:6px;line-height:6px;font-size:6px;">&nbsp;</div>`;
-    if (b.type === "p") return `<p style="margin:0 0 ${marge}px 0;${base}">${enligne(b.morceaux, rendre)}</p>`;
-    return `<${b.type} style="margin:0 0 ${marge}px 0;padding:0 0 0 24px;${base}">${b.items.map((it) => `<li style="margin:0 0 4px 0;">${enligne(it, rendre)}</li>`).join("")}</${b.type}>`;
+    if (b.type === "p") return `<p style="margin:0 0 ${marge}px 0;${base}">${enligne(b.morceaux, rendre, true)}</p>`;
+    return `<${b.type} style="margin:0 0 ${marge}px 0;padding:0 0 0 24px;${base}">${b.items.map((it) => `<li style="margin:0 0 4px 0;">${enligne(it, rendre, true)}</li>`).join("")}</${b.type}>`;
   }).join("");
 }

@@ -2,12 +2,12 @@
 // ou texte mis en forme (gras, italique, souligné, listes, tailles, couleurs).
 // Les éléments sont construits un par un à partir de `analyser` : aucun HTML n'est inséré tel quel.
 import type { ReactNode } from "react";
-import { analyser, COULEURS, estRiche, morceauxFusionnes, type Morceau } from "@/lib/texte-riche";
+import { analyser, COULEURS, estRiche, insecables, morceauxInsecables, type Morceau } from "@/lib/texte-riche";
 
 function Enligne({ morceaux, sansCouleur }: { morceaux: Morceau[]; sansCouleur?: boolean }) {
   return (
     <>
-      {morceauxFusionnes(morceaux).map((m, i) => {
+      {morceauxInsecables(morceaux).map((m, i) => {
         if (m.texte === "\n") return <br key={i} />;
         let x: ReactNode = m.texte;
         if (m.f.s) x = <u>{x}</u>;
@@ -23,7 +23,7 @@ function Enligne({ morceaux, sansCouleur }: { morceaux: Morceau[]; sansCouleur?:
 
 /** `encadre` : texte blanc sur fond bordeaux, donc sans couleurs (elles ne seraient pas lisibles). */
 export default function TexteBloc({ valeur, encadre }: { valeur: string; encadre?: boolean }) {
-  if (!estRiche(valeur)) return <p className={encadre ? undefined : "numero-texte"}>{valeur}</p>;
+  if (!estRiche(valeur)) return <p className={encadre ? undefined : "numero-texte"}>{insecables(valeur)}</p>;
   return (
     <div className={`texte-riche${encadre ? " texte-riche-encadre" : " numero-texte"}`}>
       {analyser(valeur).map((b, i) =>
