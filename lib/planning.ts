@@ -4,6 +4,7 @@
 // Les dates sont des chaînes « AAAA-MM-JJ » (heure de Bruxelles implicite) et les heures des chaînes « HH:MM ».
 // On calcule en UTC pur pour éviter les décalages d'heure d'été.
 import type { Locale } from "@/lib/i18n";
+import { equipe, type PoleSlug } from "@/lib/site";
 import { libellesBlocs, texteFacultatif, type Bloc, type Textes } from "@/lib/newsletter";
 
 export type Couleur = "bordeaux" | "vert" | "gris" | "bleu" | "turquoise" | "jaune" | "orange" | "rose" | "violet" | "brun";
@@ -75,6 +76,8 @@ export type Activite = {
   inscriptions_fermees: boolean;          // fermées à la main
   compte_inscriptions: Record<string, { inscrits: number; attente: number }>; // « cycle » ou date de séance ; tenu par la base
   anime_par: Textes;               // « Marie, kinésithérapeute » (facultatif)
+  /** Pôles concernés (0017, 17/12/2026) : l'activité apparaît sur la page de ces pôles ; rien = aucune page de pôle. */
+  poles: PoleSlug[];
   publiee: boolean;
   modifiee_le?: string;
 };
@@ -351,6 +354,11 @@ export const couleurs: Record<Couleur, { nom: string; fond: string; texte: strin
 };
 
 /** Remet une ligne de la base dans la forme attendue (heures « HH:MM », champs JSON toujours présents). */
+/** Garde seulement des pôles connus, dans l'ordre du menu « L'équipe » (sans doublon). */
+export function nettoyerPoles(x: unknown): PoleSlug[] {
+  return Array.isArray(x) ? equipe.filter((p) => x.includes(p)) : [];
+}
+
 export function lireActivite(x: Activite): Activite {
   const vide = { fr: "", nl: "", en: "" };
   return {
@@ -358,6 +366,7 @@ export function lireActivite(x: Activite): Activite {
     titre: { ...vide, ...x.titre }, description: { ...vide, ...x.description }, public_vise: { ...vide, ...x.public_vise },
     blocs: Array.isArray(x.blocs) ? x.blocs : [],
     publics: Array.isArray(x.publics) ? publicsCibles.filter((p) => x.publics.includes(p)) : [],
+    poles: nettoyerPoles(x.poles),
     heure_debut: (x.heure_debut ?? "10:00").slice(0, 5),
     heure_fin: x.heure_fin ? x.heure_fin.slice(0, 5) : null,
     repetition: estDate(x.repetition?.premier) ? { ...regleParDefaut(x.repetition.premier), ...x.repetition } : regleParDefaut(x.premiere_date ?? "2026-01-01"),

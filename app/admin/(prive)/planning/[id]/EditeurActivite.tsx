@@ -9,6 +9,8 @@ import {
   type Activite, type Categorie, type Exception, type Repetition,
 } from "@/lib/planning";
 import { textesPlanning } from "@/content/planning";
+import { getDictionnaire } from "@/content/dictionnaires";
+import { equipe as polesEquipe } from "@/lib/site";
 import FicheActivite from "@/components/planning/FicheActivite";
 import ChampTexteBloc from "@/components/admin/ChampTexteBloc";
 import BlocPhotos from "../../newsletter/[id]/BlocPhotos";
@@ -210,6 +212,24 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                 <label style={{ flex: "2 1 260px" }}>Animé par ({langue.toUpperCase()})
                   <input value={a.anime_par[langue]} maxLength={150} placeholder="Marie, kinésithérapeute" disabled={fermer} onChange={(e) => texte("anime_par", e.target.value)} />
                 </label>
+              </Facultatif>
+            </div>
+            {/* Pôles concernés (0017, 17/12/2026) : l'activité apparaît en bas de la page de ces pôles, et la fiche
+                de l'activité affiche « Proposé par » avec un lien vers chaque pôle. Rien de coché = planning seulement. */}
+            <div style={ligne}>
+              <Facultatif libelle="Pôles concernés (page du pôle)" rempli={a.poles.length > 0}>
+                <fieldset style={{ flex: "1 1 100%", border: 0, padding: 0, margin: 0 }}>
+                  <legend style={{ padding: 0 }}>Pôles concernés <span style={{ fontWeight: 400, color: "#5E5F62" }}>(l&apos;activité s&apos;affiche aussi sur la page de ces pôles)</span></legend>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 6 }}>
+                    {polesEquipe.map((p) => (
+                      <label key={p} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 400 }}>
+                        <input type="checkbox" checked={a.poles.includes(p)} disabled={fermer}
+                          onChange={(e) => changer({ poles: polesEquipe.filter((x) => (x === p ? e.target.checked : a.poles.includes(x))) })} />
+                        {getDictionnaire("fr").poles[p]}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
               </Facultatif>
             </div>
             <fieldset style={{ border: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>

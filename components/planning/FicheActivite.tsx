@@ -1,5 +1,7 @@
 // Fiche d'une activité : sert à la fois pour l'aperçu de l'éditeur et pour la page publique de l'activité.
-import type { Locale } from "@/lib/i18n";
+import Link from "next/link";
+import { href, type Locale } from "@/lib/i18n";
+import { getDictionnaire } from "@/content/dictionnaires";
 import { textesPlanning } from "@/content/planning";
 import IconePlanning from "@/components/IconesPlanning";
 import TexteBloc from "@/components/TexteRiche";
@@ -118,6 +120,11 @@ export default function FicheActivite({ a, categorie, lang, toutesSeances, aujou
             <div><dt><IconePlanning nom={a.lieu_type === "mme" ? "maison" : "dehors"} /> {t.ou}</dt>
               <dd>{a.lieu_type === "mme" ? <>{t.aLaMme}<br />Rue Esseghem 24, 1090 Jette{a.lieu ? <><br />{lieuEn(a, lang)}</> : null}</> : lieuEn(a, lang)}</dd></div>
             {a.anime_par[lang] && <div><dt><IconePlanning nom="discussion" /> {t.animePar}</dt><dd>{a.anime_par[lang]}</dd></div>}
+            {/* Pôles concernés (0017) : lien vers la page de chaque pôle. */}
+            {a.poles.length > 0 && (
+              <div><dt><IconePlanning nom="groupe" /> {t.proposePar}</dt>
+                <dd>{a.poles.map((p, i) => <span key={p}>{i > 0 ? ", " : ""}<Link href={href(lang, `/equipe/${p}`)}>{getDictionnaire(lang).poles[p]}</Link></span>)}</dd></div>
+            )}
             {(a.publics.length > 0 || a.public_vise[lang]) && (
               <div><dt><IconePlanning nom="public" /> {t.pourQui}</dt>
                 <dd>{a.publics.map((p) => t.publics[p]).join(" · ")}{a.publics.length > 0 && a.public_vise[lang] ? <br /> : null}{a.public_vise[lang]}</dd></div>

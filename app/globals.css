@@ -2323,3 +2323,11 @@ img {
   color: var(--bordeaux); scroll-margin-top: 110px;
 }
 .contenu h2.contenu-partie:first-of-type { margin-top: 24px; }
+
+/* Pages de pôle : « Nos activités collectives » (activités du planning liées au pôle, 17/12/2026). */
+.pole-activites { max-width: 46rem; clear: both; margin-top: 48px; padding-top: 32px; border-top: 1.5px solid var(--bordure); }
+.pole-activites h2 { margin: 0 0 10px; font-size: 28px; }
+.pole-activites > p { margin: 0 0 18px; }
+.pole-activites .pl-petit a { font-weight: 600; }
+.pole-activites-tout { margin-top: 18px !important; font-weight: 600; }
+@media (max-width: 640px) { .pole-activites h2 { font-size: 24px; } }
