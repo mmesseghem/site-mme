@@ -1,6 +1,7 @@
 "use client";
 // Éditeur d'une activité du planning : contenu en blocs (comme la newsletter), infos pratiques,
 // règle de répétition avec la liste des séances (annuler, déplacer), pauses, publication.
+import Aide from "@/components/admin/Aide";
 import { useMemo, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import { libellesBlocs, photosManquantes, nouveauBloc, type Bloc, type Textes, type TypeBloc } from "@/lib/newsletter";
@@ -105,6 +106,37 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
   const montrees = toutVoir ? liste : liste.slice(0, 8);
   const fermer = lectureSeule;
 
+  // « Organisé par » (+ e-mail) : avec l'inscription en ligne ET, depuis le 18/12/2026, avec « Je compte venir ».
+  const choixOrganisateur = (
+                <label>Organisé par
+                  {/* « c:… » = un compte de l'espace d'administration ; « f:… » = un membre de l'équipe (sa fiche). */}
+                  <select value={organisation.organisateur_id ? `c:${organisation.organisateur_id}` : organisation.organisateur_fiche ? `f:${organisation.organisateur_fiche}` : ""} disabled={fermer}
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      changerOrganisation({ ...organisation,
+                        organisateur_id: v.startsWith("c:") ? v.slice(2) : null,
+                        organisateur_fiche: v.startsWith("f:") ? v.slice(2) : null });
+                    }}>
+                    <option value="">— personne —</option>
+                    <optgroup label="Comptes de l'espace d'administration">
+                      {equipe.map((p) => <option key={p.id} value={`c:${p.id}`}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
+                    </optgroup>
+                    {fiches.length > 0 && (
+                      <optgroup label="Autres membres de l'équipe">
+                        {fiches.map((f) => <option key={f.id} value={`f:${f.id}`}>{f.nom}{f.email ? "" : " (pas d'e-mail dans sa fiche)"}</option>)}
+                      </optgroup>
+                    )}
+                  </select>
+                </label>
+  );
+  const caseNotifier = (quand: string) => (organisation.organisateur_id || organisation.organisateur_fiche) ? (
+    <label style={enLigne}>
+      <input type="checkbox" checked={organisation.notifier} disabled={fermer}
+        onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
+      Prévenir l&apos;organisateur·rice par e-mail {quand}
+    </label>
+  ) : null;
+
   return (
     <>
       <h1>{a.titre.fr || "Nouvelle activité"} · {publiee ? "publiée" : "brouillon"}</h1>
@@ -115,7 +147,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
 
           {/* ---------- Textes ---------- */}
           <section style={carte} aria-labelledby="t-textes">
-            <h2 id="t-textes" className="admin-surtitre">TEXTES</h2>
+            <h2 id="t-textes" className="admin-surtitre">TEXTES <Aide cle="pl-textes" /></h2>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {langues.map((l) => (
                 <button key={l} type="button" onClick={() => setLangue(l)} className="admin-bouton-contour" style={langue === l ? actif : undefined}>
@@ -180,7 +212,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
 
           {/* ---------- Infos pratiques ---------- */}
           <section style={carte} aria-labelledby="t-infos">
-            <h2 id="t-infos" className="admin-surtitre">INFOS PRATIQUES</h2>
+            <h2 id="t-infos" className="admin-surtitre">INFOS PRATIQUES <Aide cle="pl-infos" /></h2>
             <div style={ligne}>
               <label style={{ flex: "1 1 200px" }}>Catégorie
                 <select value={a.categorie_id ?? ""} disabled={fermer} onChange={(e) => changer({ categorie_id: e.target.value || null })}>
@@ -219,7 +251,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
             <div style={ligne}>
               <Facultatif libelle="Pôles concernés (page du pôle)" rempli={a.poles.length > 0}>
                 <fieldset style={{ flex: "1 1 100%", border: 0, padding: 0, margin: 0 }}>
-                  <legend style={{ padding: 0 }}>Pôles concernés <span style={{ fontWeight: 400, color: "#5E5F62" }}>(l&apos;activité s&apos;affiche aussi sur la page de ces pôles)</span></legend>
+                  <legend style={{ padding: 0 }}>Pôles concernés <Aide cle="pl-poles" /> <span style={{ fontWeight: 400, color: "#5E5F62" }}>(l&apos;activité s&apos;affiche aussi sur la page de ces pôles)</span></legend>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 6 }}>
                     {polesEquipe.map((p) => (
                       <label key={p} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 400 }}>
@@ -261,7 +293,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
 
           {/* ---------- Répétition ---------- */}
           <section style={carte} aria-labelledby="t-repet" data-visite="pl-repetition">
-            <h2 id="t-repet" className="admin-surtitre">DATES ET RÉPÉTITION</h2>
+            <h2 id="t-repet" className="admin-surtitre">DATES ET RÉPÉTITION <Aide cle="pl-repetition" /></h2>
             <div style={ligne}>
               <label>Premier jour
                 <input type="date" value={r.premier} disabled={fermer} onChange={(e) => e.target.value && regle({ premier: e.target.value, jours: r.frequence === "semaine" ? r.jours : [jourSemaine(e.target.value)] })} />
@@ -422,7 +454,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
 
           {/* ---------- Mise en avant et inscription ---------- */}
           <section style={carte} aria-labelledby="t-avant" data-visite="pl-inscription">
-            <h2 id="t-avant" className="admin-surtitre">MISE EN AVANT ET INSCRIPTION</h2>
+            <h2 id="t-avant" className="admin-surtitre">MISE EN AVANT ET INSCRIPTION <Aide cle="pl-temps-fort" /></h2>
             <label style={enLigne}>
               <input type="checkbox" checked={a.temps_fort} disabled={fermer} onChange={(e) => changer({ temps_fort: e.target.checked })} />
               <span><strong>Temps fort</strong> : activité exceptionnelle, mise en avant dans « À ne pas manquer » et sur l&apos;accueil</span>
@@ -443,6 +475,7 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
               <input type="checkbox" checked={a.inscription_requise} disabled={fermer} onChange={(e) => changer({ inscription_requise: e.target.checked })} />
               <strong>Sur inscription</strong>
             </label>
+            <Aide cle="pl-inscription" />
             {a.inscription_requise && (
               <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingLeft: 26 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
@@ -486,39 +519,15 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                           </select>
                         </label>
                       )}
-                      <label>Organisé par
-                        {/* « c:… » = un compte de l'espace d'administration ; « f:… » = un membre de l'équipe (sa fiche). */}
-                        <select value={organisation.organisateur_id ? `c:${organisation.organisateur_id}` : organisation.organisateur_fiche ? `f:${organisation.organisateur_fiche}` : ""} disabled={fermer}
-                          onChange={(e) => {
-                            const v = e.target.value;
-                            changerOrganisation({ ...organisation,
-                              organisateur_id: v.startsWith("c:") ? v.slice(2) : null,
-                              organisateur_fiche: v.startsWith("f:") ? v.slice(2) : null });
-                          }}>
-                          <option value="">— personne —</option>
-                          <optgroup label="Comptes de l'espace d'administration">
-                            {equipe.map((p) => <option key={p.id} value={`c:${p.id}`}>{p.nom}{p.id === moi ? " (moi)" : ""}</option>)}
-                          </optgroup>
-                          {fiches.length > 0 && (
-                            <optgroup label="Autres membres de l'équipe">
-                              {fiches.map((f) => <option key={f.id} value={`f:${f.id}`}>{f.nom}{f.email ? "" : " (pas d'e-mail dans sa fiche)"}</option>)}
-                            </optgroup>
-                          )}
-                        </select>
-                      </label>
+                      {choixOrganisateur}
+                      <Aide cle="pl-organise" />
                     </div>
                     {messageOrg && <span className="admin-petit" role="status">{messageOrg}</span>}
                     <label style={enLigne}>
                       <input type="checkbox" checked={a.liste_attente} disabled={fermer} onChange={(e) => changer({ liste_attente: e.target.checked })} />
                       Liste d&apos;attente quand c&apos;est complet
                     </label>
-                    {(organisation.organisateur_id || organisation.organisateur_fiche) && (
-                      <label style={enLigne}>
-                        <input type="checkbox" checked={organisation.notifier} disabled={fermer}
-                          onChange={(e) => changerOrganisation({ ...organisation, notifier: e.target.checked })} />
-                        Prévenir l&apos;organisateur·rice par e-mail à chaque changement
-                      </label>
-                    )}
+                    {caseNotifier("à chaque changement")}
                     <div style={{ ...ligne, alignItems: "center" }}>
                       <Facultatif libelle="Date limite" rempli={Boolean(a.inscription_avant)}>
                         <label>Date limite
@@ -580,6 +589,19 @@ export default function EditeurActivite({ activite, categories, lectureSeule, eq
                 <input type="checkbox" checked={a.intention_venue} disabled={fermer} onChange={(e) => changer({ intention_venue: e.target.checked })} />
                 <span><strong>« Je compte venir »</strong> : sur la page de l&apos;activité, le public peut signaler qu&apos;il compte venir à une séance, sans obligation (prénom et, s&apos;il le veut, un contact). Effacé 30 jours après la séance.</span>
               </label>
+            )}
+            {!(a.inscription_requise && a.inscription_en_ligne) && (
+              <Aide cle="pl-je-compte-venir" />
+            )}
+            {a.intention_venue && !(a.inscription_requise && a.inscription_en_ligne) && (
+              <>
+                <div style={{ ...ligne, alignItems: "center" }}>
+                  {choixOrganisateur}
+                  <Aide cle="pl-organise" />
+                </div>
+                {messageOrg && <span className="admin-petit" role="status">{messageOrg}</span>}
+                {caseNotifier("à chaque signalement (avec le total pour la séance)")}
+              </>
             )}
             {intentions.length > 0 && (
               <details>

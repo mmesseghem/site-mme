@@ -1,6 +1,7 @@
 "use client";
 // Envoi de la newsletter par e-mail : d'abord un test dans sa propre boîte, puis l'envoi à une liste Mailjet,
 // avec une confirmation qui rappelle le nombre exact de destinataires.
+import Aide from "@/components/admin/Aide";
 import { useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Liste } from "@/lib/mailjet-campagnes";
@@ -31,7 +32,7 @@ export default function EnvoiEmail({ id, publie, modifie, langueDepart }: { id: 
 
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 10, padding: 18, border: "1px solid var(--bordure)", borderRadius: 16, background: "var(--blanc)" }}>
-      <h2 style={{ margin: 0, fontFamily: "var(--titres)", fontSize: 18 }}>Envoi par e-mail</h2>
+      <h2 style={{ margin: 0, fontFamily: "var(--titres)", fontSize: 18 }}>Envoi par e-mail <Aide cle="nl-envoi" /></h2>
       <label className="admin-petit" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         Langue de l&apos;e-mail
         <select value={langue} onChange={(e) => { setLangue(e.target.value as Locale); setAConfirmer(false); setMessage({}); }}>

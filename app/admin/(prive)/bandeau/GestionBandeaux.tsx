@@ -1,6 +1,7 @@
 "use client";
 // Bandeau d'alerte : liste (affiché maintenant / programmé / brouillon / terminé) et éditeur.
 // Éditeur épuré : message, couleur, période ; le lien est replié derrière « + Ajouter un lien ».
+import Aide from "@/components/admin/Aide";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -199,7 +200,7 @@ function Editeur({ initial, onFini, onAnnuler }: { initial: Bandeau; onFini: (r:
 
       {fermetureOuverte ? (
         <fieldset data-visite="bandeau-fermeture" style={{ border: "1px solid var(--bordure)", borderRadius: 12, padding: 14, display: "flex", flexDirection: "column", gap: 10, margin: 0 }}>
-          <legend style={{ fontWeight: 600, padding: "0 6px" }}>Fermetures de la maison médicale</legend>
+          <legend style={{ fontWeight: 600, padding: "0 6px" }}>Fermetures de la maison médicale <Aide cle="bandeau-fermetures" /></legend>
           <span className="admin-petit">Le site se met à jour tout seul : ces jours-là, le cadre « Ouvert / Fermé » de la page d&apos;accueil affiche la fermeture et la prochaine ouverture. Le bandeau doit être publié et rester affiché jusqu&apos;au soir du dernier jour fermé.</span>
           {fermetures.map((p, n) => (
             <div key={n} style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end" }}>

@@ -17,7 +17,7 @@ export default function FormulaireConnexion() {
         {etat.message && <p className="admin-message" role="status">{etat.message}</p>}
         <label>
           Adresse e-mail
-          <input type="email" name="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input type="email" name="email" required autoComplete="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
         <button type="submit" className="admin-bouton" disabled={enCours}>
           {enCours ? "Envoi…" : etat.message ? "Renvoyer un e-mail" : "Recevoir l'e-mail de connexion"}
@@ -29,7 +29,7 @@ export default function FormulaireConnexion() {
           {etatCode.erreur && <p className="admin-erreur" role="alert">{etatCode.erreur}</p>}
           <label>
             Code reçu par e-mail
-            <input name="token" inputMode="numeric" autoComplete="one-time-code" required maxLength={12} />
+            <input name="token" inputMode="numeric" autoComplete="one-time-code" required maxLength={12} autoFocus />
           </label>
           <button type="submit" className="admin-bouton" disabled={verif}>
             {verif ? "Vérification…" : "Valider le code"}

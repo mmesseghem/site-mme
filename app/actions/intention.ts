@@ -78,9 +78,15 @@ export async function signalerVenue(_p: EtatIntention, form: FormData): Promise<
     console.error("Je compte venir : échec de l'enregistrement");
     return { statut: "refus", raison: "erreur", valeurs };
   }
-  await notifierOrganisateur(a.id, `Je compte venir – ${a.titre.fr}`, [
+  // Total pour cette séance, nouvelle venue comprise (18/12/2026) : rappelé dans l'e-mail à l'organisateur·rice.
+  const { count } = await base.from("intentions_venue").select("id", { count: "exact", head: true })
+    .eq("activite_id", a.id).eq("seance", s.dateOrigine);
+  const total = count ?? 1;
+  await notifierOrganisateur(a.id, `Je compte venir – ${a.titre.fr} : ${total} pour cette séance`, [
     `${a.titre.fr} – ${decrireQuand(a, s.dateOrigine, "fr")}`,
     `${valeurs.prenom} compte venir (signalé sur le site, sans obligation).`,
+    `Total pour cette séance : ${total} personne${total > 1 ? "s" : ""}. Le détail (prénoms et contacts) est dans l'espace d'administration, dans l'activité.`,
   ]);
   return { statut: "ok", quand: decrireQuand(a, s.dateOrigine, lang) };
 }
+
