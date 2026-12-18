@@ -3,6 +3,7 @@
 import { Fragment, Suspense } from "react";
 import { exigerSession } from "@/lib/admin/session";
 import { guide, MIS_A_JOUR, type BlocGuide } from "@/content/guide-admin";
+import AllerALaSection from "./AllerALaSection";
 
 export const metadata = { title: "Guide" };
 
@@ -42,6 +43,7 @@ async function Contenu() {
           {s.blocs.map((b, i) => <Bloc key={i} b={b} />)}
         </section>
       ))}
+      <AllerALaSection />
     </div>
   );
 }
