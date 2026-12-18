@@ -3,7 +3,8 @@
 // Textes : content/aide-admin.ts. S'ouvre au clic ou au toucher ; se ferme au second clic, avec Échap ou en cliquant ailleurs.
 // La bulle prend place sous le bouton, dans le flux de la page : elle ne cache jamais le champ qu'elle explique.
 import { useEffect, useId, useRef, useState } from "react";
-import { aides, LIEN_GUIDE, type CleAide } from "@/content/aide-admin";
+import { aides, type CleAide } from "@/content/aide-admin";
+import { guide } from "@/content/guide-admin";
 
 export default function Aide({ cle }: { cle: CleAide }) {
   const aide = aides[cle];
@@ -28,7 +29,8 @@ export default function Aide({ cle }: { cle: CleAide }) {
         <span id={id} className="aide-admin-bulle" role="note">
           <strong>{aide.titre}</strong>
           <span>{aide.texte}</span>
-          <a href={LIEN_GUIDE} target="_blank" rel="noopener noreferrer">Voir le guide : « {aide.section} » →</a>
+          {/* Nouvel onglet : on ne quitte pas l'éditeur (rien de ce qui est en cours n'est perdu). */}
+          <a href={`/admin/guide#${aide.section}`} target="_blank" rel="noopener">Voir le guide : « {guide.find((s) => s.id === aide.section)?.titre} » →</a>
         </span>
       )}
     </span>

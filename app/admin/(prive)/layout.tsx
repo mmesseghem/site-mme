@@ -52,6 +52,7 @@ async function Menu() {
       {admin && <Link href="/admin/medicaments">Demandes de médicaments</Link>}
       {admin && <Link href="/admin/comptes">Comptes</Link>}
       {admin && <Link href="/admin/journal">Journal</Link>}
+      <Link href="/admin/guide">Guide</Link>
     </nav>
   );
 }
