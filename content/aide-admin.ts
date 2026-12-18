@@ -63,12 +63,12 @@ export const aides = {
   },
   "pl-organise": {
     titre: "Organisé par",
-    texte: "N'importe quel membre de l'équipe. Il ou elle reçoit un e-mail à chaque inscription, annulation ou changement de la liste d'attente.",
+    texte: "N'importe quel membre de l'équipe (avec son e-mail dans sa fiche). Si la case est cochée, il ou elle reçoit un e-mail à chaque inscription, annulation ou changement de la liste d'attente, ou, avec « Je compte venir », à chaque signalement, avec le total pour la séance.",
     section: "planning",
   },
   "pl-je-compte-venir": {
     titre: "« Je compte venir »",
-    texte: "Seulement sans inscription en ligne : le public signale sa venue avec son prénom (contact facultatif), sans obligation. Les signalements se voient ici, séance par séance, et s'effacent 30 jours après.",
+    texte: "Seulement sans inscription en ligne : le public signale sa venue avec son prénom (contact facultatif), sans obligation. Les signalements se voient ici, séance par séance, et s'effacent 30 jours après. Choisissez « Organisé par » pour que l'animateur·rice reçoive un e-mail à chaque signalement.",
     section: "inscriptions",
   },
   // Bandeau et annonces
