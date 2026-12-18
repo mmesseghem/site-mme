@@ -1,6 +1,6 @@
 // Guide de l'espace d'administration (18/12/2026) : textes dans content/guide-admin.ts.
 // Réservé aux personnes connectées (tous les rôles). Les bulles « ? » renvoient à /admin/guide#<section>.
-import { Fragment } from "react";
+import { Fragment, Suspense } from "react";
 import { exigerSession } from "@/lib/admin/session";
 import { guide, MIS_A_JOUR, type BlocGuide } from "@/content/guide-admin";
 
@@ -18,7 +18,16 @@ function Bloc({ b }: { b: BlocGuide }) {
   return <Liste className="admin-guide-liste">{items.map((x, i) => <li key={i}><Texte t={x} /></li>)}</Liste>;
 }
 
-export default async function Page() {
+// Comme les autres pages de l'admin : la vérification de la connexion se fait dans un <Suspense>.
+export default function Page() {
+  return (
+    <Suspense fallback={<p className="admin-aide">Chargement…</p>}>
+      <Contenu />
+    </Suspense>
+  );
+}
+
+async function Contenu() {
   await exigerSession();
   return (
     <div className="admin-guide">
