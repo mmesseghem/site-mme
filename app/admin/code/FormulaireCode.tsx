@@ -47,7 +47,7 @@ export default function FormulaireCode({ premiereFois }: { premiereFois: boolean
       {etat.erreur && <p className="admin-erreur" role="alert">{etat.erreur}</p>}
       <label>
         Code
-        <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" required maxLength={7} />
+        <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" required maxLength={7} autoFocus /* curseur déjà dans le champ (demande de Michaël, 18/12/2026) */ />
       </label>
       <button type="submit" className="admin-bouton" disabled={enCours}>
         {enCours ? "Vérification…" : "Valider"}
