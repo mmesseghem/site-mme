@@ -4,7 +4,7 @@
 import type { Locale } from "@/lib/i18n";
 import { contact } from "@/lib/site";
 import { urlImage, type Bloc } from "@/lib/newsletter";
-import { estRiche, texteBrut, versHtmlEmail } from "@/lib/texte-riche";
+import { estRiche, insecables, texteBrut, versHtmlEmail } from "@/lib/texte-riche";
 
 /** Adresse publique du site, pour les liens et le logo de l'e-mail (jamais un aperçu Vercel, protégé). */
 export function adressePubliqueEmail(): string {
@@ -33,7 +33,7 @@ const nomsLangues: Record<Locale, Record<Locale, string>> = {
 const desinscription: Record<Locale, string> = { fr: "[[UNSUB_LINK_FR]]", nl: "[[UNSUB_LINK_NL]]", en: "[[UNSUB_LINK_EN]]" };
 
 const echapper = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const paragraphes = (s: string) => echapper(s.trim()).replace(/\r?\n/g, "<br>");
+const paragraphes = (s: string) => echapper(insecables(s.trim())).replace(/\r?\n/g, "<br>");
 
 /** Lien d'un bouton : adresse du site (« /fr/... ») ou https://, mailto: ; sinon rien. */
 function lienAbsolu(lien: string | undefined, site: string): string | null {
@@ -57,7 +57,7 @@ function blocHtml(b: Bloc, l: Locale, site: string): string {
 
   switch (b.type) {
     case "titre":
-      return ligne(`<h2 style="margin:0;font-family:${POLICE_TITRE};font-size:21px;line-height:1.3;color:${C.encre};">${echapper(t)}</h2>`, 26);
+      return ligne(`<h2 style="margin:0;font-family:${POLICE_TITRE};font-size:21px;line-height:1.3;color:${C.encre};">${echapper(insecables(t))}</h2>`, 26);
     case "texte":
       return t ? ligne(texte(t)) : "";
     case "encadre":
@@ -68,7 +68,7 @@ ${estRiche(t) ? `<div style="margin:6px 0 0 0;">${versHtmlEmail(t, { police: POL
       const href = lienAbsolu(b.lien, site);
       if (!href || !t) return "";
       return ligne(`<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:${C.bordeaux};border-radius:999px;">
-<a href="${echapper(href)}" style="display:inline-block;padding:12px 24px;font-family:${POLICE};font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${echapper(t)}</a></td></tr></table>`);
+<a href="${echapper(href)}" style="display:inline-block;padding:12px 24px;font-family:${POLICE};font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${echapper(insecables(t))}</a></td></tr></table>`);
     }
     case "photo": {
       const p = b.photos?.[0];
@@ -153,7 +153,7 @@ export function emailNewsletter({ titre, blocs, langue: l, numero, mode }: Optio
   </tr></table>
 </td></tr>
 <tr><td class="interieur" style="padding:18px 20px 0 20px;">
-  <h1 style="margin:0;font-family:${POLICE_TITRE};font-size:28px;line-height:1.25;color:${C.bordeaux};">${echapper(titre)}</h1>
+  <h1 style="margin:0;font-family:${POLICE_TITRE};font-size:28px;line-height:1.25;color:${C.bordeaux};">${echapper(insecables(titre))}</h1>
 </td></tr>
 <tr><td class="interieur" style="padding:0 20px 8px 20px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
