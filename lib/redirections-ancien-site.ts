@@ -90,3 +90,13 @@ export const redirectionsAncienSite: Redirection[] = Object.entries(correspondan
   { source: `/${ancien}`, destination: vers("fr", nouveau), permanent: true },
   { source: `/:lang(nl|en)/${ancien}`, destination: `/:lang${nouveau === "/" ? "" : nouveau}`, permanent: true },
 ]);
+
+// Pages de liste de WordPress (18/12/2026) : « auteur » (ex. /nl/author/sev, vue 8 fois au lancement),
+// « catégorie » et « étiquette » regroupaient les anciens articles → page Newsletter.
+// Le nouveau site n'a aucune page sous ces noms, il n'y a donc pas de conflit possible.
+for (const liste of ["author", "category", "tag"]) {
+  redirectionsAncienSite.push(
+    { source: `/${liste}/:reste*`, destination: "/fr/pratique/newsletter", permanent: true },
+    { source: `/:lang(fr|nl|en)/${liste}/:reste*`, destination: "/:lang/pratique/newsletter", permanent: true },
+  );
+}
